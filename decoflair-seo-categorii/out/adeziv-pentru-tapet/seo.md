@@ -8,7 +8,7 @@
 | Keyword principal | adeziv tapet |
 | Keywords secundare | adeziv tapet vinil, adeziv tapet greu, wallfix contract, lipici tapet, montaj tapet |
 | URL (SEO keyword) | `adeziv-pentru-tapet` (păstrează-l) |
-| Lungime text | ~299 cuvinte |
+| Lungime text | ~291 cuvinte |
 
 ## Structura
 - H1: Adeziv pentru tapet

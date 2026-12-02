@@ -8,7 +8,7 @@
 | Keyword principal | tapet roberto cavalli |
 | Keywords secundare | tapet animal print, tapet de lux, tapet italian, tapet designer, tapet living lux |
 | URL (SEO keyword) | `tapet-roberto-cavalli` (păstrează-l) |
-| Lungime text | ~306 cuvinte |
+| Lungime text | ~304 cuvinte |
 
 ## Structura
 - H1: Tapet Roberto Cavalli

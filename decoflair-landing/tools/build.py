@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://decoflair.ro/"
 
 CAMPANIE = {
-    "telefon": "0723 300 603",
-    "telefon_link": "tel:+40723300603",
+    "telefon": "0765 740 280",
+    "telefon_link": "tel:+40765740280",
     "email": "office@decoflair.ro",
     "program": "Luni–Vineri, 07:30–16:00",
     "instagram": "https://www.instagram.com/decoflairhub/",

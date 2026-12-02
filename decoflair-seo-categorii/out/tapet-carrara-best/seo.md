@@ -8,7 +8,7 @@
 | Keyword principal | tapet carrara best |
 | Keywords secundare | tapet marmura, tapet efect marmura, tapet carrara, tapet living elegant, tapet dormitor lux |
 | URL (SEO keyword) | `tapet-carrara-best` (păstrează-l) |
-| Lungime text | ~391 cuvinte |
+| Lungime text | ~390 cuvinte |
 
 ## Structura
 - H1: Tapet Carrara Best

@@ -8,7 +8,7 @@
 | Keyword principal | tapet dolce gabbana |
 | Keywords secundare | tapet dolce & gabbana, tapet de lux, tapet baroc, tapet floral, panou tapet 3x3, tapet designer italian |
 | URL (SEO keyword) | `dolce-gabbana` (păstrează-l) |
-| Lungime text | ~836 cuvinte |
+| Lungime text | ~822 cuvinte |
 
 ## Structura
 - H1: Tapet Dolce & Gabbana

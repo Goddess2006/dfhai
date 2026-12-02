@@ -1,7 +1,7 @@
 # Texte — Reel promovare blog Deco&Flair (decoflair.ro/blog)
 
 Reel: `reel/decoflair-blog-reel.mp4` (50 s). Fără prețuri.
-Contact: 0723 300 603 · office@decoflair.ro · @decoflairhub
+Contact: 0765 740 280 · office@decoflair.ro · @decoflairhub
 
 ---
 
@@ -43,7 +43,7 @@ Citești gratuit, alegi în liniște, transformi cu încredere.
 7️⃣ Idei de gard pentru casă: 9 modele, construcție și amenajare
 
 👉 Citește pe decoflair.ro/blog
-📞 Ai nevoie de un sfat pentru proiectul tău? Sună-ne: 0723 300 603 (Luni–Vineri, 07:30–16:00)
+📞 Ai nevoie de un sfat pentru proiectul tău? Sună-ne: 0765 740 280 (Luni–Vineri, 07:30–16:00)
 
 ---
 

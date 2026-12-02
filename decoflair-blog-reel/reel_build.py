@@ -97,7 +97,7 @@ scenes.append(f"""<div class="sc" data-k="out"><div class="fiber"></div><div cla
 <div class="site">decoflair.ro/blog</div>
 <div class="qr"><svg viewBox="{vb}"><path d="{qd}" fill="#1B1B1F"/></svg></div>
 <div class="mono" style="margin-top:18px;color:var(--red)">Scanează și citește</div>
-<div class="ct"><div><span>Consultanță</span><b>0723 300 603</b></div>
+<div class="ct"><div><span>Consultanță</span><b>0765 740 280</b></div>
 <div><span>E-mail</span>office@decoflair.ro</div>
 <div><span>Instagram</span>@decoflairhub</div></div></div></div>""")
 

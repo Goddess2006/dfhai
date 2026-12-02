@@ -28,7 +28,7 @@ N-ai idei? Le avem noi. Și ideile, și produsele.
 🔖 Salvează ghidul și trimite-l cuiva care se mută sau renovează înainte de sărbători.
 🔗 Ideile complete și reducerile de sezon te așteaptă pe decoflair.ro (link în bio).
 
-📞 Consultanță: 0723 300 603
+📞 Consultanță: 0765 740 280
 ✉️ office@decoflair.ro
 🕗 Luni–Vineri, 07:30–16:00
 
@@ -56,7 +56,7 @@ Am adunat **10 idei de amenajare** într-un singur ghid, ca să-ți pregătești
 Fiecare produs de pe decoflair.ro e ales cu grijă dintr-o multitudine de furnizori. Pentru orice buget, cu idei și know-how incluse.
 
 👉 Vezi ghidul complet și reducerile de sezon pe **decoflair.ro**
-📞 Consultanță: 0723 300 603 (Luni–Vineri, 07:30–16:00)
+📞 Consultanță: 0765 740 280 (Luni–Vineri, 07:30–16:00)
 ✉️ office@decoflair.ro
 
 ---
@@ -65,14 +65,14 @@ Fiecare produs de pe decoflair.ro e ales cu grijă dintr-o multitudine de furniz
 
 Ghidul de idei Deco&Flair: 10 detalii care îți transformă casa înainte de sărbători. ✨
 Fațade impecabile, interioare premium, pentru orice buget.
-👉 decoflair.ro · 📞 0723 300 603
+👉 decoflair.ro · 📞 0765 740 280
 
 ---
 
 ## 4. Primul comentariu (de fixat sus)
 
 Care idee ți-a plăcut cel mai mult? Scrie numărul ei (01–10) și îți trimitem produsele potrivite pentru casa ta. 👇
-Sau sună-ne pentru consultanță: 0723 300 603.
+Sau sună-ne pentru consultanță: 0765 740 280.
 
 ---
 

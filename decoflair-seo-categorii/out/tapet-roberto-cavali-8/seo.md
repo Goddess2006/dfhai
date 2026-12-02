@@ -8,7 +8,7 @@
 | Keyword principal | tapet roberto cavalli 8 |
 | Keywords secundare | roberto cavalli 8, tapet animal print, tapet designer, tapet vinil lux |
 | URL (SEO keyword) | `tapet-roberto-cavali-8` (păstrează-l) |
-| Lungime text | ~301 cuvinte |
+| Lungime text | ~298 cuvinte |
 
 ## Structura
 - H1: Tapet Roberto Cavalli 8

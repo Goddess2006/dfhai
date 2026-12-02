@@ -8,7 +8,7 @@
 | Keyword principal | tapet carrara 3 |
 | Keywords secundare | tapet marmura modern, tapet efect piatra, tapet vinil, tapet hol, tapet living modern |
 | URL (SEO keyword) | `tapet-carrara-3` (păstrează-l) |
-| Lungime text | ~343 cuvinte |
+| Lungime text | ~338 cuvinte |
 
 ## Structura
 - H1: Tapet Carrara 3

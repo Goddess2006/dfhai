@@ -3,7 +3,7 @@
 Pentru Facebook și Instagram. Fără prețuri. Reducerile apar doar generic („reduceri de sezon”).
 Afirmațiile tehnice sunt luate din fișele decoflair.ro (15.11.2026). Mărcile: ARSTYL®, WALLSTYL®, NMC® — NMC Belgia.
 Nu folosiți scriere japoneză în texte (decizia clientului).
-Contact: 0723 300 603 · office@decoflair.ro · Luni–Vineri 07:30–16:00 · @decoflairhub
+Contact: 0765 740 280 · office@decoflair.ro · Luni–Vineri 07:30–16:00 · @decoflairhub
 
 **Hashtag-uri de bază** (adăugați 3–5 specifice la fiecare postare):
 #decoflair #trend2027 #designinterior #amenajariinterioare #decorcasa #interioaremoderne #japandi #casafrumoasa
@@ -151,7 +151,7 @@ Mărci europene (ARSTYL®, WALLSTYL®, NMC® · NMC Belgia), alese cu grijă pen
 
 🔖 Salvează Reel-ul pentru renovarea ta.
 👉 Fii primul care le are acasă: decoflair.ro (link în bio)
-📞 0723 300 603 · ✉️ office@decoflair.ro
+📞 0765 740 280 · ✉️ office@decoflair.ro
 
 #decoflair #trend2027 #panouri3d #riflaj #designinterior #amenajariinterioare #casafrumoasa #inspiratiecasa
 

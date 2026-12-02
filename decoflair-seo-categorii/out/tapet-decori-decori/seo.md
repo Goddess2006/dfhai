@@ -8,7 +8,7 @@
 | Keyword principal | tapet decori decori |
 | Keywords secundare | tapet efect marmura, tapet carrara, tapet italian, tapet vinil lavabil, tapet premium |
 | URL (SEO keyword) | `tapet-decori-decori` (păstrează-l) |
-| Lungime text | ~436 cuvinte |
+| Lungime text | ~443 cuvinte |
 
 ## Structura
 - H1: Tapet Decori & Decori

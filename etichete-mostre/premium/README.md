@@ -16,7 +16,7 @@ Sigla oficială și QR-ul provin din eticheta lui Claude, în directorul părint
 
 `assets/ambient-interior.png` este un ambient conceptual generat cu OpenAI imagegen pentru această machetă, nu o fotografie a unui anumit model din catalog. Este marcat pe etichetă „Ambient de inspirație”. Detaliul tehnic este un SVG ilustrativ simplificat, inclus direct în generator.
 
-Conform cerinței utilizatorului, blocul de contact include exclusiv site-ul decoflair.ro, telefonul 0723 300 603 și mențiunea mai mică „Depozit: Chiajna-Ilfov”, alături de QR. Numele societății, sediul social, CUI și ONRC au fost eliminate de pe etichetele premium. Localizarea depozitului este furnizată explicit de utilizator.
+Conform cerinței utilizatorului, blocul de contact include exclusiv site-ul decoflair.ro, telefonul 0765 740 280 și mențiunea mai mică „Depozit: Chiajna-Ilfov”, alături de QR. Numele societății, sediul social, CUI și ONRC au fost eliminate de pe etichetele premium. Localizarea depozitului este furnizată explicit de utilizator.
 
 Fonturile Cormorant Garamond și Montserrat sunt salvate local de la Google Fonts. Licențele OFL sunt în `assets/`. Nu sunt necesare conexiuni externe pentru deschiderea etichetelor HTML.
 

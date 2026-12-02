@@ -8,7 +8,7 @@
 | Keyword principal | adeziv profile decorative |
 | Keywords secundare | adeziv cornisa, adefix, adeziv polistiren interior, adeziv plinta, adeziv baghete |
 | URL (SEO keyword) | `adezivi-profiluri-decorative` (păstrează-l) |
-| Lungime text | ~258 cuvinte |
+| Lungime text | ~252 cuvinte |
 
 ## Structura
 - H1: Adezivi pentru profile decorative de interior

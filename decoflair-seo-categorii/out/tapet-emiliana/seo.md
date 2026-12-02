@@ -8,7 +8,7 @@
 | Keyword principal | tapet emiliana |
 | Keywords secundare | tapet emiliana parati, tapet chromatic, tapet italian, tapet modern, tapet texturat |
 | URL (SEO keyword) | `tapet-emiliana` (păstrează-l) |
-| Lungime text | ~320 cuvinte |
+| Lungime text | ~316 cuvinte |
 
 ## Structura
 - H1: Tapet Emiliana Parati

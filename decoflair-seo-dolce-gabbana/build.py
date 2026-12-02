@@ -41,7 +41,7 @@ LINK = lambda slug, text: f'<a href="{SITE}{slug}">{text}</a>'
 
 BODY = f"""
 <p><strong>Tapetul Dolce &amp; Gabbana</strong> aduce pe perete limbajul casei de modă italiene: barocul sicilian, florile opulente, motivele mediteraneene și culorile pline de viață. Nu este un simplu fundal, ci <em>o piesă de haute couture pentru casa ta</em>, aleasă pentru camerele în care vrei ca prima impresie să rămână în minte.</p>
-<p>La Deco&amp;Flair selectăm colecțiile de tapet ca niște curatori: pentru calitatea tehnică, pentru capacitatea de a transforma un spațiu și pentru acel factor „wow” pe care îl simți când intri în cameră. Colecția Dolce &amp; Gabbana este, probabil, cel mai îndrăzneț capitol al selecției noastre de {LINK("tapet-premium-design-interior", "tapet premium")}. Ca <strong>dealer autorizat NMC</strong>, Deco&amp;Flair îți aduce modele originale, cu fișă tehnică și suport de specialitate, de la alegere până la montaj.</p>
+<p>La Deco&amp;Flair selectăm colecțiile de tapet ca niște curatori: pentru calitatea tehnică, pentru capacitatea de a transforma un spațiu și pentru acel factor „wow” pe care îl simți când intri în cameră. Colecția Dolce &amp; Gabbana este, probabil, cel mai îndrăzneț capitol al selecției noastre de {LINK("tapet-premium-design-interior", "tapet premium")}. Te însoțim de la alegerea modelului până la montaj.</p>
 
 <h2>De ce să alegi un tapet Dolce &amp; Gabbana</h2>
 <ul>
@@ -78,7 +78,7 @@ BODY = f"""
 <h2>Întrebări frecvente despre tapetul Dolce &amp; Gabbana</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in FAQ)}
 
-<p><strong>Ai un proiect în minte?</strong> Sună la <a href="tel:+40723300603">0723 300 603</a> (luni–vineri, 07:30–16:00) sau scrie-ne la <a href="mailto:office@decoflair.ro">office@decoflair.ro</a>. Te ajutăm să alegi modelul care transformă camera într-o declarație de stil.</p>
+<p><strong>Ai un proiect în minte?</strong> Sună la <a href="tel:+40765740280">0765 740 280</a> (luni–vineri, 07:30–16:00) sau scrie-ne la <a href="mailto:office@decoflair.ro">office@decoflair.ro</a>. Te ajutăm să alegi modelul care transformă camera într-o declarație de stil.</p>
 <p><em>Elevate your space. Define your style.</em></p>
 """
 

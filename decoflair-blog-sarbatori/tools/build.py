@@ -362,7 +362,7 @@ def article(IMG):
     a(f'''<section class="dfb-cta"><span class="dfb-label"><b>Consultanță premium</b></span>
 <h2>Vrei ca peretele tău<br><em>să fie gata de Crăciun?</em></h2>
 <p>Trimite-ne o fotografie a camerei. Îți recomandăm profilele, culoarea și calculăm necesarul, gratuit.</p>
-<div class="dfb-btns"><a class="dfb-btn" href="tel:+40723300603">Sună: 0723 300 603</a><a class="dfb-btn dfb-btn--ghost" href="{SITE}consultanta-premium">Consultanță premium</a><a class="dfb-btn dfb-btn--ghost" href="{SITE}randare-3d">Randare 3D</a></div>
+<div class="dfb-btns"><a class="dfb-btn" href="tel:+40765740280">Sună: 0765 740 280</a><a class="dfb-btn dfb-btn--ghost" href="{SITE}consultanta-premium">Consultanță premium</a><a class="dfb-btn dfb-btn--ghost" href="{SITE}randare-3d">Randare 3D</a></div>
 <p class="dfb-note">Luni–Vineri, 07:30–16:00 · office@decoflair.ro · Imaginile ambientale din articol sunt orientative, cu rol de inspirație.</p></section>''')
     a('</div>')
     return "\n".join(t)

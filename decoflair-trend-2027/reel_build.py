@@ -69,7 +69,7 @@ scenes.append(f"""<div class="sc" data-k="out"><div class="io"><div class="fiber
 <div class="k">Fii primul care le are acasă.</div>
 <div class="site">decoflair.ro</div>
 <div class="qr"><svg viewBox="{vb}"><path d="{qd}" fill="#1B1B1F"/></svg></div>
-<div class="ct"><div><span>Consultanță</span><b>0723 300 603</b></div>
+<div class="ct"><div><span>Consultanță</span><b>0765 740 280</b></div>
 <div><span>E-mail</span>office@decoflair.ro</div>
 <div><span>Program</span>Luni – Vineri · 07:30 – 16:00</div>
 <div><span>Instagram</span>@decoflairhub</div></div></div></div>""")

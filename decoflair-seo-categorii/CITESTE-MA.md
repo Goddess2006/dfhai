@@ -5,7 +5,7 @@
 
 Pentru Google, conținutul duplicat nu se clasează: Google afișează originalul. Pe deasupra, linkurile externe trimiteau vizitatorii și autoritatea paginii spre alt site.
 
-Rezolvarea: textele noi sunt unice și vorbesc despre Deco&Flair. NMC apare o singură dată, ca furnizor („Ca **dealer autorizat NMC**, Deco&Flair îți aduce produse originale…”), fără link extern. Folosim astfel renumele NMC fără să-i dăm traficul. Toate linkurile din texte sunt interne decoflair.ro și au fost verificate (HTTP 200).
+Rezolvarea: textele noi sunt unice și vorbesc despre Deco&Flair (selecție, consultanță, montaj). Mențiunea „dealer autorizat NMC” NU apare peste tot: doar la consumabilele ADRo (produse NMC), fără link extern. În rest, NMC se amintește doar în articole relevante și în newslettere. Toate linkurile din texte sunt interne decoflair.ro și au fost verificate (HTTP 200).
 
 ## Ce conține fiecare folder `out/<categorie>/`
 - **`descriere.html`:** se lipește în Catalog › Categorii › Editează › **Descriere**. Apeși `</>` (Cod sursă), lipești și salvezi.

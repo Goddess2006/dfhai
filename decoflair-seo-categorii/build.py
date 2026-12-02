@@ -16,7 +16,7 @@ OUT = ROOT / "out"
 S = "https://decoflair.ro/"
 L = lambda slug, txt: f'<a href="{S}{slug}">{txt}</a>'
 DEALER = "Ca <strong>dealer autorizat NMC</strong>, Deco&amp;Flair îți aduce produse originale, cu fișă tehnică și suport de specialitate"
-CONTACT = ('<p><strong>Ai un proiect în minte?</strong> Sună la <a href="tel:+40723300603">0723 300 603</a> (luni–vineri, 07:30–16:00), '
+CONTACT = ('<p><strong>Ai un proiect în minte?</strong> Sună la <a href="tel:+40765740280">0765 740 280</a> (luni–vineri, 07:30–16:00), '
            f'scrie-ne la <a href="mailto:office@decoflair.ro">office@decoflair.ro</a> sau cere o {L("consultanta-premium", "consultanță premium")} gratuită.</p>'
            '<p><em>Elevate your space. Define your style.</em></p>')
 
@@ -40,7 +40,7 @@ CATS = [
   desc="Tapet italian Decori & Decori: colecțiile Carrara 3 și Carrara Best cu efect de marmură, vinil super-lavabil pentru living, dormitor și baie. Consultanță.",
   kw=["tapet decori decori", "tapet efect marmura", "tapet carrara", "tapet italian", "tapet vinil lavabil", "tapet premium"],
   body=f"""<p><strong>Tapetul Decori &amp; Decori</strong> aduce în casa ta eleganța marmurei italiene, fără greutatea, costul și șantierul piatrei naturale. Este alegerea celor care vor un perete cu aer de hotel de lux, într-o singură zi de montaj.</p>
-<p>La Deco&amp;Flair am ales colecțiile Decori &amp; Decori pentru realismul texturilor și rezistența la utilizarea de zi cu zi. {DEALER}.</p>
+<p>La Deco&amp;Flair am ales colecțiile Decori &amp; Decori pentru realismul texturilor și rezistența la utilizarea de zi cu zi. Fiecare model este ales de echipa noastră pentru calitatea imprimeului și durabilitatea suportului, iar consultanții Deco&amp;Flair te ajută să alegi nuanța potrivită camerei tale.</p>
 <h2>Colecțiile Decori &amp; Decori din selecția Deco&amp;Flair</h2>
 <h3>{L("tapet-carrara-best", "Carrara Best")}</h3>
 <p>Cele mai apreciate modele cu efect de marmură: nervuri fine, nuanțe calde de crem, gri perlat și auriu, pentru interioare luminoase și rafinate.</p>
@@ -64,7 +64,7 @@ CATS = [
   desc="Tapet Carrara Best cu efect de marmură: nuanțe crem, gri și auriu, vinil super-lavabil, role de 10,65 m². Eleganță de hotel de lux pentru casa ta.",
   kw=["tapet carrara best", "tapet marmura", "tapet efect marmura", "tapet carrara", "tapet living elegant", "tapet dormitor lux"],
   body=f"""<p><strong>Tapetul Carrara Best</strong> este colecția-vedetă cu efect de marmură din selecția Deco&amp;Flair: nervuri fine, lumină caldă și o eleganță care nu se demodează. Transformă un perete simplu într-un fundal de hotel de lux, fără greutatea și costul marmurei naturale.</p>
-<p>Colecția este produsă de casa italiană {L("tapet-decori-decori", "Decori &amp; Decori")}. {DEALER}.</p>
+<p>Colecția este produsă de casa italiană {L("tapet-decori-decori", "Decori &amp; Decori")}. La Deco&amp;Flair îți recomandăm nuanța potrivită luminii din cameră și te ajutăm cu necesarul de role.</p>
 <h2>De ce Carrara Best</h2>
 <ul>
 <li><strong>Realism</strong>: texturile reproduc fidel desenul marmurei de Carrara.</li>
@@ -86,7 +86,7 @@ CATS = [
   desc="Tapet Carrara 3 cu efect de marmură în variante moderne, calde și reci. Vinil super-lavabil, role de 10,65 m², ideal pentru living și hol. Vezi colecția.",
   kw=["tapet carrara 3", "tapet marmura modern", "tapet efect piatra", "tapet vinil", "tapet hol", "tapet living modern"],
   body=f"""<p><strong>Tapetul Carrara 3</strong> este interpretarea contemporană a marmurei italiene: contraste mai clare, nuanțe reci și calde și un aer de arhitectură modernă. Este alegerea potrivită pentru living-uri minimaliste, holuri și spații comerciale care vor să impresioneze.</p>
-<p>Colecția face parte din gama {L("tapet-decori-decori", "Decori &amp; Decori")}. {DEALER}.</p>
+<p>Colecția face parte din gama {L("tapet-decori-decori", "Decori &amp; Decori")}. Consultanții Deco&amp;Flair îți recomandă modelul potrivit stilului și luminii din spațiul tău.</p>
 <h2>Ce o face diferită</h2>
 <ul>
 <li><strong>Design actual</strong>: marmură cu caracter, de la gri grafit la alb cald.</li>
@@ -105,7 +105,7 @@ CATS = [
   desc="Tapet italian Emiliana Parati, colecția Chromatic: culori și texturi pentru interioare calde și moderne. Vinil super-lavabil, role 0,70 × 10,05 m.",
   kw=["tapet emiliana", "tapet emiliana parati", "tapet chromatic", "tapet italian", "tapet modern", "tapet texturat"],
   body=f"""<p><strong>Tapetul Emiliana Parati</strong> vine din tradiția italiană a tapetului de designer: culori bine echilibrate, texturi subtile și un rafinament discret. În selecția Deco&amp;Flair găsești colecția <strong>Chromatic</strong>, gândită pentru cei care vor un perete cu personalitate, dar fără excese.</p>
-<p>{DEALER}.</p>
+<p>Am ales colecția pentru echilibrul dintre culoare, textură și rezistență în utilizarea zilnică.</p>
 <h2>Colecția Chromatic</h2>
 <p>Modele uni și texturate, într-o gamă largă de nuanțe, ușor de combinat cu mobilier modern sau clasic. Sunt potrivite atât pentru un perete de accent, cât și pentru o cameră întreagă.</p>
 <h2>Specificații</h2>
@@ -124,7 +124,7 @@ CATS = [
   desc="Tapet Roberto Cavalli: animal print, motive grafice și texturi opulente, pe vinil super-lavabil. Colecția 8, role 1,06 × 10,05 m. Consultanță gratuită.",
   kw=["tapet roberto cavalli", "tapet animal print", "tapet de lux", "tapet italian", "tapet designer", "tapet living lux"],
   body=f"""<p><strong>Tapetul Roberto Cavalli</strong> aduce pe perete spiritul îndrăzneț al casei de modă florentine: animal print reinterpretat, motive grafice, texturi bogate și culori puternice. Este pentru cei care vor ca peretele să fie o declarație, nu un fundal.</p>
-<p>{DEALER}.</p>
+<p>La Deco&amp;Flair te ajutăm să alegi modelul care se potrivește camerei, fără să o încarce.</p>
 <h2>Colecția disponibilă</h2>
 <h3>{L("tapet-roberto-cavali-8", "Roberto Cavalli 8")}</h3>
 <p>Cea mai recentă colecție din selecția noastră, cu modele de la neutru-sofisticat la statement, pe vinil super-lavabil de 430–450 g/m².</p>
@@ -143,7 +143,7 @@ CATS = [
   desc="Colecția Roberto Cavalli 8: tapet de designer cu animal print, motive grafice și texturi bogate. Vinil 430–450 g/m², role de 10,65 m². Vezi modelele.",
   kw=["tapet roberto cavalli 8", "roberto cavalli 8", "tapet animal print", "tapet designer", "tapet vinil lux"],
   body=f"""<p><strong>Roberto Cavalli 8</strong> este cea mai recentă colecție de tapet a casei de modă italiene din selecția Deco&amp;Flair. Modelele merg de la texturi neutre și sofisticate până la animal print și grafică îndrăzneață, pentru interioare cu personalitate.</p>
-<p>{DEALER}.</p>
+<p>Echipa Deco&amp;Flair te ajută să alegi între modelele statement și texturile discrete ale colecției.</p>
 <h2>Specificații</h2>
 <ul>
 <li><strong>Rolă de 1,06 × 10,05 m</strong> (aproximativ 10,65 m²).</li>
@@ -162,7 +162,7 @@ CATS = [
   desc="Adeziv pentru tapet WALLFIX CONTRACT Super Heavy, pentru tapet de vinil greu și designer. Ambalaje de 2,5, 5 și 10 kg. Sfaturi de montaj de la specialiști.",
   kw=["adeziv tapet", "adeziv tapet vinil", "adeziv tapet greu", "wallfix contract", "lipici tapet", "montaj tapet"],
   body=f"""<p>Un tapet de designer arată impecabil doar dacă este lipit corect. <strong>Adezivul pentru tapet</strong> potrivit ține îmbinările închise, nu lasă bule și nu pătează suprafața, chiar și în cazul vinilului greu.</p>
-<p>În selecția Deco&amp;Flair găsești <strong>WALLFIX CONTRACT Super Heavy</strong>, un adeziv pentru tapet de vinil greu, disponibil în ambalaje de {L("wallfix-2-5", "2,5 kg")}, {L("wallfix-5", "5 kg")} și {L("wallfix-10", "10 kg")}. {DEALER}.</p>
+<p>În selecția Deco&amp;Flair găsești <strong>WALLFIX CONTRACT Super Heavy</strong>, un adeziv pentru tapet de vinil greu, disponibil în ambalaje de {L("wallfix-2-5", "2,5 kg")}, {L("wallfix-5", "5 kg")} și {L("wallfix-10", "10 kg")}. Îl recomandăm pentru colecțiile de tapet din selecția noastră.</p>
 <h2>Pentru ce tipuri de tapet</h2>
 <p>Pentru tapet de vinil greu și tapet de designer, precum colecțiile {L("tapet-carrara-best", "Carrara Best")}, {L("tapet-carrara-3", "Carrara 3")}, {L("tapet-roberto-cavalli", "Roberto Cavalli")} și {L("tapet-emiliana", "Emiliana Parati")}. Verifică întotdeauna recomandarea de pe eticheta rolei.</p>
 <h2>Pașii unui montaj corect</h2>
@@ -202,7 +202,7 @@ CATS = [
   desc="Adezivi pentru profile decorative de interior: ADEFIX pentru lipire, ADEFIX PLUS pentru îmbinări și ADRO-EPS pentru polistiren. Montaj curat, fără fisuri.",
   kw=["adeziv profile decorative", "adeziv cornisa", "adefix", "adeziv polistiren interior", "adeziv plinta", "adeziv baghete"],
   body=f"""<p>Cornișele, plintele, baghetele și chenarele arată impecabil doar dacă sunt lipite cu adezivul potrivit materialului. În această categorie găsești <strong>adezivii pentru profile decorative de interior</strong> pe care îi recomandăm la fiecare proiect Deco&amp;Flair.</p>
-<p>{DEALER}.</p>
+<p>Sunt adezivii pe care îi recomandăm și echipelor noastre de montaj.</p>
 <h2>Ce adeziv alegi</h2>
 <h3>Pentru lipire: {L("adeziv-lipire-adefix-310-ml", "ADEFIX 310 ml")}</h3><p>Adeziv pentru fixarea profilelor din poliuretan și polimer dur pe perete și tavan.</p>
 <h3>Pentru îmbinări: {L("adeziv-imbinare-adefix-plus-290ml", "ADEFIX PLUS 290 ml")}</h3><p>Pentru lipirea capetelor și a colțurilor dintre profile, ca îmbinările să nu se deschidă în timp.</p>

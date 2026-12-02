@@ -116,7 +116,7 @@ Testat cu paginile reale ale produselor. Coșul a fost testat cu răspuns simula
    - 05 Riflaje: stejar deschis, stejar închis
    - 06 Tapet: Carrara Best 82603, 82671, Roberto Cavalli 19070
    - 07 Fațadă: NA105, NCL106, A113
-6. Servicii: Consultanță premium · Randare 3D · Produse personalizate + contact (0723 300 603, office@decoflair.ro, @decoflairhub)
+6. Servicii: Consultanță premium · Randare 3D · Produse personalizate + contact (0765 740 280, office@decoflair.ro, @decoflairhub)
 7. Jurnal: 4 articole din blogul decoflair.ro
 8. Întrebări frecvente
 9. Final „Elevate your space. Define your style.” + footer
