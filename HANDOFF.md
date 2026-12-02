@@ -3,6 +3,12 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Deco&Flair — sitemap blog cu adrese curate — Claude Code, 2026-12-02
+- **Problema:** `sitemap-journal.xml`, generat de Complete SEO Package, folosește adrese `index.php?route=journal3/...`. Cele 4 „lipsă” sunt categoriile blogului (ID 2, 4, 5, 6), nu articole.
+- **Fișierul nou:** `decoflair-sitemap-blog/build.py` → `sitemap-blog.xml` are 32 de adrese curate: `/blog`, 4 categorii și 27 de articole. Se rulează din nou la fiecare articol nou.
+- **De corectat în Journal:** articolul ID 31 („Profile decorative pentru uși”) nu are SEO URL (propus: `profile-decorative-usi-ghid-montaj`); articolul ID 28 are un spațiu la finalul SEO URL-ului.
+- **Language tag CSP dezactivat (2026-12-02):** `/ro-ro/` dispare, adresele scurte se deschid cu 200, iar `/ro-ro/x` face 301 spre `/x`. S-a adăugat redirect pentru `/ro-ro` spre homepage.
+
 ## Deco&Flair — llms.txt nou (fără prețuri, toate mărcile, adresă nouă) — Claude Code, 2026-12-02
 - `decoflair-llms/llms.txt` înlocuiește https://decoflair.ro/llms.txt. Are ~2.600 de cuvinte, fără prețuri (cele pentru Z19, WT6, ICON, NA105 și R5 expiraseră) și 107 linkuri verificate. Listează toate mărcile: ARSTYL, WALLSTYL, ADRo, Noel & Marquet, DOMOSTYL, NOMASTYL, ADEFIX, SACHEX, DYNAMIC, NMC, plus mărcile de tapet. Descrie categoriile, serviciile, plata și livrarea, are o secțiune FAQ și ghidurile din blog.
 - **Adresă nouă Deco&Flair:** sediul social este pe Str. Renului nr. 3, Sector 2, București 022306. Punctul de ridicare este în Domnești, Ilfov (Str. Comerțului F.N., 077040). Str. Făurei a fost scoasă peste tot, inclusiv din antetul foii Deco&Flair din `nmc-calculator-oferta`.
