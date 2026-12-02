@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce colecții Emiliana Parati găsesc la Deco&Flair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "În acest moment, colecția Chromatic, cu modele uni și texturate în multe nuanțe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce dimensiune are o rolă?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0,70 × 10,05 m, aproximativ 7,035 m² per rolă."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pot tapeta o cameră întreagă?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da. Nuanțele Chromatic sunt suficient de calme pentru toți pereții, nu doar pentru un perete de accent."
+      }
+    }
+  ]
+}

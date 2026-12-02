@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce adeziv folosesc pentru profilele de exterior?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ADRO-FIX, adezivul destinat profilelor decorative de exterior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cu ce se chituiesc îmbinările?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cu rășina ADRO-QUARTZ, după fixarea profilelor și închiderea îmbinărilor cu ADRO-KIT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trebuie vopsite profilele?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da. După amorsare cu ADRO-PRIME, vopseaua ADRO-OPTIM le protejează și le dă culoarea finală."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cât material îmi trebuie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depinde de lungimea profilelor și de suprafață. Consultanții Deco&Flair calculează gratuit necesarul."
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Prin ce se diferențiază colecția 8?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Este colecția cea mai nouă din selecția noastră, cu o gamă largă, de la texturi neutre la modele statement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce dimensiune are o rolă?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1,06 × 10,05 m, aproximativ 10,65 m²."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce adeziv folosesc?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un adeziv pentru vinil greu, de exemplu WALLFIX CONTRACT Super Heavy."
+      }
+    }
+  ]
+}

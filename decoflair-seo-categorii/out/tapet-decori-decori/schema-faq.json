@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce colecții include Decori & Decori?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "În selecția Deco&Flair găsești colecțiile Carrara Best și Carrara 3, ambele cu efect de marmură."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Se poate folosi tapetul cu efect de marmură în baie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da, în zonele fără contact direct cu apa și într-o baie bine ventilată. Vinilul super-lavabil se curăță ușor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce dimensiune are o rolă?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rolele au 1,06 × 10,05 m, adică aproximativ 10,65 m² per rolă. Dimensiunea exactă apare pe pagina fiecărui model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Câte role îmi trebuie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depinde de lățimea și înălțimea peretelui și de raportul de model. Consultanții Deco&Flair îți calculează gratuit necesarul."
+      }
+    }
+  ]
+}

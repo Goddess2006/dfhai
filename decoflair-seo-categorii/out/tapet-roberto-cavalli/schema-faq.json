@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce colecție Roberto Cavalli găsesc la Deco&Flair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Colecția Roberto Cavalli 8, pe vinil super-lavabil, cu role de 1,06 × 10,05 m."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Se potrivește într-un apartament mic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da, pe un singur perete-vedetă și cu restul camerei neutru. Un model mai discret din colecție funcționează și în spații mici."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cum se întreține?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cu o perie moale, apă și un detergent delicat."
+      }
+    }
+  ]
+}

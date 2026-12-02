@@ -21,7 +21,7 @@ CAMPANIE = {
     "instagram": "https://www.instagram.com/decoflairhub/",
 }
 
-BRANDURI = ["Arstyl®", "Wallstyl®", "Nomastyl®", "ADRo®", "Carrara Best", "Roberto Cavalli", "Noël & Marquet"]
+BRANDURI = ["Arstyl®", "Wallstyl®", "Nomastyl®", "ADRo®", "NMC®", "Carrara Best", "Roberto Cavalli", "Noël & Marquet"]
 
 P = lambda **k: k
 # Fiecare capitol: ambient + produse (stocul se citește live pe decoflair.ro)
@@ -67,8 +67,8 @@ CAPITOLE = [
          text="Panouri acustice 3D cu aspect de stejar: absorb ecoul și încălzesc vizual spațiul. Ușoare, pentru perete și tavan.",
          amb="hol-riflaj", know="Un singur perete cu riflaj, pus în spatele televizorului sau al patului, e suficient ca să schimbe acustica și caracterul camerei.",
          produse=[
-            P(id="rif-deschis", brand="Acustic 3D", name="Riflaj acustic · stejar deschis", spec="565 × 2600 × 19 mm", url="riflaj-acustic-panou-3d-stejar-deschis", img="rif-deschis"),
-            P(id="rif-inchis", brand="Acustic 3D", name="Riflaj acustic · stejar închis", spec="565 × 2600 × 19 mm", url="riflaj-acustic-panou-3d-stejar-inchis", img="rif-inchis"),
+            P(id="rif-deschis", brand="NMC®", name="Riflaj acustic · stejar deschis", spec="565 × 2600 × 19 mm", url="riflaj-acustic-panou-3d-stejar-deschis", img="rif-deschis"),
+            P(id="rif-inchis", brand="NMC®", name="Riflaj acustic · stejar închis", spec="565 × 2600 × 19 mm", url="riflaj-acustic-panou-3d-stejar-inchis", img="rif-inchis"),
          ]),
     dict(id="tapet", n="06", nume="Tapet", titlu="Marmură, mătase,<br><em>semnătură de designer.</em>",
          text="Tapet premium Carrara Best cu efect de marmură și colecția Roberto Cavalli. Modele aflate în stoc, pentru pereți care nu mai sunt doar fundal.",

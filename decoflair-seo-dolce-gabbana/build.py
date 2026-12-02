@@ -41,7 +41,7 @@ LINK = lambda slug, text: f'<a href="{SITE}{slug}">{text}</a>'
 
 BODY = f"""
 <p><strong>Tapetul Dolce &amp; Gabbana</strong> aduce pe perete limbajul casei de modă italiene: barocul sicilian, florile opulente, motivele mediteraneene și culorile pline de viață. Nu este un simplu fundal, ci <em>o piesă de haute couture pentru casa ta</em>, aleasă pentru camerele în care vrei ca prima impresie să rămână în minte.</p>
-<p>La Deco&amp;Flair selectăm colecțiile de tapet ca niște curatori: pentru calitatea tehnică, pentru capacitatea de a transforma un spațiu și pentru acel factor „wow” pe care îl simți când intri în cameră. Colecția Dolce &amp; Gabbana este, probabil, cel mai îndrăzneț capitol al selecției noastre de {LINK("tapet-premium-design-interior", "tapet premium")}.</p>
+<p>La Deco&amp;Flair selectăm colecțiile de tapet ca niște curatori: pentru calitatea tehnică, pentru capacitatea de a transforma un spațiu și pentru acel factor „wow” pe care îl simți când intri în cameră. Colecția Dolce &amp; Gabbana este, probabil, cel mai îndrăzneț capitol al selecției noastre de {LINK("tapet-premium-design-interior", "tapet premium")}. Ca <strong>dealer autorizat NMC</strong>, Deco&amp;Flair îți aduce modele originale, cu fișă tehnică și suport de specialitate, de la alegere până la montaj.</p>
 
 <h2>De ce să alegi un tapet Dolce &amp; Gabbana</h2>
 <ul>
@@ -95,7 +95,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     assert len(META["title"]) <= 60, len(META["title"])
     assert 120 <= len(META["description"]) <= 155, len(META["description"])
-    assert "NMC" not in BODY and "nmcromania" not in BODY and " lei" not in BODY
+    assert "nmcromania" not in BODY and "NMC România" not in BODY and " lei" not in BODY
     frag = CSS + '\n<div class="df-cat">' + BODY + "</div>\n"
     (OUT / "descriere-categorie.html").write_text(frag, encoding="utf-8")
     schema = {"@context": "https://schema.org", "@type": "FAQPage",

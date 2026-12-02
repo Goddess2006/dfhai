@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce adeziv folosesc pentru tapetul de vinil greu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un adeziv special pentru vinil greu, precum WALLFIX CONTRACT Super Heavy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce gramaj de ambalaj aleg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2,5 kg pentru un perete, 5 kg pentru o cameră, 10 kg pentru proiecte mari. Consumul exact depinde de tapet și de perete."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trebuie amorsat peretele?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pe suprafețe absorbante sau proaspăt tencuite, da. O amorsă uniformizează absorbția și îmbunătățește aderența."
+      }
+    }
+  ]
+}

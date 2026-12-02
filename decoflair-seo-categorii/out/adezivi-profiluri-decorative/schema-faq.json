@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce adeziv folosesc pentru cornișe din poliuretan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ADEFIX pentru lipire și ADEFIX PLUS pentru îmbinări."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Și pentru profilele din polistiren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adezivul ADRO-EPS, special pentru polistiren de interior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "De ce se deschid îmbinările în timp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De cele mai multe ori pentru că capetele nu au fost lipite cu adeziv de îmbinare. ADEFIX PLUS previne acest lucru."
+      }
+    }
+  ]
+}

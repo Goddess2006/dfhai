@@ -106,7 +106,7 @@ Testat cu paginile reale ale produselor. Coșul a fost testat cu răspuns simula
 
 1. Header: logo, cele 7 capitole, căutare, coș
 2. Hero: „Lux liniștit. Pentru fiecare casă.”, imagine în arcadă, carduri de sticlă, CTA
-3. Banda de branduri: Arstyl®, Wallstyl®, Nomastyl®, ADRo®, Carrara Best, Roberto Cavalli, Noël & Marquet
+3. Banda de branduri: Arstyl®, Wallstyl®, Nomastyl®, ADRo®, NMC®, Carrara Best, Roberto Cavalli, Noël & Marquet
 4. Manifest („curatori de tendințe”) + 3 piloni: Premium · Inovație · Know-how + cuprins
 5. **7 capitole**, fiecare cu imagine ambientală în arcadă, text, sfat „Know-how Deco&Flair” și produse:
    - 01 Lumină: L5, L2, IL18, IL11

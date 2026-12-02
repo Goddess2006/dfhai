@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Care e diferența dintre Carrara 3 și Carrara Best?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Carrara Best are nuanțe calde și nervuri fine, pentru interioare clasic-elegante. Carrara 3 are contraste mai puternice și un aer mai modern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Este potrivit pentru spații comerciale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da. Vinilul de 430 g/m², super-lavabil, face față traficului din holuri, recepții și restaurante."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce dimensiune are o rolă?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1,06 × 10,05 m, aproximativ 10,65 m² per rolă."
+      }
+    }
+  ]
+}
