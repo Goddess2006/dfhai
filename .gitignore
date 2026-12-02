@@ -16,3 +16,8 @@ decoflair-landing/reel/frames/
 decoflair-blog-sarbatori/release/
 decoflair-blog-sarbatori/reel/frames/
 nmc-blog-galerie/release/
+
+# Documentație și date sursă locale (baze DistribNet, clienți, imagini catalog) — se citesc din
+# /home/dfh/workspace/BAZE pe calculatorul de lucru; NU se urcă pe GitHub (date confidențiale, fișiere mari)
+BAZE/
+EXTRANET/

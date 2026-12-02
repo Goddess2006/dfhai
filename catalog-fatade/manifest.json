@@ -1,0 +1,485 @@
+{
+ "nume": "Catalog imagini de referință — fațade și interioare",
+ "sursa": "Imagini furnizate de client (proprietarul NMC / Deco&Flair) în conversație, 17.11.2026. Proveniența exactă (fotografii proprii, randări, AI sau stoc) nu a fost declarată — confirmați drepturile înainte de folosire în reclame plătite.",
+ "branduri": [
+  "nmcromania.ro",
+  "decoflair.ro"
+ ],
+ "reguli": [
+  "Folosește imaginile ca ambient de fațadă pentru creative, landing-uri, bannere, reel-uri.",
+  "Nu afirma că un anumit SKU (cod de produs) apare în imagine fără verificare cu fișa produsului; descrie ca „inspirație”/„exemplu de fațadă” dacă nu e sigur.",
+  "Nu modifica originalele din `imagini/`; salvează adaptările în folderul proiectului care le folosește.",
+  "Pentru 4:5 / 9:16 decupează din centru; cerul liber e indicat în câmpul `cadru_util`."
+ ],
+ "imagini": [
+  {
+   "id": "01",
+   "fisier": "imagini/01-casa-terracota-ancadramente-brau.webp",
+   "jpg": "jpg/01-casa-terracota-ancadramente-brau.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "067c45febc6a829c141b691bec12329675ed6bdb41c3e4dff3be0b3a31ce89ae",
+   "titlu": "Casă pe două niveluri, terracota, cu ancadramente crem și brâu",
+   "culori": [
+    "terracota",
+    "crem",
+    "maro ciocolatiu (tâmplărie)"
+   ],
+   "elemente": [
+    "ancadramente ferestre",
+    "ancadrament ușă",
+    "brâu decorativ între etaje",
+    "solbancuri",
+    "soclu placat"
+   ],
+   "stil": "clasic-modern, casă familială",
+   "unghi": "frontal-ușor oblic",
+   "sezon": "vară",
+   "potrivit": [
+    "campanii ancadramente",
+    "brâuri exterior",
+    "Înainte/După (după)",
+    "landing fațade"
+   ],
+   "cadru_util": "tot cadrul; spațiu liber minim pentru text (cer în dreapta-sus)",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "02",
+   "fisier": "imagini/02-casa-crem-ancadramente-gri-portic.webp",
+   "jpg": "jpg/02-casa-crem-ancadramente-gri-portic.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "ee130734dc96b2a1b517efec7521720fa1fbf5f8a80b2dd93acf286a5970001a",
+   "titlu": "Casă crem cu ancadramente gri și portic cu pilaștri",
+   "culori": [
+    "crem / alb cald",
+    "gri cald",
+    "negru (acoperiș, tâmplărie)"
+   ],
+   "elemente": [
+    "ancadramente ferestre gri",
+    "cornișă portic",
+    "pilaștri / coloane pătrate",
+    "solbancuri",
+    "soclu gri"
+   ],
+   "stil": "modern-clasic, minimalist premium",
+   "unghi": "frontal-oblic",
+   "sezon": "vară, cer înnorat",
+   "potrivit": [
+    "creative premium (paletă 2027 crem/negru)",
+    "pilaștri și cornișe",
+    "landing hero"
+   ],
+   "cadru_util": "cerul din stânga-sus permite text; casa ocupă dreapta",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "03",
+   "fisier": "imagini/03-casa-bej-coltare-bosaje-ancadramente.webp",
+   "jpg": "jpg/03-casa-bej-coltare-bosaje-ancadramente.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "b83be1e7c922233cffdc38d64de6dc6fea79ef6c27ed863f21f8ede12d6030eb",
+   "titlu": "Casă bej cu colțare albe tip bosaje și ancadramente",
+   "culori": [
+    "bej / nisip",
+    "alb",
+    "maro (acoperiș, tâmplărie)"
+   ],
+   "elemente": [
+    "colțare decorative (bosaje) la colțuri",
+    "ancadramente ferestre",
+    "solbancuri",
+    "soclu maro"
+   ],
+   "stil": "clasic, casă cu mansardă",
+   "unghi": "oblic, pe colț",
+   "sezon": "vară",
+   "potrivit": [
+    "colțare NCL (ex. NCL107, NCL113)",
+    "ancadramente",
+    "Problema/Soluția colțuri plate"
+   ],
+   "cadru_util": "colțarele sunt clar vizibile la stânga și la dreapta; cer liber sus-dreapta",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "04",
+   "fisier": "imagini/04-casa-galbena-ancadramente-cheie-bolta-cornisa.webp",
+   "jpg": "jpg/04-casa-galbena-ancadramente-cheie-bolta-cornisa.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "faf771a39012f6cecc3fb912b440c1305a32107fce8be570e29f9e2cfdf0b274",
+   "titlu": "Casă galbenă pe parter cu ancadramente cu cheie de boltă și cornișă",
+   "culori": [
+    "galben pastel",
+    "alb",
+    "maro (acoperiș, poartă, gard)"
+   ],
+   "elemente": [
+    "ancadramente cu cheie de boltă",
+    "cornișă sub streașină",
+    "solbancuri",
+    "soclu maro"
+   ],
+   "stil": "tradițional românesc renovat",
+   "unghi": "frontal-oblic",
+   "sezon": "vară",
+   "potrivit": [
+    "chei de boltă",
+    "ancadramente clasice",
+    "renovare casă bătrânească",
+    "cornișe exterior"
+   ],
+   "cadru_util": "tot cadrul; poarta din stânga poate fi decupată",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "05",
+   "fisier": "imagini/05-casa-albastra-ancadramente-cornisa.webp",
+   "jpg": "jpg/05-casa-albastra-ancadramente-cornisa.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "e29305c2fe708916bd3acc38dbd486bc85d297f531ed42b07320931121fa5c74",
+   "titlu": "Casă albastru-gri pe parter cu ancadramente albe și cornișă",
+   "culori": [
+    "albastru-gri",
+    "alb",
+    "teracotă (acoperiș)",
+    "maro (tâmplărie)"
+   ],
+   "elemente": [
+    "ancadramente cu pilaștri decorativi",
+    "cornișă sub streașină",
+    "solbancuri",
+    "soclu gri"
+   ],
+   "stil": "tradițional românesc renovat, rural",
+   "unghi": "frontal",
+   "sezon": "vară",
+   "potrivit": [
+    "renovare casă la țară",
+    "ancadramente decorative",
+    "campanii cu prețuri accesibile"
+   ],
+   "cadru_util": "frontal simetric; bun pentru format pătrat/4:5 cu decupaj central",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "06",
+   "fisier": "imagini/06-casa-taupe-coltare-bosaje-ancadramente-cornisa.webp",
+   "jpg": "jpg/06-casa-taupe-coltare-bosaje-ancadramente-cornisa.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "77b7419270d6db8409b4fb096f9275828bf417010b643ff89cb9bb1eb66c7048",
+   "titlu": "Casă taupe pe parter cu colțare tip bosaje, ancadramente și cornișă",
+   "culori": [
+    "taupe / gri cald",
+    "alb",
+    "maro închis (acoperiș, tâmplărie)"
+   ],
+   "elemente": [
+    "colțare decorative (bosaje) la ambele colțuri",
+    "ancadramente ferestre",
+    "cornișă sub streașină",
+    "solbancuri",
+    "gard cu stâlpi și capace"
+   ],
+   "stil": "tradițional românesc renovat, premium",
+   "unghi": "frontal",
+   "sezon": "vară",
+   "potrivit": [
+    "colțare NCL (ex. NCL107, NCL113)",
+    "cornișe exterior",
+    "capace gard",
+    "paleta 2027 taupe/crem"
+   ],
+   "cadru_util": "frontal simetric; cer liber sus; gardul din față poate fi decupat",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "07",
+   "fisier": "imagini/07-casa-alba-ancadramente-portic.webp",
+   "jpg": "jpg/07-casa-alba-ancadramente-portic.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "b101e1baac31f86031ffdb9d82b79bedf1ced38b3b5271ef189cd7b6f272c168",
+   "titlu": "Casă albă pe parter cu ancadramente cu cornișă și portic",
+   "culori": [
+    "alb",
+    "gri antracit (tâmplărie, soclu)",
+    "maro (acoperiș)"
+   ],
+   "elemente": [
+    "ancadramente cu cornișă deasupra ferestrelor",
+    "solbancuri",
+    "portic la intrare",
+    "soclu gri"
+   ],
+   "stil": "clasic-modern, curat",
+   "unghi": "oblic, din grădină",
+   "sezon": "vară",
+   "potrivit": [
+    "ancadramente cu cornișă",
+    "contrast alb + tâmplărie antracit",
+    "renovare casă pe parter"
+   ],
+   "cadru_util": "copacul din stânga încadrează; text posibil pe peretele alb din dreapta-jos",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "08",
+   "fisier": "imagini/08-casa-gri-ancadramente-cornisa.webp",
+   "jpg": "jpg/08-casa-gri-ancadramente-cornisa.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "d17a911b83113da9b6b62d0d437589308b45745c3e40e2d2c15664e1abdd737e",
+   "titlu": "Casă gri deschis cu ancadramente albe și cornișă profilată",
+   "culori": [
+    "gri deschis",
+    "alb",
+    "gri închis (soclu)",
+    "maro (acoperiș, tâmplărie)"
+   ],
+   "elemente": [
+    "ancadramente ferestre",
+    "cornișă profilată sub streașină",
+    "solbancuri",
+    "soclu gri"
+   ],
+   "stil": "clasic, sobru",
+   "unghi": "oblic",
+   "sezon": "vară",
+   "potrivit": [
+    "cornișe exterior (ex. NC104)",
+    "ancadramente",
+    "paletă neutră gri/alb"
+   ],
+   "cadru_util": "perete mare uniform — mult spațiu pentru text pe fațadă",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "09",
+   "fisier": "imagini/09-casa-verde-salvie-ancadramente-brau.webp",
+   "jpg": "jpg/09-casa-verde-salvie-ancadramente-brau.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "3a290d31de7387cf6c42c8e04f7ccbcdc82321cfa8ac4d6325b7fad58155e4d8",
+   "titlu": "Casă verde salvie pe două niveluri cu ancadramente și brâu",
+   "culori": [
+    "verde salvie",
+    "alb",
+    "maro (acoperiș, tâmplărie, portic)"
+   ],
+   "elemente": [
+    "ancadramente ferestre și ușă",
+    "brâu decorativ între etaje",
+    "brâu la soclu",
+    "portic din lemn"
+   ],
+   "stil": "modern-clasic, casă familială",
+   "unghi": "frontal",
+   "sezon": "vară",
+   "potrivit": [
+    "brâuri exterior",
+    "ancadramente",
+    "paleta 2027 (verde salvie)",
+    "landing fațade"
+   ],
+   "cadru_util": "frontal; cer liber sus; vegetație în colțuri",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "10",
+   "fisier": "imagini/10-casa-piersica-ancadramente-cornisa-pilastri.webp",
+   "jpg": "jpg/10-casa-piersica-ancadramente-cornisa-pilastri.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "8e68b0f29d3b48972a23901f3923c32363a3cbad6efea173d1fae0518c409720",
+   "titlu": "Casă piersică pe parter cu ancadramente, cornișă de fronton și pilaștri",
+   "culori": [
+    "piersică / somon pal",
+    "crem",
+    "maro (acoperiș, gard, soclu)"
+   ],
+   "elemente": [
+    "ancadramente ferestre",
+    "ancadrament fereastră mică în fronton",
+    "cornișă orizontală de fronton",
+    "pilaștri / benzi verticale la colțuri",
+    "solbancuri"
+   ],
+   "stil": "tradițional românesc renovat",
+   "unghi": "frontal",
+   "sezon": "vară",
+   "potrivit": [
+    "ancadramente",
+    "cornișe de fronton",
+    "pilaștri",
+    "renovare casă bătrânească"
+   ],
+   "cadru_util": "frontal simetric; fronton cu spațiu pentru text",
+   "categorie": "exterior · fațadă"
+  },
+  {
+   "id": "11",
+   "fisier": "imagini/11-living-salvie-cornisa-led-inainte.webp",
+   "jpg": "jpg/11-living-salvie-cornisa-led-inainte.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "5795a794f14b992c6785bd4a0bf3913deffd9aa3ad7692b1b75c0d1e2dd04f3b",
+   "categorie": "interior",
+   "titlu": "Living salvie cu cornișă LED (fără chenare) — ÎNAINTE",
+   "culori": [
+    "verde salvie",
+    "crem",
+    "lemn natur",
+    "vișiniu (accente)"
+   ],
+   "elemente": [
+    "cornișă cu iluminare LED indirectă",
+    "plintă (posibil LED la podea)",
+    "perete simplu, fără chenare"
+   ],
+   "stil": "contemporan cald, apus de soare",
+   "unghi": "oblic",
+   "sezon": "—",
+   "pereche": "13 (aceeași cameră, cu chenare)",
+   "potrivit": [
+    "ÎNAINTE/DUPĂ cu 13 (chenare din brâu)",
+    "cornișe LED (ex. L5, IL18)",
+    "paleta 2027 salvie/crem/vișiniu"
+   ],
+   "cadru_util": "perete mare liber pentru text în stânga-sus"
+  },
+  {
+   "id": "12",
+   "fisier": "imagini/12-hol-albastru-chenare-cornisa.webp",
+   "jpg": "jpg/12-hol-albastru-chenare-cornisa.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "207962a8a59512ddff7ed0983342c3bdafa0a1bfb48588fdede6d276e2d56461",
+   "categorie": "interior",
+   "titlu": "Hol albastru-petrol cu chenare pe pereți și cornișă",
+   "culori": [
+    "albastru petrol / navy",
+    "alb",
+    "lemn natur",
+    "alamă"
+   ],
+   "elemente": [
+    "chenare decorative din brâu pe ambii pereți",
+    "cornișă de tavan",
+    "plintă albă",
+    "ancadramente uși"
+   ],
+   "stil": "modern-clasic, elegant",
+   "unghi": "perspectivă centrală pe hol",
+   "sezon": "—",
+   "potrivit": [
+    "chenare/brâuri (ex. WO2)",
+    "cornișe",
+    "plinte (ex. FD3)",
+    "„Holul care face prima impresie”"
+   ],
+   "cadru_util": "simetric; plafonul și capătul holului pentru text"
+  },
+  {
+   "id": "13",
+   "fisier": "imagini/13-living-salvie-cornisa-led-chenare-dupa.webp",
+   "jpg": "jpg/13-living-salvie-cornisa-led-chenare-dupa.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "82ee61acbbbb03361ad79a3fdeb8a473a41b040388802b6b7f8111b51e95b854",
+   "categorie": "interior",
+   "titlu": "Living salvie cu cornișă LED și chenare — DUPĂ",
+   "culori": [
+    "verde salvie",
+    "crem",
+    "lemn natur",
+    "vișiniu (accente)"
+   ],
+   "elemente": [
+    "chenare decorative din brâu pe tot peretele",
+    "cornișă cu iluminare LED indirectă",
+    "plintă"
+   ],
+   "stil": "contemporan-clasic, premium",
+   "unghi": "oblic",
+   "sezon": "—",
+   "pereche": "11 (aceeași cameră, fără chenare)",
+   "potrivit": [
+    "ÎNAINTE/DUPĂ cu 11",
+    "chenare din brâu (ex. WO2)",
+    "cornișe LED",
+    "„Lux cu bani puțini”"
+   ],
+   "cadru_util": "chenarele dau ritm; text pe tavan/sus"
+  },
+  {
+   "id": "14",
+   "fisier": "imagini/14-dormitor-mov-chenare.webp",
+   "jpg": "jpg/14-dormitor-mov-chenare.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "b2a5f865f64b6f594910f79ef80e02b2dd305c853ddcd3215da29adcf133935a",
+   "categorie": "interior",
+   "titlu": "Dormitor mov-prună prăfuit cu chenare în spatele patului",
+   "culori": [
+    "mov-prună / mauve prăfuit",
+    "roz pal",
+    "crem",
+    "lemn natur",
+    "alamă"
+   ],
+   "elemente": [
+    "chenare decorative (3 panouri) pe peretele patului",
+    "aplice de perete",
+    "plintă"
+   ],
+   "stil": "contemporan cald, hotel boutique",
+   "unghi": "frontal simetric",
+   "sezon": "—",
+   "potrivit": [
+    "chenare/brâuri",
+    "perete accent dormitor",
+    "paleta 2027 (mov șters, roz pal)"
+   ],
+   "cadru_util": "peretele de deasupra patului — spațiu central pentru text"
+  },
+  {
+   "id": "15",
+   "fisier": "imagini/15-bucatarie-terracota-chenare-brau.webp",
+   "jpg": "jpg/15-bucatarie-terracota-chenare-brau.jpg",
+   "latime": 1536,
+   "inaltime": 1024,
+   "sha256": "f476494888994dda0bd94916c84ee57d539e4b440ec83da7cbc78d4671742351",
+   "categorie": "interior",
+   "titlu": "Bucătărie terracota cu chenare și brâu la jumătatea peretelui",
+   "culori": [
+    "terracota / argilă",
+    "bej (tencuială decorativă)",
+    "alb",
+    "lemn natur",
+    "negru"
+   ],
+   "elemente": [
+    "chenare decorative (3 panouri)",
+    "brâu orizontal (chair rail) la jumătatea peretelui",
+    "plintă albă"
+   ],
+   "stil": "contemporan cald",
+   "unghi": "frontal-oblic",
+   "sezon": "—",
+   "potrivit": [
+    "brâuri (chair rail)",
+    "chenare",
+    "bucătărie / dining",
+    "paleta 2027 (argilă)"
+   ],
+   "cadru_util": "partea superioară a peretelui terracota pentru text"
+  }
+ ]
+}
