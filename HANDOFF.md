@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Deco&Flair — SEO categorie /dolce-gabbana + eliminare NMC — Claude Code, 2026-12-02
+`decoflair-seo-dolce-gabbana/`: descriere nouă de categorie (~800 cuvinte, H2/H3, sfaturi, FAQ) în tonul decoflair.ro, Meta Title (51 car.), Meta Description (151), keywords, schema FAQPage, ghid PUBLICARE-SEO.md. Textul vechi trimitea 4 linkuri spre nmcromania.ro și spunea „exclusivitate în colecția NMC România” — eliminat; doar linkuri interne decoflair.ro (10, HTTP 200). Date tehnice de pe produse: panou 300×300 cm Teletta super-lavabil (+1 model rolă 1,06×10,05 m vinil); toate 12 modele out-of-stock la 02.12 → text „la comandă”. Reproducere: `python3 decoflair-seo-dolce-gabbana/build.py`.
+Eliminat NMC din materialele Deco&Flair: banda de branduri din landing, brandul riflajelor („Acustic 3D”) în landing și blogul de sărbători, „dealer autorizat NMC®” din blogul tendințe 2027; regenerate. Rămase intenționat: căi de imagini cu „NMC_” în nume de fișier (URL-uri decoflair.ro) și folderele care sunt explicit despre NMC (ex. decoflair-newsletter-nmc).
+
 ## Bannere „1 Decembrie” — program sărbători, decoflair.ro + nmcromania.ro — `bannere-1-decembrie/` — Claude Code, 2026-11-27
 Client: ambele site-uri nu funcționează pe 30.11 și 1.12; comenzile din perioadă se procesează începând cu 3.12.2026; urare de Ziua României. Formulare folosită: „Pe 30 noiembrie și 1 decembrie nu procesăm comenzi. Comenzile plasate în aceste zile vor fi procesate începând cu 3 decembrie 2026.” + „La mulți ani, România! · 1 Decembrie · Ziua Națională”, cu accent tricolor discret. Stiluri diferite: Deco&Flair (auriu/cărbune, sigla aripii, Cormorant italic, „Ne luăm o scurtă pauză de sărbătoare.”, interior cald), 1480×800 + 900×1200; NMC (paleta landing-ului noapte/ivoire/verde, Inter, direct, cutie „se procesează începând cu 3 decembrie 2026”, 021 319 35 35, fațadă cu ancadramente), 1920×970 + 1080×1350. Plus variante @2x. Rulare: `python3 build.py && node render.cjs`.
 

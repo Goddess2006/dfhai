@@ -1,0 +1,54 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ce dimensiune are un panou de tapet Dolce & Gabbana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Majoritatea modelelor din colecție sunt panouri de 300 × 300 cm, adică 9 m² dintr-o singură bucată, pe suport textil Teletta. Colecția include și modele pe rolă de 1,06 × 10,05 m (10,65 m²), pe suport vinil. Dimensiunea exactă apare pe pagina fiecărui model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Câte panouri îmi trebuie pentru un perete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un panou de 3 × 3 m acoperă un perete de până la 3 m lățime și 3 m înălțime, fără îmbinări vizibile. Pentru pereți mai mari sau pentru modele cu raport de repetiție, consultanții Deco&Flair calculează gratuit necesarul pe baza dimensiunilor camerei."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tapetul Dolce & Gabbana se poate curăța?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da. Modelele pe suport textil sunt super-lavabile: se curăță cu o perie moale, apă și un detergent delicat. Recomandăm să testezi întâi o zonă discretă."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Modelele sunt în stoc?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tapetul Dolce & Gabbana se livrează la comandă, pentru fiecare proiect. Disponibilitatea și termenul se confirmă pe pagina produsului și de către un consultant, înainte de plasarea comenzii."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Se potrivește tapetul Dolce & Gabbana într-un apartament?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da, cu condiția să îl folosești pe un singur perete-vedetă: în spatele patului, al canapelei sau al mesei. Restul camerei rămâne neutru, iar peretele devine piesa centrală."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cu ce combin un perete cu tapet Dolce & Gabbana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cu o cornișă elegantă la tavan, cu lumină indirectă LED care scoate în evidență textura și cu culori calme pe ceilalți pereți. Rama perfectă a unui tapet statement sunt profilele decorative albe sau vopsite ton-pe-ton."
+      }
+    }
+  ]
+}

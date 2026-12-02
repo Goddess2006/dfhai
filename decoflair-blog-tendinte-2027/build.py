@@ -557,7 +557,7 @@ body = f"""
 
 <div style="display:flex;gap:14px;align-items:center;border-top:1px solid #e6dfd3;padding-top:18px;margin-top:28px;">
 <div style="flex:0 0 56px;height:56px;border-radius:50%;background:{C_GREEN};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;">D&amp;F</div>
-<p style="margin:0;font-size:14px;line-height:1.6;"><strong>Echipa de consultanță Deco&amp;Flair</strong>: specialiști în profile decorative de interior și exterior, tapet premium și panouri 3D, dealer autorizat NMC®. Ajutăm clienți din toată România să transforme case și apartamente cu detalii arhitecturale. {ca("consultanta", "Despre consultanța Deco&amp;Flair")}.</p>
+<p style="margin:0;font-size:14px;line-height:1.6;"><strong>Echipa de consultanță Deco&amp;Flair</strong>: specialiști în profile decorative de interior și exterior, tapet premium și panouri 3D. Ajutăm clienți din toată România să transforme case și apartamente cu detalii arhitecturale. {ca("consultanta", "Despre consultanța Deco&amp;Flair")}.</p>
 </div>
 """
 
