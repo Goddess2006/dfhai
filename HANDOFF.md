@@ -3,6 +3,8 @@
 Ultima actualizare: 2026-11-27
 Agent: Claude Code
 
+**Actualizare 2026-12-03 (prezentare doar online):** prezentare separată doar cu magazinele online, „Magazinele online 2027” (https://claude.ai/artifact/PTK6aEc2Y7tQSgCeART79t), 17 slide-uri: cele două variante (4,5 și 5,5 mil.), vânzări pe luni și pe game pentru fiecare variantă, produsele noi, rolurile celor două site-uri, firme, marketplace și newsletter, automatizare, optimizări, bugetul de marketing în ambele variante, calendarul, deciziile. PDF în `plan-adro-2027/Plan-magazine-online-2027.pdf` (ignorat). Sursa: scratchpad `deck3/`.
+
 **Actualizare 2026-12-03 (Excel online):** `plan-adro-2027/Buget-online-2027-pe-luni-si-game.xlsx` (ignorat de git): doar magazinele online, pe luni × game (ADRO, Art & Deco, baghete LX, Selit, izolații, tapet RHD, fiecare produs nou), total ADRO cu produsele noi ADRO, pe magazine și o comparație între variante, pentru variantele 4,5 și 5,5 mil. Se generează cu scratchpad `xl/mk.py` din `bug/calc.json`.
 
 **Actualizare 2026-12-03 (fără relația internă):** la cererea utilizatorului, relația NMC – Deco & Flair (contract, preț de transfer, aprovizionare, stoc propriu, contribuția NMC la marketing) nu mai apare în materialele pentru conducere. Prezentarea v15: slide-ul de aprovizionare scos din ordine, decizia „Contract” înlocuită cu „Produse noi ADRO, 15 mar.”. Curățate și cele trei documente: planul online (secțiunea de aprovizionare ștearsă), planul NMC (Plan + Anexe) și bugetul online. PDF regenerat. Nu se mai menționează în materialele pentru conducere.
