@@ -3,6 +3,7 @@
 Ultima actualizare: 2026-11-27
 Agent: Claude Code
 
+**Actualizare 2026-12-03:** online total 5,5 mil. lei fără TVA, împărțit după puterea domeniului (Semrush RO: nmcromania.ro ≈5.900 vizite organice/lună, 937 cuvinte; decoflair.ro 42 vizite, 86 cuvinte): nmcromania.ro 4,0 (PF 1,55 + firme noi 1,30 + portal ≈90 clienți 0,95 + newsletter 0,20); decoflair.ro 1,5 (PF 1,05 + marketplace 0,30 + newsletter 0,15), socotit direct ca vânzare online NMC la clientul final. NMC 22,15: DIY 11,30; retail clasic 5,35 (−23%); nmcromania.ro 4,00; decoflair.ro 1,50 (online ≈25%). Buget marketing online 420.000 lei (nmcromania 220.000 = 5,5%; decoflair 200.000 = 13,3%), cu split lunar. Planul online, planul NMC (Plan + Anexe A1/A3/A4) și prezentarea (v14) actualizate; PDF regenerat în `plan-adro-2027/` (ignorat).
 **Actualizare 2026-11-27:** ținta online ridicată la 5,5 mil. lei (nmcromania.ro 3,40 = PF 1,40 + firme noi 1,30 + portal clienți existenți 0,55 + newsletter 0,15; decoflair.ro 2,10 = PF 1,45 + newsletter 0,25 + marketplace 0,40). Buget marketing online 430.000 lei (nmcromania 185.000, decoflair 245.000), cu split lunar. NMC rămâne 22,15 mil.: DIY 11,30; retail clasic 5,95; online 3,40; Deco & Flair 1,50 (transfer); buget de vânzări lunar pe canale și game în anexa A3. Planul online, planul NMC și prezentarea sunt aliniate.
 
 ## Plan de vânzări 2027 NMC Stil Distribution (22,15 mil. lei) — Claude Docs — Claude Code, 2026-11-26
