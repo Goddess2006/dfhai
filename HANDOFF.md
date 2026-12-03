@@ -3,6 +3,8 @@
 Ultima actualizare: 2026-11-27
 Agent: Claude Code
 
+**Actualizare 2026-12-03 (Excel online):** `plan-adro-2027/Buget-online-2027-pe-luni-si-game.xlsx` (ignorat de git): doar magazinele online, pe luni × game (ADRO, Art & Deco, baghete LX, Selit, izolații, tapet RHD, fiecare produs nou), total ADRO cu produsele noi ADRO, pe magazine și o comparație între variante, pentru variantele 4,5 și 5,5 mil. Se generează cu scratchpad `xl/mk.py` din `bug/calc.json`.
+
 **Actualizare 2026-12-03 (fără relația internă):** la cererea utilizatorului, relația NMC – Deco & Flair (contract, preț de transfer, aprovizionare, stoc propriu, contribuția NMC la marketing) nu mai apare în materialele pentru conducere. Prezentarea v15: slide-ul de aprovizionare scos din ordine, decizia „Contract” înlocuită cu „Produse noi ADRO, 15 mar.”. Curățate și cele trei documente: planul online (secțiunea de aprovizionare ștearsă), planul NMC (Plan + Anexe) și bugetul online. PDF regenerat. Nu se mai menționează în materialele pentru conducere.
 
 **Actualizare 2026-12-03 (buget online):** Claude Doc „Buget online 2027: venituri și cheltuieli” (https://claude.ai/artifact/NE4fU1DTZG1NrU71T3UTiN), pentru conducere, fără surse și fără sume interne. Varianta minimă 4,5 mil. (nmcromania.ro 3,3 + decoflair.ro 1,2; ADRO existent 2,70, Belgia 1,30, alte game 0,20, produse noi 0,30; marketing 340.000 lei) și varianta pozitivă 5,5 mil. (4,0 + 1,5; ADRO 3,15, Belgia 1,60, alte 0,25, noi 0,50; marketing 420.000). Tabele lunare venituri pe magazin și pe gamă, cheltuieli lunare pe magazin și pe serviciu, lista produselor noi, idei concrete cu calendar și indicatori. Calculele: scratchpad `bug/calc.py` (nu se comite).
