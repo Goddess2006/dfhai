@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Ghicește prețul” — EXTERIOR — `nmc-video-interior/` — Claude Code, 2026-12-04
+Același format de joc ca la interior (`build_ghiceste_exterior.py`, `render_ghiceste_exterior.cjs organic|ads` → `reel/nmc-ghiceste-pretul-exterior-{organic,ads}.mp4`, 34,6 s). 5 runde, prețuri reale nmcromania.ro 04.12.2026 (JSON-LD + bloc): NCL107 248,09; NA102 71,06; NCB104 87,27; NC104 194,74; ST105 200,59 (fără oferte). Cercurile „ACEST DETALIU” poziționate cu grilă pe fiecare ambient (catalog-fatade 03 și 04, banner NMC exterior.jpg, ambienturile Codex cx-nc104 și cx-st105). Content: `CONTENT-GHICESTE-EXTERIOR.md` (răspunsuri 1-B 2-A 3-C 4-B 5-C în comentariul fixat după 1–2 h).
+
 ## Video NMC „Ghicește prețul” (format nou, interactiv) — `nmc-video-interior/` — Claude Code, 2026-12-04
 Client: video-ul NMC interior „prea repetitiv… vreau un suflu nou”. Format nou: joc în 5 runde (cameră reală cu detaliul încercuit → „Cât costă?” → A/B/C → 3-2-1 → răspunsul corect verde + fișa produsului), stil luminos ivoire + verde NMC (nu mai e foto întunecat full-bleed), tranziție de tip glisare de pagină, final „Câte ai ghicit? Scrie scorul în comentarii”. Prețuri corecte = prețuri reale nmcromania.ro 04.12.2026 (IL18 217,55; WO2 66,03; R15 413,95; WAVE 433,84; riflaj 382,54); variantele greșite sunt doar opțiuni de joc, iar pe ecran scrie „Preț real pe nmcromania.ro, cu TVA”. `build_ghiceste.py`, `render_ghiceste.cjs organic|ads` → `reel/nmc-ghiceste-pretul-{organic,ads}.mp4` (34,6 s). Content FB/TikTok (răspunsuri în comentariul fixat după 1–2 h): `CONTENT-GHICESTE.md`. Varianta anterioară (prezentare) rămâne în `build.py`.
 
