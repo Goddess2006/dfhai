@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Ghicește prețul” (format nou, interactiv) — `nmc-video-interior/` — Claude Code, 2026-12-04
+Client: video-ul NMC interior „prea repetitiv… vreau un suflu nou”. Format nou: joc în 5 runde (cameră reală cu detaliul încercuit → „Cât costă?” → A/B/C → 3-2-1 → răspunsul corect verde + fișa produsului), stil luminos ivoire + verde NMC (nu mai e foto întunecat full-bleed), tranziție de tip glisare de pagină, final „Câte ai ghicit? Scrie scorul în comentarii”. Prețuri corecte = prețuri reale nmcromania.ro 04.12.2026 (IL18 217,55; WO2 66,03; R15 413,95; WAVE 433,84; riflaj 382,54); variantele greșite sunt doar opțiuni de joc, iar pe ecran scrie „Preț real pe nmcromania.ro, cu TVA”. `build_ghiceste.py`, `render_ghiceste.cjs organic|ads` → `reel/nmc-ghiceste-pretul-{organic,ads}.mp4` (34,6 s). Content FB/TikTok (răspunsuri în comentariul fixat după 1–2 h): `CONTENT-GHICESTE.md`. Varianta anterioară (prezentare) rămâne în `build.py`.
+
 ## Video NMC „Colecția Interior” (generic) — Facebook + TikTok — `nmc-video-interior/` — Claude Code, 2026-12-04
 Client: video NMC generic, focus pe produsele de interior de pe nmcromania.ro, cu ambienturi din repo + poze reale + prețuri reale; content separat. `build.py` (derivat din reel-ul NMC interior), `render.cjs organic|ads` → `reel/nmc-interior-{organic,ads}.mp4` (33,7 s, 9:16). 8 produse, prețuri cu TVA citite din JSON-LD și confirmate în blocul de preț (04.12.2026, fără oferte): IL18 217,55; FL2 126,13; IL11 210,36; WO2 66,03; R15 413,95; WAVE 433,84; riflaj 382,54; tapet Carrara 82671 750,20 (prețul a revenit după Black November). Linea nu există pe nmcromania.ro. Content FB/TikTok + UTM: `CONTENT.md`.
 
