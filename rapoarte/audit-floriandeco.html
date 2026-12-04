@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit FlorianDeco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: competitor audit for the Deco&Flair team, graphics-desk calm
+   IDEA a paint swatch card: one saturated pigment field carries the finding and figures
+   PICTURE organic traffic as a solid stepped mass climbing to Nov 2026, plus a price strip of all 39 products
+   COLOUR white ground, ink #111318, ultramarine #2233b8 as the full band, vermilion #e8442e for what matters
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT band with finding + figure row, chart full width under it; sections in two columns at 900px, one below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0e16);--ink:light-dark(#111318,#eceef6);--mut:light-dark(#555a66,#a3a8b8);--line:light-dark(#e3e5ec,#262a38);--blue:light-dark(#2233b8,#1b2a96);--blue2:light-dark(#e9ebfb,#151b44);--acc:#e8442e;--ok:light-dark(#1d7a4c,#5fd49a);--warn:light-dark(#b35a00,#ffb15c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);font-weight:700;text-wrap:balance;max-width:22em}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;text-wrap:balance;margin-bottom:14px}
+h3{font-size:18px;font-weight:500;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff}
+.top .src{color:#cfd5ff;font-size:14px;margin-top:10px}
+.lede{font-size:18px;color:#e4e7ff;margin-top:14px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));margin-top:28px;border-top:1px solid #ffffff55}
+.figs div{padding:14px 14px 4px 0;border-right:1px solid #ffffff33}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#dfe3ff}
+.figs em{font-style:normal;color:#ffd2cb;font-weight:600}
+.chart{background:var(--blue2)}
+.chart h2{margin-bottom:4px}
+.fig{position:relative;min-height:340px;margin-top:12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--blue2);stroke-width:4px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--blue2);outline:2px solid var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+section{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.on{background:var(--ok)}.off{background:var(--mut)}.bad{background:var(--acc)}.mid{background:var(--warn)}
+.st b{font-weight:600}.st p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 3em;align-items:center;gap:8px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.top{background:var(--acc)}
+.prices{position:relative;min-height:150px}
+.iss{counter-reset:i;list-style:none;padding:0;margin:0}
+.iss li{padding:12px 0 12px 0;border-bottom:1px solid var(--line)}
+.iss b{display:block}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-right:6px;white-space:nowrap}
+.t1{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.t2{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.opp{background:var(--blue);color:#fff}
+.opp li{margin-bottom:10px}.opp ul{padding-left:20px;max-width:70ch}
+.note{font-size:14px;color:var(--mut)}
+.opp .note{color:#cfd5ff}
+a{color:inherit}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.figs div{border-right:0}}
+@media(prefers-reduced-motion:no-preference){#area{transition:opacity .6s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>FlorianDeco: magazin mic, cu trafic în creștere, care plătește Google Ads fără să apară în căutare</h1>
+<p class="lede">Concurent direct pe „vopsea decorativa”, cu 39 de produse Giolli și un showroom în București. Are poziții 9–16 pe termenii mari, autoritate SEO foarte mică și nu cere acordul pentru cookie-uri.</p>
+<div class="figs">
+<div><b>~364</b><span>vizite organice/lună, nov 2026 · <em>de 3× față de nov 2025</em></span></div>
+<div><b>157</b><span>cuvinte cheie în Google RO · <em>+35 într-un an</em></span></div>
+<div><b>0</b><span>cuvinte cheie plătite în Google Search, 14 luni la rând</span></div>
+<div><b>9</b><span>Authority Score din 100 · 2.264 de domenii care trimit linkuri</span></div>
+<div><b>39</b><span>produse, de la 90 la 1.980 lei</span></div>
+</div>
+<p class="src">Audit din 4 decembrie 2026 pentru floriandeco.com. Surse: codul paginii, un browser real (mobil) și Semrush, baza de date România. Cifrele de trafic sunt estimări Semrush doar pentru căutarea organică.</p>
+</div></header>
+
+<section class="band chart"><div class="in">
+<h2>Traficul organic s-a triplat într-un an, cu un salt în noiembrie 2026</h2>
+<p class="note">Vizite organice estimate pe lună, Google România. Traficul direct, social și din reclame nu e inclus.</p>
+<div class="fig"><svg id="tr" role="img" aria-label="Trafic organic lunar, noiembrie 2025 – noiembrie 2026"></svg></div>
+</div></section>
+
+<nav class="nav" aria-label="Secțiuni">
+<a href="#tehnologie">Tehnologie</a><a href="#reclame">Tracking și reclame</a><a href="#cuvinte">Cuvinte cheie</a><a href="#oferta">Ofertă și prețuri</a><a href="#probleme">Probleme</a><a href="#oportunitati">Ce facem noi</a>
+</nav>
+
+<section class="band" id="tehnologie"><div class="in two">
+<div>
+<h2>Rulează pe WordPress, WooCommerce și tema Flatsome</h2>
+<p>Este o configurație obișnuită de magazin WooCommerce, fără nimic construit special. Plata cu cardul trece prin WooPayments (Stripe). Serverul e LiteSpeed și răspunde repede, dar pagina principală e grea pe mobil.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Element</th><th>Ce au</th></tr></thead><tbody id="tech"></tbody></table></div>
+</div>
+<div>
+<h3>Pagina principală pe mobil</h3>
+<div class="scroll"><table><thead><tr><th>Măsurătoare</th><th class="n">Valoare</th></tr></thead><tbody id="perf"></tbody></table></div>
+<p class="note" style="margin-top:10px">Măsurat o singură dată, în Chromium headless, la 390 px lățime. Scorul PageSpeed nu a putut fi citit: cota zilnică a API-ului Google era epuizată.</p>
+<h3 style="margin-top:22px">Contact și canale</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Canal</th><th>Detaliu</th></tr></thead><tbody id="cont"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="reclame"><div class="in two">
+<div>
+<h2>Tagul Google Ads trimite date, dar nu au anunțuri în căutare</h2>
+<p>La fiecare vizită pornesc cererile de remarketing și conversii Google Ads, totuși Semrush nu găsește niciun cuvânt cheie plătit în ultimele 14 luni. Cel mai probabil fac Performance Max, Shopping sau Display, au doar remarketing, sau tagul a rămas de la o campanie oprită. Asta se poate verifica în Google Ads Transparency Center.</p>
+<p>Pe Facebook și TikTok nu au pixel. Dacă fac reclame acolo, nu le pot măsura pe site.</p>
+</div>
+<div id="trk"></div>
+</div></section>
+
+<section class="band" id="cuvinte"><div class="in two">
+<div>
+<h2>Sunt pe prima pagină doar pe termenii mici</h2>
+<p>Pe „vopsea decorativa” sunt pe locul 9, iar pe „vopsea decorativa interior” (6.600 de căutări pe lună) pe 11, deci la limita primei pagini. Sunt sus doar pe termeni de nișă și pe nume de produse Giolli: „marmolux” pe 2, „cristallo” pe 5.</p>
+<p class="note">Bara arată cât de aproape sunt de locul 1. Cu roșu sunt marcate pozițiile din top 5.</p>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Cuvânt cheie</th><th class="n">Căutări/lună</th><th>Poziție</th></tr></thead><tbody id="kw"></tbody></table></div>
+</div></section>
+
+<section class="band" id="oferta"><div class="in">
+<h2>39 de produse, majoritatea între 150 și 900 de lei</h2>
+<p>Gama acoperă vopsele decorative, structurate și lavabile, amorse, kituri, foiță de transfer, stenciluri, tapet și unelte cu marca proprie (gletiere, perii). Kiturile Decostone sunt cele mai scumpe, aproape 2.000 de lei. Mai au un serviciu, „Vopseaua potrivită cu vizualizare directă pe perete”, la 192 lei, o secțiune de portofoliu cu lucrări și o pagină „Oferte eMAG”. Blogul are doar câteva articole din noiembrie 2024.</p>
+<div class="fig prices"><svg id="pr" role="img" aria-label="Prețurile celor 39 de produse, pe o axă logaritmică"></svg></div>
+<p class="note">Fiecare punct e un produs, iar axa e logaritmică. Prețurile sunt preluate din API-ul public al magazinului; un singur produs (Gletiera Inox) apare fără stoc.</p>
+<div class="scroll" style="margin-top:14px"><table><thead><tr><th>Categorie</th><th class="n">Produse</th><th class="n">De la</th><th class="n">Până la</th></tr></thead><tbody id="cat"></tbody></table></div>
+</div></section>
+
+<section class="band" id="probleme"><div class="in two">
+<div>
+<h2>Cel mai grav: cookie-uri fără acord și Analytics instalat de două ori</h2>
+<p>Primele două probleme îi expun legal și le strică cifrele. Restul sunt neglijențe care îi costă clicuri și încredere.</p>
+</div>
+<ol class="iss" id="iss"></ol>
+</div></section>
+
+<section class="band opp" id="oportunitati"><div class="in">
+<h2>Ce înseamnă pentru Deco&amp;Flair</h2>
+<ul>
+<li><b>Google Ads în căutare pe „vopsea decorativa” și „vopsea decorativa interior”.</b> Ei nu licitează pe aceste cuvinte, iar costul pe clic e de ~0,16–0,20 $.</li>
+<li><b>Categorii mai bune decât ale lor pe „vopsea decorativa interior”, „amorsa” și „sabloane decorative”.</b> Sunt pe locurile 7–13, cu autoritate 9, deci pot fi depășiți.</li>
+<li><b>Articole noi de blog despre tehnici de aplicare.</b> Blogul lor e oprit din 2024 și tot le aduce trafic pe „vopsea texturata” și „vopsea lavabila decorativa”.</li>
+<li><b>Atenție la „marmolux” și „cristallo”.</b> Acolo sunt pe locurile 2 și 5, pentru că vând aceleași nume de produse Giolli. Pentru noi contează dacă avem sau nu aceste produse.</li>
+<li><b>De urmărit: TikTok și YouTube (@floriandeco).</b> Pot aduce vânzări pe care Semrush nu le vede.</li>
+</ul>
+<p class="note">Concluziile se bazează pe estimări externe. Traficul real al FlorianDeco și ce cheltuie pe reclame nu sunt publice.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const traffic=[["nov 25",124],["dec",133],["ian 26",135],["feb",104],["mar",173],["apr",204],["mai",191],["iun",192],["iul",150],["aug",238],["sep",288],["oct",239],["nov 26",364]];
+const tech=[["Platformă","WordPress 7.1.5 + WooCommerce 11.1.2"],["Temă","Flatsome, cu temă copil"],["Plăți","WooPayments (card, prin Stripe)"],["SEO","Rank Math (după formatul meta-urilor), sitemap XML"],["Pluginuri","YITH Wishlist, Mailchimp for WooCommerce, Contact Form 7, Variation Swatches, Call Now Button, Google Site Kit"],["Server","LiteSpeed, HTTP/3, cache de o oră"]];
+const perf=[["Timp de încărcare","3,7 s"],["Răspuns server (TTFB)","~350 ms"],["Mărime pagină","~6,5 MB"],["Cereri","112"],["Imagini","58"]];
+const cont=[["Telefon / WhatsApp","0764 289 952"],["E-mail","adresă de Yahoo"],["Showroom","București, Valea Cascadelor"],["Social","Facebook, Instagram, TikTok, YouTube (@floriandeco)"],["Marketplace","pagină „Oferte eMAG”"]];
+const trk=[["on","Google Analytics 4, de două ori","G-892TXQ7984 și G-6FZ18XSTSV pornesc împreună, deci vizitele se numără probabil dublu."],["on","Google Ads, AW-16725558101","Remarketing și conversii active (googleads, ad.doubleclick, cookie-ul _gcl_au)."],["off","Anunțuri în căutarea Google","0 cuvinte cheie plătite în Semrush, nov 2025 – nov 2026."],["off","Meta Pixel și TikTok Pixel","Nu sunt instalate."],["on","Mailchimp","Urmărește vizitatorii pentru e-mail marketing și coșuri abandonate."],["on","Sursa comenzilor în WooCommerce","Cookie-urile sbjs_* rețin de unde a venit fiecare comandă."],["bad","Banner de acord pentru cookie-uri","Nu există. Cookie-urile Google se pun înainte de orice acord."]];
+const kw=[["vopsea decorativa interior",6600,11],["vopsea pensulata",4400,16],["vopsea decorativa",3600,9],["decorativa interior",2900,13],["vopsea",2900,16],["amorsa",2400,11],["sabloane decorative",480,7],["gletiera cu dinti",320,12],["sablon perete",210,7],["vopsea texturata",170,6],["sabloane decorative pereti",140,5],["cristallo",140,5],["vopsele decorative",140,4],["vopsea lavabila decorativa interior",140,4],["gletiera decorativa",110,8],["marmolux",110,2]];
+const P=[["Vopsele Decorative",[119,180,192,300,480,330,385,450,300,300,345,350,195,900,960]],["Kit-uri",[300,792,1572,1980,1950,500]],["Amorse",[145,755,645,170]],["Scule & Unelte",[300,90,300,205]],["Decorative Structurate",[500,660,840]],["Vopsele Lavabile",[960,168,450]],["Alte produse",[900,732,192,300]]];
+const iss=[["t1","Grav","Nu au banner de cookie-uri","GA4 și Google Ads pun cookie-uri fără acord, ceea ce încalcă GDPR."],["t1","Grav","Google Analytics instalat de două ori","Raportările lor sunt umflate, deci nici ei nu își știu traficul real."],["t2","Mediu","Meta description e un slogan","„Culoarea nu e decor. E emoție pură.” nu spune ce vând și nu aduce clicuri."],["t2","Mediu","Imaginea de share e un placeholder","og:image este dummy-1.jpg, iar numele site-ului la share este „Materiale de Constructii | Design 2025”."],["t2","Mediu","Pagina principală e grea","~6,5 MB și 58 de imagini pe mobil."],["t2","Mediu","Backlink-uri de slabă calitate","2.264 de domenii trimit linkuri, dar autoritatea e 9. Arată a linkuri automate sau spam."],["t2","Minor","Detalii care scad încrederea","Adresă de e-mail Yahoo, versiunea de WordPress afișată public în cod, blog oprit din 2024."]];
+
+document.getElementById('tech').innerHTML=tech.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+document.getElementById('perf').innerHTML=perf.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join('');
+document.getElementById('cont').innerHTML=cont.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+document.getElementById('trk').innerHTML=trk.map(r=>`<div class="st"><span class="dot ${r[0]}" aria-hidden="true"></span><div><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div></div>`).join('');
+document.getElementById('kw').innerHTML=kw.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1].toLocaleString('ro-RO')}</td><td><div class="pos"><div class="bar"><i class="${r[2]<=5?'top':''}" style="width:${Math.max(4,(21-r[2])/20*100)}%"></i></div><span class="n">#${r[2]}</span></div></td></tr>`).join('');
+document.getElementById('cat').innerHTML=P.map(([c,a])=>`<tr><td>${esc(c)}</td><td class="n">${a.length}</td><td class="n">${Math.min(...a).toLocaleString('ro-RO')} lei</td><td class="n">${Math.max(...a).toLocaleString('ro-RO')} lei</td></tr>`).join('');
+document.getElementById('iss').innerHTML=iss.map(r=>`<li><span class="tag ${r[0]}">${esc(r[1])}</span><b style="display:inline">${esc(r[2])}</b><p style="margin:4px 0 0">${esc(r[3])}</p></li>`).join('');
+
+const tr=document.getElementById('tr');
+const drawTr=()=>{const W=tr.clientWidth,H=tr.clientHeight,m={l:44,r:70,t:24,b:32},w=W-m.l-m.r,h=H-m.t-m.b,max=400,n=traffic.length,x=i=>m.l+i*w/(n-1),y=v=>m.t+h-v/max*h,small=W<520;
+let pts=traffic.map((d,i)=>`${x(i).toFixed(1)},${y(d[1]).toFixed(1)}`).join(' ');
+let g=[0,100,200,300,400].map(v=>`<line x1="${m.l}" x2="${m.l+w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end" fill="var(--mut)">${v}</text>`).join('');
+let lab=traffic.map((d,i)=>(small&&i%3&&i!==n-1)?'':`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="var(--mut)">${d[0]}</text>`).join('');
+const last=traffic[n-1],first=traffic[0];
+tr.innerHTML=g+`<polygon id="area" points="${m.l},${y(0)} ${pts} ${m.l+w},${y(0)}" fill="var(--blue)" opacity=".9"/><polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="3"/>`+lab+
+`<circle cx="${x(n-1)}" cy="${y(last[1])}" r="6" fill="var(--acc)"/><text x="${x(n-1)+10}" y="${y(last[1])+5}" style="font-weight:600;font-size:16px">${last[1]}</text>`+
+`<text x="${x(0)+6}" y="${y(first[1])-12}">${first[1]}</text>`;};
+const ro1=new ResizeObserver(drawTr);ro1.observe(tr);
+
+const pr=document.getElementById('pr');
+const all=P.flatMap(([c,a])=>a);
+const drawPr=()=>{const W=pr.clientWidth,H=pr.clientHeight,m={l:12,r:12},w=W-m.l-m.r,lo=Math.log(80),hi=Math.log(2200),x=v=>m.l+(Math.log(v)-lo)/(hi-lo)*w,base=H-40;
+const ticks=W<520?[100,300,1000,2000]:[100,200,300,500,1000,2000];
+let s=ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${base+6}" stroke="var(--line)"/><text x="${x(t)}" y="${base+26}" text-anchor="middle" fill="var(--mut)">${t.toLocaleString('ro-RO')} lei</text>`).join('');
+const seen={};let seed=7;
+s+=all.slice().sort((a,b)=>a-b).map(v=>{const k=Math.round(x(v)/9);seen[k]=(seen[k]||0)+1;const cy=base-10-(seen[k]-1)*14;return `<circle cx="${x(v).toFixed(1)}" cy="${cy}" r="6" fill="${v>=1500?'var(--acc)':'var(--blue)'}" opacity=".85"><title>${v.toLocaleString('ro-RO')} lei</title></circle>`}).join('');
+s+=`<text x="${x(1950)}" y="20" text-anchor="end">kituri Decostone</text>`;
+pr.innerHTML=s;};
+const ro2=new ResizeObserver(drawPr);ro2.observe(pr);
+}
+</script>
+</body>
+</html>
