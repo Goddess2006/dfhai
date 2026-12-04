@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Ghicește prețul” #2 — interior, alte produse — `nmc-video-interior/` — Claude Code, 2026-12-04
+`build_ghiceste_interior2.py`, `render_ghiceste_interior2.cjs organic|ads` → `reel/nmc-ghiceste-pretul-interior2-{organic,ads}.mp4` (34,6 s). Produse noi, prețuri reverificate 04.12 (JSON-LD + bloc): FL2 126,13; IL11 210,36; Z11 292,47; tapet Carrara 82671 750,20; Z1360 120,21. Răspunsuri 1-B 2-C 3-A 4-B 5-C. Eticheta „ACEST DETALIU” se pune sub cerc când detaliul e sus în cadru (clasa `.spot.below`, sy < 25). Content: `CONTENT-GHICESTE-INTERIOR2.md`.
+
 ## Video NMC „Ghicește prețul” — EXTERIOR — `nmc-video-interior/` — Claude Code, 2026-12-04
 Același format de joc ca la interior (`build_ghiceste_exterior.py`, `render_ghiceste_exterior.cjs organic|ads` → `reel/nmc-ghiceste-pretul-exterior-{organic,ads}.mp4`, 34,6 s). 5 runde, prețuri reale nmcromania.ro 04.12.2026 (JSON-LD + bloc): NCL107 248,09; NA102 71,06; NCB104 87,27; NC104 194,74; ST105 200,59 (fără oferte). Cercurile „ACEST DETALIU” poziționate cu grilă pe fiecare ambient (catalog-fatade 03 și 04, banner NMC exterior.jpg, ambienturile Codex cx-nc104 și cx-st105). Content: `CONTENT-GHICESTE-EXTERIOR.md` (răspunsuri 1-B 2-A 3-C 4-B 5-C în comentariul fixat după 1–2 h).
 
