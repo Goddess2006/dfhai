@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Rețeta unui perete complet” (interior, pachet) — `nmc-video-interior/` — Claude Code, 2026-12-04
+Client: interior, alte produse, altă abordare, „produsele care nu prea merg”, pachet brâu + cornișă + plintă = perete complet, cu ambient. Format „rețetă”: perete gol → 01 plintă FL2 → 02 brâu Z1360 → 03 cornișă WT10 (ambient + fișă de rețetă care se bifează) → rezultat (living complet) → total animat **1.150,43 lei** (perete 4 m, 2 chenare 90×150; 2×126,13 + 5×120,21 + 2×148,56; fără adeziv/manoperă) → final „Perete complet. Din stoc.” Produse alese după STOC MARE (nu avem date de vânzări): FL2 1.073, WT10 364, Z1360 179 buc. — de confirmat cu clientul. `build_reteta.py`, `render_reteta.cjs organic|ads` → `reel/nmc-reteta-perete-complet-{organic,ads}.mp4` (31,4 s). Content: `CONTENT-RETETA.md`.
+
 ## Video NMC „Ghicește prețul” #2 — interior, alte produse — `nmc-video-interior/` — Claude Code, 2026-12-04
 `build_ghiceste_interior2.py`, `render_ghiceste_interior2.cjs organic|ads` → `reel/nmc-ghiceste-pretul-interior2-{organic,ads}.mp4` (34,6 s). Produse noi, prețuri reverificate 04.12 (JSON-LD + bloc): FL2 126,13; IL11 210,36; Z11 292,47; tapet Carrara 82671 750,20; Z1360 120,21. Răspunsuri 1-B 2-C 3-A 4-B 5-C. Eticheta „ACEST DETALIU” se pune sub cerc când detaliul e sus în cadru (clasa `.spot.below`, sy < 25). Content: `CONTENT-GHICESTE-INTERIOR2.md`.
 
