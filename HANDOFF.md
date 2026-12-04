@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Colecția Interior” (generic) — Facebook + TikTok — `nmc-video-interior/` — Claude Code, 2026-12-04
+Client: video NMC generic, focus pe produsele de interior de pe nmcromania.ro, cu ambienturi din repo + poze reale + prețuri reale; content separat. `build.py` (derivat din reel-ul NMC interior), `render.cjs organic|ads` → `reel/nmc-interior-{organic,ads}.mp4` (33,7 s, 9:16). 8 produse, prețuri cu TVA citite din JSON-LD și confirmate în blocul de preț (04.12.2026, fără oferte): IL18 217,55; FL2 126,13; IL11 210,36; WO2 66,03; R15 413,95; WAVE 433,84; riflaj 382,54; tapet Carrara 82671 750,20 (prețul a revenit după Black November). Linea nu există pe nmcromania.ro. Content FB/TikTok + UTM: `CONTENT.md`.
+
 ## Bannere „1 Decembrie” — program sărbători, decoflair.ro + nmcromania.ro — `bannere-1-decembrie/` — Claude Code, 2026-11-27
 Client: ambele site-uri nu funcționează pe 30.11 și 1.12; comenzile din perioadă se procesează începând cu 3.12.2026; urare de Ziua României. Formulare folosită: „Pe 30 noiembrie și 1 decembrie nu procesăm comenzi. Comenzile plasate în aceste zile vor fi procesate începând cu 3 decembrie 2026.” + „La mulți ani, România! · 1 Decembrie · Ziua Națională”, cu accent tricolor discret. Stiluri diferite: Deco&Flair (auriu/cărbune, sigla aripii, Cormorant italic, „Ne luăm o scurtă pauză de sărbătoare.”, interior cald), 1480×800 + 900×1200; NMC (paleta landing-ului noapte/ivoire/verde, Inter, direct, cutie „se procesează începând cu 3 decembrie 2026”, 021 319 35 35, fațadă cu ancadramente), 1920×970 + 1080×1350. Plus variante @2x. Rulare: `python3 build.py && node render.cjs`.
 
