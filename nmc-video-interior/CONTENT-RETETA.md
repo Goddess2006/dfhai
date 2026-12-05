@@ -1,14 +1,14 @@
 # NMC România: „Rețeta unui perete complet” (interior): content Facebook + TikTok
 
 **Video:** `reel/nmc-reteta-perete-complet-organic.mp4` · `reel/nmc-reteta-perete-complet-ads.mp4` · copertă `reel/coperta-reteta.jpg`
-1080×1920 (9:16), 31,4 s, fără sunet. Format nou: **rețetă** (ca reel-urile de gătit). Pachet: **brâu + cornișă + plintă = perete complet**.
+1080×1920 (9:16), 32,4 s, fără sunet. Format nou: **rețetă** (ca reel-urile de gătit). Pachet: **brâu + cornișă + plintă = perete complet**.
 
 ## Povestea
-1. Perete gol (zugrav la lucru): „Un perete gol. Trei ingrediente.”
+1. Profilele așezate ca ingredientele unei rețete: „Trei ingrediente. Un perete complet.”
 2. **01 · Plintă FL2** (120 × 15 × 2000 mm): „Jos, o plintă înaltă. Camera pare finisată.” **2 × 126,13 lei = 252,26 lei**
 3. **02 · Brâu Z1360** (60 × 15 × 2000 mm, pentru 2 chenare): „La mijloc, chenare. Peretele capătă proporție.” **5 × 120,21 lei = 601,05 lei**
 4. **03 · Cornișă WT10** (84 × 84 × 2000 mm): „Sus, cornișa. Linia care leagă totul.” **2 × 148,56 lei = 297,12 lei**
-5. Rezultatul: living cu chenare, cornișă și plintă, „un perete complet”, iar fișa de rețetă bifată.
+5. „Aceeași rețetă. Orice cameră.”: living, bibliotecă, birou, living cu scafă LED, baie; fișa de rețetă e bifată.
 6. **Total perete: 1.150,43 lei** (contor animat). Pentru un perete de 4 m cu 2 chenare de 90 × 150 cm, fără adeziv și manoperă, prețuri cu TVA.
 7. Final: „Perete complet. Din stoc.” · nmcromania.ro · consultanță gratuită 021 319 35 35.
 
@@ -42,4 +42,4 @@
 **Hashtaguri suplimentare:** #chenare #plinta #cornisa #decorcasa #casanoua · **Sunet:** un sunet din trendul „recipe / cooking” (ritm de bucătărie), pentru umor · **Comentariu fixat:** „Vrei rețeta pentru peretele tău? Scrie lungimea în metri 👇” · **Link în bio:** `https://www.nmcromania.ro/profile-decorative-interior?utm_source=tiktok&utm_medium=social&utm_campaign=reteta-perete&utm_content=fl2-z1360-wt10`
 
 **Serie posibilă:** „Rețeta unui hol” (plintă cu LED IL11 + brâu WO2), „Rețeta unui dormitor” (cornișă LED + chenare), „Rețeta unui tavan” (rozetă + cornișă).
-Imagini: zugrav (blog decoflair.ro), hol cu plintă (biblioteca de inspirație, imagine generată), perete cu chenar, cornișă și living complet (portofoliul decoflair.ro); produsele de pe nmcromania.ro. Sursă: `build_reteta.py` + `render_reteta.cjs`.
+Imagini (v2, 05.12.2026): toate ambienturile de interior generate de Codex (`decoflair-inspiratie-50`): 43 chenare flatlay, 42 plintă detaliu, 05 hol plintă, 08 ușă chenare, 03 dormitor, 41 cornișă still-life, 04 dining, 01 living, 02 bibliotecă, 09 birou, 07 scafă LED, 10 baie; produsele de pe nmcromania.ro. Sursă: `build_reteta.py` + `render_reteta.cjs`.
