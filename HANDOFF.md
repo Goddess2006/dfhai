@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Mini reel NMC „Sărbători liniștite” — `nmc-reel-sarbatori/` — Claude Code, 2026-12-05
+Client: mini reel nmcromania.ro, ambient de lux, brad, mesaj „sărbători liniștite”. 13 s: living de seară cu scafă LED (imagine Codex 07) se aprinde din întuneric → brad din lumină (ghirlandă dublă aurie în spirală, desenată pe canvas) + stea → „NMC România vă urează · Sărbători liniștite. · Lumină caldă. Oameni dragi. Acasă.” Fără preț/ofertă. Nu există fotografii cu brad în repo/site-uri; descărcarea de pe Unsplash a fost blocată de permisiuni. `build.py` + `render.cjs` → `reel/nmc-sarbatori-linistite.mp4`; content `CONTENT.md`.
+
 ## Video NMC „Japandi 2027: Cadru · Umbră · Hotar” (exterior) — `nmc-video-interior/` — Claude Code, 2026-12-05
 Client: „fă și pentru exterior în stil Japandi”. Pereche cu Japandi interior (fără caractere japoneze): cadru = ancadrament NA102 71,06; umbră = cornișă NC104 194,74; hotar = capac gard ST105 200,59 (prețuri verificate 05.12.2026; stoc ST105 doar 18). Final: fațadă de 10 m desenată în tuș (4 ferestre × 3 bare NA102, 5 NC104, 5 ST105) = **2.829,37 lei**. Imagini Codex exterior (`assets/jx-*.jpg`). `build_japandi_exterior.py`, `render_japandi_exterior.cjs organic|ads` → `reel/nmc-japandi-2027-exterior-{organic,ads}.mp4` (35 s). Content: `CONTENT-JAPANDI-EXTERIOR.md`.
 
