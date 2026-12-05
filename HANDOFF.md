@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Rețeta unui perete complet” v2 — imagini Codex — Claude Code, 2026-12-05
+Client: „vreau alte imagini, ia tot ce avem generat de codex ca ambient de interior”. Refăcut cu 12 imagini din `decoflair-inspiratie-50` (copiate ca `assets/cx-*.jpg`): deschidere cu chenare flatlay, fiecare ingredient = detaliu + cameră (plintă 42→05, chenare 08→03, cornișă 41→04), final „Aceeași rețetă. Orice cameră.” (01, 02, 09, 07, 10). Prețuri neschimbate (1.150,43 lei). 32,4 s. Fișiere: `reel/nmc-reteta-perete-complet-{organic,ads}.mp4`.
+
 ## Video NMC „Rețeta unui perete complet” (interior, pachet) — `nmc-video-interior/` — Claude Code, 2026-12-04
 Client: interior, alte produse, altă abordare, „produsele care nu prea merg”, pachet brâu + cornișă + plintă = perete complet, cu ambient. Format „rețetă”: perete gol → 01 plintă FL2 → 02 brâu Z1360 → 03 cornișă WT10 (ambient + fișă de rețetă care se bifează) → rezultat (living complet) → total animat **1.150,43 lei** (perete 4 m, 2 chenare 90×150; 2×126,13 + 5×120,21 + 2×148,56; fără adeziv/manoperă) → final „Perete complet. Din stoc.” Produse alese după STOC MARE (nu avem date de vânzări): FL2 1.073, WT10 364, Z1360 179 buc. — de confirmat cu clientul. `build_reteta.py`, `render_reteta.cjs organic|ads` → `reel/nmc-reteta-perete-complet-{organic,ads}.mp4` (31,4 s). Content: `CONTENT-RETETA.md`.
 

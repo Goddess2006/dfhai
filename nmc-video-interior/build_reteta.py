@@ -13,10 +13,12 @@ import json, math
 ROOT = Path(__file__).resolve().parent
 A = "../assets/"
 
+DET = [("cx-plinta-det.jpg", "50% 60%"), ("cx-usa.jpg", "50% 40%"), ("cx-cornisa-det.jpg", "50% 55%")]  # primul cadru al fiecărui ingredient (imagini Codex)
+RES = [("cx-living.jpg", "50% 30%"), ("cx-biblioteca.jpg", "50% 30%"), ("cx-birou.jpg", "50% 30%"), ("cx-scafa.jpg", "50% 20%"), ("cx-baie.jpg", "50% 30%")]
 ING = [  # (nr, nume, detaliu, buc, preț, poză produs, ambient, încadrare, replică ambient)
-    ("01", "Plintă FL2", "120 × 15 × 2000 mm · polimer dur", 2, 126.13, "p-fl2.jpg", "a-fl2.jpg", "50% 72%", "Jos, o plintă înaltă.<br>Camera pare finisată."),
-    ("02", "Brâu Z1360", "60 × 15 × 2000 mm · pentru 2 chenare", 5, 120.21, "p-z1360.jpg", "rt-brau.jpg", "50% 50%", "La mijloc, chenare.<br>Peretele capătă proporție."),
-    ("03", "Cornișă WT10", "84 × 84 × 2000 mm · polimer dur", 2, 148.56, "p-wt10.jpg", "rt-cornisa.jpg", "50% 20%", "Sus, cornișa.<br>Linia care leagă totul."),
+    ("01", "Plintă FL2", "120 × 15 × 2000 mm · polimer dur", 2, 126.13, "p-fl2.jpg", "cx-hol.jpg", "50% 70%", "Jos, o plintă înaltă.<br>Camera pare finisată."),
+    ("02", "Brâu Z1360", "60 × 15 × 2000 mm · pentru 2 chenare", 5, 120.21, "p-z1360.jpg", "cx-dormitor.jpg", "50% 35%", "La mijloc, chenare.<br>Peretele capătă proporție."),
+    ("03", "Cornișă WT10", "84 × 84 × 2000 mm · polimer dur", 2, 148.56, "p-wt10.jpg", "cx-dining.jpg", "50% 12%", "Sus, cornișa.<br>Linia care leagă totul."),
 ]
 
 
@@ -26,7 +28,7 @@ def lei(x):
 
 TOTAL_LEI = round(sum(i[3] * i[4] for i in ING), 2)
 
-T_HOOK, T_ING, T_RES, T_TOT, T_END = 3.4, 5.0, 4.0, 4.6, 4.4
+T_HOOK, T_ING, T_RES, T_TOT, T_END = 3.4, 5.0, 5.2, 4.4, 4.4
 STARTS = [T_HOOK + i * T_ING for i in range(len(ING))]
 T_R = T_HOOK + len(ING) * T_ING
 T_T = T_R + T_RES
@@ -84,8 +86,8 @@ window.setT=function(t){
   $('#grain').style.transform=`translate(${(Math.floor(t*24)*37)%200-100}px,${(Math.floor(t*24)*53)%200-100}px)`;
   // fotografii: cross-fade
   const PH=$$('.ph i'); const W=[0,...ST,T_R];  // 0: perete gol; 1..3 ingrediente; 4: rezultat
-  PH.forEach((p,i)=>{const a=W[i], b=i<W.length-1?W[i+1]:99; const fi=i==0?1:out(seg(t,a-.35,a+.45)); const fo=1-seg(t,b-.35,b+.45)*(i<W.length-1?1:0);
-    p.style.opacity=fi*(i==PH.length-1?1:fo); p.style.transform=`scale(${1.12-.08*seg(t,a-.35,b+.45)})`;});
+  PH.forEach((p,i)=>{const a=PT[i], b=i<PT.length-1?PT[i+1]:99; const fi=i==0?1:out(seg(t,a-.35,a+.45)); const fo=1-seg(t,b-.35,b+.45)*(i<PT.length-1?1:0);
+    p.style.opacity=fi*fo; p.style.transform=`scale(${1.12-.08*seg(t,a-.35,Math.min(b,a+6)+.45)})`;});
   // replici
   $$('.line').forEach((l,i)=>{const a=W[i], b=i<W.length-1?W[i+1]:T_T; up(l,t,a+.3,.6,30); l.style.opacity=+l.style.opacity*(1-seg(t,b-.4,b));});
   $$('.big').forEach((g,i)=>{const a=ST[i]; const k=out(seg(t,a+.1,a+.6)); g.style.opacity=k*(1-seg(t,a+T_ING-.4,a+T_ING)); g.style.transform=`translateX(${(1-k)*60}px)`;});
@@ -97,7 +99,7 @@ window.setT=function(t){
   const tk=up($('.tot'),t,T_T+.1,.6,20); const v=TOTAL_LEI*out(seg(t,T_T+.1,T_T+1.4));
   $('#tv').textContent=v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
   up($('.fn'),t,T_T+1.2,.5,10);
-  $('#ctitle').textContent = t>=T_R? 'Rezultatul: perete complet.' : 'Rețeta unui perete complet';
+  $('#ctitle').textContent = t>=T_R? 'Gata: perete complet.' : 'Rețeta unui perete complet';
   // final
   const E=$('#end'); E.style.display=t>=T_E-.3?'block':'none'; E.style.opacity=out(seg(t,T_E-.3,T_E+.3));
   up($('#end img'),t,T_E+.1,.5,20); up($('#end .h'),t,T_E+.3,.6,30); up($('#end .s'),t,T_E+.8,.5,20); up($('#end .u'),t,T_E+1.3,.5,20); up($('#end .f'),t,T_E+1.8,.5,10);
@@ -106,8 +108,14 @@ window.setT=function(t){
 
 
 def page(foot):
-    photos = [("rt-gol.jpg", "35% 50%")] + [(i[6], i[7]) for i in ING] + [("rt-final.jpg", "50% 45%")]
-    lines = ["Un perete gol.<br>Trei ingrediente."] + [i[8] for i in ING] + ["Rezultatul:<br>un perete complet."]
+    photos, pt = [("cx-flatlay.jpg", "50% 45%")], [0]
+    for k, i in enumerate(ING):
+        photos += [DET[k], (i[6], i[7])]
+        pt += [STARTS[k], STARTS[k] + 2.4]
+    for k, r in enumerate(RES):
+        photos.append(r)
+        pt.append(round(T_R + k * T_RES / len(RES), 2))
+    lines = ["Trei ingrediente.<br>Un perete complet."] + [i[8] for i in ING] + ["Aceeași rețetă.<br>Orice cameră."]
     rows = "".join(f'<div class="row"><div class="chk"></div><div class="im" style="background-image:url({A}{i[5]})"></div>'
                    f'<div><div class="n">{i[1]}</div><div class="d">{i[2]}</div></div>'
                    f'<div class="q"><b>{i[3]} × {lei(i[4])}</b><span>lei / buc. · {lei(i[3] * i[4])} lei</span></div></div>' for i in ING)
@@ -126,7 +134,7 @@ def page(foot):
 <div class="s">Plinte · brâuri · cornișe<br>Livrare imediată pentru produsele din stoc</div>
 <div class="u">nmcromania.ro</div><div class="f">CONSULTANȚĂ GRATUITĂ 021 319 35 35{(' · ' + foot.upper()) if foot else ''}</div></div>
 <div id="grain"></div>
-<script>const ST={json.dumps(STARTS)};const T_R={T_R};const T_T={T_T};const T_E={T_E};const T_ING={T_ING};const TOTAL={TOTAL};const TOTAL_LEI={TOTAL_LEI};{JS}
+<script>const PT={json.dumps(pt)};const ST={json.dumps(STARTS)};const T_R={T_R};const T_T={T_T};const T_E={T_E};const T_ING={T_ING};const TOTAL={TOTAL};const TOTAL_LEI={TOTAL_LEI};{JS}
 setT(0);</script></body></html>"""
 
 
