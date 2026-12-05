@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Japandi 2027: Lemn · Lumină · Linie” (interior) — `nmc-video-interior/` — Claude Code, 2026-12-05
+Client: alt stil și alte culori, Japandi 2027, prezentare inovativă, de impact, cu mister. Capitole 木 lemn / 光 lumină / 線 linie: caracter în întuneric → imagine deschisă ca shoji dintr-o fantă de lumină → haiku + preț ca sigiliu hanko → perete desenat în tuș pe washi + total ștampilat **2.217,52 lei** (4 × riflaj stejar deschis 382,54 + 2 × cornișă LED IL18 217,55 + 2 × plintă FL2 126,13; perete 4 m; fără bandă LED/adeziv/manoperă; prețuri verificate 05.12.2026). Imagini Codex `decoflair-inspiratie-50` (assets `jp-*.jpg`). `build_japandi.py`, `render_japandi.cjs organic|ads` → `reel/nmc-japandi-2027-{organic,ads}.mp4` (35 s). Content: `CONTENT-JAPANDI.md`.
+
 ## Video NMC „Rețeta unui perete complet” v2 — imagini Codex — Claude Code, 2026-12-05
 Client: „vreau alte imagini, ia tot ce avem generat de codex ca ambient de interior”. Refăcut cu 12 imagini din `decoflair-inspiratie-50` (copiate ca `assets/cx-*.jpg`): deschidere cu chenare flatlay, fiecare ingredient = detaliu + cameră (plintă 42→05, chenare 08→03, cornișă 41→04), final „Aceeași rețetă. Orice cameră.” (01, 02, 09, 07, 10). Prețuri neschimbate (1.150,43 lei). 32,4 s. Fișiere: `reel/nmc-reteta-perete-complet-{organic,ads}.mp4`.
 
