@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Reel Deco&Flair „Sărbători de poveste” — `decoflair-reel-sarbatori/` — Claude Code, 2026-12-05
+Client: la fel ca mini reel-ul NMC, dar pentru decoflair.ro, alt suflu, ton Deco&Flair, mult mai luxos și spectaculos. 18 s: vârtej de praf de aur („În seara asta…”) → 2.300 de particule zboară și formează un brad de aur într-o sufragerie cu rozetă (imagine Codex 04) → stea cu explozie de lumină, rază anamorfică, confetti aurii, camera se încălzește → „Deco&Flair vă urează · Sărbători de poveste. · În casa în care se întorc toți.” → siglă cu luciu, „Crăciun fericit și un 2027 de poveste.”, decoflair.ro. Auriu #C2A15E/#E2CB94 pe cărbune. `build.py` + `render.cjs` → `reel/decoflair-sarbatori-de-poveste.mp4`; content `CONTENT.md`.
+
 ## Mini reel NMC „Sărbători liniștite” — `nmc-reel-sarbatori/` — Claude Code, 2026-12-05
 Client: mini reel nmcromania.ro, ambient de lux, brad, mesaj „sărbători liniștite”. 13 s: living de seară cu scafă LED (imagine Codex 07) se aprinde din întuneric → brad din lumină (ghirlandă dublă aurie în spirală, desenată pe canvas) + stea → „NMC România vă urează · Sărbători liniștite. · Lumină caldă. Oameni dragi. Acasă.” Fără preț/ofertă. Nu există fotografii cu brad în repo/site-uri; descărcarea de pe Unsplash a fost blocată de permisiuni. `build.py` + `render.cjs` → `reel/nmc-sarbatori-linistite.mp4`; content `CONTENT.md`.
 
