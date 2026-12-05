@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Japandi 2027” v2 — fără caractere japoneze — Claude Code, 2026-12-05
+Client: „păstrează doar stilul Japandi, dar nu folosi caractere japoneze”. Capitolele se deschid acum cu cuvintele „lemn” / „lumină” / „linie” (Cormorant italic) + „01 / 03”; lista folosește 01–03; finalul „lemn · lumină · linie”; scos fontul Noto Serif JP. Restul identic (2.217,52 lei). Re-randat `reel/nmc-japandi-2027-{organic,ads}.mp4`, content actualizat.
+
 ## Video NMC „Japandi 2027: Lemn · Lumină · Linie” (interior) — `nmc-video-interior/` — Claude Code, 2026-12-05
 Client: alt stil și alte culori, Japandi 2027, prezentare inovativă, de impact, cu mister. Capitole 木 lemn / 光 lumină / 線 linie: caracter în întuneric → imagine deschisă ca shoji dintr-o fantă de lumină → haiku + preț ca sigiliu hanko → perete desenat în tuș pe washi + total ștampilat **2.217,52 lei** (4 × riflaj stejar deschis 382,54 + 2 × cornișă LED IL18 217,55 + 2 × plintă FL2 126,13; perete 4 m; fără bandă LED/adeziv/manoperă; prețuri verificate 05.12.2026). Imagini Codex `decoflair-inspiratie-50` (assets `jp-*.jpg`). `build_japandi.py`, `render_japandi.cjs organic|ads` → `reel/nmc-japandi-2027-{organic,ads}.mp4` (35 s). Content: `CONTENT-JAPANDI.md`.
 

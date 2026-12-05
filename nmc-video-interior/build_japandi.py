@@ -1,7 +1,7 @@
 """Video NMC România — „Japandi 2027: Lemn · Lumină · Linie” (interior). Facebook Reels + TikTok, 1080x1920, ~33 s.
 
 Altă abordare și altă paletă decât „Rețeta”: Japandi 2027, ritm de respirație, mister.
-Fiecare capitol începe în întuneric cu un singur caracter japonez (木 lemn, 光 lumină, 線 linie), apoi imaginea se deschide
+Fiecare capitol începe în întuneric cu un singur cuvânt (lemn, lumină, linie), fără caractere japoneze, apoi imaginea se deschide
 ca o ușă shoji, dintr-o fantă de lumină. Prețul apare ca un sigiliu (hanko). La final, peretele se desenează în tuș
 și totalul se ștampilează.
 Produse: riflaj acustic 3D stejar deschis, cornișă LED IL18, plintă FL2. Prețuri reale cu TVA de pe nmcromania.ro,
@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parent
 A = "../assets/"
 
 CH = [  # (kanji, citire, cuvânt, haiku, nume vertical, produs, detaliu, buc, preț, unitate, img1, poz1, img2, poz2)
-    ("木", "KI", "Lemn", "Lemn.<br><em>Ritmul care liniștește.</em>", "RIFLAJ ACUSTIC 3D · STEJAR DESCHIS",
+    ("01", "lemn", "Lemn", "Lemn.<br><em>Ritmul care liniștește.</em>", "RIFLAJ ACUSTIC 3D · STEJAR DESCHIS",
      "Riflaj acustic 3D", "stejar deschis · 565 × 2600 mm", 4, 382.54, "panou", "jp-lemn1.jpg", "45% 50%", "jp-lemn2.jpg", "50% 50%"),
-    ("光", "HIKARI", "Lumină", "Lumină.<br><em>Nu știi de unde vine.</em>", "CORNIȘĂ LED IL18 · 121 × 90 MM",
+    ("02", "lumină", "Lumină", "Lumină.<br><em>Nu știi de unde vine.</em>", "CORNIȘĂ LED IL18 · 121 × 90 MM",
      "Cornișă LED IL18", "121 × 90 × 2000 mm · pentru bandă LED", 2, 217.55, "buc.", "jp-lumina1.jpg", "60% 40%", "jp-lumina2.jpg", "50% 30%"),
-    ("線", "SEN", "Linie", "Linie.<br><em>Acolo unde peretele tace.</em>", "PLINTĂ FL2 · 120 × 15 MM",
+    ("03", "linie", "Linie", "Linie.<br><em>Acolo unde peretele tace.</em>", "PLINTĂ FL2 · 120 × 15 MM",
      "Plintă FL2", "120 × 15 × 2000 mm · polimer dur", 2, 126.13, "buc.", "jp-linie1.jpg", "40% 60%", "jp-linie2.jpg", "50% 50%"),
 ]
 
@@ -44,7 +44,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--sumi);colo
 .pic i{position:absolute;inset:-40px;background-size:cover;display:block;filter:saturate(.72) sepia(.14) contrast(1.06) brightness(.9)}
 .pic:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.55) 0%,rgba(20,19,17,0) 22%,rgba(20,19,17,0) 52%,rgba(20,19,17,.9) 86%,rgba(20,19,17,.97) 100%)}
 .slit{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(180deg,rgba(255,230,190,0),rgba(255,236,205,.95) 30%,rgba(255,236,205,.95) 70%,rgba(255,230,190,0));box-shadow:0 0 40px 8px rgba(255,214,160,.35);opacity:0;z-index:4}
-.kanji{position:absolute;left:0;right:0;top:640px;text-align:center;font-family:'Noto Serif JP',serif;font-weight:300;font-size:300px;line-height:1;color:var(--washi);opacity:0;z-index:6}
+.kanji{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:250px;line-height:1;color:var(--washi);opacity:0;z-index:6}
 .read{position:absolute;left:0;right:0;top:1010px;text-align:center;font-size:26px;letter-spacing:14px;color:#CDBBA0;opacity:0;z-index:6}
 .vert{position:absolute;right:70px;top:300px;writing-mode:vertical-rl;font-size:22px;letter-spacing:9px;color:rgba(236,229,216,.85);opacity:0;z-index:6}
 .haiku{position:absolute;left:80px;right:200px;top:1330px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:92px;line-height:1.02;color:var(--washi);opacity:0;z-index:6;text-shadow:0 4px 30px rgba(0,0,0,.5)}
@@ -70,7 +70,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--sumi);colo
 .ln{fill:none;stroke:var(--sumi);stroke-linecap:round}
 .list{position:absolute;left:80px;right:80px;top:1150px}
 .it{display:flex;align-items:baseline;gap:22px;padding:20px 0;border-bottom:1px solid rgba(20,19,17,.18);opacity:0}
-.it .k{font-family:'Noto Serif JP',serif;font-size:40px;width:56px;color:var(--moss)}
+.it .k{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:40px;width:56px;color:var(--moss)}
 .it .n{font-size:30px;font-weight:500}
 .it .n small{display:block;font-size:20px;color:#7B6F60;font-weight:300;margin-top:4px}
 .it .v{margin-left:auto;font-size:30px;font-weight:500;white-space:nowrap}
@@ -82,7 +82,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--sumi);colo
 .sum .seal b{font-size:56px}
 .fn{position:absolute;left:80px;right:80px;top:1845px;font-size:19px;color:#7B6F60;opacity:0}
 #end{position:absolute;inset:0;background:var(--sumi);display:none;z-index:30}
-#end .k{position:absolute;left:0;right:0;top:430px;text-align:center;font-family:'Noto Serif JP',serif;font-weight:300;font-size:120px;letter-spacing:40px;color:rgba(236,229,216,.22)}
+#end .k{position:absolute;left:0;right:0;top:500px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:58px;letter-spacing:3px;color:rgba(236,229,216,.38)}
 #end img{position:absolute;left:50%;top:700px;width:280px;margin-left:-140px}
 #end .h{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:100px;line-height:1.02}
 #end .h em{font-style:italic;font-weight:400;color:#D9C9AE}
@@ -174,8 +174,8 @@ def svg():
     ln(f"M{x0} {y0+20} H{x0+W}", W, 2.0, .6, 3.2)
     glow = f'<rect id="glow" x="{x0}" y="{y0+20}" width="{W}" height="60" fill="url(#gl)" opacity="0"/>'
     lbl = lambda x, y, a, t, anchor="start": f'<text class="lbl" x="{x}" y="{y}" data-a="{a}" text-anchor="{anchor}" font-family="Inter" font-size="22" letter-spacing="4" fill="#4A4238" opacity="0">{t}</text>'
-    labels = (lbl(x0, y0 - 14, 2.2, "光  CORNIȘĂ LED IL18") + lbl(x0 + W / 2, y0 + H + 34, 1.9, "木  RIFLAJ STEJAR", "middle")
-              + lbl(x0, y0 + H + 34, 1.3, "線  PLINTĂ FL2") + lbl(x0 + W, y0 + H + 34, 1.3, "4 M", "end"))
+    labels = (lbl(x0, y0 - 14, 2.2, "CORNIȘĂ LED IL18") + lbl(x0 + W / 2, y0 + H + 34, 1.9, "RIFLAJ STEJAR", "middle")
+              + lbl(x0, y0 + H + 34, 1.3, "PLINTĂ FL2") + lbl(x0 + W, y0 + H + 34, 1.3, "4 M", "end"))
     return (f'<svg viewBox="0 0 920 640"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B45E" stop-opacity=".55"/>'
             f'<stop offset="1" stop-color="#F2B45E" stop-opacity="0"/></linearGradient></defs>{glow}{"".join(parts)}{labels}</svg>')
 
@@ -188,11 +188,11 @@ def page(foot):
                     f'<div class="v">{lei(c[7] * c[8])} <small>lei</small></div></div>' for c in CH)
     chap = ""
     for c in CH:
-        chap += (f'<div class="kanji">{c[0]}</div><div class="read">{c[1]} · {c[2].upper()}</div><div class="vert">{c[4]}</div>'
+        chap += (f'<div class="kanji">{c[1]}</div><div class="read">{c[0]} / 03</div><div class="vert">{c[4]}</div>'
                  f'<div class="haiku">{c[3]}</div><div class="price"><div class="seal"><b>{lei(c[8])}</b><span>LEI</span></div>'
                  f'<div class="pinfo"><b>{c[5]}</b>{c[6]}<br>preț / {c[9]} · nmcromania.ro, cu TVA</div></div>')
     return f"""<!doctype html><html lang="ro"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@300;500;600&family=Noto+Serif+JP:wght@300&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@300;500;600&display=block" rel="stylesheet">
 <style>{CSS}</style></head><body>
 {''.join(f'<div class="pic"><i style="background-image:url({A}{p});background-position:{pos}"></i></div>' for p, pos in pics)}
 {''.join('<div class="slit"></div>' for _ in range(1 + len(CH)))}
@@ -204,7 +204,7 @@ def page(foot):
 {svg()}<div class="list">{items}</div>
 <div class="sum"><div class="l">TOTAL PERETE<b>Lemn · Lumină · Linie</b></div><div class="seal"><b id="tv">0,00</b><span>LEI</span></div></div>
 <div class="fn">4 panouri riflaj (2,26 m), 2 cornișe LED și 2 plinte pentru un perete de 4 m. Fără bandă LED, adeziv și manoperă. Prețuri cu TVA.</div></div>
-<div id="end"><div class="k">木光線</div><img src="{A}nmc-logo-alb.png"><div class="h">Mai puțin.<br><em>Dar perfect.</em></div>
+<div id="end"><div class="k">lemn · lumină · linie</div><img src="{A}nmc-logo-alb.png"><div class="h">Mai puțin.<br><em>Dar perfect.</em></div>
 <div class="u">nmcromania.ro</div><div class="f">CONSULTANȚĂ GRATUITĂ · 021 319 35 35</div><div class="s">{foot.upper() if foot else 'LIVRARE DIN STOC'}</div></div>
 <div id="grain"></div>
 <script>const CHS={json.dumps(ST)};const T_IN={T_IN};const T_CH={T_CH};const T_C={T_C};const T_E={T_E};const TOTAL={TOTAL};const TOTAL_LEI={TOTAL_LEI};{JS}
