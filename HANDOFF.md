@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Video NMC „Japandi 2027: Cadru · Umbră · Hotar” (exterior) — `nmc-video-interior/` — Claude Code, 2026-12-05
+Client: „fă și pentru exterior în stil Japandi”. Pereche cu Japandi interior (fără caractere japoneze): cadru = ancadrament NA102 71,06; umbră = cornișă NC104 194,74; hotar = capac gard ST105 200,59 (prețuri verificate 05.12.2026; stoc ST105 doar 18). Final: fațadă de 10 m desenată în tuș (4 ferestre × 3 bare NA102, 5 NC104, 5 ST105) = **2.829,37 lei**. Imagini Codex exterior (`assets/jx-*.jpg`). `build_japandi_exterior.py`, `render_japandi_exterior.cjs organic|ads` → `reel/nmc-japandi-2027-exterior-{organic,ads}.mp4` (35 s). Content: `CONTENT-JAPANDI-EXTERIOR.md`.
+
 ## Video NMC „Japandi 2027” v2 — fără caractere japoneze — Claude Code, 2026-12-05
 Client: „păstrează doar stilul Japandi, dar nu folosi caractere japoneze”. Capitolele se deschid acum cu cuvintele „lemn” / „lumină” / „linie” (Cormorant italic) + „01 / 03”; lista folosește 01–03; finalul „lemn · lumină · linie”; scos fontul Noto Serif JP. Restul identic (2.217,52 lei). Re-randat `reel/nmc-japandi-2027-{organic,ads}.mp4`, content actualizat.
 

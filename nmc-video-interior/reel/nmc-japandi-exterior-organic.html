@@ -1,0 +1,131 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@300;500;600&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sumi:#141311;--sumi2:#1E1C19;--washi:#ECE5D8;--washi2:#E2D9C8;--clay:#B8A48C;--moss:#6E7658;--oak:#A47E5A;--seal:#A8432E}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--sumi);color:var(--washi);font-family:Inter,sans-serif;font-weight:300}
+.pic{position:absolute;inset:0;overflow:hidden;opacity:0}
+.pic i{position:absolute;inset:-40px;background-size:cover;display:block;filter:saturate(.72) sepia(.14) contrast(1.06) brightness(.9)}
+.pic:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.55) 0%,rgba(20,19,17,0) 22%,rgba(20,19,17,0) 52%,rgba(20,19,17,.9) 86%,rgba(20,19,17,.97) 100%)}
+.slit{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(180deg,rgba(255,230,190,0),rgba(255,236,205,.95) 30%,rgba(255,236,205,.95) 70%,rgba(255,230,190,0));box-shadow:0 0 40px 8px rgba(255,214,160,.35);opacity:0;z-index:4}
+.kanji{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:250px;line-height:1;color:var(--washi);opacity:0;z-index:6}
+.read{position:absolute;left:0;right:0;top:1010px;text-align:center;font-size:26px;letter-spacing:14px;color:#CDBBA0;opacity:0;z-index:6}
+.vert{position:absolute;right:70px;top:300px;writing-mode:vertical-rl;font-size:22px;letter-spacing:9px;color:rgba(236,229,216,.85);opacity:0;z-index:6}
+.haiku{position:absolute;left:80px;right:200px;top:1330px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:92px;line-height:1.02;color:var(--washi);opacity:0;z-index:6;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.haiku em{font-style:italic;font-weight:400;font-size:62px;color:#E3D6C0}
+.price{position:absolute;left:80px;top:1640px;display:flex;align-items:center;gap:30px;opacity:0;z-index:6}
+.seal{width:170px;height:170px;background:var(--seal);color:#F6EEE2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 5px rgba(246,238,226,.2),inset 0 0 22px rgba(0,0,0,.25);transform:rotate(-4deg)}
+.seal b{font-size:44px;font-weight:600;letter-spacing:-1px;line-height:1}
+.seal span{font-size:17px;letter-spacing:5px;margin-top:8px}
+.pinfo{font-size:25px;line-height:1.5;color:#D9CFBF}
+.pinfo b{display:block;font-weight:600;font-size:30px;color:var(--washi);letter-spacing:1px}
+.logo{position:absolute;left:80px;top:120px;height:40px;z-index:8;opacity:.9}
+.chap{position:absolute;right:80px;top:126px;z-index:8;font-size:20px;letter-spacing:8px;color:var(--clay)}
+.intro{position:absolute;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;opacity:0;z-index:6}
+#i1{top:1300px;font-size:30px;letter-spacing:12px;font-family:Inter,sans-serif;font-weight:300;color:var(--clay)}
+#i2{top:1370px;font-size:104px;font-weight:500;line-height:1.02}
+#i2 em{font-style:italic;font-weight:400}
+#cmp{position:absolute;inset:0;background:var(--washi);color:var(--sumi);opacity:0;z-index:20;display:none}
+#cmp:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,252,244,.7),rgba(255,252,244,0) 65%),linear-gradient(180deg,rgba(184,164,140,0) 60%,rgba(184,164,140,.18))}
+#cmp .t{position:absolute;left:80px;top:220px;font-size:22px;letter-spacing:10px;color:#7B6F60}
+#cmp .h{position:absolute;left:80px;top:270px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:96px;line-height:1}
+#cmp .h em{font-style:italic;font-weight:400;color:var(--moss)}
+#cmp svg{position:absolute;left:80px;top:485px;width:920px;height:640px}
+.ln{fill:none;stroke:var(--sumi);stroke-linecap:round}
+.list{position:absolute;left:80px;right:80px;top:1150px}
+.it{display:flex;align-items:baseline;gap:22px;padding:20px 0;border-bottom:1px solid rgba(20,19,17,.18);opacity:0}
+.it .k{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:40px;width:56px;color:var(--moss)}
+.it .n{font-size:30px;font-weight:500}
+.it .n small{display:block;font-size:20px;color:#7B6F60;font-weight:300;margin-top:4px}
+.it .v{margin-left:auto;font-size:30px;font-weight:500;white-space:nowrap}
+.it .v small{font-size:20px;color:#7B6F60;font-weight:300}
+.sum{position:absolute;left:80px;right:80px;top:1560px;display:flex;align-items:center;justify-content:space-between;opacity:0}
+.sum .l{font-size:24px;letter-spacing:8px;color:#7B6F60}
+.sum .l b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:60px;letter-spacing:0;color:var(--sumi);margin-top:6px}
+.sum .seal{width:250px;height:250px;transform:rotate(-6deg)}
+.sum .seal b{font-size:56px}
+.fn{position:absolute;left:80px;right:80px;top:1845px;font-size:19px;color:#7B6F60;opacity:0}
+#end{position:absolute;inset:0;background:var(--sumi);display:none;z-index:30}
+#end .k{position:absolute;left:0;right:0;top:500px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:58px;letter-spacing:3px;color:rgba(236,229,216,.38)}
+#end img{position:absolute;left:50%;top:700px;width:280px;margin-left:-140px}
+#end .h{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:100px;line-height:1.02}
+#end .h em{font-style:italic;font-weight:400;color:#D9C9AE}
+#end .u{position:absolute;left:170px;right:170px;top:1150px;text-align:center;font-size:42px;font-weight:500;letter-spacing:2px;padding:24px 0;border:1.5px solid rgba(236,229,216,.6);border-radius:70px}
+#end .f{position:absolute;left:0;right:0;top:1300px;text-align:center;font-size:22px;letter-spacing:6px;color:var(--clay)}
+#end .s{position:absolute;left:0;right:0;top:1360px;text-align:center;font-size:22px;letter-spacing:6px;color:#8C8273}
+#grain{position:absolute;inset:-200px;background:url(../assets/grain.png);background-size:540px 960px;opacity:.07;mix-blend-mode:overlay;z-index:50;pointer-events:none}
+</style></head><body>
+<div class="pic"><i style="background-image:url(../assets/jx-intro.jpg);background-position:40% 50%"></i></div><div class="pic"><i style="background-image:url(../assets/jx-cadru1.jpg);background-position:45% 50%"></i></div><div class="pic"><i style="background-image:url(../assets/jx-cadru2.jpg);background-position:60% 50%"></i></div><div class="pic"><i style="background-image:url(../assets/jx-umbra1.jpg);background-position:55% 40%"></i></div><div class="pic"><i style="background-image:url(../assets/jx-umbra2.jpg);background-position:45% 50%"></i></div><div class="pic"><i style="background-image:url(../assets/jx-hotar1.jpg);background-position:40% 40%"></i></div><div class="pic"><i style="background-image:url(../assets/jx-hotar2.jpg);background-position:50% 50%"></i></div>
+<div class="slit"></div><div class="slit"></div><div class="slit"></div><div class="slit"></div>
+<img class="logo" src="../assets/nmc-logo-alb.png"><div class="chap"></div>
+<div class="intro" id="i1">JAPANDI · EXTERIOR · 2027</div>
+<div class="intro" id="i2">Casele frumoase nu strigă.<br><em>Se văd de departe.</em></div>
+<div class="kanji">cadru</div><div class="read">01 / 03</div><div class="vert">ANCADRAMENT NA102 · 95 × 30 MM</div><div class="haiku">Cadru.<br><em>Fereastra devine tablou.</em></div><div class="price"><div class="seal"><b>71,06</b><span>LEI</span></div><div class="pinfo"><b>Ancadrament NA102</b>95 × 30 × 2000 mm · fereastră exterior<br>preț / buc. · nmcromania.ro, cu TVA</div></div><div class="kanji">umbră</div><div class="read">02 / 03</div><div class="vert">CORNIȘĂ EXTERIOR NC104 · 220 × 80 MM</div><div class="haiku">Umbră.<br><em>O linie trasă de soare.</em></div><div class="price"><div class="seal"><b>194,74</b><span>LEI</span></div><div class="pinfo"><b>Cornișă exterior NC104</b>220 × 80 × 2000 mm<br>preț / buc. · nmcromania.ro, cu TVA</div></div><div class="kanji">hotar</div><div class="read">03 / 03</div><div class="vert">CAPAC DE GARD ST105 · 290 × 65 MM</div><div class="haiku">Hotar.<br><em>Unde începe liniștea ta.</em></div><div class="price"><div class="seal"><b>200,59</b><span>LEI</span></div><div class="pinfo"><b>Capac de gard ST105</b>290 × 65 × 2000 mm<br>preț / buc. · nmcromania.ro, cu TVA</div></div>
+<div id="cmp"><div class="t">FAȚADĂ JAPANDI · 10 M</div><div class="h">Trei gesturi.<br><em>O casă liniștită.</em></div>
+<svg viewBox="0 0 920 640"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B342C" stop-opacity=".38"/><stop offset="1" stop-color="#3B342C" stop-opacity="0"/></linearGradient></defs><rect id="glow" x="140" y="134" width="640" height="46" fill="url(#gl)" opacity="0"/><path class="ln" d="M140 120 H780 V450 H140 Z" stroke-width="1.6" data-len="1940" data-a="0.2" data-d="1.0"/><path class="ln" d="M182.0 220 H259.0 V330 H182.0 Z" stroke-width="1.2" data-len="374" data-a="0.9" data-d="0.5"/><path class="ln" d="M173.0 211 H268.0 V339 H173.0 Z" stroke-width="3" data-len="446" data-a="1.25" data-d="0.5"/><path class="ln" d="M342.0 220 H419.0 V330 H342.0 Z" stroke-width="1.2" data-len="374" data-a="1.0" data-d="0.5"/><path class="ln" d="M333.0 211 H428.0 V339 H333.0 Z" stroke-width="3" data-len="446" data-a="1.37" data-d="0.5"/><path class="ln" d="M502.0 220 H579.0 V330 H502.0 Z" stroke-width="1.2" data-len="374" data-a="1.1" data-d="0.5"/><path class="ln" d="M493.0 211 H588.0 V339 H493.0 Z" stroke-width="3" data-len="446" data-a="1.49" data-d="0.5"/><path class="ln" d="M662.0 220 H739.0 V330 H662.0 Z" stroke-width="1.2" data-len="374" data-a="1.2" data-d="0.5"/><path class="ln" d="M653.0 211 H748.0 V339 H653.0 Z" stroke-width="3" data-len="446" data-a="1.61" data-d="0.5"/><path class="ln" d="M122 120 H798" stroke-width="3.4" data-len="676" data-a="1.85" data-d="0.5"/><path class="ln" d="M130 132 H790" stroke-width="2" data-len="660" data-a="1.95" data-d="0.5"/><path class="ln" d="M60 560 V480 H860 V560" stroke-width="1.6" data-len="960" data-a="2.3" data-d="0.5"/><path class="ln" d="M48 480 H872" stroke-width="3.6" data-len="824" data-a="2.55" data-d="0.45"/><path class="ln" d="M20 560 H900" stroke-width="1.2" data-len="880" data-a="2.6" data-d="0.4"/><text class="lbl" x="122" y="102" data-a="2.0" text-anchor="start" font-family="Inter" font-size="22" letter-spacing="4" fill="#4A4238" opacity="0">CORNIȘĂ NC104</text><text class="lbl" x="460" y="600" data-a="1.6" text-anchor="middle" font-family="Inter" font-size="22" letter-spacing="4" fill="#4A4238" opacity="0">ANCADRAMENT NA102</text><text class="lbl" x="60" y="600" data-a="2.7" text-anchor="start" font-family="Inter" font-size="22" letter-spacing="4" fill="#4A4238" opacity="0">CAPAC ST105</text><text class="lbl" x="860" y="600" data-a="2.7" text-anchor="end" font-family="Inter" font-size="22" letter-spacing="4" fill="#4A4238" opacity="0">10 M</text></svg><div class="list"><div class="it"><div class="k">01</div><div class="n">12 × Ancadrament NA102<small>95 × 30 × 2000 mm · fereastră exterior</small></div><div class="v">852,72 <small>lei</small></div></div><div class="it"><div class="k">02</div><div class="n">5 × Cornișă exterior NC104<small>220 × 80 × 2000 mm</small></div><div class="v">973,70 <small>lei</small></div></div><div class="it"><div class="k">03</div><div class="n">5 × Capac de gard ST105<small>290 × 65 × 2000 mm</small></div><div class="v">1.002,95 <small>lei</small></div></div></div>
+<div class="sum"><div class="l">TOTAL FAȚADĂ<b>Cadru · Umbră · Hotar</b></div><div class="seal"><b id="tv">0,00</b><span>LEI</span></div></div>
+<div class="fn">12 ancadramente (4 ferestre), 5 cornișe și 5 capace de gard pentru o fațadă de 10 m. Fără adeziv, vopsea și manoperă. Prețuri cu TVA.</div></div>
+<div id="end"><div class="k">cadru · umbră · hotar</div><img src="../assets/nmc-logo-alb.png"><div class="h">Mai puțin.<br><em>Dar perfect.</em></div>
+<div class="u">nmcromania.ro</div><div class="f">CONSULTANȚĂ GRATUITĂ · 021 319 35 35</div><div class="s">LINK ÎN BIO</div></div>
+<div id="grain"></div>
+<script>const CHS=[4.8, 11.2, 17.6];const T_IN=4.8;const T_CH=6.4;const T_C=24.000000000000004;const T_E=30.400000000000006;const TOTAL=35.0;const TOTAL_LEI=2829.37;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const out=x=>1-Math.pow(1-cl(x),3);
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function up(el,t,a,d=.8,dist=30,blur=10){const k=out(seg(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dist}px)`;el.style.filter=`blur(${(1-k)*blur}px)`;return k}
+function fade(el,t,a,b,d=.5){el.style.opacity=+el.style.opacity*(1-seg(t,b-d,b));}
+window.TOTAL=TOTAL;
+window.setT=function(t){
+  $('#grain').style.transform=`translate(${(Math.floor(t*24)*37)%200-100}px,${(Math.floor(t*24)*53)%200-100}px)`;
+  // INTRO: fantă de lumină, apoi lemnul se deschide ca un shoji
+  const P=$$('.pic'), K=$$('.kanji'), R=$$('.read'), V=$$('.vert'), H=$$('.haiku'), PR=$$('.price'), SL=$$('.slit');
+  function shoji(pic,slit,a,d,end){ // a: începe fanta; d: deschiderea; end: sfârșitul cadrului
+    const s1=seg(t,a,a+.5), o=io(seg(t,a+.5,a+.5+d));
+    slit.style.opacity=s1*(1-seg(t,a+.5+d*.6,a+.5+d));
+    slit.style.transform=`scaleY(${.2+.8*out(s1)})`;
+    pic.style.opacity=t<a+.45?0:(1-seg(t,end-.6,end));
+    const g=50-50*o; pic.style.clipPath=`inset(0 ${g}% 0 ${g}%)`;
+    pic.querySelector('i').style.transform=`scale(${1.16-.1*seg(t,a,end)})`;
+  }
+  // intro
+  shoji(P[0],SL[0],.6,1.6,T_IN+.3);
+  up($('#i1'),t,1.6,.9,16); fade($('#i1'),t,0,T_IN-.2,.6);
+  up($('#i2'),t,2.3,1.0,26,14); fade($('#i2'),t,0,T_IN-.2,.6);
+  // capitole
+  CHS.forEach((a,i)=>{
+    const end=a+T_CH, p1=P[1+2*i], p2=P[2+2*i];
+    // caracterul în întuneric
+    const kk=up(K[i],t,a+.1,.7,0,18); K[i].style.opacity=kk*(1-seg(t,a+1.2,a+1.7)); K[i].style.transform=`scale(${1+.06*seg(t,a,a+1.7)})`;
+    up(R[i],t,a+.4,.6,0,6); R[i].style.opacity=+R[i].style.opacity*(1-seg(t,a+1.2,a+1.6));
+    shoji(p1,SL[1+i],a+1.1,1.3,a+3.9);
+    p2.style.opacity=out(seg(t,a+3.3,a+4.1))*(1-seg(t,end-.45,end)); p2.querySelector('i').style.filter=`saturate(.72) sepia(.14) contrast(1.06) brightness(.9) blur(${(1-out(seg(t,a+3.3,a+4.2)))*14}px)`;
+    p2.querySelector('i').style.transform=`scale(${1.1-.06*seg(t,a+3.3,end)})`;
+    up(V[i],t,a+2.3,.9,-40,4); fade(V[i],t,0,end-.1,.5);
+    up(H[i],t,a+2.6,1.0,24,12); fade(H[i],t,0,end-.1,.5);
+    // sigiliul: cade și se așază
+    const sk=seg(t,a+4.0,a+4.35); const pe=PR[i]; pe.style.opacity=sk>0?1:0;
+    const s=pe.querySelector('.seal'); s.style.transform=`rotate(-4deg) scale(${1.5-.5*out(sk)})`; s.style.opacity=out(sk);
+    const inf=pe.querySelector('.pinfo'); up(inf,t,a+4.3,.6,10,4); fade(pe,t,0,end-.1,.5);
+  });
+  const chi=CHS.findIndex((a,i)=>t>=a&&t<a+T_CH);
+  $('.chap').textContent= chi>=0? `0${chi+1} / 03`:'';
+  // compoziția: peretele se desenează în tuș
+  const C=$('#cmp'); C.style.display=t>=T_C-.5?'block':'none'; C.style.opacity=out(seg(t,T_C-.5,T_C+.2));
+  up($('#cmp .t'),t,T_C+.1,.6,10); up($('#cmp .h'),t,T_C+.3,.8,20,8);
+  $$('.ln').forEach(l=>{const L=+l.dataset.len, a=T_C+ +l.dataset.a, d=+l.dataset.d; l.style.strokeDasharray=L; l.style.strokeDashoffset=L*(1-io(seg(t,a,a+d)));});
+  $('#glow').style.opacity=out(seg(t,T_C+2.0,T_C+2.8));
+  $$('.lbl').forEach(l=>{const a=T_C+ +l.dataset.a; l.style.opacity=out(seg(t,a,a+.5));});
+  $$('.it').forEach((r,i)=>up(r,t,T_C+1.0+i*.55,.6,14,4));
+  const sm=$('.sum'); sm.style.opacity=t>=T_C+3.0?1:0; up(sm.querySelector('.l'),t,T_C+3.0,.6,12,4);
+  const ss=seg(t,T_C+3.6,T_C+3.95); const s2=sm.querySelector('.seal'); s2.style.opacity=out(ss); s2.style.transform=`rotate(-6deg) scale(${1.6-.6*out(ss)})`;
+  $('#tv').textContent=(TOTAL_LEI*out(seg(t,T_C+3.6,T_C+4.6))).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
+  up($('.fn'),t,T_C+4.4,.5,6,2);
+  // final
+  const E=$('#end'); E.style.display=t>=T_E-.5?'block':'none'; E.style.opacity=out(seg(t,T_E-.5,T_E+.2));
+  up($('#end .k'),t,T_E+.1,1.0,0,16); up($('#end img'),t,T_E+.5,.7,14); up($('#end .h'),t,T_E+.8,1.0,24,12);
+  up($('#end .u'),t,T_E+1.6,.7,14); up($('#end .f'),t,T_E+2.1,.6,8); up($('#end .s'),t,T_E+2.4,.6,8);
+};
+
+setT(0);</script></body></html>
