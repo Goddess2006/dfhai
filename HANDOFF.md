@@ -3,6 +3,12 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## 07.12.2026 · Claude Code · Reel NMC „5 detalii care pregătesc casa de sărbători” (săpt. 7–11 dec.)
+- Video: `nmc-postari-07-11-dec/reel/nmc-5-detalii-sarbatori.mp4` (22,4 s, 1080×1920) și coperta `reel/coperta.jpg`.
+- Structura: deschidere cu cele 5 ambiente; câte o scenă de 3,4 s pentru fiecare produs (ambient, card produs, preț care numără); final cu toate cele 5 prețuri și CTA.
+- Prețurile vin din `DAYS` (`build.py`), aceleași cu ale postărilor, verificate pe 07.12.2026.
+- Textele pentru Instagram și Facebook sunt în `POSTARI.md`. Postarea e propusă pentru miercuri, 09.12, la 20:30.
+
 ## 07.12.2026 · Claude Code · Postări NMC de vânzare, 7–11 decembrie (Facebook + Instagram)
 - Folderul nou `nmc-postari-07-11-dec/` are câte un produs pe zi, cu ambient Codex, card de produs și preț verificat pe site pe 07.12.2026 (TVA inclus):
 

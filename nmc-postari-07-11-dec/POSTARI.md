@@ -195,3 +195,45 @@ Link: `https://www.nmcromania.ro/cornisa-decorativawt10-wallstyl?utm_source=soci
 - Fără promisiuni de livrare sau reduceri care nu sunt pe site.
 - Fără roz sau magenta.
 - Nu folosiți textele, culorile sau tonul Deco&Flair.
+
+---
+
+## REEL al săptămânii: „5 detalii care pregătesc casa de sărbători”
+**Video:** `reel/nmc-5-detalii-sarbatori.mp4` (1080×1920, 22,4 s, fără sunet) · **copertă:** `reel/coperta.jpg`
+**Când:** miercuri, 09.12, pe la 20:30, la mijlocul săptămânii, ca să împingă și postările din jurul lui. Vineri îl distribuiți și în Story.
+
+**Cum se desfășoară:**
+- deschiderea „5 detalii care pregătesc casa de sărbători”, cu cele 5 ambiente care se așază ca niște cărți de joc;
+- câte o scenă de 3,4 s pentru fiecare produs: ambientul urcă, apare cardul produsului, apoi prețul se numără până la valoarea reală;
+- finalul cu toate cele 5 produse, prețurile și „Comandă pe nmcromania.ro →”.
+
+**Sunet:** ceva ritmat, dar elegant, de exemplu pian sau beat lo-fi cu clopoței discreți. Fiecare produs intră pe un beat (la 2,2 s, apoi o dată la 3,4 s).
+
+### Instagram
+> 5 detalii care vă pregătesc casa de sărbători ✨
+>
+> 01 Cornișă LED IL18: lumină indirectă, fără spoturi · 217,55 lei / bară
+> 02 Riflaj acustic 3D, stejar deschis: căldură și liniște · 382,54 lei / panou
+> 03 Brâu WO2: chenare clasice pe orice perete · 66,03 lei / bară
+> 04 Plintă LED IL11: holul luminat de jos · 210,36 lei / bară
+> 05 Cornișă WT10: linia elegantă a tavanului · 148,56 lei / bară
+>
+> Prețuri cu TVA. Toate sunt în stoc pe nmcromania.ro (link în bio).
+> Pe care l-ați alege primul? Scrieți numărul în comentarii 👇
+>
+> #nmcromania #amenajariinterioare #designinterior #profiledecorative #iluminatindirect #riflaj #cornisa #chenare #craciun2026 #casadesarbatori
+
+### Facebook
+> 5 detalii care vă pregătesc casa de sărbători ✨
+>
+> 01 Cornișă LED IL18 · 217,55 lei / bară
+> 02 Riflaj acustic 3D, stejar deschis · 382,54 lei / panou
+> 03 Brâu WO2 pentru chenare · 66,03 lei / bară
+> 04 Plintă LED IL11 · 210,36 lei / bară
+> 05 Cornișă WT10 · 148,56 lei / bară
+>
+> Prețuri cu TVA, produse în stoc. Pe care l-ați alege primul? 👇
+> 👉 https://www.nmcromania.ro/profile-decorative-interior?utm_source=facebook&utm_medium=reel&utm_campaign=sapt-07-11-dec
+
+**Comentariu fixat:** „Scrieți-ne dimensiunile camerei și vă calculăm necesarul. 📐”
+Sursa reel-ului este `reel.py` + `render_reel.cjs`. Prețurile se iau din `DAYS` (`build.py`). Rulare: `python3 reel.py && node render_reel.cjs`.
