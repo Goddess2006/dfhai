@@ -5,8 +5,8 @@ NMC = luminos, elegant, lumină de zi (Inter subțire, ivoriu/verde pădure, fă
 
 | Fișier | Site | Mărime | Stil |
 |---|---|---|---|
-| `out/nmc-sarbatori-desktop-1920x970.jpg` (+ `@2x`) | nmcromania.ro | 1920×970 | „Sărbători liniștite”: lumină de zi, fotografie reală de ambient (living ivoriu cu chenare); mesajul e scris în chenarul de pe perete; Inter subțire, verde pădure pe ivoriu |
-| `out/nmc-sarbatori-mobil-1080x1350.jpg` (+ `@2x`) | nmcromania.ro | 1080×1350 | idem, pe verticală |
+| `out/nmc-sarbatori-desktop-1920x970.jpg` (+ `@2x`) | nmcromania.ro | 1920×970 | „Sărbători liniștite”: fotografie reală de ambient (living ivoriu cu chenare) îmbrăcată de sărbători: brad natural cu luminițe calde și globuri mate ivoriu/salvie/verde, ghirlandă de brad cu funde ivorii pe cornișă, coroniță în chenarul stâng; mesajul în chenarul mare; Inter, verde pădure pe ivoriu |
+| `out/nmc-sarbatori-mobil-1080x1350.jpg` (+ `@2x`) | nmcromania.ro | 1080×1350 | sus fotografia cu bradul în fața chenarului mare, jos mesajul pe ivoriu |
 | `out/decoflair-sarbatori-desktop-1480x800.jpg` (+ `@2x`) | decoflair.ro | 1480×800 | „Sărbători de poveste”: auriu pe cărbune, sigla originală, ramă aurie; brad din particule de aur, sufragerie cu rozetă |
 | `out/decoflair-sarbatori-mobil-900x1200.jpg` (+ `@2x`) | decoflair.ro | 900×1200 | idem, pe verticală |
 
@@ -23,5 +23,5 @@ Dimensiunile sunt aceleași ca la bannerele de 1 Decembrie, deci intră în acel
 **Text ALT:** „Sărbători liniștite de la NMC România” / „Sărbători de poveste de la Deco&Flair”.
 **Perioadă:** de la ~15 decembrie până pe 6 ianuarie.
 
-Deco&Flair: imagine Codex `decoflair-inspiratie-50` (04 dining), brad din particule de aur pe canvas. NMC: `decoflair-inspiratie-50/imagini/interior/01-living-ivoriu.png` (Codex), text în chenarul central. Varianta cu brad grafic din profile a fost respinsă de client. Codex are un brief (`CODEX-BRIEF.md`) pentru o variantă a aceleiași camere cu brad natural.
+Deco&Flair: imagine Codex `decoflair-inspiratie-50` (04 dining), brad din particule de aur pe canvas. NMC: `decoflair-inspiratie-50/imagini/interior/01-living-ivoriu.png` (Codex); bradul, ghirlanda și coronița sunt desenate ac cu ac pe canvas (funcțiile `firTree`, `garland`, `wreath` din `NMC_JS`). Istoric: brad grafic din profile, respins („exclus”); cameră fără decor, respinsă („prea clean, vreau un brad”). Codex are un brief (`CODEX-BRIEF.md`) pentru o variantă a aceleiași camere cu brad natural.
 Rulare: `python3 build.py && node render.cjs`

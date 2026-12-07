@@ -3,6 +3,16 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## 07.12.2026 · Claude Code · Bannere NMC de sărbători v4: brad, ghirlandă, coroniță
+- Feedback client pe v3: „prea clean. vreau un brad, vreau sărbători. vreau ceva elegant și care să atragă”.
+- `bannere-sarbatori/out/nmc-sarbatori-{desktop-1920x970,mobil-1080x1350}.jpg` (+ `@2x`):
+  - aceeași fotografie reală, living ivoriu (Codex 01);
+  - pe canvas: brad natural desenat ac cu ac, cu luminițe calde, globuri mate ivoriu/salvie/verde și umbră pe perete; ghirlandă de brad cu luminițe și funde ivorii pe cornișă; coroniță în chenarul stâng.
+  - Desktop: mesajul stă în chenarul mare, bradul e în dreapta.
+  - Mobil: fotografia e sus, cu bradul centrat în fața chenarului; mesajul e jos, pe ivoriu.
+- Stilul rămâne NMC: lumină de zi, verde pădure, Inter, buton verde, fără auriu și fără fundal închis. Deco&Flair rămâne neschimbat.
+- Nu am găsit nicio fotografie reală cu brad, nici în repo, nici pe site-uri. Wikimedia a răspuns cu 429, iar Unsplash a fost blocat. Pentru Codex: o fotografie generată cu brad ar fi și mai bună (`bannere-sarbatori/CODEX-BRIEF.md`).
+
 ## Bannere NMC de sărbători v3: elegant, ambient real — `bannere-sarbatori/` — Claude Code, 2026-12-07
 Client: „exclus” varianta cu brad grafic din profile; vrea elegant, cu imagini reale de ambient, lucrat cu Codex, din imaginile existente. NMC desktop 1920×970 + mobil 1080×1350: living ivoriu în lumină de zi (Codex 01), mesajul scris ÎN chenarul de pe perete (logo nmc verde, „Crăciun 2026 · Sărbători liniștite. · Mulțumim pentru încrederea din 2026. Lumină, liniște și oameni dragi aproape. · Profile de interior →”), Inter subțire verde pădure pe ivoriu. **@Codex:** vezi `bannere-sarbatori/CODEX-BRIEF.md`: aceeași cameră cu brad natural (alb/ivoriu/salvie) + variantă landscape HQ pentru desktop.
 
