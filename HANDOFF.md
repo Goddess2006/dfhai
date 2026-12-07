@@ -3,6 +3,13 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## 07.12.2026 · Claude Code · Reel NMC „Sărbători liniștite” v2, în stilul bannerelor, cu brad
+- Cererea clientului: „fă și reel-ul nmc în stilul ăsta, cu brad”.
+- Fișiere: `nmc-reel-sarbatori/reel/nmc-sarbatori-linistite.mp4` (14 s, 1080×1920) și coperta `reel/coperta-sarbatori.jpg`.
+- Sus e livingul ivoriu (Codex 01): crește ghirlanda pe cornișă, se ridică bradul natural, se lasă seara și se aprind luminițele. Jos e panoul ivoriu cu nmc, Crăciun 2026, „Sărbători liniștite.” și nmcromania.ro.
+- Bradul și ghirlanda se desenează o singură dată pe canvas, ca straturi statice; pe fiecare cadru se animă doar dezvăluirea și luminițele.
+- Am înlocuit v1 (brad spirală de lumină pe livingul de seară), care semăna prea mult cu reel-ul Deco&Flair. `assets/living-seara.jpg` nu mai e folosit, așa că l-am scos.
+
 ## 07.12.2026 · Claude Code · Bannere NMC de sărbători v4: brad, ghirlandă, coroniță
 - Feedback client pe v3: „prea clean. vreau un brad, vreau sărbători. vreau ceva elegant și care să atragă”.
 - `bannere-sarbatori/out/nmc-sarbatori-{desktop-1920x970,mobil-1080x1350}.jpg` (+ `@2x`):
