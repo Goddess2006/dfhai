@@ -7,6 +7,8 @@
 - Mesajul e scris direct în chenarul mare de pe perete, ca o ramă din profile: „nmc · Crăciun 2026 · Sărbători liniștite. · Mulțumim pentru încrederea din 2026. Lumină, liniște și oameni dragi aproape. · Profile de interior →”.
 - Font Inter subțire, verde pădure pe ivoriu. Fără auriu și fără fundal închis (acelea sunt ale Deco&Flair).
 
+**Update 07.12, v4:** clientul a zis „prea clean, vreau un brad, vreau sărbători”. Acum bradul, ghirlanda de pe cornișă și coronița sunt desenate pe canvas peste fotografie (`NMC_JS` în `build.py`). O fotografie generată cu brad real (punctul 1) rămâne varianta cea mai bună. Dacă o faci, scoate `firTree(...)` din `calls` și păstrează ghirlanda și coronița doar dacă se potrivesc.
+
 **Ce îți cerem:**
 1. **Imagine de sărbători, în locul celei de acum.** Generează aceeași cameră (încadrare, lumină și chenare identice, chenarul central gol), cu un **brad natural** în stânga sau dreapta canapelei. Bradul să fie decorat discret, în alb, ivoriu și verde salvie, cu luminițe calde, fără roșu și fără auriu strălucitor. Opțional: o ghirlandă de brad pe cornișă. Format portret, minim 2240×2800, ca să nu mai fie mărită pe desktop. Salveaz-o ca `bannere-sarbatori/img-src/living-ivoriu-craciun.png`. Apoi în `build.py` setează `LIV` pe ea și rulează `python3 build.py && node render.cjs`.
 2. **Desktop:** acum sursa (1122 px lățime) e mărită de 1,7 ori. Dacă poți, generează o variantă landscape (minim 3840×1940) a aceleiași camere, cu chenarul central în dreapta treimii din mijloc.
