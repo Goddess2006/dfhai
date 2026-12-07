@@ -1,5 +1,6 @@
 """Bannere de sărbători pentru nmcromania.ro și decoflair.ro (desktop + mobil), pereche cu reel-urile de Crăciun.
-  NMC „Sărbători liniștite”: living de seară cu scafă LED, brad din lumină (spirală de luminițe), noapte / ivoriu / auriu cald.
+  NMC „Sărbători liniștite”: stil complet diferit de Deco&Flair: luminos, editorial, sans-serif, ivoriu / verde pădure / salvie;
+  brad construit din profile NMC (coduri reale), pe panou verde cu grilă tehnică. Fără fotografie, fără auriu.
   Deco&Flair „Sărbători de poveste”: sufragerie cu rozetă, brad din particule de aur, auriu pe cărbune, sigla originală.
 Dimensiuni ca la bannerele de 1 Decembrie: NMC 1920x970 / 1080x1350, Deco&Flair 1480x800 / 900x1200.
 Imagini: biblioteca Codex `decoflair-inspiratie-50` (07 living, 04 dining). Bradul e desenat pe canvas, peste fotografie.
@@ -86,42 +87,86 @@ def canvas_js(T, fn, w, h, filt):
 JOBS = []
 
 # ------------------------------------------------------------------ NMC
+# Stil NMC complet diferit de Deco&Flair: luminos, editorial, sans-serif (Inter), ivoriu + verde pădure + salvie,
+# fără auriu, fără fotografie de lux. Bradul e „construit” din profile NMC tăiate la 45°, pe un panou verde cu grilă tehnică.
+NMC_FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">'
 NMC_CSS = """
-body{background:#070A09;color:#F2ECE3}
-.k{font-size:var(--k);letter-spacing:.34em;color:#E9C987;font-weight:500}
-.h{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:.95;color:#F2ECE3}
-.h em{font-style:italic;font-weight:400;color:#F3DFB4}
-.s{color:#E6DED2;font-weight:300;letter-spacing:.02em}
-.m{color:#A9B5AD;font-weight:300;line-height:1.5}
-.btn{display:inline-block;border:1px solid rgba(233,201,135,.7);color:#F2ECE3;border-radius:60px;font-weight:500;letter-spacing:.08em}
-.logo{display:block}
+body{background:#F2ECE3;color:#123A2A;font-family:Inter,sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.k{color:#2E7A57;font-weight:500}
+.h{font-weight:800;line-height:.92;letter-spacing:-.045em;color:#123A2A}
+.h span{color:#2E7A57}
+.s{font-weight:500;color:#123A2A;line-height:1.35}
+.m{color:#5B6B62;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:14px;background:#123A2A;color:#F2ECE3;border-radius:999px;font-weight:600}
+.panel{position:absolute;background:#1C5A40;overflow:hidden}
+.panel:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(242,236,227,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,236,227,.07) 1px,transparent 1px);background-size:48px 48px}
+.chip{display:inline-block;border:1.5px solid #123A2A;border-radius:999px;font-weight:600}
 """
+
+ROWS = [("WO2", .22), ("Z1360", .32), ("FT2", .42), ("WT10", .52), ("IL11", .62), ("Z11", .72), ("IL18", .82), ("FL2", .94)]
+
+
+def tree_svg(W, H):
+    """Brad din profile: bare albe cu capete tăiate la 45°, nervuri, umbre; rozetă în vârf; coduri reale NMC."""
+    cx = W * .5; top = H * .2; bot = H * .84; rows = len(ROWS)
+    gap = (bot - top) / rows; out = []
+    out.append('<defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/>'
+               '<stop offset=".45" stop-color="#F4EFE6"/><stop offset=".55" stop-color="#E3DACB"/><stop offset="1" stop-color="#F8F4EC"/></linearGradient>'
+               '<filter id="sh" x="-10%" y="-40%" width="120%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#06261A" flood-opacity=".45"/></filter></defs>')
+    # trunchi
+    tw, th = W * .07, H * .08
+    out.append(f'<rect x="{cx-tw/2:.1f}" y="{bot:.1f}" width="{tw:.1f}" height="{th:.1f}" fill="url(#pf)" filter="url(#sh)"/>')
+    for i, (code, f) in enumerate(ROWS):
+        w = W * .78 * f; h = gap * .62; y = top + i * gap + gap * .2; x = cx - w / 2; d = h * .9
+        out.append(f'<polygon points="{x:.1f},{y:.1f} {x+w:.1f},{y:.1f} {x+w-d:.1f},{y+h:.1f} {x+d:.1f},{y+h:.1f}" fill="url(#pf)" filter="url(#sh)"/>')
+        for k, a in enumerate((.22, .38, .7)):
+            yy = y + h * a
+            out.append(f'<line x1="{x+d*a:.1f}" y1="{yy:.1f}" x2="{x+w-d*a:.1f}" y2="{yy:.1f}" stroke="#CFC4B1" stroke-width="{1.4 if k!=1 else 2.2}"/>')
+        # etichetă cod, ca într-un catalog
+        side = 1 if i % 2 == 0 else -1
+        lx = cx + side * (w / 2 + W * .035)
+        out.append(f'<line x1="{cx+side*(w/2-d*.4):.1f}" y1="{y+h/2:.1f}" x2="{lx-side*6:.1f}" y2="{y+h/2:.1f}" stroke="#9CC3AC" stroke-width="1.4" stroke-dasharray="3 4"/>')
+        out.append(f'<text x="{lx:.1f}" y="{y+h/2+6:.1f}" text-anchor="{"start" if side>0 else "end"}" font-family="IBM Plex Mono" font-size="{max(14,W*.022):.0f}" fill="#CFE3D6" letter-spacing="2">{code}</text>')
+        # globuri: cercuri mici salvie / ivoriu sub bare
+        if i in (1, 3, 5, 6):
+            for j, fx in enumerate((-.3, .25) if i % 2 else (-.12, .34)):
+                bx = cx + w * fx; by = y + h + gap * .2
+                out.append(f'<line x1="{bx:.1f}" y1="{y+h:.1f}" x2="{bx:.1f}" y2="{by-9:.1f}" stroke="#CFE3D6" stroke-width="1"/>')
+                out.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{max(8,W*.016):.1f}" fill="{"#9CC3AC" if j else "#F2ECE3"}"/>')
+    # rozetă în vârf
+    rx, ry, rr = cx, top - gap * .35, gap * .55
+    pet = "".join(f'<ellipse cx="{rx:.1f}" cy="{ry-rr*.55:.1f}" rx="{rr*.22:.1f}" ry="{rr*.42:.1f}" fill="url(#pf)" transform="rotate({a} {rx:.1f} {ry:.1f})"/>' for a in range(0, 360, 45))
+    out.append(f'<g filter="url(#sh)"><circle cx="{rx:.1f}" cy="{ry:.1f}" r="{rr:.1f}" fill="#F8F4EC"/>{pet}<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{rr*.28:.1f}" fill="#E3DACB"/></g>')
+    out.append(f'<text x="{rx+rr+W*.03:.1f}" y="{ry+6:.1f}" font-family="IBM Plex Mono" font-size="{max(14,W*.022):.0f}" fill="#CFE3D6" letter-spacing="2">R15</text>')
+    return f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" style="position:absolute;inset:0">{"".join(out)}</svg>'
+
+
 w, h = 1920, 970
-T = crop("nmc", 1150, 970, "nmc-desktop", flip=True)
-JOBS.append((f"nmc-sarbatori-desktop-{w}x{h}", w, h, NMC_CSS + ".k{--k:20px}", f"""
-<div class="ph" style="right:0;top:0;width:1150px;height:970px"><img src="img/nmc-desktop.jpg"><canvas id="cv"></canvas></div>
-<div style="position:absolute;inset:0;background:linear-gradient(90deg,#070A09 36%,rgba(7,10,9,.82) 44%,rgba(7,10,9,.15) 62%,rgba(7,10,9,0) 80%,rgba(7,10,9,.35) 100%)"></div>
-<div style="position:absolute;left:130px;top:150px;width:760px">
- <img class="logo" src="../../nmc-video-interior/assets/nmc-logo-alb.png" style="height:46px">
- <div class="k" style="margin-top:110px">NMC ROMÂNIA VĂ UREAZĂ</div>
- <div class="h" style="font-size:150px;margin-top:26px">Sărbători<br><em>liniștite.</em></div>
- <div class="s" style="font-size:32px;margin-top:40px">Lumină caldă. Oameni dragi. Acasă.</div>
- <div class="m" style="font-size:21px;margin-top:22px;width:600px">Mulțumim pentru încrederea din 2026. Vă dorim un Crăciun liniștit și un 2027 frumos.</div>
- <div class="btn" style="font-size:20px;padding:18px 40px;margin-top:44px">Descoperă profilele de interior →</div>
-</div>""", canvas_js(T, "spiralTree", 1150, 970, "brightness(1.02) saturate(.95)")))
+JOBS.append((f"nmc-sarbatori-desktop-{w}x{h}", w, h, NMC_CSS, NMC_FONT + f"""
+<div class="panel" style="right:56px;top:56px;width:820px;height:858px;border-radius:36px">{tree_svg(820, 858)}
+ <div class="mono" style="position:absolute;left:40px;bottom:34px;font-size:15px;color:#CFE3D6">9 profile · 0 ace căzute</div>
+ <div class="mono" style="position:absolute;right:40px;bottom:34px;font-size:15px;color:#9CC3AC">NMC · 2026</div></div>
+<div style="position:absolute;left:130px;top:150px;width:860px">
+ <img src="../../nmc-video-interior/assets/nmc-logo-alb.png" style="height:44px;display:block;filter:brightness(0) saturate(100%) invert(17%) sepia(26%) saturate(1100%) hue-rotate(108deg) brightness(92%)">
+ <div class="k mono" style="font-size:17px;margin-top:96px">Crăciun 2026 · NMC România vă urează</div>
+ <div class="h" style="font-size:150px;margin-top:26px">Sărbători<br><span>liniștite.</span></div>
+ <div class="s" style="font-size:31px;margin-top:38px;width:720px">Un brad care nu lasă ace.<br>L-am construit din ce știm mai bine: profile.</div>
+ <div class="btn" style="font-size:21px;padding:22px 40px;margin-top:46px">Vezi profilele de interior <span>→</span></div>
+</div>""", ""))
 
 w, h = 1080, 1350
-T = crop("nmc", 1080, 860, "nmc-mobil")
-JOBS.append((f"nmc-sarbatori-mobil-{w}x{h}", w, h, NMC_CSS + ".k{--k:21px}", f"""
-<div class="ph" style="left:0;top:0;width:1080px;height:860px"><img src="img/nmc-mobil.jpg"><canvas id="cv"></canvas></div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,9,.55) 0%,rgba(7,10,9,0) 14%,rgba(7,10,9,0) 48%,rgba(7,10,9,.85) 62%,#070A09 70%)"></div>
-<img class="logo" src="../../nmc-video-interior/assets/nmc-logo-alb.png" style="position:absolute;left:70px;top:64px;height:40px">
-<div style="position:absolute;left:0;right:0;top:860px;text-align:center">
- <div class="k">NMC ROMÂNIA VĂ UREAZĂ</div>
- <div class="h" style="font-size:132px;margin-top:20px">Sărbători <em>liniștite.</em></div>
- <div class="s" style="font-size:31px;margin-top:30px">Lumină caldă. Oameni dragi. Acasă.</div>
- <div class="btn" style="font-size:22px;padding:18px 44px;margin-top:40px">Descoperă profilele de interior →</div>
-</div>""", canvas_js(T, "spiralTree", 1080, 860, "brightness(1.02) saturate(.95)")))
+JOBS.append((f"nmc-sarbatori-mobil-{w}x{h}", w, h, NMC_CSS, NMC_FONT + f"""
+<div class="panel" style="left:40px;right:40px;top:40px;height:720px;border-radius:32px">{tree_svg(1000, 720)}
+ <img src="../../nmc-video-interior/assets/nmc-logo-alb.png" style="position:absolute;left:36px;top:32px;height:34px">
+ <div class="mono" style="position:absolute;left:36px;bottom:28px;font-size:15px;color:#CFE3D6">9 profile · 0 ace căzute</div></div>
+<div style="position:absolute;left:80px;right:80px;top:820px">
+ <div class="k mono" style="font-size:17px">Crăciun 2026 · NMC România vă urează</div>
+ <div class="h" style="font-size:118px;margin-top:20px">Sărbători <span>liniștite.</span></div>
+ <div class="s" style="font-size:29px;margin-top:26px">Un brad care nu lasă ace. L-am construit din ce știm mai bine: profile.</div>
+ <div class="btn" style="font-size:22px;padding:20px 38px;margin-top:34px">Vezi profilele de interior <span>→</span></div>
+</div>""", ""))
+
 
 # ------------------------------------------------------------------ Deco&Flair
 DF_CSS = """
