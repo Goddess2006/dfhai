@@ -1,0 +1,31 @@
+NMC ROMÂNIA · DECEMBRIE 2026
+
+SUBIECT RECOMANDAT
+Casa ca în filme începe cu un perete
+
+PREHEADER
+Două chenare, un perete cu personalitate. Vezi profilele și un exemplu de buget pentru casa de sărbători.
+
+VARIANTĂ B — TESTEAZĂ DOAR SUBIECTUL
+Un perete frumos pentru serile de sărbători
+
+EXPEDITOR
+NMC România
+Adresa expeditorului: folosește adresa NMC verificată în contul Brevo.
+Reply-to: comenzi@nmcromania.ro, numai dacă este o adresă monitorizată de echipă.
+
+AUDIENȚĂ
+Același conținut se potrivește clienților existenți și contactelor noi din lista de marketing. Nu presupune că destinatarul a comandat deja. Lista de destinatari se selectează în contul Brevo; pachetul nu importă contacte și nu trimite campania.
+
+MOMENT
+Material pregătit la 07.12.2026 pentru o trimitere în prima parte a lunii. Înainte de trimitere se reverifică stocurile, prețurile și calendarul de livrare al echipei. Fără afirmații că proiectul va fi gata până la Crăciun. O eventuală revenire se adresează celor care au accesat produse și nu au cumpărat, dacă segmentul există; nu este programată automat.
+
+OBIECTIV PRINCIPAL
+Comenzi atribuite newsletterului în primele 7 zile după trimitere, când magazinul are măsurarea conversiilor activă.
+Ipoteză: un exemplu concret de proiect mic reduce bariera „nu mai am timp de renovare” și duce la cumpărarea profilelor.
+Referință numerică: necunoscută; compară cu ultimele campanii NMC similare. Nu inventăm ținte sau rezultate.
+Secundar: clickuri unice către produsele WL1 / WO2 / IL18 și consultanță. Deschiderile rămân orientative.
+UTM: utm_source=brevo / utm_medium=email / utm_campaign=nmc-decembrie-2026. Fiecare poziție de link are utm_content distinct.
+
+OFERTĂ
+Fără reduceri fabricate și fără cod promoțional. Prețurile sunt cele afișate pe nmcromania.ro, cu TVA, la verificarea din 07.12.2026. Într-un email trimis, prețurile numerice nu se actualizează automat; prețul actual este pe pagina produsului.

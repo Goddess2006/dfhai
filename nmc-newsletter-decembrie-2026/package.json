@@ -1,0 +1,1 @@
+{"name":"nmc-newsletter-decembrie-2026","private":true,"scripts":{"build":"python3 build.py","render":"node tools/render.cjs"},"devDependencies":{"playwright":"1.64.1","pngjs":"7.0.0","gifenc":"1.0.3"}}

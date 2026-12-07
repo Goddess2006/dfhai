@@ -1,0 +1,589 @@
+{
+  "url": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+  "checkedAt": "2026-12-07",
+  "httpStatus": 200,
+  "images": [
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/logo4-307x189.png",
+      "width": "307",
+      "height": "189",
+      "alt": "nmcromania.ro"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/anncadrament-200x200w.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Ancadramente ",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/arcade-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": " Arcade decorative din polistiren",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/solbanc2-200x200w.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Solbanc",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/cornisa5-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Cornisa decorativa exterior",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/brauri-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Brau decorativ exterior",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/fronton-200x200w.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Frontoane",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/capitelii-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Capiteluri polistiren",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/coltar-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Coltare polistiren exterior",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/cheie%20de%20bolta-200x200w.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Chei de bolta polistiren",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/termosistem%202-200x200w.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Termosistem decorativ",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/capac%20gard-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Capace gard",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/coloane-200x200.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Coloane decorative exterior",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/butaforie-200x200w.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Ornamente polistiren 3D",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/NMC_02_accessory_tool-box-vario_-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Consumabile profiluri decorative",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/plinta-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Plinta",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/NMC_02_003559_midres%20(1)-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Scafa tavan ",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/NMC_04_000016_lowres-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Cornisa decorativa interior",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/brauri2-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Brau decorativ interior",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/NMC_02_002163_lowres-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Profil banda led",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/flex-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Profil flexibil",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/NMC_02_000191_lowres-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Chenare decorative perete",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/NMC_02_001614_lowres-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Rozeta",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/NMC_02_001763_lowres-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Panouri decorative 3D",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/journal3/categories/baghete-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Bagheta polistiren",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/category/materiale-finisare-exterior-200x200h.jpeg",
+      "width": "200",
+      "height": "200",
+      "alt": "Adezivi profiluri decorative",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/DG_LaCasa_Logo-200x200h.jpg",
+      "width": "200",
+      "height": "200",
+      "alt": "Dolce & Gabbana",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/Blumarine-logo-nero-2021-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet blumarine 5",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/Decori_Decori_logo-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Decori & decori",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/parati2-200x200.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Emiliana",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/gianfranco-ferre-home-logo-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Gianfranco Ferré 3",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/ep-logo-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Parato",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/rc-logo-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Roberto Cavalli",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/uc2-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Unconvetional 2",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/vy-log-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Tapet Valentin Yudashkin N.5",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQMAAACXljzdAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABxJREFUWMPtwYEAAAAAw6D5U1/hAFUBAAAAAHwGFFAAAQCfIxUAAAAASUVORK5CYII=",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/tapet-subcategorii/adeziv-200x200h.png",
+      "width": "200",
+      "height": "200",
+      "alt": "Adeziv pentru tapet",
+      "class": "img-responsive lazyload"
+    },
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/product/4263-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WO2-800x800.jpg",
+      "alt": "Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "width": "800",
+      "height": "800"
+    },
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/product/2939-Brau-decorativ-WALLSTYL-WO2-40x20x2000-scaled-800x800w.jpg",
+      "alt": "Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "width": "800",
+      "height": "800"
+    },
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/product/5239-Profil-decorativ-pentru-perete-800x800w.jpg",
+      "alt": "Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "width": "800",
+      "height": "800"
+    },
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/product/4263-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WO2-80x100h.jpg",
+      "alt": "Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "width": "80",
+      "height": "100"
+    },
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/product/2939-Brau-decorativ-WALLSTYL-WO2-40x20x2000-scaled-80x100h.jpg",
+      "alt": "Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "width": "80",
+      "height": "100"
+    },
+    {
+      "src": "https://www.nmcromania.ro/image/cache/catalog/product/5239-Profil-decorativ-pentru-perete-80x100h.jpg",
+      "alt": "Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "width": "80",
+      "height": "100"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4275-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WL2-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ Wallstyl WL2 40X20X2000   ",
+      "class": "img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4262-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WD2-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Profil decorativ polimer dur WD2 70X15X2000  ",
+      "class": "img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4120-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WL7-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ polimer dur WL7 25X13X2000  ",
+      "class": "img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4005-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z1-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z1 105x40x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2785-Brau-decorativ-ARSTYL-Z1-105x40x2000-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z1 105x40x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4006-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z10-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z10 38x18x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2837-Brau-decorativ-ARSTYL-Z10-40x20x2000-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z10 38x18x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4007-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z12-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z12 125x14x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/446-Brau-decorativ-ARSTYL-Z12-125x15x2000-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z12 125x14x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4008-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z13-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z13 80x22x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2854-Brau-decorativ-ARSTYL-Z13-80x20x2000-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z13 80x22x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4010-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z30-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z30 80x22x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2961-Brau-decorativ-ARSTYL-Z30-80x20x2000-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z30 80x22x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4012-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z32-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z32 80x22x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2976-Brau-decorativ-ARSTYL-Z32-80x20x2000-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z32 80x22x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4013-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z61-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z61 158x15x2000         ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2996-Brau-decorativ-ARSTYL-Z61-420x105x15-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau decorativ poliuretan Z61 158x15x2000         ",
+      "class": "img-responsive img-second lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/4604-Brau-din-poliuretan-pentru-decorare-perete-ARSTYL-Z30-FLEX-400x400.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau flexibil poliuretan Z30 Flex 80X22X2000        ",
+      "class": "img-responsive img-first lazyload"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEUAAAAEAgSXNbeIAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAOxAAADsQBlSsOGwAAACpJREFUeNrtwTEBAAAAwqD1T+1vBqAAAAAAAAAAAAAAAAAAAAAAAAAAgDdPsAABlEEYXAAAAABJRU5ErkJggg==",
+      "data-src": "https://www.nmcromania.ro/image/cache/catalog/product/2965-Brau-decorativ-ARSTYL-Z30-FLEX-80x20x2000-scaled-400x400w.jpg",
+      "width": "400",
+      "height": "400",
+      "alt": "Brau flexibil poliuretan Z30 Flex 80X22X2000        ",
+      "class": "img-responsive img-second lazyload"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "http://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@id": "https://www.nmcromania.ro",
+            "name": "nmcromania.ro"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@id": "https://www.nmcromania.ro/profile-decorative-interior",
+            "name": "Profile decorative interior"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@id": "https://www.nmcromania.ro/brau-decorativ-interior",
+            "name": "Brau decorativ interior"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@id": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+            "name": "Brau polimer dur Wallstyl WO2 38X18X2000  "
+          }
+        }
+      ]
+    },
+    {
+      "@context": "http://schema.org",
+      "@type": "Product",
+      "url": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+      "name": "Bagheta decorativa de interior din polistiren WALLSTYL® WO2",
+      "category": "Profile decorative interior » Brau decorativ interior » Brau polimer dur Wallstyl WO2 38X18X2000  ",
+      "image": "https://www.nmcromania.ro/image/cache/catalog/product/4263-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WO2-800x800.jpg",
+      "model": "WO2",
+      "description": "Brâul WO2 confecționat din polistiren, este un produs premium NMC, care are rolul de a proteja peretele și de a ascunde imperfecțiunile de finisare. Se montează, de regulă la o înălțime de 80 cm deasupra podelei. Prezintă un design simetric și este potriv",
+      "manufacturer": "WALLSTYL®",
+      "brand": {
+        "@type": "Brand",
+        "name": "WALLSTYL®"
+      },
+      "offers": {
+        "name": "Bagheta decorativa de interior din polistiren WALLSTYL® WO2",
+        "url": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+        "price": 66.03,
+        "priceCurrency": "RON",
+        "priceValidUntil": "2027-12-07",
+        "itemCondition": "http://schema.org/NewCondition",
+        "seller": {
+          "@type": "Organization",
+          "name": "nmcromania.ro"
+        },
+        "category": "Profile decorative interior &raquo; Brau decorativ interior &raquo; Brau polimer dur Wallstyl WO2 38X18X2000  ",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "60",
+            "currency": "RON"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "RO"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": "1",
+              "maxValue": "2",
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "RO",
+          "merchantReturnDays": "14",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnShippingFeesAmount": {
+            "value": "200",
+            "currency": "RON"
+          },
+          "returnFees": "https://schema.org/ReturnShippingFees"
+        },
+        "availability": "InStock"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "file": "wo2-1.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/product/4263-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WO2-800x800.jpg",
+    "sourcePage": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+    "httpStatus": 200,
+    "bytes": 10613
+  },
+  {
+    "file": "wo2-2.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/product/2939-Brau-decorativ-WALLSTYL-WO2-40x20x2000-scaled-800x800w.jpg",
+    "sourcePage": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+    "httpStatus": 200,
+    "bytes": 21801
+  },
+  {
+    "file": "wo2-3.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/product/5239-Profil-decorativ-pentru-perete-800x800w.jpg",
+    "sourcePage": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+    "httpStatus": 200,
+    "bytes": 53544
+  },
+  {
+    "file": "wl1-1.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/product/4276-Bagheta-polistiren-pentru-decorare-perete-WALLSTYL-WL1-800x800.jpg",
+    "sourcePage": "https://www.nmcromania.ro/brau-decorativwl1-wallstyl",
+    "httpStatus": 200,
+    "bytes": 9612
+  },
+  {
+    "file": "wl1-2.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/product/2923-Brau-decorativ-WALLSTYL-WL1-40x20x2000-scaled-800x800w.jpg",
+    "sourcePage": "https://www.nmcromania.ro/brau-decorativwl1-wallstyl",
+    "httpStatus": 200,
+    "bytes": 21801
+  },
+  {
+    "file": "wl1-3.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/product/5237-Decoratiuni-pereti-dormitor.-Producator-profile-decorative-de-interior-NMC-Belgia-800x800.jpg",
+    "sourcePage": "https://www.nmcromania.ro/brau-decorativwl1-wallstyl",
+    "httpStatus": 200,
+    "bytes": 117055
+  },
+  {
+    "file": "il18-1.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/produse/Cornise/IL18/il18-800x800w.jpg",
+    "sourcePage": "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000",
+    "httpStatus": 200,
+    "bytes": 46360
+  },
+  {
+    "file": "il18-2.jpg",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/produse/Cornise/IL18/il18-2-800x800.jpg",
+    "sourcePage": "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000",
+    "httpStatus": 200,
+    "bytes": 119064
+  },
+  {
+    "file": "logo.png",
+    "url": "https://www.nmcromania.ro/image/cache/catalog/logo4-307x189.png",
+    "sourcePage": "https://www.nmcromania.ro/",
+    "httpStatus": 200,
+    "bytes": 8095
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-07",
+  "source": "nmcromania.ro, HTML și JSON-LD",
+  "products": {
+    "wl1": {
+      "url": "https://www.nmcromania.ro/brau-decorativwl1-wallstyl",
+      "price": 61.37,
+      "availability": "InStock",
+      "model": "WL1"
+    },
+    "wo2": {
+      "url": "https://www.nmcromania.ro/brau-decorativwo2-wallstyl",
+      "price": 66.03,
+      "availability": "InStock",
+      "model": "WO2"
+    },
+    "il18": {
+      "url": "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000",
+      "price": 217.55,
+      "availability": "InStock",
+      "model": "IL18"
+    }
+  },
+  "example": {
+    "sku": "wl1",
+    "bars": 4,
+    "lengthM": 2,
+    "frames": 2,
+    "frameCm": [
+      60,
+      90
+    ],
+    "totalProfilesRON": 245.48,
+    "excludes": [
+      "adeziv",
+      "vopsea",
+      "manoperă",
+      "transport"
+    ]
+  }
+}

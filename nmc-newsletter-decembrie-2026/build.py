@@ -1,0 +1,73 @@
+"""Build Brevo HTML and local previews. No account access or sending.
+Optional: python3 build.py --hero-url https://<Brevo-CDN>/chenare.gif
+"""
+from pathlib import Path
+from html import escape as E
+from urllib.parse import urlencode,urlparse
+import json,argparse,re,zipfile
+R=Path(__file__).resolve().parent
+OUT=R/'out';OUT.mkdir(exist_ok=True)
+F='#123A2A';I='#F2ECE3';S='#DCE9DF';M='#526358'
+ASSETS={x['file']:x['url'] for x in json.loads((R/'sources/assets.json').read_text())}
+P={}
+for sku in ['wl1','wo2','il18']:
+ d=json.loads((R/'sources'/f'{sku}.json').read_text())
+ p=next(x for x in d['schema'] if x.get('@type')=='Product')
+ P[sku]={'url':d['url'],'price':float(p['offers']['price']),'availability':p['offers']['availability'],'model':p['model']}
+ (R/'sources'/f'{sku}.html').unlink(missing_ok=True)
+(R/'sources/home.html').unlink(missing_ok=True)
+def lei(n):return f'{n:.2f}'.replace('.',',')
+def url(path,content):
+ return 'https://www.nmcromania.ro'+path+'?'+urlencode(dict(utm_source='brevo',utm_medium='email',utm_campaign='nmc-decembrie-2026',utm_content=content))
+def skuurl(sku,part):return url(urlparse(P[sku]['url']).path,part)
+def button(text,href,dark=True):
+ bg=F if dark else I;fg=I if dark else F
+ return f'''<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td bgcolor="{bg}" style="border-radius:4px;mso-padding-alt:15px 24px;"><a href="{E(href)}" style="background:{bg};border:1px solid {bg};border-radius:4px;color:{fg};display:inline-block;font-size:15px;font-weight:700;line-height:20px;text-decoration:none;padding:15px 24px;mso-padding-alt:0;">{text} &nbsp;↗</a></td></tr></table>'''
+def photo(name,alt,width=640,style='',href=None,local=False):
+ src='../assets/'+name if local else ASSETS[name]
+ im=f'<img src="{E(src)}" alt="{E(alt)}" width="{width}" border="0" style="display:block;width:100%;max-width:{width}px;height:auto;{style}">'
+ return f'<a href="{E(href)}" style="text-decoration:none;">{im}</a>' if href else im
+
+def build(local=False,animated=False,hero_url=None):
+ hero=photo('wl1-3.jpg','Ambient cu chenare decorative pe peretele unui dormitor luminos',href=skuurl('wl1','hero'),local=local)
+ if animated:
+  src=hero_url or ('../assets/chenare-ambient-produs.gif' if local else 'BREVO_GIF_URL')
+  hero=f'<a href="{E(skuurl("wl1","hero-gif"))}"><img id="hero-gif" src="{E(src)}" width="640" height="480" alt="Chenare decorative WL1: ambientul și detaliul profilului" style="display:block;width:100%;height:auto;border:0;"></a>'
+ intro='Decembrie are multe planuri. Alege un singur perete pentru al tău: câteva chenare îi dau ritm, proporție și locul potrivit în fotografiile de sărbători.'
+ cards=''
+ for sku,heading,note,img in [('wo2','Preferi detalii clasice?','WO2 are un relief ornamental, potrivit pentru un accent clasic.','wo2-1.jpg'),('il18','Schimbă și lumina.','IL18 creează loc pentru iluminat indirect, într-o linie discretă.','il18-1.jpg')]:
+  cards+=f'''<td class="stack product-card" width="50%" valign="top" style="padding:8px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#ffffff;"><tr><td>{photo(img,'Profil decorativ '+sku.upper(),264,href=skuurl(sku,'produs-'+sku),local=local)}</td></tr><tr><td style="padding:20px;"><p style="margin:0 0 8px;font-size:11px;letter-spacing:1px;color:{M};">{sku.upper()} · WALLSTYL®</p><h3 style="font-size:21px;line-height:26px;margin:0 0 12px;color:{F};">{heading}</h3><p style="font-size:14px;line-height:22px;margin:0 0 14px;">{note}</p><p style="font-size:20px;font-weight:700;margin:0 0 12px;color:{F};">{lei(P[sku]['price'])} lei <span style="font-size:12px;font-weight:400;">/ bară de 2 m</span></p><a href="{E(skuurl(sku,'cta-'+sku))}" style="color:{F};font-size:14px;font-weight:700;text-decoration:underline;">Vezi {sku.upper()} ↗</a></td></tr></table></td>'''
+ return f'''<!doctype html><html lang="ro" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light"><title>Decembrie, într-un cadru nou · NMC România</title><style>body,table,td,a{{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}}table,td{{mso-table-lspace:0pt;mso-table-rspace:0pt;}}table{{border-collapse:collapse;}}img{{-ms-interpolation-mode:bicubic;}}a:focus-visible{{outline:2px solid #2E7A57;outline-offset:3px;}}@media only screen and (max-width:640px){{.shell{{width:100%!important;}}.pad{{padding-left:24px!important;padding-right:24px!important;}}.stack{{display:block!important;width:100%!important;box-sizing:border-box;}}.headline{{font-size:38px!important;line-height:41px!important;}}.bodycopy{{font-size:16px!important;line-height:25px!important;}}.productpic{{width:130px!important;}}.mobilegap{{padding-top:20px!important;}}.product-card img{{max-width:100%!important;}}}}</style><!--[if mso]><style>body,table,td,a,h1,h2,h3,p{{font-family:Arial,sans-serif!important;}}</style><![endif]--></head>
+<body style="margin:0;padding:0;background:#E6E9E3;color:#22382B;font-family:Inter,Arial,Helvetica,sans-serif;">
+<div style="display:none;font-size:1px;color:#E6E9E3;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Două chenare, un perete cu personalitate. Vezi profilele și un exemplu de buget pentru casa de sărbători.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#E6E9E3"><tr><td align="center" style="padding:20px 0;">
+<!--[if mso]><table role="presentation" width="640" align="center"><tr><td><![endif]-->
+<table role="presentation" class="shell" width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="{I}" style="width:100%;max-width:640px;">
+<tr><td class="pad" style="padding:14px 36px;background:{F};"><table role="presentation" width="100%"><tr><td style="color:{I};font-size:10px;letter-spacing:1.2px;">NMC ROMÂNIA · DECEMBRIE 2026</td><td align="right"><a href="{{{{ mirror }}}}" style="font-size:10px;color:{I};text-decoration:underline;">Vezi online</a></td></tr></table></td></tr>
+<tr><td class="pad" style="padding:28px 36px 22px;"><table role="presentation" width="100%"><tr><td width="74">{photo('logo.png','NMC România',66,local=local,href=url('/','logo'))}</td><td align="right" style="font-family:'IBM Plex Mono','Courier New',monospace;font-size:11px;line-height:17px;color:{M};">DETALII MICI.<br>SCHIMBĂRI CARE SE VĂD.</td></tr></table></td></tr>
+<tr><td class="pad" style="padding:4px 36px 26px;"><p style="font-size:11px;letter-spacing:2px;color:{M};margin:0 0 14px;">CASA TA, ÎN ROLUL PRINCIPAL</p><h1 class="headline" style="font-size:49px;line-height:51px;letter-spacing:-1.8px;font-weight:700;color:{F};margin:0 0 18px;">Ca în filme.<br>Începe cu un perete.</h1><p class="bodycopy" style="font-size:16px;line-height:25px;margin:0 0 22px;">{intro}</p>{button('Alege profilul pentru chenare',skuurl('wl1','cta-hero'))}</td></tr>
+<tr><td>{hero}</td></tr>
+<tr><td class="pad" style="padding:10px 36px 20px;font-size:11px;color:{M};">Inspirație de amenajare din prezentarea WL1 de pe nmcromania.ro.</td></tr>
+<tr><td class="pad" style="padding:12px 36px 28px;"><p style="margin:0 0 10px;font:11px 'Courier New',monospace;letter-spacing:1.5px;color:{M};">01 / PRODUSUL CU CARE ÎNCEPI</p><h2 style="margin:0 0 18px;font-size:29px;line-height:33px;color:{F};">Un brâu. Propriul tău „tablou”.</h2><table role="presentation" width="100%"><tr><td class="stack" width="180" valign="top" style="padding-right:20px;">{photo('wl1-1.jpg','Brâu WALLSTYL WL1 montat pe perete — profilul real',160,local=local,href=skuurl('wl1','produs-wl1'))}</td><td class="stack mobilegap" valign="top"><h3 style="font-size:23px;margin:0 0 9px;color:{F};">WALLSTYL® WL1</h3><p style="font-size:13px;line-height:20px;margin:0 0 10px;">38 × 18 × 2000 mm · polimer dur<br>Preamorsat, gata pentru vopsire.</p><p style="font-size:16px;line-height:24px;margin:0 0 12px;">Desenează chenare în jurul unei oglinzi, deasupra unei comode sau pe peretele din spatele patului.</p><p style="font-size:29px;font-weight:700;color:{F};margin:0 0 14px;">{lei(P['wl1']['price'])} lei <span style="font-size:12px;font-weight:400;">/ bară de 2 m</span></p>{button('Vezi brâul WL1',skuurl('wl1','cta-wl1'))}</td></tr></table></td></tr>
+<tr><td class="pad" style="padding:0 36px 30px;"><table role="presentation" width="100%" bgcolor="{S}"><tr><td style="padding:24px;"><p style="font:11px 'Courier New',monospace;letter-spacing:1px;margin:0 0 12px;">O IDEE CONCRETĂ / DOUĂ CHENARE</p><h3 style="font-size:24px;line-height:29px;margin:0 0 12px;color:{F};">60 × 90 cm fiecare.<br>Un accent care se vede.</h3><p style="font-size:15px;line-height:23px;margin:0 0 12px;">Exemplu de necesar: 4 bare WL1 de 2 m.<br>4 × {lei(P['wl1']['price'])} lei = <strong>{lei(4*P['wl1']['price'])} lei</strong> pentru profile.</p><p style="font-size:12px;line-height:19px;margin:0;">Calcul orientativ pentru tăiere: fiecare bară poate furniza o latură de 90 cm și una de 60 cm. Verifică măsurile și tăieturile la 45° înainte de debitare. Adezivul, vopseaua, montajul și transportul se calculează separat.</p></td></tr></table></td></tr>
+<tr><td class="pad" style="padding:0 36px 22px;"><h2 style="font-size:27px;line-height:32px;color:{F};margin:0 0 18px;">Trei pași. Un perete al tău.</h2><p style="font-size:15px;line-height:24px;margin:0 0 10px;"><strong>01 &nbsp; Alege locul.</strong> Un perete sau doar zona de deasupra comodei.</p><p style="font-size:15px;line-height:24px;margin:0 0 10px;"><strong>02 &nbsp; Măsoară și conturează.</strong> Verifică proporțiile și necesarul de profile.</p><p style="font-size:15px;line-height:24px;margin:0;"><strong>03 &nbsp; Montează și finisează.</strong> Respectă fișa produsului, adezivul recomandat și timpii de uscare înainte de vopsire.</p></td></tr>
+<tr><td class="pad" style="padding:10px 28px 30px;"><p style="font:11px 'Courier New',monospace;letter-spacing:1.5px;color:{M};margin:0 8px 10px;">02 / ALTE DOUĂ IDEI</p><table role="presentation" width="100%"><tr>{cards}</tr></table><p style="font-size:11px;line-height:17px;margin:12px 8px 0;color:{M};">Pentru IL18, banda LED, alimentarea și montajul electric nu sunt incluse în prețul profilului.</p></td></tr>
+<tr><td class="pad" style="padding:0 36px 28px;">{photo('wo2-3.jpg','Ambient cu chenare și ornamente WO2 pe pereți și tavan',568,href=skuurl('wo2','ambient-wo2'),local=local)}<p style="font-size:12px;line-height:19px;color:{M};margin:10px 0 0;">Un detaliu repetat schimbă felul în care privești întreaga cameră.</p></td></tr>
+<tr><td class="pad" bgcolor="{F}" style="padding:32px 36px;color:{I};"><p style="font:11px 'Courier New',monospace;letter-spacing:1.5px;margin:0 0 12px;color:#BFD9C8;">UN LOC FRUMOS PENTRU OAMENII TĂI</p><h2 style="font-size:30px;line-height:34px;margin:0 0 14px;">Sărbătorile au decorul lor.<br>Fă-l pe al tău.</h2><p style="font-size:15px;line-height:24px;margin:0 0 22px;">Alege un profil, un perete și culoarea care îți place. Noi te ajutăm cu alegerea produselor și necesarul.</p>{button('Descoperă brâurile decorative',url('/brau-decorativ-interior','cta-final'),False)}<p style="font-size:14px;line-height:22px;margin:20px 0 0;">Ai o întrebare? <a href="tel:+40213193535" style="color:{I};text-decoration:underline;">021 319 35 35</a> · <a href="{E(url('/consultanta','consultanta'))}" style="color:{I};text-decoration:underline;">Cere consultanță</a></p></td></tr>
+<tr><td class="pad" style="padding:24px 36px 30px;font-size:11px;line-height:18px;color:{M};"><p style="margin:0 0 12px;">Prețuri cu TVA verificate la 07.12.2026. Disponibilitatea și prețurile actuale se verifică pe site. Pentru un proiect înainte de sărbători, confirmă termenul de livrare și planifică montajul și uscarea finisajelor.</p><p style="margin:0 0 12px;">NMC România · nmcromania.ro<br>Comenzi online: Deco&Flair Hub SRL<br>Str. Comerțului, Complex Mega Company, A1 km 13, București, România</p><p style="margin:0;"><a href="{{{{ unsubscribe }}}}" style="color:{M};text-decoration:underline;">Dezabonare</a> &nbsp;·&nbsp; <a href="{{{{ mirror }}}}" style="color:{M};text-decoration:underline;">Vezi în browser</a></p></td></tr>
+</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>'''
+
+if __name__=='__main__':
+ ap=argparse.ArgumentParser();ap.add_argument('--hero-url');args=ap.parse_args()
+ if args.hero_url and not args.hero_url.startswith('https://'):ap.error('--hero-url trebuie să fie HTTPS public')
+ for name,local,anim in [('newsletter-brevo.html',False,False),('newsletter-preview.html',True,True),('newsletter-preview-static.html',True,False)]:
+  (OUT/name).write_text(build(local,anim))
+ if args.hero_url:(OUT/'newsletter-brevo-animat.html').write_text(build(False,True,args.hero_url))
+ products={'checkedAt':'2026-12-07','source':'nmcromania.ro, HTML și JSON-LD','products':P,'example':{'sku':'wl1','bars':4,'lengthM':2,'frames':2,'frameCm':[60,90],'totalProfilesRON':round(4*P['wl1']['price'],2),'excludes':['adeziv','vopsea','manoperă','transport']}}
+ (R/'products.json').write_text(json.dumps(products,ensure_ascii=False,indent=2)+'\n')
+ text='''Ca în filme. Începe cu un perete.\n\nDecembrie are multe planuri. Alege un perete pentru al tău: câteva chenare îi dau ritm și proporție.\n\nWALLSTYL WL1, 38 × 18 × 2000 mm: 61,37 lei/bară, TVA inclus. Preamorsat, gata de vopsire.\nDouă chenare de 60 × 90 cm: exemplu 4 bare × 61,37 = 245,48 lei pentru profile; adezivul, vopseaua, montajul și transportul separat. Verifică măsurile și debitarea înainte de tăiere.\n'''+skuurl('wl1','text-wl1')+'\n\nWO2: 66,03 lei/bară de 2 m.\n'+skuurl('wo2','text-wo2')+'\n\nIL18: 217,55 lei/bară de 2 m; banda LED, alimentarea și montajul electric separat.\n'+skuurl('il18','text-il18')+'\n\nRespectă fișa produsului și timpii de uscare înainte de vopsire.\nConsultanță: 021 319 35 35\n'+url('/consultanta','text-consultanta')+'\n\nPrețuri cu TVA verificate la 07.12.2026; verifică prețul și disponibilitatea actuale pe site, precum și termenul de livrare pentru proiectele înainte de sărbători.\nNMC România · Comenzi online: Deco&Flair Hub SRL\nStr. Comerțului, Complex Mega Company, A1 km 13, București, România\nDezabonare: {{ unsubscribe }}\nVezi online: {{ mirror }}\n'
+ (OUT/'newsletter.txt').write_text(text)
+ with zipfile.ZipFile(OUT/'pachet-brevo.zip','w',zipfile.ZIP_DEFLATED) as z:
+  for p in list((R/'assets').glob('*'))+[OUT/'newsletter-brevo.html',OUT/'newsletter.txt']:
+   z.write(p,p.relative_to(R))
+ print('HTML Brevo:',(OUT/'newsletter-brevo.html').stat().st_size,'bytes; 3 produse; exemplu 245,48 lei pentru profile.')

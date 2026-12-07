@@ -1,0 +1,14 @@
+Revizie de execuție pentru newsletter NMC România, decembrie 2026, Brevo. Fără unelte de proiect. Nu avem o revizie de concept confirmată (OAuth Claude expirat).
+Public: clienți noi și existenți. Obiectiv: comenzi atribuite în 7 zile. Concept: schimbare mică, casa ca în filme, chenare decorative drept tablouri pe perete. Stil luminos NMC, verde/ivoriu, sans-serif, logo original, imagini reale de pe site; distinct de Deco&Flair.
+Ordine execuție:
+1. Header NMC / decembrie 2026 / Vezi online.
+2. „Ca în filme. Începe cu un perete.” + „Decembrie are multe planuri. Alege un singur perete pentru al tău: câteva chenare îi dau ritm, proporție și locul potrivit în fotografiile de sărbători.” CTA „Alege profilul pentru chenare”.
+3. GIF discret: ambientul WL1 -> detaliul aceluiași ambient -> fotografia reală a profilului WL1. Primul cadru este ambientul complet. Fără înainte/după fictiv.
+4. „Un brâu. Propriul tău «tablou».” WALLSTYL WL1, 38×18×2000mm, 61,37 lei/bară, gata de vopsire. Produs real + ambient din pagina lui.
+5. Calcul orientativ: 2 chenare 60×90cm, 4 bare WL1 de 2m (fiecare 90+60cm), total 245,48 lei pentru profile. Adeziv, vopsea, montaj, transport separat. Verificarea măsurilor și debitării la 45° explicită.
+6. Trei pași: alegi locul -> măsori -> montezi și finisezi, cu fișa produsului și timpi de uscare.
+7. Două alternative: WO2 pentru detaliu clasic, 66,03 lei/bară; IL18 iluminat indirect 217,55 lei/bară. LED/alimentare/montaj electric separat. Imagini reale de produs.
+8. Ambient WO2, apoi CTA „Descoperă brâurile decorative”, telefon 0213193535 și consultanță.
+9. Prețuri cu TVA verificate 07.12, stoc/preț actual pe site; confirmarea livrării înainte de sărbători. Dezabonare și mirror Brevo incluse.
+HTML 640px, ~15KB, tabele, stiluri inline, responsive. Fără JS sau informații esențiale doar în GIF. Varianta Brevo statică folosește direct fotografiile deja publice NMC; GIF-ul pregătit separat se urcă în biblioteca Brevo, apoi se înlocuiește doar URL-ul imaginii principale.
+Cere-mi o schimbare editorială precisă (loc + motiv) pentru conversie și semnalează orice promisiune nejustificată. Nu pretinde că ai inspectat un vizual, acesta e un review textual al execuției.

@@ -3,6 +3,12 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Newsletter NMC decembrie 2026 — Codex, 2026-12-07
+Livrare: `nmc-newsletter-decembrie-2026/`, concept „Ca în filme. Începe cu un perete.”, pentru clienți existenți și noi. Stil NMC luminos, verde pădure/ivoriu și sans-serif, distinct de Deco&Flair; logo oficial păstrat. Ambientele și produsele sunt fotografii publice din paginile NMC WL1/WO2/IL18, verificate direct la 07.12.2026. Exemplu orientativ: 2 chenare 60×90 cm, 4 bare WL1 × 61,37 = 245,48 lei pentru profile; consumabile, manoperă și transport separat. WO2 66,03 lei/bară, IL18 217,55 lei/bară; toate cu TVA, fără reduceri ori livrare garantată inventate.
+`out/newsletter-brevo.html` este importabil imediat, cu imagini HTTPS existente pe site, tag-uri native Brevo mirror/unsubscribe și UTM per poziție. `out/newsletter-preview.html` arată GIF-ul local (ambient → detaliu → profil WL1), 18 cadre, 640×480, 3.094.769 bytes. Pentru animația în email: urcă `assets/chenare-ambient-produs.gif` în Content library Brevo și înlocuiește doar imaginea principală; `build.py --hero-url URL_HTTPS_REAL` generează varianta animată de trimitere. Nu există un URL Brevo inventat. Pachet ZIP, text simplu, subiect/preheader/test B, metadate, surse și instrucțiuni incluse. Nicio campanie trimisă sau programată; nu avem acces la contul Brevo.
+Consultarea Claude Code a fost încercată atât la concept, cât și la revizie, fără unelte de proiect; OAuth expirat și refresh nereușit. Etapele rămân neconfirmate, fără feedback atribuit; brief-urile și rezultatul sunt în `consultare/`. Indicator principal: comenzi atribuite în 7 zile; ipoteză și limite în `CAMPANIE.txt`.
+Verificări: `tools/check.py` validează HTML-ul de 14.653 bytes, cele 6 imagini HTTPS cu alt, 16 linkuri, UTM, tag-uri, calcul, GIF sub limita Brevo și ZIP. Chromium: fără imagini lipsă, erori JS sau overflow la 900/390/320 px; capturi desktop/mobil inspectate vizual. Nu este test de livrare în Gmail/Outlook; testul real prin Brevo rămâne înainte de expediere. Originalele locale BAZE/EXTRANET și modificările existente în lucru sunt păstrate.
+
 ## 07.12.2026 · Claude Code · Reel NMC „Sărbători liniștite” v2, în stilul bannerelor, cu brad
 - Cererea clientului: „fă și reel-ul nmc în stilul ăsta, cu brad”.
 - Fișiere: `nmc-reel-sarbatori/reel/nmc-sarbatori-linistite.mp4` (14 s, 1080×1920) și coperta `reel/coperta-sarbatori.jpg`.

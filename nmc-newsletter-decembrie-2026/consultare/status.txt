@@ -1,0 +1,5 @@
+Concept: consultare încercată la 07.12.2026 cu Claude Code CLI, fără unelte de proiect și fără persistența sesiunii.
+Prima încercare: conectarea la politica organizației a fost blocată de rețea în sandbox.
+A doua încercare, cu rețea: autentificare OAuth expirată, refresh nereușit.
+Etapa de concept rămâne neconfirmată; nu atribuim feedback editorial lui Claude.
+Revizia execuției: consultare încercată separat cu brief-revizie.txt. Același rezultat: OAuth expirat și refresh nereușit. Revizia rămâne neconfirmată; brief-ul este păstrat pentru reautentificare.

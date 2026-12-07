@@ -1,0 +1,88 @@
+{
+  "gif": {
+    "frames": 18,
+    "bytes": 3094769,
+    "width": 640,
+    "height": 480
+  },
+  "viewports": [
+    {
+      "width": 900,
+      "images": 6,
+      "broken": 0,
+      "overflow": false,
+      "scripts": 0,
+      "links": [
+        "{{ mirror }}",
+        "https://www.nmcromania.ro/?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=logo",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-hero",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=hero-gif",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-wl1",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-wl1",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-wo2",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-wo2",
+        "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-il18",
+        "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-il18",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=ambient-wo2",
+        "https://www.nmcromania.ro/brau-decorativ-interior?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-final",
+        "tel:+40213193535",
+        "https://www.nmcromania.ro/consultanta?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=consultanta",
+        "{{ unsubscribe }}",
+        "{{ mirror }}"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "images": 6,
+      "broken": 0,
+      "overflow": false,
+      "scripts": 0,
+      "links": [
+        "{{ mirror }}",
+        "https://www.nmcromania.ro/?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=logo",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-hero",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=hero-gif",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-wl1",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-wl1",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-wo2",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-wo2",
+        "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-il18",
+        "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-il18",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=ambient-wo2",
+        "https://www.nmcromania.ro/brau-decorativ-interior?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-final",
+        "tel:+40213193535",
+        "https://www.nmcromania.ro/consultanta?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=consultanta",
+        "{{ unsubscribe }}",
+        "{{ mirror }}"
+      ],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "images": 6,
+      "broken": 0,
+      "overflow": false,
+      "scripts": 0,
+      "links": [
+        "{{ mirror }}",
+        "https://www.nmcromania.ro/?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=logo",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-hero",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=hero-gif",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-wl1",
+        "https://www.nmcromania.ro/brau-decorativwl1-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-wl1",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-wo2",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-wo2",
+        "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=produs-il18",
+        "https://www.nmcromania.ro/cornisa-led-il18-121x90x2000?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-il18",
+        "https://www.nmcromania.ro/brau-decorativwo2-wallstyl?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=ambient-wo2",
+        "https://www.nmcromania.ro/brau-decorativ-interior?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=cta-final",
+        "tel:+40213193535",
+        "https://www.nmcromania.ro/consultanta?utm_source=brevo&utm_medium=email&utm_campaign=nmc-decembrie-2026&utm_content=consultanta",
+        "{{ unsubscribe }}",
+        "{{ mirror }}"
+      ],
+      "errors": []
+    }
+  ]
+}
