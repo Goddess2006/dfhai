@@ -3,6 +3,14 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## 07.12.2026 · Claude Code · Postări NMC de sărbători pentru Facebook și Instagram
+- Fișierul `bannere-sarbatori/POSTARI-NMC.md` conține calendarul și textele:
+  - reel pe 20.12, cu text separat pentru Instagram și pentru Facebook și un comentariu fixat;
+  - foto 4:5 pe 24.12, cu text alternativ (ALT);
+  - story pe 24–25.12, cu link UTM.
+- Imagini noi, în același stil ca bannerele: `out/nmc-post-feed-1080x1350.jpg`, `out/nmc-post-patrat-1080x1080.jpg` și `out/nmc-story-1080x1920.jpg` (story-ul e coperta reel-ului).
+- De verificat: programul de sărbători al magazinului, menționat în postarea de pe Facebook.
+
 ## Newsletter NMC decembrie 2026 — Codex, 2026-12-07
 Livrare: `nmc-newsletter-decembrie-2026/`, concept „Ca în filme. Începe cu un perete.”, pentru clienți existenți și noi. Stil NMC luminos, verde pădure/ivoriu și sans-serif, distinct de Deco&Flair; logo oficial păstrat. Ambientele și produsele sunt fotografii publice din paginile NMC WL1/WO2/IL18, verificate direct la 07.12.2026. Exemplu orientativ: 2 chenare 60×90 cm, 4 bare WL1 × 61,37 = 245,48 lei pentru profile; consumabile, manoperă și transport separat. WO2 66,03 lei/bară, IL18 217,55 lei/bară; toate cu TVA, fără reduceri ori livrare garantată inventate.
 `out/newsletter-brevo.html` este importabil imediat, cu imagini HTTPS existente pe site, tag-uri native Brevo mirror/unsubscribe și UTM per poziție. `out/newsletter-preview.html` arată GIF-ul local (ambient → detaliu → profil WL1), 18 cadre, 640×480, 3.094.769 bytes. Pentru animația în email: urcă `assets/chenare-ambient-produs.gif` în Content library Brevo și înlocuiește doar imaginea principală; `build.py --hero-url URL_HTTPS_REAL` generează varianta animată de trimitere. Nu există un URL Brevo inventat. Pachet ZIP, text simplu, subiect/preheader/test B, metadate, surse și instrucțiuni incluse. Nicio campanie trimisă sau programată; nu avem acces la contul Brevo.

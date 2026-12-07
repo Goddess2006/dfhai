@@ -212,14 +212,14 @@ def liv_crop(box, w, h, name, filt=None):
     return (lambda x, y: ((x - box[0]) * s, (y - box[1]) * s)), s
 
 
-def nmc_text(x0, y0, x1, y1, k, hs, ss, ls, wd, extra=""):
+def nmc_text(x0, y0, x1, y1, k, hs, ss, ls, wd, extra="", lnk="Profile de interior →"):
     return f"""<div class="tx" style="left:{x0:.0f}px;top:{y0:.0f}px;width:{x1-x0:.0f}px;height:{y1-y0:.0f}px">
  <img class="logo" src="../../nmc-video-interior/assets/nmc-logo-alb.png" style="height:{k*2.1:.0f}px">
  <div class="k" style="font-size:{k:.0f}px;margin-top:{k*2.6:.0f}px">Crăciun 2026</div>
  <div class="h" style="font-size:{hs:.0f}px;margin-top:{k*1.4:.0f}px">Sărbători<br><b>liniștite.</b></div>
  <div class="rule" style="width:{wd*.18:.0f}px;margin-top:{k*1.8:.0f}px"></div>
  <div class="s" style="font-size:{ss:.0f}px;margin-top:{k*1.5:.0f}px;max-width:{wd*.85:.0f}px">Vă mulțumim pentru încrederea din 2026.<br>Vă dorim lumină, liniște și oameni dragi aproape.</div>
- <div class="lnk" style="font-size:{ls:.0f}px;margin-top:{k*2.2:.0f}px;padding:{ls*1.15:.0f}px {ls*2.2:.0f}px">Profile de interior →</div>{extra}
+ <div class="lnk" style="font-size:{ls:.0f}px;margin-top:{k*2.2:.0f}px;padding:{ls*1.15:.0f}px {ls*2.2:.0f}px">{lnk}</div>{extra}
 </div>"""
 
 
@@ -251,6 +251,32 @@ JOBS.append((f"nmc-sarbatori-mobil-{w}x{h}", w, h, NMC_CSS + ".pan{position:abso
 <canvas id="cv"></canvas>
 <div class="pan" style="top:{ph}px;height:{h-ph}px;box-shadow:0 -18px 40px rgba(18,58,42,.18)"></div>
 {nmc_text(60, ph + 10, w - 60, h - 10, 13, 80, 20, 14, w - 120)}""", nmc_js(w, ph, calls)))
+
+
+# ---- postări Facebook / Instagram (aceeași scenă; în loc de buton de site: nmcromania.ro)
+PAN = ".pan{position:absolute;left:0;right:0;background:#EFE7DB}"
+# feed 4:5 (Instagram + Facebook)
+JOBS.append(("nmc-post-feed-1080x1350", w, h, NMC_CSS + PAN, NMC_FONT + f"""
+<div class="bg" style="left:0;top:0;width:{w}px;height:{ph}px;background:url(img/nmc-mobil.jpg) 0 0/100% 100%"></div>
+<canvas id="cv"></canvas>
+<div class="pan" style="top:{ph}px;height:{h-ph}px;box-shadow:0 -18px 40px rgba(18,58,42,.18)"></div>
+{nmc_text(60, ph + 10, w - 60, h - 10, 13, 80, 20, 15, w - 120, lnk="nmcromania.ro")}""", nmc_js(w, ph, calls)))
+# pătrat 1:1 (grilă Instagram, Facebook)
+w, h = 1080, 1080; ph = 700
+box = (262, 60, 1122, 60 + round(860 * ph / w)); P, s = liv_crop(box, w, ph, "nmc-patrat")
+cx, ty = P(716, 215); gx0, gy = P(262, 148); gx1, _ = P(1122, 148); wx, wy = P(392, 360)
+calls = (f"layer(g,{w},{ph},1.2,t=>{{wreath(t,{wx:.0f},{wy:.0f},82,1.15,{gy+8:.0f});garland(t,{gx0-40:.0f},{gx1+40:.0f},{gy:.0f},{(gx1-gx0)/3.5:.0f},34,1.2,5);}});"
+         f"firTree(g,{w},{ph},{{cx:{cx:.0f},ty:{ty:.0f},by:{ty+820:.0f},r:390,seed:9}},1.8);")
+JOBS.append((f"nmc-post-patrat-{w}x{h}", w, h, NMC_CSS + PAN, NMC_FONT + f"""
+<div class="bg" style="left:0;top:0;width:{w}px;height:{ph}px;background:url(img/nmc-patrat.jpg) 0 0/100% 100%"></div>
+<canvas id="cv"></canvas>
+<div class="pan" style="top:{ph}px;height:{h-ph}px;box-shadow:0 -18px 40px rgba(18,58,42,.18)"></div>
+<div class="tx" style="left:60px;top:{ph}px;width:{w-120}px;height:{h-ph}px">
+ <div class="k" style="font-size:14px">nmc · Crăciun 2026</div>
+ <div class="h" style="font-size:84px;margin-top:22px">Sărbători <b>liniștite.</b></div>
+ <div class="s" style="font-size:22px;margin-top:20px">Lumină, liniște și oameni dragi aproape.</div>
+ <div class="lnk" style="font-size:15px;margin-top:28px;padding:17px 34px">nmcromania.ro</div>
+</div>""", nmc_js(w, ph, calls)))
 
 
 # ------------------------------------------------------------------ Deco&Flair
