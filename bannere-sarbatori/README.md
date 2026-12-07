@@ -24,5 +24,5 @@ Dimensiunile sunt aceleași ca la bannerele de 1 Decembrie, deci intră în acel
 **Perioadă:** de la ~15 decembrie până pe 6 ianuarie.
 
 Deco&Flair: imagine Codex `decoflair-inspiratie-50` (04 dining), brad din particule de aur pe canvas. NMC: `decoflair-inspiratie-50/imagini/interior/01-living-ivoriu.png` (Codex); bradul, ghirlanda și coronița sunt desenate ac cu ac pe canvas (funcțiile `firTree`, `garland`, `wreath` din `NMC_JS`). Istoric: brad grafic din profile, respins („exclus”); cameră fără decor, respinsă („prea clean, vreau un brad”). Codex are un brief (`CODEX-BRIEF.md`) pentru o variantă a aceleiași camere cu brad natural.
-Postări NMC Facebook + Instagram (feed 4:5, pătrat, story) + texte și calendar: `POSTARI-NMC.md`.
+Postări NMC Facebook + Instagram (feed 4:5, pătrat, story) + texte și calendar: `POSTARI-NMC.md`. Postări Deco&Flair (feed 4:5, pătrat, story): `POSTARI-DECOFLAIR.md`.
 Rulare: `python3 build.py && node render.cjs`
