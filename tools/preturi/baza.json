@@ -1,0 +1,617 @@
+{
+ "data_hornbach_brico": "26.10.2026",
+ "rows": [
+  {
+   "cat": "Ancadrament",
+   "cod": "NA102",
+   "dim": "95×30×2000",
+   "nmc_2610": 71.06,
+   "ded_2610": 93.97,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA103",
+   "dim": "80×40×2000",
+   "nmc_2610": 75.82,
+   "ded_2610": 61.01,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA104",
+   "dim": "120×30×2000",
+   "nmc_2610": 91.55,
+   "ded_2610": null,
+   "hornbach": 83.9,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA106",
+   "dim": "135×30×2000",
+   "nmc_2610": 82,
+   "ded_2610": 62.69,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA107",
+   "dim": "120×40×2000",
+   "nmc_2610": 81.29,
+   "ded_2610": 62.09,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA109",
+   "dim": "115×40×2000",
+   "nmc_2610": 99.08,
+   "ded_2610": 84.94,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA110",
+   "dim": "90×55×2000",
+   "nmc_2610": null,
+   "ded_2610": 64.9,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA111",
+   "dim": "96×20×2000",
+   "nmc_2610": null,
+   "ded_2610": 106,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA113",
+   "dim": "110×35×2000",
+   "nmc_2610": null,
+   "ded_2610": 102,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA118",
+   "dim": "120×40×2000",
+   "nmc_2610": 77.07,
+   "ded_2610": 58.9,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA122",
+   "dim": "100×35×2000",
+   "nmc_2610": 110.72,
+   "ded_2610": 95.03,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA123",
+   "dim": "120×45×2000",
+   "nmc_2610": null,
+   "ded_2610": 85.72,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA126",
+   "dim": "200×40×2000",
+   "nmc_2610": null,
+   "ded_2610": 115,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA127",
+   "dim": "250×75×2000",
+   "nmc_2610": null,
+   "ded_2610": 193,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA132",
+   "dim": "145×30×2000",
+   "nmc_2610": null,
+   "ded_2610": 99.99,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA141",
+   "dim": "100×55×2000",
+   "nmc_2610": null,
+   "ded_2610": 98.41,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA11",
+   "dim": "150×40×2000",
+   "nmc_2610": null,
+   "ded_2610": 115,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA12",
+   "dim": "120×30×2000",
+   "nmc_2610": null,
+   "ded_2610": 110,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA13",
+   "dim": "140×50×2000",
+   "nmc_2610": null,
+   "ded_2610": 142,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA15",
+   "dim": "200×35×2000",
+   "nmc_2610": null,
+   "ded_2610": 128,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA21",
+   "dim": "120×25×2000",
+   "nmc_2610": null,
+   "ded_2610": 99.99,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS102",
+   "dim": "2000×70×55",
+   "nmc_2610": null,
+   "ded_2610": 76.73,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS105",
+   "dim": "2000×145×85",
+   "nmc_2610": null,
+   "ded_2610": 149,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS109",
+   "dim": "2000×130×55",
+   "nmc_2610": null,
+   "ded_2610": 72.44,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS110",
+   "dim": "2000×120×80",
+   "nmc_2610": null,
+   "ded_2610": 112,
+   "hornbach": 112,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS111",
+   "dim": "2000×110×75",
+   "nmc_2610": null,
+   "ded_2610": 83.9,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS112",
+   "dim": "2000×135×75",
+   "nmc_2610": null,
+   "ded_2610": 148,
+   "hornbach": 147,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS119",
+   "dim": "2000×100×120",
+   "nmc_2610": null,
+   "ded_2610": 153,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "REFA12",
+   "dim": "2000×90×60",
+   "nmc_2610": null,
+   "ded_2610": 130.99,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "REFA14",
+   "dim": "2000×80×60",
+   "nmc_2610": null,
+   "ded_2610": 128,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "HNA204",
+   "dim": "40×120×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 99.9,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "HNA203",
+   "dim": "40×120×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 86.3,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "HNS101",
+   "dim": "70×120×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 96,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "HNA201",
+   "dim": "30×95×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 72.5,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "HNA202",
+   "dim": "55×95×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 85.2,
+   "brico": null
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "HNC202",
+   "dim": "80×220×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 193,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA108",
+   "dim": "30×120×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 108,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "HNA206",
+   "dim": "40×95×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 78.9,
+   "brico": null
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "HNC204",
+   "dim": "90×180×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 186,
+   "brico": null
+  },
+  {
+   "cat": "Colțar",
+   "cod": "HCL101",
+   "dim": "250×250",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 80.9,
+   "brico": null
+  },
+  {
+   "cat": "Colțar",
+   "cod": "HCL102",
+   "dim": "250×375",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 93.8,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE147",
+   "dim": "35×80×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 20.9,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS108",
+   "dim": "100×125×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 106,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "HNSE111",
+   "dim": "75×110×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 39.95,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NS117",
+   "dim": "95×150×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 157,
+   "brico": null
+  },
+  {
+   "cat": "Cheie de boltă",
+   "cod": "NCB104",
+   "dim": "100×170×200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 65,
+   "brico": null
+  },
+  {
+   "cat": "Cheie de boltă",
+   "cod": "NCB102",
+   "dim": "100×170×200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 67.9,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "HNA205",
+   "dim": "30×130×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 78.9,
+   "brico": null
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "HNC201",
+   "dim": "60×190×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 180,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA16",
+   "dim": "30×100×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 120,
+   "brico": null
+  },
+  {
+   "cat": "Colțar",
+   "cod": "HCL103",
+   "dim": "250×700",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 109,
+   "brico": null
+  },
+  {
+   "cat": "Colțar",
+   "cod": "NCL107",
+   "dim": "300/300×30×1000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 299,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "REFA15",
+   "dim": "65×75×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": 119,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "101144699",
+   "dim": "101×45×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 64
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "101144698",
+   "dim": "80×40×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 59.1
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "101144700",
+   "dim": "120×45×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 64
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "101144697",
+   "dim": "95×40×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 56
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "BDA121",
+   "dim": "150×40×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 69
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "BDS101",
+   "dim": "110×65×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 69
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "BDS102",
+   "dim": "135×80×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 99
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "BDS118",
+   "dim": "150×80×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 99
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "Brico cornișă 01",
+   "dim": "215×160×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 139
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "Brico cornișă 02",
+   "dim": "200×100×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 155
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "Brico cornișă 03",
+   "dim": "170×45×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 80
+  },
+  {
+   "cat": "Colțar",
+   "cod": "Brico colțar 01",
+   "dim": "250×250×1000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 205
+  },
+  {
+   "cat": "Colțar",
+   "cod": "Brico colțar 02",
+   "dim": "350×250×200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 39.2
+  },
+  {
+   "cat": "Cheie de boltă",
+   "cod": "Brico cheie 01",
+   "dim": "100×200×170",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 33.32
+  },
+  {
+   "cat": "Cheie de boltă",
+   "cod": "Brico cheie 02",
+   "dim": "100×200×170",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": 43.52
+  }
+ ]
+}
