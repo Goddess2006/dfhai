@@ -3,6 +3,21 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## 07.12.2026 · Claude Code · Postări NMC de vânzare, 7–11 decembrie (Facebook + Instagram)
+- Folderul nou `nmc-postari-07-11-dec/` are câte un produs pe zi, cu ambient Codex, card de produs și preț verificat pe site pe 07.12.2026 (TVA inclus):
+
+  | Zi | Produs | Preț |
+  |---|---|---|
+  | Luni | Cornișă LED IL18 | 217,55 lei |
+  | Marți | Riflaj stejar deschis | 382,54 lei |
+  | Miercuri | Brâu WO2 pentru chenare | 66,03 lei |
+  | Joi | Plintă LED IL11 | 210,36 lei albă, 247,60 lei neagră |
+  | Vineri | Cornișă WT10 | 148,56 lei |
+
+- Fiecare zi are o imagine feed 4:5 și un story 9:16 (`out/`).
+- `POSTARI.md` conține textele pentru Instagram și Facebook, linkuri UTM, comentarii fixate și un exemplu de calcul pentru fiecare produs (doar profilele).
+- Înainte de fiecare postare, prețul trebuie reverificat. Dacă s-a schimbat: editați `DAYS` în `build.py` și rulați `python3 build.py && node render.cjs`.
+
 ## 07.12.2026 · Claude Code · Postări Deco&Flair de sărbători pentru Facebook și Instagram
 - Fișierul `bannere-sarbatori/POSTARI-DECOFLAIR.md` conține calendarul și textele, cu adresare la „voi”:
   - reel luni, 21.12, la 20:30, cu comentariu fixat;
