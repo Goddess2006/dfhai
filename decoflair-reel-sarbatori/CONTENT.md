@@ -30,7 +30,7 @@ Imagine: sufragerie cu rozetă și cornișe (biblioteca Codex `decoflair-inspira
 > În seara asta… ✨ Sărbători de poveste, în casa în care se întorc toți. #craciun #luxuryhome #decoflair #designinterior #fyp
 
 **Sunet:** orchestral cald sau pian cu clopoței. Momentul în care se aprinde steaua (≈7,6 s) merge pe un accent muzical.
-**Programare:** 20–23 decembrie; pe 24–25 decembrie se poate pune și ca Story.
-**Pereche:** NMC postează „Sărbători liniștite” (minimalist), Deco&Flair postează „Sărbători de poveste” (spectaculos). Aceeași zi, stiluri diferite.
+**Programare:** luni, 21 decembrie, ~20:30; pe 24–25 decembrie se poate pune și ca Story. Calendarul complet e în `bannere-sarbatori/POSTARI-DECOFLAIR.md`.
+**Pereche:** NMC postează „Sărbători liniștite” (minimalist), Deco&Flair postează „Sărbători de poveste” (spectaculos). Se postează în zile și la ore diferite (NMC pe 20.12, Deco&Flair pe 21.12), ca să nu pară aceeași mână în spate.
 
 Sursă: `build.py` + `render.cjs` (cadru cu cadru, 30 fps), `preview.cjs` pentru capturi.

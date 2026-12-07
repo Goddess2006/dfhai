@@ -321,6 +321,29 @@ JOBS.append((f"decoflair-sarbatori-mobil-{w}x{h}", w, h, DF_CSS + ".k{--k:17px}"
  <div class="btn" style="font-size:15px;padding:17px 36px;margin-top:30px">Descoperă colecția</div>
 </div>""", canvas_js(T, "goldTree", 900, 740, "brightness(.6) saturate(1.02) sepia(.18)")))
 
+# ---- postări Facebook / Instagram Deco&Flair (auriu pe cărbune, Cormorant; în loc de buton: decoflair.ro)
+DF_POST = ".url{font-size:22px;letter-spacing:.32em;color:#E2CB94;font-weight:500}"
+def df_post(w, h, ph, hs, name):
+    T = crop("df", w, ph, name)
+    return T, f"""
+<div class="ph" style="left:0;top:0;width:{w}px;height:{ph}px"><img src="img/{name}.jpg"><canvas id="cv"></canvas></div>
+<div style="position:absolute;left:0;right:0;top:0;height:{ph+4}px;background:linear-gradient(180deg,rgba(12,10,8,.9) 0%,rgba(12,10,8,.4) 13%,rgba(12,10,8,0) 26%,rgba(12,10,8,0) 64%,rgba(12,10,8,.85) 88%,#0c0a08 100%)"></div>
+<div style="position:absolute;left:0;right:0;top:{ph}px;bottom:0;background:#0c0a08"></div>
+<div class="frame" style="inset:24px"></div>
+<img src="../../decoflair-reels-dorinta/assets/logo-wide.png" style="position:absolute;left:50%;top:60px;width:220px;margin-left:-110px">
+<div style="position:absolute;left:0;right:0;top:{ph-30}px;text-align:center">
+ <div class="k">DECO&amp;FLAIR VĂ UREAZĂ</div>
+ <div class="h" style="font-size:{hs}px;margin-top:16px">Sărbători{'<br>' if hs > 100 else ' '}<em>de poveste.</em></div>
+ <div class="s" style="font-size:34px;margin-top:20px">În casa în care se întorc toți.</div>
+ <div class="line" style="width:220px;margin:26px auto 0;background:linear-gradient(90deg,transparent,#C2A15E,transparent)"></div>
+ <div class="url" style="margin-top:22px">DECOFLAIR.RO</div>
+</div>"""
+for w, h, ph, hs, name in [(1080, 1350, 860, 122, "df-post-feed"), (1080, 1080, 700, 96, "df-post-patrat")]:
+    T, body = df_post(w, h, ph, hs, name)
+    JOBS.append((f"decoflair-post-{'feed' if h == 1350 else 'patrat'}-{w}x{h}", w, h, DF_CSS + DF_POST + ".k{--k:17px}", body,
+                 canvas_js(T, "goldTree", w, ph, "brightness(.6) saturate(1.02) sepia(.18)")))
+
+
 for name, w, h, css, body, js in JOBS:
     (OUT / f"{name}.html").write_text(page(w, h, css, body, js), encoding="utf-8")
 print("OK", len(JOBS))

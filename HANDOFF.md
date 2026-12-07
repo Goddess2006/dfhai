@@ -3,6 +3,14 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## 07.12.2026 · Claude Code · Postări Deco&Flair de sărbători pentru Facebook și Instagram
+- Fișierul `bannere-sarbatori/POSTARI-DECOFLAIR.md` conține calendarul și textele, cu adresare la „voi”:
+  - reel luni, 21.12, la 20:30, cu comentariu fixat;
+  - story pe 24.12 seara, cu link UTM;
+  - foto 4:5 pe 25.12, cu text alternativ (ALT).
+- Imagini noi în stilul Deco&Flair (auriu pe cărbune, brad de aur, ramă aurie, „DECOFLAIR.RO” în loc de buton): `out/decoflair-post-feed-1080x1350.jpg`, `out/decoflair-post-patrat-1080x1080.jpg` și `out/decoflair-story-1080x1920.jpg` (coperta reel-ului).
+- Calendarul e decalat față de NMC (NMC: 20.12 și 24.12 dimineața), ca să nu pară aceeași persoană. Am actualizat și `decoflair-reel-sarbatori/CONTENT.md`.
+
 ## 07.12.2026 · Claude Code · Postări NMC de sărbători pentru Facebook și Instagram
 - Fișierul `bannere-sarbatori/POSTARI-NMC.md` conține calendarul și textele:
   - reel pe 20.12, cu text separat pentru Instagram și pentru Facebook și un comentariu fixat;
