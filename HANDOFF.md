@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Bannere NMC de sărbători v3: elegant, ambient real — `bannere-sarbatori/` — Claude Code, 2026-12-07
+Client: „exclus” varianta cu brad grafic din profile; vrea elegant, cu imagini reale de ambient, lucrat cu Codex, din imaginile existente. NMC desktop 1920×970 + mobil 1080×1350: living ivoriu în lumină de zi (Codex 01), mesajul scris ÎN chenarul de pe perete (logo nmc verde, „Crăciun 2026 · Sărbători liniștite. · Mulțumim pentru încrederea din 2026. Lumină, liniște și oameni dragi aproape. · Profile de interior →”), Inter subțire verde pădure pe ivoriu. **@Codex:** vezi `bannere-sarbatori/CODEX-BRIEF.md`: aceeași cameră cu brad natural (alb/ivoriu/salvie) + variantă landscape HQ pentru desktop.
+
 ## REGULĂ CLIENT: stiluri complet diferite NMC vs Deco&Flair — Claude Code, 2026-12-07
 „Când lucrăm la cele 2 site-uri, chiar dacă produsele sunt aceleași, stilurile trebuie să fie complet diferite. Nu trebuie să pară copy-paste sau că ar fi aceeași persoană în spate.” Se aplică la TOATE creativele (bannere, reels, newsletter, postări): culori, fonturi, imagini, concept și ton diferite. NMC = luminos, direct, tehnic-jucăuș (Inter + IBM Plex Mono; ivoriu #F2ECE3, verde #123A2A/#1C5A40/#2E7A57, salvie #9CC3AC; fără auriu, fără roz). Deco&Flair = luxos, emoțional (Cormorant italic, auriu #C2A15E/#E2CB94 pe cărbune, fotografie de lux). Nu folosiți aceeași imagine/concept pe ambele.
 
