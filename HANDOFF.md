@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Bannere de sărbători (NMC + Deco&Flair) — `bannere-sarbatori/` — Claude Code, 2026-12-07
+Client: banner de sărbători pentru ambele site-uri. Desktop + mobil (+@2x), aceleași dimensiuni ca bannerele de 1 Decembrie: NMC 1920×970 / 1080×1350 „Sărbători liniștite” (living de seară, brad din luminițe în spirală, noapte/ivoriu/auriu); Deco&Flair 1480×800 / 900×1200 „Sărbători de poveste” (sufragerie cu rozetă, brad din particule de aur, auriu pe cărbune, sigla originală). Pereche cu reel-urile de Crăciun. Link-uri UTM `utm_campaign=sarbatori-2026` și ALT în `README.md`. `build.py` + `render.cjs` → `out/*.jpg`.
+
 ## Reel Deco&Flair „Sărbători de poveste” — `decoflair-reel-sarbatori/` — Claude Code, 2026-12-05
 Client: la fel ca mini reel-ul NMC, dar pentru decoflair.ro, alt suflu, ton Deco&Flair, mult mai luxos și spectaculos. 18 s: vârtej de praf de aur („În seara asta…”) → 2.300 de particule zboară și formează un brad de aur într-o sufragerie cu rozetă (imagine Codex 04) → stea cu explozie de lumină, rază anamorfică, confetti aurii, camera se încălzește → „Deco&Flair vă urează · Sărbători de poveste. · În casa în care se întorc toți.” → siglă cu luciu, „Crăciun fericit și un 2027 de poveste.”, decoflair.ro. Auriu #C2A15E/#E2CB94 pe cărbune. `build.py` + `render.cjs` → `reel/decoflair-sarbatori-de-poveste.mp4`; content `CONTENT.md`.
 
