@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAT_ORDER = ["Ancadrament", "Solbanc", "Cornișă", "Colțar", "Cheie de boltă"]
+CAT_ORDER = ["Ancadrament", "Solbanc", "Cornișă", "Colțar", "Cheie de boltă", "Capac stâlp și gard", "Adezivi și finisaje"]
 
 
 def get(url, tries=3):
@@ -66,8 +66,9 @@ def scrape_nmc():
     return items
 
 
-def find_nmc(items, code):
-    c = [it for it in items if re.search(r"\b" + re.escape(code) + r"\b", it["name"].upper())
+def find_nmc(items, code, rx=None):
+    pat = re.compile(rx, re.I) if rx else re.compile(r"\b" + re.escape(code) + r"\b")
+    c = [it for it in items if pat.search(it["name"] if rx else it["name"].upper())
          and not re.match(r"(SET|ARCADA|BRAU)", it["name"].upper())]
     longs = [it for it in c if "2000" in it["name"] or "1000" in it["name"] or "X170" in it["name"].upper()]
     c = longs or c
@@ -97,9 +98,10 @@ def ded_search(q, out, pages=1):
             break
 
 
-def find_ded(ded, code):
+def find_ded(ded, code, rx=None):
+    pat = re.compile(rx, re.I) if rx else re.compile(r"\b" + re.escape(code) + r"\b")
     for u, v in ded.items():
-        if re.search(r"\b" + re.escape(code) + r"\b", v["name"].upper()) and v["price"]:
+        if pat.search(v["name"] if rx else v["name"].upper()) and v["price"]:
             return u, v
     return None, None
 
@@ -152,8 +154,8 @@ def main():
         c = r["cod"]
         if r.get("brico") is not None or c.startswith("H"):
             continue
-        if find_ded(ded, c)[0] is None:
-            ded_search(c, ded)
+        if find_ded(ded, c, r.get("ded_re"))[0] is None:
+            ded_search(r.get("ded_q") or c.replace(" ", "+"), ded)
     print(f"  {len(ded)} produse", file=sys.stderr)
 
     prev = {}
@@ -169,12 +171,12 @@ def main():
         notes = []
         r.update(nmc=None, nmc_name=None, nmc_url=None, nmc_stoc=None, ded=None, ded_name=None, ded_url=None, ded_status=None)
         if not is_brico:
-            it = find_nmc(nmc, c)
+            it = find_nmc(nmc, c, r.get("nmc_re"))
             if it and it["price"] and not it["zero"]:
                 r.update(nmc=it["price"], nmc_name=it["name"], nmc_url=it["url"], nmc_stoc=not it["oos"])
             elif c.startswith("H") or c == "NAE147":
                 notes.append("Cod listat doar de Hornbach")
-            u, v = find_ded(ded, c)
+            u, v = find_ded(ded, c, r.get("ded_re"))
             if u:
                 r.update(ded=v["price"], ded_name=v["name"], ded_url=u, ded_status=v["status"])
         else:

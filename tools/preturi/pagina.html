@@ -57,6 +57,7 @@ a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
 .chains label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:36px;cursor:pointer}
 .chains input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 .chains select{font:16px Inter,sans-serif;padding:6px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-height:40px}
+.tag{display:inline-block;white-space:nowrap;margin-left:6px;font-size:11px;font-weight:600;color:var(--red);border:1px solid var(--red);padding:0 5px;vertical-align:2px}
 .tiers{display:grid;gap:10px;margin-top:14px}
 .tier{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:start}
 .tier .p{font:600 26px/1 "Source Serif 4",serif;white-space:nowrap}
@@ -95,6 +96,7 @@ a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
     <span class="lab">față de</span>
     <select id="ref" aria-label="Lanțul de referință"></select>
     <span class="lab" style="margin-left:auto">Afișează:</span>
+    <label><input type="checkbox" id="onlyStock"> Doar produse de stoc Dedeman</label>
     <label><input type="checkbox" id="showAch"> Achiziție și adaos Dedeman</label>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -110,6 +112,8 @@ a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
   <section id="achSec" hidden style="margin-bottom:28px">
     <h2 id="achT">Adaosul Dedeman</h2>
     <p class="lede" id="achL"></p>
+    <div id="svc" hidden style="margin-top:16px"><h3 id="svcT" style="font:600 19px/1.25 'Source Serif 4',serif;margin:0"></h3><div class="tiers" id="svcB"></div></div>
+    <h3 style="font:600 19px/1.25 'Source Serif 4',serif;margin:22px 0 0">Pe trepte de adaos <span style="font:400 13px Inter,sans-serif;color:var(--mut)">(codurile îngroșate sunt de stoc)</span></h3>
     <div class="tiers" id="tiers"></div>
   </section>
   <h2>Toate produsele</h2>
@@ -126,7 +130,7 @@ a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
 <script data-keep src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script data-keep="main">
 {
-const CATS=["Ancadrament","Solbanc","Cornișă","Colțar","Cheie de boltă"];
+const CATS=["Ancadrament","Solbanc","Cornișă","Colțar","Cheie de boltă","Capac stâlp și gard","Adezivi și finisaje"];
 const CH={nmc:"NMC",ded:"Dedeman",hornbach:"Hornbach",brico:"Brico"},KEYS=Object.keys(CH);
 const LIVE="https://claude.ai/artifact/ESabx8EDJcntsTLxbSCvhS";
 const STATIC=window.__ADRO_DATA__||null;
@@ -136,22 +140,24 @@ const href=u=>typeof u==="string"&&u.startsWith("https://")?u:null;
 const lei=v=>v==null?"—":v.toLocaleString("ro-RO",{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v==null?"—":(v>0?"+":"")+(v*100).toLocaleString("ro-RO",{maximumFractionDigits:1})+"%";
 const dl=(a,b)=>a&&b?a/b-1:null;
+const med=a=>{const v=a.map(r=>r.adaos).sort((x,y)=>x-y),n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):null};
 const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
 const fmtT=iso=>{try{return new Date(iso).toLocaleString("ro-RO",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return iso}};
 let data=STATIC,sync=null,cfg=null,cat="Toate",sortK="cat",sortDir=1,db=null,mcp=null,canEdit=false;
-let sel={nmc:true,ded:true,hornbach:true,brico:true},ref="nmc",showAch=false,ach=window.__ADRO_ACH__||null;
-try{const p=JSON.parse(localStorage.getItem("adro-cmp")||"null");if(p&&p.sel){sel={...sel,...p.sel};ref=p.ref||ref;showAch=!!p.showAch}}catch(e){}
-const save=()=>{try{localStorage.setItem("adro-cmp",JSON.stringify({sel,ref,showAch}))}catch(e){}};
+let sel={nmc:true,ded:true,hornbach:true,brico:true},ref="nmc",showAch=false,onlyStock=false,ach=window.__ADRO_ACH__||null,stoc=window.__ADRO_STOC__||null;
+const isStock=c=>!!stoc?.coduri?.includes(c);
+try{const p=JSON.parse(localStorage.getItem("adro-cmp")||"null");if(p&&p.sel){sel={...sel,...p.sel};ref=p.ref||ref;showAch=!!p.showAch;onlyStock=!!p.onlyStock}}catch(e){}
+const save=()=>{try{localStorage.setItem("adro-cmp",JSON.stringify({sel,ref,showAch,onlyStock}))}catch(e){}};
 
 const chosen=()=>KEYS.filter(k=>sel[k]);
 const others=()=>chosen().filter(k=>k!==ref);
 function syncControls(){
-  document.querySelectorAll("#chains input[data-ch]").forEach(i=>{i.checked=!!sel[i.dataset.ch]});$("showAch").checked=showAch;
+  document.querySelectorAll("#chains input[data-ch]").forEach(i=>{i.checked=!!sel[i.dataset.ch]});$("showAch").checked=showAch;$("onlyStock").checked=onlyStock;$("onlyStock").disabled=!stoc;
   const c=chosen();if(!c.includes(ref))ref=c[0]||"nmc";
   $("ref").innerHTML=c.map(k=>`<option value="${k}"${k===ref?" selected":""}>${esc(CH[k])}</option>`).join("");
 }
-function rows(){return (data?.rows||[]).map(r=>{const o={...r};others().forEach(k=>{o["d_"+k]=dl(r[ref],r[k])});
-  const a=ach?.rows?.[r.cod];if(a){o.ach_fara=a.fara;o.ach_cu=a.cu;o.adaos=dl(r.ded,a.cu);o.adaos_lei=r.ded!=null?r.ded-a.cu:null}return o})}
+function rows(all){return (data?.rows||[]).filter(r=>all||!onlyStock||isStock(r.cod)).map(r=>{const o={...r};others().forEach(k=>{o["d_"+k]=dl(r[ref],r[k])});
+  const a=ach?.rows?.[r.cod];if(a){o.ach_fara=a.fara;o.ach_cu=a.cu;o.adaos=dl(r.ded,a.cu);o.adaos_lei=r.ded!=null?r.ded-a.cu:null}o.stoc=isStock(r.cod);return o})}
 const ACH_COLS=[["ach_fara","Achiziție Dedeman fără TVA"],["ach_cu","Achiziție cu TVA"],["ded","Preț raft Dedeman"],["adaos","Adaos Dedeman"],["adaos_lei","Adaos (lei)"]];
 function renderAch(){
   const sec=$("achSec");sec.hidden=!showAch;if(!showAch)return;
@@ -159,9 +165,13 @@ function renderAch(){
   const R=rows().filter(r=>r.adaos!=null),m=avg(R.map(r=>r.adaos));
   $("achT").textContent=`Dedeman vinde în medie cu ${pct(m)} peste prețul de achiziție`;
   $("achL").textContent=`${R.length} produse au atât preț de achiziție (fără TVA ${ach.cota_tva||21}% + TVA), cât și preț la raft pe dedeman.ro. Adaos = preț raft / preț achiziție cu TVA − 1. Prețuri de achiziție din ${ach.data||"lista încărcată"}.`;
+  const A=rows(true).filter(r=>r.adaos!=null),S=A.filter(r=>r.stoc),Co=A.filter(r=>!r.stoc),ms=avg(S.map(r=>r.adaos)),mc=avg(Co.map(r=>r.adaos)),mm=Math.max(ms||0,mc||0)||1;
+  $("svc").hidden=!stoc;
+  if(stoc){$("svcT").textContent=ms!=null&&mc!=null?`Pe produsele de stoc Dedeman pune ${pct(ms)}, pe cele de comandă ${pct(mc)}: diferență de ${Math.abs((mc-ms)*100).toLocaleString("ro-RO",{maximumFractionDigits:1})} puncte`:"Stoc vs comandă";
+    $("svcB").innerHTML=[["Produse de stoc",ms,S.length],["Pe comandă",mc,Co.length]].map(([l,v,n])=>`<div class="tier"><div class="p">${esc(pct(v))}</div><div class="bx"><div class="tr" style="width:${(v||0)/mm*100}%;background:${l==="Pe comandă"?"var(--sl)":"var(--red)"}"></div><div class="cd"><b style="color:var(--ink)">${esc(l)}</b> · ${n} produse cu preț de achiziție și preț la raft · mediană ${esc(pct(med(l==="Pe comandă"?Co:S)))}</div></div></div>`).join("");}
   const g={};R.forEach(r=>{const b=Math.round(r.adaos*20)/20;(g[b]=g[b]||[]).push(r)});
   const ks=Object.keys(g).map(Number).sort((a,b)=>a-b),mx=Math.max(...ks.map(k=>g[k].length));
-  $("tiers").innerHTML=ks.map(k=>`<div class="tier"><div class="p">≈${esc(Math.round(k*100))}%</div><div class="bx"><div class="tr" style="width:${g[k].length/mx*100}%"></div><div class="cd"><b style="color:var(--ink)">${g[k].length} produse:</b> ${esc(g[k].map(r=>r.cod).join(", "))}</div></div></div>`).join("");
+  $("tiers").innerHTML=ks.map(k=>`<div class="tier"><div class="p">≈${esc(Math.round(k*100))}%</div><div class="bx"><div class="tr" style="width:${g[k].length/mx*100}%"></div><div class="cd"><b style="color:var(--ink)">${g[k].length===1?"1 produs":g[k].length+" produse"}:</b> ${g[k].map(r=>r.stoc?`<b style="color:var(--ink)">${esc(r.cod)}</b>`:esc(r.cod)).join(", ")}</div></div></div>`).join("");
 }
 
 function render(){
@@ -220,7 +230,7 @@ function renderTable(){
     if(k==="ded"&&v!=null&&r.ded_status==="COMANDA")h+=`<span class="sm">pe comandă</span>`;
     if(k==="nmc"&&v!=null&&r.nmc_stoc===false)h+=`<span class="sm">stoc epuizat</span>`;
     return `<td class="n${miss?" miss":""}" data-l="${esc(CH[k])}">${h}</td>`};
-  $("tb").innerHTML=R.map(r=>`<tr><td class="cat" data-l="Categorie">${esc(r.cat)}</td><td data-l="Cod"><b>${esc(r.cod)}</b>${r.nota?`<span class="sm">${esc(r.nota)}</span>`:""}</td><td data-l="Dimensiuni">${esc(r.dim||"")}</td>`
+  $("tb").innerHTML=R.map(r=>`<tr><td class="cat" data-l="Categorie">${esc(r.cat)}</td><td data-l="Cod"><b>${esc(r.cod)}</b>${r.stoc?`<span class="tag" title="Produs de stoc permanent la Dedeman">stoc</span>`:""}${r.nota?`<span class="sm">${esc(r.nota)}</span>`:""}</td><td data-l="Dimensiuni">${esc(r.dim||"")}</td>`
     +C.map(k=>price(r,k)).join("")+O.map(k=>`<td class="n" data-l="Δ vs ${esc(CH[k])}">${d(r["d_"+k])}</td>`).join("")+(showAch?ACH_COLS.filter(([k])=>k!=="ded"||!C.includes("ded")).map(([k,t])=>k==="ded"?price(r,"ded"):`<td class="n" data-l="${esc(t)}">${k==="adaos"?(r.adaos==null?"—":`<b>${esc(pct(r.adaos))}</b>`):esc(lei(r[k]))}</td>`).join(""):"")+`</tr>`).join("")
     ||`<tr><td colspan="${cols.length}" style="padding:20px 8px;color:var(--mut)">Niciun produs pentru selecția curentă.</td></tr>`;
 }
@@ -230,6 +240,7 @@ $("thr").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)ret
 $("chains").addEventListener("change",e=>{
   if(e.target.dataset.ch){sel[e.target.dataset.ch]=e.target.checked}
   if(e.target.id==="ref"){ref=e.target.value}
+  if(e.target.id==="onlyStock"){onlyStock=e.target.checked}
   if(e.target.id==="showAch"){showAch=e.target.checked;if(!showAch&&["ach_fara","ach_cu","adaos","adaos_lei"].includes(sortK))sortK="cat"}
   if(sortK.startsWith("d_")||(KEYS.includes(sortK)&&!sel[sortK]))sortK="cat";
   save();render();
@@ -295,7 +306,7 @@ $("htmBtn").addEventListener("click",async()=>{
     doc.querySelectorAll("[data-ch]").forEach(i=>{i.checked?i.setAttribute("checked",""):i.removeAttribute("checked")});
     const main=doc.querySelector('script[data-keep="main"]');
     const ds=document.createElement("script");
-    ds.textContent="window.__ADRO_DATA__="+JSON.stringify(data).replace(/</g,"\\u003c")+";"+(showAch&&ach?"window.__ADRO_ACH__="+JSON.stringify(ach).replace(/</g,"\\u003c")+";":"");
+    ds.textContent="window.__ADRO_DATA__="+JSON.stringify(data).replace(/</g,"\\u003c")+";"+(showAch&&ach?"window.__ADRO_ACH__="+JSON.stringify(ach).replace(/</g,"\\u003c")+";":"")+(stoc?"window.__ADRO_STOC__="+JSON.stringify(stoc).replace(/</g,"\\u003c")+";":"");
     main.parentNode.insertBefore(ds,main);
     const html="<!doctype html>\n"+doc.outerHTML;
     await saveFile(`Comparatie_preturi_ADRO_${stamp()}.html`,new Blob([html],{type:"text/html"}));
@@ -314,6 +325,7 @@ else (async()=>{
     if(!s.exists){$("empty").hidden=false;$("empty").textContent="Încă nu există prețuri sincronizate. Apasă „Sincronizează acum”.";$("lede").textContent="";return}
     $("empty").hidden=true;data=s.data();boot()},e=>{$("lede").textContent="Nu pot citi prețurile ("+e.code+"). Reîncarcă pagina."});
   db.doc("cmp/sync").onSnapshot(s=>{sync=s.exists?s.data():null;renderSync()},()=>{});
+  db.doc("cmp/stoc").onSnapshot(s=>{stoc=s.exists?s.data():null;if(data)render()},()=>{});
   db.doc("cmp/achizitie").onSnapshot(s=>{ach=s.exists?s.data():null;if(data)render()},()=>{});
   db.doc("cmp/config").onSnapshot(s=>{cfg=s.exists?s.data():null;renderSync()},()=>{});
   setInterval(renderSync,60000);

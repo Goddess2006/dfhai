@@ -612,6 +612,238 @@
    "ded_2610": null,
    "hornbach": null,
    "brico": 43.52
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE102",
+   "dim": "95×30×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE103",
+   "dim": "80×40×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE104",
+   "dim": "120×30×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE105",
+   "dim": "175×40×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE110",
+   "dim": "90×55×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NAE121",
+   "dim": "150×40×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA105",
+   "dim": "175×40×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA116",
+   "dim": "115×40×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "NA119",
+   "dim": "130×30×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Ancadrament",
+   "cod": "REMA3",
+   "dim": "135×25×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Solbanc",
+   "cod": "NSE110",
+   "dim": "120×80×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Cornișă",
+   "cod": "NCE101",
+   "dim": "170×45×1200",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null
+  },
+  {
+   "cat": "Capac stâlp și gard",
+   "cod": "ST101",
+   "dim": "300×300×60",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Capac.*ST101"
+  },
+  {
+   "cat": "Capac stâlp și gard",
+   "cod": "ST102",
+   "dim": "300×300×70",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Capac.*ST102"
+  },
+  {
+   "cat": "Capac stâlp și gard",
+   "cod": "ST103",
+   "dim": "330×330×93",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Capac.*ST103"
+  },
+  {
+   "cat": "Capac stâlp și gard",
+   "cod": "ST105",
+   "dim": "290×65×2000",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Capac.*ST105"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADROFIX4",
+   "dim": "adeziv 4 kg",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "ADRo-fix.*4 kg",
+   "nmc_re": "ADRO-?FIX.*\\b4 ?KG",
+   "ded_q": "adro-fix"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADROFIX1.5",
+   "dim": "adeziv 1,5 kg",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "ADRo-fix.*1[.,]5 kg",
+   "nmc_re": "ADRO-?FIX.*1[.,]5 ?KG",
+   "ded_q": "adro-fix"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADRO QUARTZ",
+   "dim": "rășină 1,5 kg",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Adro Quartz 1[.,]5 kg",
+   "nmc_re": "QUARTZ.*1[.,]5",
+   "ded_q": "adro+quartz"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADROPRIME1",
+   "dim": "amorsă 1 L",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "ADRo Prime.*\\b1 L",
+   "nmc_re": "PRIME.*\\b1 ?L",
+   "ded_q": "adroprime"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADROPRIME4",
+   "dim": "amorsă 4 L",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "ADRo Prime.*\\b4 L",
+   "nmc_re": "PRIME.*\\b4 ?L",
+   "ded_q": "adroprime"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADRO OPTIM 4KG",
+   "dim": "vopsea ext. 4 kg",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Adro Optim.*4 ?kg",
+   "nmc_re": "OPTIM.*4 ?KG",
+   "ded_q": "adro+optim"
+  },
+  {
+   "cat": "Adezivi și finisaje",
+   "cod": "ADEZIV HYBRID.",
+   "dim": "kit 290 ml",
+   "nmc_2610": null,
+   "ded_2610": null,
+   "hornbach": null,
+   "brico": null,
+   "ded_re": "Domostyl.*290",
+   "nmc_re": "DOMOSTYL.*290",
+   "ded_q": "domostyl"
   }
  ]
 }
