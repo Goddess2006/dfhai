@@ -3,6 +3,12 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## REGULĂ CLIENT: stiluri complet diferite NMC vs Deco&Flair — Claude Code, 2026-12-07
+„Când lucrăm la cele 2 site-uri, chiar dacă produsele sunt aceleași, stilurile trebuie să fie complet diferite. Nu trebuie să pară copy-paste sau că ar fi aceeași persoană în spate.” Se aplică la TOATE creativele (bannere, reels, newsletter, postări): culori, fonturi, imagini, concept și ton diferite. NMC = luminos, direct, tehnic-jucăuș (Inter + IBM Plex Mono; ivoriu #F2ECE3, verde #123A2A/#1C5A40/#2E7A57, salvie #9CC3AC; fără auriu, fără roz). Deco&Flair = luxos, emoțional (Cormorant italic, auriu #C2A15E/#E2CB94 pe cărbune, fotografie de lux). Nu folosiți aceeași imagine/concept pe ambele.
+
+## Bannere NMC de sărbători refăcute (stil NMC distinct) — `bannere-sarbatori/` — Claude Code, 2026-12-07
+Client: la NMC alte culori și alt stil decât la Deco&Flair. NMC desktop 1920×970 + mobil 1080×1350: fond ivoriu, Inter 800 verde pădure, brad construit din 9 profile NMC cu coduri reale (WO2…FL2 + rozeta R15) pe panou verde cu grilă tehnică, „Un brad care nu lasă ace. L-am construit din ce știm mai bine: profile.” / „9 profile · 0 ace căzute”, buton „Vezi profilele de interior →”. Bannerele Deco&Flair rămân neschimbate. De discutat: reel-ul NMC „Sărbători liniștite” seamănă încă stilistic cu cel Deco&Flair.
+
 ## Bannere de sărbători (NMC + Deco&Flair) — `bannere-sarbatori/` — Claude Code, 2026-12-07
 Client: banner de sărbători pentru ambele site-uri. Desktop + mobil (+@2x), aceleași dimensiuni ca bannerele de 1 Decembrie: NMC 1920×970 / 1080×1350 „Sărbători liniștite” (living de seară, brad din luminițe în spirală, noapte/ivoriu/auriu); Deco&Flair 1480×800 / 900×1200 „Sărbători de poveste” (sufragerie cu rozetă, brad din particule de aur, auriu pe cărbune, sigla originală). Pereche cu reel-urile de Crăciun. Link-uri UTM `utm_campaign=sarbatori-2026` și ALT în `README.md`. `build.py` + `render.cjs` → `out/*.jpg`.
 
