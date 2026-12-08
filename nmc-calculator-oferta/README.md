@@ -33,6 +33,9 @@ Fiecare ofertă se salvează automat (IndexedDB, în browser) cât lucrezi la ea
 ## Gestiune NMC — schema cunoscută
 `preturi.dbf` (marfa.dbc): CODPR, CATPRET (nr. listă), PRETVANZ (lei, cu TVA). Lista NMC05.10.26 = **CATPRET 90** (754 articole; prețurile coincid cu prețurile cu TVA de pe nmcromania.ro, ex. cod 2875 = NA102 = 71,06 lei). `client.dbf` (dl.dbc): CODCLI, NUMECLI, ADRESA, INVECHIT; clienții cu prefix „XXX” sau învechiți sunt ignorați. Denumirile/UM ale articolelor vin din tabelul de articole din același folder (detectat automat după CODPR + DENUMIRE); fără el, rândurile apar ca „Articol cod …”.
 
+## Imaginile produselor
+Ofertele NMC România și Deco&Flair afișează miniatura produsului (imaginea principală din magazinul online), în pagină, în lista de căutare, în PDF și în Word (bifa „Imaginile produselor în ofertă”). Miniaturile (160×160) sunt incluse în fișier, deci merg și fără internet: `data/imagini-nmc.json`, `data/imagini-decoflair.json`. În foaia Parteneri, produsele din listele EUR primesc imaginea produsului NMC cu același model. Refacere: `python3 tools/scrape.py nmc && python3 tools/imagini.py nmc` (la fel cu `decoflair`), apoi `python3 build.py`.
+
 Actualizare prețuri: `python3 tools/scrape.py nmc && python3 tools/scrape.py decoflair && python3 build.py`.
 
 ## Foaia NMC Parteneri

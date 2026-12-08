@@ -45,6 +45,9 @@ function npLoadCatalog(){
   const rx = models.length ? new RegExp("(^|[\\s,(])("+models.join("|")+")(?=$|[\\s,)])","i") : null;
   const db = (d ? d.items : []).filter(p=>!(rx && !/^Articol cod /.test(p.n) && rx.test(p.n)));
   B.catalog = [...EUR_ITEMS, ...db];
+  // imagine din catalogul nmcromania.ro pentru produsele din liste după model (ex. „Z11”)
+  if(!npLoadCatalog.byCode){ npLoadCatalog.byCode={}; const cnt={}; BRANDS.nmc.catalog.forEach(x=>{ cnt[x.c]=(cnt[x.c]||0)+1; npLoadCatalog.byCode[x.c]=x.l }); for(const k in cnt) if(cnt[k]>1) delete npLoadCatalog.byCode[k] }
+  B.catalog.forEach(p=>{ if(!p.im){ const sl=npLoadCatalog.byCode[p.m||p.c]; if(sl) p.im=sl } });
   B.catalog.forEach(p=>{ if(!p._t){ p._c=norm(p.c).replace(/[\s.]/g,""); p._t=norm(p.c+" "+(p.m||"")+" "+p.n+" "+p.k) } });
   B.replaced = (d?d.items.length:0) - db.length;
 }

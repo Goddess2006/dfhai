@@ -54,7 +54,9 @@ def parse(url, s, cfg):
     elif cat.startswith('Linea'): cat = 'Kituri amenajare'
     u = clean(um.group(1) if um else '').lower().replace('bucată', 'buc').replace('bucata', 'buc').replace('x/ ', '')
     u = re.sub(r'\s*/\s*', ' / ', u) or 'buc'
-    return dict(c=clean(m.group(1)), n=name, p=price, o=num(po.group(1), ro) if po else None,
+    k = s.find('class="swiper main-image"')
+    im = re.search(r'<img[^>]+?src="(https://[^"]+)"', s[k:k + 6000]) if k >= 0 else None
+    return dict(c=clean(m.group(1)), n=name, img=im.group(1) if im else '', p=price, o=num(po.group(1), ro) if po else None,
                 f=num(tax.group(1), ro) if tax else round(price / 1.21, 2), u=u, k=cat,
                 s=(st.group(1) == 'in-stock') if st else None, l=url.replace(cfg['base'], ''))
 def finish(items, cfg):

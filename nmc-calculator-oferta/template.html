@@ -160,6 +160,10 @@ td.name a{color:var(--ink);text-decoration:none}
 td.name a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
 td.name small{display:block;color:var(--muted);font-size:11.5px}
 td.val small.ron{display:block;font:11px var(--f-num);color:var(--muted)}
+.pwrap{display:flex;gap:10px;align-items:center}.pwrap>div{min-width:0}
+.pimg{width:52px;height:52px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.results code .rimg{width:38px;height:38px;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:8px;border-radius:4px;background:#fff;border:1px solid var(--line)}
+#res div{grid-template-columns:150px 1fr auto;align-items:center}
 .tag.cur-eur{background:#1F5FAE}.tag.cur-ron{background:#6C6F76}
 .tag{display:inline-block;font:500 10.5px var(--f-body);color:#fff;background:var(--accent);border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:1px}
 td input{font:500 13px var(--f-num);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px;text-align:right}
@@ -371,7 +375,8 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <button type="button" class="btn addfree" id="addFree">+ Rând liber (produs / serviciu în afara catalogului)</button>
+      <div class="confirm noprint" style="margin-top:8px"><button type="button" class="btn addfree" id="addFree" style="margin-top:0">+ Rând liber (produs / serviciu în afara catalogului)</button>
+        <label class="chk"><input type="checkbox" id="showImg" checked> Imaginile produselor în ofertă (pagină, PDF, Word)</label></div>
     </section>
 
     <section class="bottom">
@@ -532,13 +537,13 @@ __LIBS__
 <script>
 const BRANDS = {
   nmc:{id:"nmc",name:"NMC România",prefix:"NMC",site:"https://www.nmcromania.ro/",domain:"nmcromania.ro",date:"__DATE_NMC__",
-    catalog:__CATALOG_NMC__, logo:"__LOGO_NMC__", logoMM:[27,16.6], logoClass:"",
+    catalog:__CATALOG_NMC__, imgs:__IMG_NMC__, logo:"__LOGO_NMC__", logoMM:[27,16.6], logoClass:"",
     issuer:[["NMC România"," · profile decorative interior și exterior"],["","www.nmcromania.ro · Consiliere clienți: 0213 193 535"],["","Program: L–V 07:30–16:00"]],
     fleet:"Transport flotă NMC", example:[["NA102 1.25",8],["Z11",5],["NCL113",1]],
     sign:["NMC România","Consiliere clienți: 0213 193 535 · www.nmcromania.ro"],
     rgb:[255,103,31], rgbInk:[194,71,11], hex:"FF671F", hexInk:"C2470B"},
   df:{id:"df",name:"Deco&Flair",prefix:"DF",site:"https://decoflair.ro/",domain:"decoflair.ro",date:"__DATE_DF__",
-    catalog:__CATALOG_DF__, logo:"__LOGO_DF__", logoMM:[40,15.4], logoClass:"df",
+    catalog:__CATALOG_DF__, imgs:__IMG_DF__, logo:"__LOGO_DF__", logoMM:[40,15.4], logoClass:"df",
     issuer:[["Deco & Flair Hub SRL",""],["","CUI RO 54681700 · Reg. Com. J2026031505008"],["","Sediu: Str. Faurei nr. 1, Sector 1, București"],["","Depozit: Str. Comerțului nr. 3, Domnești, Ilfov"],["","0723 300 603 · office@decoflair.ro · decoflair.ro"],["","IBAN RO95 INGB 0000 9999 1984 0357 (ING Bank)"]],
     fleet:"Transport flotă Deco&Flair", example:[["L5",4],["Z11",6],["IL10",5]],
     sign:["Echipa Deco&Flair","0723 300 603 · office@decoflair.ro · decoflair.ro"],
@@ -561,8 +566,10 @@ function nextNr(){
   return B.prefix+"-"+y+"-"+String(c.n).padStart(4,"0");
 }
 function blank(){return {nr:nextNr(),data:todayISO(),cur:B.partner?"EUR":"RON",rate:store.get(B.id+"_rate")||5.09,ship:"242",disc:0,dType:"pct",client:{},info:"",lines:[],example:false}}
+const lineImg = l => { const k=l.im||l.l; return k&&B.imgs?B.imgs[k]||null:null }; // miniatura produsului (base64 JPEG)
+const imgTag = (b,cls) => b ? `<img class="${cls}" src="data:image/jpeg;base64,${b}" alt="" loading="lazy">` : "";
 function lineFrom(p){
-  const l={c:p.c,n:p.n,u:p.u,l:p.l,cat:true,q:1,p:p.p,base:p.p,o:p.o,d:0,svc:!!p.svc};
+  const l={c:p.c,n:p.n,u:p.u,l:p.l,im:p.im||"",cat:true,q:1,p:p.p,base:p.p,o:p.o,d:0,svc:!!p.svc};
   if(p.pc==="EUR"){ l.pc="EUR"; l.pn=p.pn; l.bn=p.pn; l.p=p.pn*S.rate; l.base=null } // preț fixat în euro (din gestiune)
   return l;
 }
@@ -616,7 +623,7 @@ function renderRows(){
     return `<tr class="${l.svc?"isvc":""}">
       <td class="um">${i+1}</td>
       <td class="code">${code}</td>
-      <td class="name">${name}${l.o&&!changed?'<span class="tag">promo</span>':''}${B.partner&&l.cat!==false?`<span class="tag cur-${isEurLine(l)?"eur":"ron"}" title="Moneda din lista de preț">${isEurLine(l)?"EUR":"RON"}</span>`:""}${changed?`<small>${B.partner?"preț listă":"preț site"}: ${baseTxt} · <a href="#" data-reset="${i}">revino</a></small>`:''}</td>
+      <td class="name"><div class="pwrap">${S.showImg!==false?imgTag(lineImg(l),"pimg"):""}<div>${name}${l.o&&!changed?'<span class="tag">promo</span>':''}${B.partner&&l.cat!==false?`<span class="tag cur-${isEurLine(l)?"eur":"ron"}" title="Moneda din lista de preț">${isEurLine(l)?"EUR":"RON"}</span>`:""}${changed?`<small>${B.partner?"preț listă":"preț site"}: ${baseTxt} · <a href="#" data-reset="${i}">revino</a></small>`:''}</div></div></td>
       <td class="um">${isCat(l)?esc(l.u):`<input data-i="${i}" data-k="u" value="${esc(l.u)}" style="width:56px;text-align:left">`}</td>
       <td class="n"><input class="q" data-i="${i}" data-k="q" inputmode="decimal" value="${l.q}" aria-label="Cantitate ${esc(l.c)}"></td>
       <td class="n"><input class="pu" data-i="${i}" data-k="pf" inputmode="decimal" value="${fmtN(conv(l.p/(1+TVA))).replace(/\./g,"")}" aria-label="Preț unitar fără TVA ${esc(l.c)}"></td>
@@ -644,7 +651,7 @@ function renderMeta(){
 function renderAll(){ renderMeta(); renderRows(); renderTotals(); save(); }
 function fillForm(){
   $("nr").value=S.nr; $("data").value=S.data; $("rate").value=S.rate.toFixed(4); $("disc").value=String(S.disc).replace(".",",");
-  $("info").value=S.info; document.querySelector(`input[name=ship][value="${S.ship}"]`).checked=true;
+  $("info").value=S.info; $("showImg").checked=S.showImg!==false; document.querySelector(`input[name=ship][value="${S.ship}"]`).checked=true;
   document.querySelectorAll(".client input").forEach(i=>i.value=S.client[i.id]||"");
 }
 
@@ -663,7 +670,7 @@ function search(){
 }
 function drawHits(){
   const r=$("res"); r.hidden=false; $("q").setAttribute("aria-expanded","true");
-  r.innerHTML = hits.length ? hits.map((p,i)=>`<div role="option" data-h="${i}" aria-selected="${i===sel}"><code>${esc(p.c)}</code><span>${esc(p.n)}<small>${esc(p.k)} · ${esc(p.u)}${p.s===false?" · stoc epuizat":""}</small></span><span class="pr">${p.pc==="EUR"&&S.cur==="EUR"?fmt(p.pn,"EUR"):fmt(conv(catPrice(p)))}${p.pc?`<s style="text-decoration:none">listă în ${p.pc}</s>`:""}${p.o?`<s>${fmt(conv(p.o))}</s>`:""}</span></div>`).join("")
+  r.innerHTML = hits.length ? hits.map((p,i)=>`<div role="option" data-h="${i}" aria-selected="${i===sel}"><code>${imgTag(B.imgs&&B.imgs[p.im||p.l],"rimg")}${esc(p.c)}</code><span>${esc(p.n)}<small>${esc(p.k)} · ${esc(p.u)}${p.s===false?" · stoc epuizat":""}</small></span><span class="pr">${p.pc==="EUR"&&S.cur==="EUR"?fmt(p.pn,"EUR"):fmt(conv(catPrice(p)))}${p.pc?`<s style="text-decoration:none">listă în ${p.pc}</s>`:""}${p.o?`<s>${fmt(conv(p.o))}</s>`:""}</span></div>`).join("")
     : '<div class="empty">Niciun produs găsit. Încearcă alt cod sau folosește „Rând liber”.</div>';
   const a=r.querySelector('[aria-selected="true"]'); a&&a.scrollIntoView({block:"nearest"});
 }
@@ -724,6 +731,7 @@ document.querySelectorAll("input[name=ship]").forEach(r=>r.addEventListener("cha
 $("nr").addEventListener("input",e=>{S.nr=e.target.value;save()});
 $("data").addEventListener("input",e=>{S.data=e.target.value;save()});
 $("info").addEventListener("input",e=>{S.info=e.target.value;save()});
+$("showImg").addEventListener("change",e=>{S.showImg=e.target.checked;renderRows();save()});
 document.querySelectorAll(".client input").forEach(i=>i.addEventListener("input",()=>{
   if(S.example){ S.example=false; S.lines=[]; renderRows(); renderTotals(); renderMeta() } // începi o ofertă reală: produsele-exemplu dispar
   S.client[i.id]=i.value; save()}));

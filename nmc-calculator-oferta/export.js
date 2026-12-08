@@ -12,15 +12,20 @@ function offer(){
   const cols = P
     ? [["#",7,400,0,"m"],["Cod",20,1150,0,"c"],["Produs",0,3416,0,""],["UM",13,750,0,"m"],["Cant.",12,700,1,""],["Preț unitar\ncu TVA",19,1050,1,""],["Disc.\n%",12,650,1,""],["Preț final\ncu TVA",19,1100,1,""],["Valoare\ncu TVA",22,1250,1,"b"]]
     : [["#",7,400,0,"m"],["Cod",22,1250,0,"c"],["Produs",0,3866,0,""],["UM",17,950,0,"m"],["Cant.",12,700,1,""],["Preț unitar\nfără TVA",20,1100,1,""],["Preț unitar\ncu TVA",20,1100,1,""],["Valoare\ncu TVA",23,1100,1,"b"]];
-  const lines=S.lines.map((l,i)=>{
+  // imaginea produsului (miniatura din magazinul online) — coloană după „#”
+  const IMG = !!B.imgs && S.showImg!==false;
+  const imgs = S.lines.map(l=>lineImg(l));
+  if(IMG){ cols.splice(1,0,["Imagine",16,950,0,"img"]); const pi=cols.findIndex(c=>c[0]==="Produs"); cols[pi][2]-=950 }
+  const lines0=S.lines.map((l,i)=>{
     const base=[String(i+1),l.c||"",(l.n||"")+(P&&l.svc?" (serviciu)":""),l.u||"",fmtN(l.q).replace(/,00$/,"")];
     if(!P) return [...base,fmtN(conv(l.p/(1+TVA))),fmtN(conv(l.p)),fmtN(conv(lineVal(l)))];
     const d=l.svc?0:(l.d||0);
     return [...base,fmtN(conv(l.p)),d?String(round2(d)).replace(".",","):"–",fmtN(conv(l.p*(1-d/100))),fmtN(conv(lineVal(l)))];
   });
+  const lines = IMG ? lines0.map(r=>[r[0],"",...r.slice(1)]) : lines0;
   const totals=totalRows(t).map(([k,v])=>[k,(v<0?"− ":"")+fmt(conv(Math.abs(v)))]);
   const other=S.cur==="RON"?"EUR":"RON", otherVal=other==="EUR"?t.total/(S.rate||1):t.total;
-  return {t,dateRo,cols,lines,totals,grand:fmt(conv(t.total)),
+  return {t,dateRo,cols,lines,imgs,IMG,totals,grand:fmt(conv(t.total)),
     alt:`Echivalent ${other} (1 EUR = ${String(S.rate).replace(".",",")} lei): ${fmt(otherVal,other)}`,
     client:CLIENT_FIELDS.map(([k,l])=>[l,(S.client[k]||"").trim()]).filter(x=>x[1]),
     meta:[["Nr. comandă",S.nr||""],["Data",dateRo],["Moneda",`${S.cur==="EUR"?"EUR":"RON"} · 1 EUR = ${String(S.rate).replace(".",",")} lei${B.partner?" (BRD)":""}`]],
@@ -62,11 +67,12 @@ function makePDF(){
   head("Produse",y); y+=3;
   d.autoTable({startY:y,margin:{left:M,right:M,bottom:18},
     head:[O.cols.map(c=>c[0])],
-    body:O.lines.length?O.lines:[O.cols.map((c,i)=>i===2?"Niciun produs":"")],
+    body:O.lines.length?O.lines:[O.cols.map(c=>c[0]==="Produs"?"Niciun produs":"")],
     styles:{font:"Roboto",fontSize:8.3,textColor:C_INK,cellPadding:{top:1.8,bottom:1.8,left:1.6,right:1.6},lineColor:C_LINE,lineWidth:{bottom:.2}},
     headStyles:{fillColor:C_SOFT,textColor:C_MU,fontStyle:"normal",fontSize:7,valign:"middle"},
     columnStyles:Object.fromEntries(O.cols.map(([,w,,r,st],i)=>[i,Object.assign(w?{cellWidth:w}:{},r?{halign:"right"}:{},st==="m"?{textColor:C_MU}:{},st==="c"?{textColor:B.rgbInk,fontStyle:"bold"}:{},st==="b"?{fontStyle:"bold"}:{})])),
-    didParseCell:c=>{if(c.section==="head"&&O.cols[c.column.index][3])c.cell.styles.halign="right"},
+    didParseCell:c=>{if(c.section==="head"&&O.cols[c.column.index][3])c.cell.styles.halign="right"; if(O.IMG&&c.section==="body"){ c.cell.styles.minCellHeight=15; c.cell.styles.valign="middle" }},
+    didDrawCell:c=>{ if(O.IMG&&c.section==="body"&&O.cols[c.column.index][4]==="img"){ const b=O.imgs[c.row.index]; if(b){ const h=Math.min(c.cell.height-2,14); d.addImage("data:image/jpeg;base64,"+b,"JPEG",c.cell.x+(c.cell.width-h)/2,c.cell.y+(c.cell.height-h)/2,h,h) } } },
     theme:"plain"});
   y=d.lastAutoTable.finalY+7;
   const boxW=88, bx=R-boxW, rowH=6.4, need=(O.totals.length+2)*rowH+4;
@@ -123,7 +129,11 @@ function makeDOCX(){
   body+=heading("Produse");
   const W=O.cols.map(c=>c[2]), H=O.cols.map(c=>c[0].replace("\n"," ")), RA=O.cols.map(c=>c[3]), ST=O.cols.map(c=>c[4]);
   const rows=[tr(H.map((h,i)=>cell(cp(h,{s:7.5,c:"6C6F76",a:RA[i]?"right":undefined}),W[i],{fill:"F6F4F1"})).join(""),1)];
-  O.lines.forEach(r=>rows.push(tr(r.map((v,i)=>cell(cp(v,{s:8.5,a:RA[i]?"right":undefined,b:ST[i]==="c"||ST[i]==="b",c:ST[i]==="c"?B.hexInk:ST[i]==="m"?"6C6F76":undefined}),W[i])).join(""))));
+  const media=[]; // imaginile produselor ca fișiere în word/media
+  const picXml=(rid,id,emu)=>`<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${emu}" cy="${emu}"/><wp:docPr id="${id}" name="Produs ${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="p${id}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu}" cy="${emu}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+  O.lines.forEach((r,li)=>rows.push(tr(r.map((v,i)=>{
+    if(ST[i]==="img"){ const b=O.imgs[li]; if(!b) return cell(cp(""),W[i]); const n=media.length+1; media.push(b); return cell(picXml("rIdP"+n,100+n,468000),W[i]) }
+    return cell(cp(v,{s:8.5,a:RA[i]?"right":undefined,b:ST[i]==="c"||ST[i]==="b",c:ST[i]==="c"?B.hexInk:ST[i]==="m"?"6C6F76":undefined}),W[i]) }).join(""))));
   body+=table(W,rows);
   body+=para("",{after:160});
   const TW=[3000,1900], trs=O.totals.map(([k,v])=>tr(cell(cp(k,{s:9.5}),TW[0])+cell(cp(v,{s:9.5,b:1,a:"right",c:k.startsWith("Discount")?"1E8E4E":undefined}),TW[1])));
@@ -137,12 +147,13 @@ function makeDOCX(){
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="680" w:right="720" w:bottom="680" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const enc=new TextEncoder();
   const files=[
-    ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+    ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
     ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
-    ["word/_rels/document.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/></Relationships>`],
+    ["word/_rels/document.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/>${media.map((b,i)=>`<Relationship Id="rIdP${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/p${i+1}.jpg"/>`).join("")}</Relationships>`],
     ["word/document.xml",doc]
   ].map(([n,c])=>({name:n,data:enc.encode(c)}));
   files.push({name:"word/media/logo.png",data:b64bytes(B.logo.split(",")[1])});
+  media.forEach((b,i)=>files.push({name:`word/media/p${i+1}.jpg`,data:b64bytes(b)}));
   return zipStore(files,"application/vnd.openxmlformats-officedocument.wordprocessingml.document");
 }
 function crc32(u){let t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}
