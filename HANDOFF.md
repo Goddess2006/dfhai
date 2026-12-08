@@ -8,6 +8,7 @@ Folder `decoflair-pret-zero-oferta/`. Livrabilul este `out/decoflair-pret-zero-o
 - Ruta nouă `extension/decoflair/pret_zero` întoarce JSON cu produsele active care au preț 0 (ține cont de discount la 1 bucată și de ofertele speciale active cu preț > 0).
 - `pret-zero.js`/`.css` sunt încărcate prin OCMOD din `common/header` și înlocuiesc prețul și butonul de coș cu „Solicită ofertă”. Butonul duce la Contact cu mesajul precompletat (`?df_oferta=`) sau la WhatsApp, dacă se setează `CFG.whatsapp`.
 - OCMOD pe `checkout/cart` `add()`: un produs cu preț 0 nu intră în coș, cumpărătorul e trimis la pagina produsului.
+- Varianta WhatsApp `out/decoflair-pret-zero-oferta-whatsapp.ocmod.zip`: wa.me/40765740280, buton verde. Mesajul este „Mă interesează acest produs:” urmat de denumire, cod (model) și link (din card, linkul canonic sau `product_id`). Ambele zip-uri se generează cu `build.sh`, cu același cod OCMOD, deci se instalează una singură.
 - Testat cu Chromium pe marcaj Journal 3 simulat. Nu a fost instalat și nici testat pe site-ul live.
 
 ## Calculator ofertă — Parteneri: firmă ofertantă + imagini; bifa „Fără total” — Claude Code, 2026-12-08

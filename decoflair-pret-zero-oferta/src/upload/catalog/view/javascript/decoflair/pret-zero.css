@@ -70,3 +70,18 @@
     padding: 12px 28px;
     font-size: 16px;
 }
+
+/* Varianta WhatsApp */
+.df-quote-btn.df-wa,
+.df-quote-btn.df-wa:visited {
+    background: #25d366;
+}
+
+.df-quote-btn.df-wa:hover,
+.df-quote-btn.df-wa:focus {
+    background: #1da851;
+}
+
+.df-quote-btn.df-wa svg {
+    vertical-align: -4px;
+}

@@ -1,6 +1,20 @@
 # Preț 0 = „Solicită ofertă” (OCMOD pentru decoflair.ro)
 
-OpenCart 3.0.4.0 + Journal 3. Fișierul de instalat: `out/decoflair-pret-zero-oferta.ocmod.zip`.
+OpenCart 3.0.4.0 + Journal 3. Două variante, instalezi **una singură**:
+
+| Fișier | Butonul „Solicită ofertă” |
+|---|---|
+| `out/decoflair-pret-zero-oferta-whatsapp.ocmod.zip` | deschide WhatsApp spre **0765 740 280** cu mesajul gata scris (buton verde cu sigla WhatsApp) |
+| `out/decoflair-pret-zero-oferta.ocmod.zip` | deschide pagina de Contact cu mesajul gata scris |
+
+Mesajul WhatsApp se completează automat din pagina de pe care vine cererea:
+```
+Mă interesează acest produs:
+Fronton NC103
+Cod: NC103
+https://decoflair.ro/fronton-nc103
+```
+Denumirea vine din card sau din titlul paginii, codul e modelul din OpenCart, iar linkul e cel al produsului (linkul din card sau linkul canonic al paginii, inclusiv în quickview).
 
 ## Ce face
 - Orice produs activ cu **preț 0** (fără ofertă specială activă cu preț > 0) apare pe site cu eticheta **„Solicită ofertă”** în locul prețului.
@@ -10,15 +24,17 @@ OpenCart 3.0.4.0 + Journal 3. Fișierul de instalat: `out/decoflair-pret-zero-of
 - **Protecție pe server:** un produs cu preț 0 nu mai poate fi pus în coș. Cine încearcă este trimis la pagina produsului.
 
 ## Instalare (5 minute)
-1. **Extensii → Instalare extensii → Upload** → alege `decoflair-pret-zero-oferta.ocmod.zip`.
+1. **Extensii → Instalare extensii → Upload** → alege varianta dorită (`…-whatsapp.ocmod.zip` sau `….ocmod.zip`).
 2. **Extensii → Modificări** → butonul albastru **Refresh** (dreapta sus).
 3. Golește cache-ul: **Panou General → rotița** (Theme + SASS) și **Journal → System → Clear Cache**.
 4. Verifică pe site: categoria *Profile decorative exterior > Frontoane* (NC103, NC104, NC158 au preț 0).
 
-## Setări opționale
-În `upload/catalog/view/javascript/decoflair/pret-zero.js`, blocul `CFG` de la început:
-- `whatsapp: '40722000000'` → butonul deschide WhatsApp în loc de formularul de contact.
-- `label`, `button`, `message` → textele afișate.
+## Schimbarea variantei
+Ambele variante au același cod de modificare, deci nu pot fi active simultan. Pentru a trece de la una la alta: **Extensii → Modificări** → șterge „Deco&Flair - Pret 0 = Solicita oferta” → încarcă cealaltă arhivă → Refresh → golește cache-urile.
+
+## Setări și reconstruire
+În `src/upload/catalog/view/javascript/decoflair/pret-zero.js`, blocul `CFG`: `label`, `button`, `message` (Contact), `messageWhatsapp` (`{name}`, `{model}`, `{url}`).
+Numărul WhatsApp e în `build.sh` (`WA=40765740280`, format internațional fără +). După orice modificare rulează `./build.sh`, care refă ambele arhive în `out/`.
 
 ## Dezinstalare
 **Extensii → Modificări** → bifează „Deco&Flair - Pret 0 = Solicita oferta” → Șterge → Refresh.

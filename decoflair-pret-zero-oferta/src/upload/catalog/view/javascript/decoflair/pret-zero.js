@@ -18,7 +18,10 @@
         // Numar WhatsApp in format international fara + (ex. '40722000000').
         // Gol = butonul duce la formularul de contact.
         whatsapp: '',
-        message: 'Bun\u0103 ziua, doresc o ofert\u0103 pentru produsul {name} (cod {model}).'
+        message: 'Bun\u0103 ziua, doresc o ofert\u0103 pentru produsul {name} (cod {model}).',
+        // Mesajul pentru WhatsApp; {name}, {model} si {url} se completeaza
+        // automat din pagina de pe care se face solicitarea.
+        messageWhatsapp: 'M\u0103 intereseaz\u0103 acest produs:\n{name}\nCod: {model}\n{url}'
     };
     // -------------------------------------------------------------------------
 
@@ -34,20 +37,41 @@
         return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
     }
 
-    function quoteUrl(model, name) {
-        var msg = CFG.message.replace('{name}', name || model).replace('{model}', model);
-        if (CFG.whatsapp) {
-            return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg);
+    function fill(tpl, model, name, url) {
+        return tpl.split('{name}').join(name || model)
+                  .split('{model}').join(model)
+                  .split('{url}').join(url || '');
+    }
+
+    // Linkul public al produsului: linkul din card, linkul canonic al paginii
+    // sau, la nevoie, ruta standard OpenCart cu product_id.
+    function productUrl(id, href) {
+        if (href) {
+            try { return new URL(href, base()).href; } catch (e) {}
         }
+        return base() + 'index.php?route=product/product&product_id=' + id;
+    }
+
+    function quoteUrl(model, name, url) {
+        if (CFG.whatsapp) {
+            return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(fill(CFG.messageWhatsapp, model, name, url));
+        }
+        var msg = fill(CFG.message, model, name, url);
         var url = data.contact || (base() + 'index.php?route=information/contact');
         return url + (url.indexOf('?') > -1 ? '&' : '?') + 'df_oferta=' + encodeURIComponent(msg);
     }
 
-    function quoteButton(model, name, extraClass) {
+    function quoteButton(model, name, url, extraClass) {
         var a = document.createElement('a');
         a.className = 'btn df-quote-btn ' + (extraClass || '');
-        a.href = quoteUrl(model, name);
-        a.textContent = CFG.button;
+        a.href = quoteUrl(model, name, url);
+        if (CFG.whatsapp) {
+            a.className += ' df-wa';
+            a.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+            a.appendChild(document.createTextNode(' ' + CFG.button));
+        } else {
+            a.textContent = CFG.button;
+        }
         a.setAttribute('data-df-quote', model);
         if (CFG.whatsapp) {
             a.target = '_blank';
@@ -97,6 +121,8 @@
 
         var model = data.ids[id];
         var name = text(card.querySelector('.name a, .name, .caption h4 a'));
+        var link = card.querySelector('.name a[href], .caption h4 a[href], .image a[href], a[href*="product_id="]');
+        var url = productUrl(id, link && link.getAttribute('href'));
         card.classList.add('df-quote');
 
         var price = card.querySelector('.price');
@@ -108,7 +134,7 @@
         var cart = card.querySelector('.btn-cart, .cart-group .btn, button[onclick*="cart.add"], a[onclick*="cart.add"]');
         if (cart) {
             var group = cart.closest('.cart-group') || cart.parentNode;
-            group.insertBefore(quoteButton(model, name, 'df-quote-btn-card'), group.firstChild);
+            group.insertBefore(quoteButton(model, name, url, 'df-quote-btn-card'), group.firstChild);
         }
     }
 
@@ -124,6 +150,10 @@
 
         var model = data.ids[id];
         var name = text(document.querySelector('.product-info h1, #product-product h1, h1.title, h1'));
+        var canonical = document.querySelector('link[rel="canonical"]');
+        // in quickview (iframe) adresa paginii contine parametri de popup: foloseste linkul canonic
+        var url = productUrl(id, canonical ? canonical.getAttribute('href')
+                                           : (window.top === window.self ? location.href.split('#')[0] : null));
         document.documentElement.classList.add('df-quote-page');
 
         var priceGroup = document.querySelector('.product-price-group, .product-info .product-price, #product .price');
@@ -137,7 +167,7 @@
         var cartBtn = document.getElementById('button-cart');
         if (cartBtn) {
             var holder = cartBtn.closest('.button-group-page, .buttons-wrapper') || cartBtn.parentNode;
-            holder.parentNode.insertBefore(quoteButton(model, name, 'df-quote-btn-page'), holder);
+            holder.parentNode.insertBefore(quoteButton(model, name, url, 'df-quote-btn-page'), holder);
         }
     }
 
