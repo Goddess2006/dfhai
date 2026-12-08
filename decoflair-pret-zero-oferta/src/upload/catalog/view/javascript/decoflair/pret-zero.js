@@ -1,4 +1,4 @@
-/* decoflair: pret 0 = Solicita oferta  v1.0.0  2026-12-08
+/* decoflair: pret 0 = Solicita oferta  v1.1.0  2026-12-08
  *
  * Cere de la server lista produselor active cu pret 0 si, pentru fiecare
  * dintre ele, inlocuieste pretul cu eticheta "Solicita oferta" si butonul

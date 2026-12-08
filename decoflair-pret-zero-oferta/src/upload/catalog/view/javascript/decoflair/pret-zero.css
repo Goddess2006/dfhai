@@ -1,4 +1,4 @@
-/* decoflair: pret 0 = Solicita oferta  v1.0.0  2026-12-08 */
+/* decoflair: pret 0 = Solicita oferta  v1.1.0  2026-12-08 */
 
 .df-quote-badge {
     display: inline-block;
@@ -29,9 +29,9 @@
     transition: background .2s;
 }
 
-.df-quote-btn:hover,
-.df-quote-btn:focus {
-    background: #8a6a3a;
+a.df-quote-btn:hover,
+a.df-quote-btn:focus {
+    background: #8a6a3a !important;
     color: #fff !important;
 }
 
@@ -71,15 +71,20 @@
     font-size: 16px;
 }
 
-/* Varianta WhatsApp */
-.df-quote-btn.df-wa,
-.df-quote-btn.df-wa:visited {
-    background: #25d366;
+/* Varianta WhatsApp (!important: tema Journal suprascrie culoarea butoanelor la hover) */
+a.df-quote-btn.df-wa,
+a.df-quote-btn.df-wa:visited {
+    background: #25d366 !important;
+    border-color: #25d366 !important;
+    color: #fff !important;
 }
 
-.df-quote-btn.df-wa:hover,
-.df-quote-btn.df-wa:focus {
-    background: #1da851;
+a.df-quote-btn.df-wa:hover,
+a.df-quote-btn.df-wa:focus,
+a.df-quote-btn.df-wa:active {
+    background: #1da851 !important;
+    border-color: #1da851 !important;
+    color: #fff !important;
 }
 
 .df-quote-btn.df-wa svg {

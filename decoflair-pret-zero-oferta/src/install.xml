@@ -2,7 +2,7 @@
 <modification>
     <name>Deco&amp;Flair - Pret 0 = Solicita oferta</name>
     <code>decoflair_pret_zero_oferta</code>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <author>Deco&amp;Flair</author>
     <link>https://decoflair.ro</link>
 
@@ -17,8 +17,8 @@
             <search><![CDATA[public function index() {]]></search>
             <add position="after"><![CDATA[
         // decoflair: pret 0 = Solicita oferta
-        $this->document->addStyle('catalog/view/javascript/decoflair/pret-zero.css?v=1.0.0');
-        $this->document->addScript('catalog/view/javascript/decoflair/pret-zero.js?v=1.0.0');
+        $this->document->addStyle('catalog/view/javascript/decoflair/pret-zero.css?v=__VER__');
+        $this->document->addScript('catalog/view/javascript/decoflair/pret-zero.js?v=__VER__');
 ]]></add>
         </operation>
     </file>

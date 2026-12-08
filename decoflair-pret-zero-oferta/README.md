@@ -36,6 +36,9 @@ Ambele variante au același cod de modificare, deci nu pot fi active simultan. P
 În `src/upload/catalog/view/javascript/decoflair/pret-zero.js`, blocul `CFG`: `label`, `button`, `message` (Contact), `messageWhatsapp` (`{name}`, `{model}`, `{url}`).
 Numărul WhatsApp e în `build.sh` (`WA=40765740280`, format internațional fără +). După orice modificare rulează `./build.sh`, care refă ambele arhive în `out/`.
 
+## Actualizare (versiune nouă a arhivei)
+**Extensii → Modificări** → șterge „Deco&Flair - Pret 0 = Solicita oferta” → încarcă arhiva nouă (**Upload** suprascrie fișierele) → **Refresh** → golește cache-urile. Cloudflare ține fișierele JS 4 ore. Fiecare variantă și versiune are alt `?v=` în adresa scriptului, deci se vede imediat după Refresh.
+
 ## Dezinstalare
 **Extensii → Modificări** → bifează „Deco&Flair - Pret 0 = Solicita oferta” → Șterge → Refresh.
 Fișierele din `catalog/view/javascript/decoflair/` și `catalog/controller/extension/decoflair/` pot rămâne; nu sunt folosite fără modificare.
@@ -53,3 +56,8 @@ Fișierele din `catalog/view/javascript/decoflair/` și `catalog/controller/exte
 - Eticheta se pune după încărcarea paginii, deci „0,00 lei” poate apărea o fracțiune de secundă.
 - Feed-ul Google (Update feed) și datele structurate ale temei pot trimite în continuare preț 0. Google Merchant respinge produsele cu preț 0, deci exclude-le din feed.
 - Testat în Chromium pe pagini simulate cu marcaj Journal 3 (listă, card încărcat prin AJAX, pagină produs). Nu a fost testat pe site-ul live.
+
+## Butonul nu deschide WhatsApp
+- Verifică pe site, cu **Ctrl+U** pe pagina produsului, că scriptul are `pret-zero.js?v=1.1.0-wa`. Dacă vezi `?v=1.1.0` fără `-wa` sau `?v=1.0.0`, e instalată altă variantă sau modificările n-au fost reîmprospătate (Refresh).
+- Pe calculator fără aplicația WhatsApp se deschide pagina WhatsApp cu „Continuă spre chat” → „folosește WhatsApp Web”. E comportamentul normal al WhatsApp.
+- Pe telefon, bannerul de cookie-uri acoperă butonul până se apasă „Acceptă toate” sau „Setări cookie”.
