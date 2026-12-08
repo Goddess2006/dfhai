@@ -16,6 +16,7 @@ for k, v in {'__LIBS__': libs, '/*__EXPORT__*/': open(P('export.js'), encoding='
              '/*__PARTNER__*/': open(P('partner.js'), encoding='utf8').read(),
              '/*__HISTORY__*/': open(P('history.js'), encoding='utf8').read(),
              '/*__BORD__*/': open(P('bord.js'), encoding='utf8').read(),
+             '/*__AVIZ__*/': open(P('aviz.js'), encoding='utf8').read(),
              '__CATALOG_NMC__': cat('catalog.json'), '__CATALOG_DF__': cat('catalog-decoflair.json'),
              '__IMG_NMC__': open(P('data', 'imagini-nmc.json')).read(), '__IMG_DF__': open(P('data', 'imagini-decoflair.json')).read(),
              '__LOGO_NMC__': png('nmc-logo.png'), '__LOGO_DF__': png('logo-decoflair.png'),

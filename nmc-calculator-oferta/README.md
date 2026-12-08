@@ -33,6 +33,9 @@ Fiecare ofertă se salvează automat (IndexedDB, în browser) cât lucrezi la ea
 ## Gestiune NMC — schema cunoscută
 `preturi.dbf` (marfa.dbc): CODPR, CATPRET (nr. listă), PRETVANZ (lei, cu TVA). Lista NMC05.10.26 = **CATPRET 90** (754 articole; prețurile coincid cu prețurile cu TVA de pe nmcromania.ro, ex. cod 2875 = NA102 = 71,06 lei). `client.dbf` (dl.dbc): CODCLI, NUMECLI, ADRESA, INVECHIT; clienții cu prefix „XXX” sau învechiți sunt ignorați. Denumirile/UM ale articolelor vin din tabelul de articole din același folder (detectat automat după CODPR + DENUMIRE); fără el, rândurile apar ca „Articol cod …”.
 
+## Avize (foaie separată)
+Butonul **„Transformă în aviz”** (pe foile NMC România, NMC Parteneri, Deco&Flair) creează un aviz de însoțire a mărfii din oferta curentă: furnizorul după foaie (NMC Stil Distribution / Deco & Flair Hub), cumpărătorul din datele clientului, produsele cu prețul unitar final fără TVA, în lei (după discountul pe linie și cel general, în proporție). Serviciile și transportul nu intră pe aviz. Seria implicită NMC / DF, numerotare proprie (editabilă). Avizul se poate edita, are „Date privind expediția” (delegat, CI, mijloc de transport, data/ora), opțiunea „Aviz cu prețuri și valori” (sau fără prețuri), export PDF / Word / print și arhivă „Avize salvate”.
+
 ## Imaginile produselor
 Ofertele NMC România și Deco&Flair afișează miniatura produsului (imaginea principală din magazinul online), în pagină, în lista de căutare, în PDF și în Word (bifa „Imaginile produselor în ofertă”). Miniaturile (160×160) sunt incluse în fișier, deci merg și fără internet: `data/imagini-nmc.json`, `data/imagini-decoflair.json`. În foaia Parteneri, produsele din listele EUR primesc imaginea produsului NMC cu același model. Refacere: `python3 tools/scrape.py nmc && python3 tools/imagini.py nmc` (la fel cu `decoflair`), apoi `python3 build.py`.
 

@@ -26,7 +26,7 @@
 .tabs button{border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--muted);border-radius:8px 8px 0 0;padding:9px 18px 8px;font:500 14px var(--f-body);cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap;margin-bottom:-2px}
 .tabs button i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--line);border-bottom:2px solid var(--paper);font-weight:700}
-.tabs .t-bd i{background:#2E7D5B}
+.tabs .t-bd i{background:#2E7D5B}.tabs .t-av i{background:#3E5BA9}
 .tabs .t-nmc i{background:#FF671F}.tabs .t-np i{background:#22252A;box-shadow:inset 0 0 0 2px #FF671F}
 :root:not([data-brand="np"]) .pcol{display:none!important}
 td input.dd{width:58px}
@@ -36,6 +36,10 @@ tr.isvc td.name::after{content:"serviciu · fără discount";display:block;font-
 .gest .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .gest .st{display:grid;gap:2px;font-size:13px}.gest .st b{font-weight:500}.gest .st span{color:var(--muted);font-size:12px}
 .gest .st .warn{color:var(--bad)}
+.avtbl{min-width:900px}.avtbl td input{text-align:left}.avtbl td:nth-child(3){min-width:320px}.avtbl td input{font:13px var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+.avtot{max-width:380px;margin:12px 0 0 auto}
+#avObs{width:100%;font:14px/1.5 var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.avsign{display:grid!important;grid-template-columns:1fr 1fr;gap:30px;font-size:12px;color:var(--muted)}.avsign div{border-top:1px solid var(--line);padding-top:6px;margin-top:40px}
 .bdsearch{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
 .bdsearch label{display:grid;gap:3px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .bdsearch label.grow{flex:1 1 340px}
@@ -224,6 +228,8 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
   tr{break-inside:avoid}
   .printonly{display:block}.sign.printonly{display:grid}
   body.bdmode .wrap>*:not(#bord){display:none!important} body.bdmode #bord>*:not(#bdSheet){display:none!important}
+  body.avmode .wrap>*:not(#avz){display:none!important} body.avmode #avz>*:not(#avSheet){display:none!important}
+  .avtbl{min-width:0} .avtbl input{border:0!important;background:none!important;padding:0!important} #avSheet .head{grid-template-columns:auto 1fr auto!important}
   .bdtbl{min-width:0} .bdtbl input,.bdtbl select{border:0!important;background:none!important;padding:0!important;appearance:none}
   #bdAnexa.empty{display:none!important} #bdAnexa{break-before:page} #bdMarfaSec.off{display:none!important}
   #bdSheet{page:bdland} .bdtbl td,.bdtbl th{padding:3px 4px;font-size:10.5px} .bdsheet .client input{font-size:11px}
@@ -244,6 +250,7 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
     <button type="button" role="tab" class="t-nmc" data-brand="nmc" id="tab_nmc" aria-selected="true"><i></i>NMC România</button>
     <button type="button" role="tab" class="t-np" data-brand="np" id="tab_np" aria-selected="false"><i></i>NMC Parteneri</button>
     <button type="button" role="tab" class="t-df" data-brand="df" id="tab_df" aria-selected="false"><i></i>Deco&amp;Flair</button>
+    <button type="button" role="tab" class="t-av" data-brand="av" id="tab_av" aria-selected="false"><i></i>Avize</button>
     <button type="button" role="tab" class="t-bd" data-brand="bd" id="tab_bd" aria-selected="false"><i></i>Borderou livrări</button>
     <span class="hint">Fiecare foaie are catalogul, numerotarea și oferta ei.</span>
   </nav>
@@ -263,6 +270,7 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
       <button type="button" class="btn" id="printBtn">Printează</button>
       <button type="button" class="btn" id="copyBtn">Copiază text</button>
       <button type="button" class="btn" id="histBtn" aria-expanded="false" aria-controls="hist">Oferte salvate</button>
+      <button type="button" class="btn" id="toAviz" title="Creează un aviz de însoțire a mărfii din oferta curentă">Transformă în aviz</button>
       <button type="button" class="btn danger" id="newBtn">Ofertă nouă</button>
     </div>
   </div>
@@ -415,6 +423,70 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
       <span id="footRate"></span>
     </div>
   </main>
+
+  <section id="avz" hidden aria-label="Avize">
+    <div class="toolbar">
+      <div class="grp"><span class="um" id="avState"></span></div>
+      <div class="grp">
+        <button type="button" class="btn primary" id="avPdf">Descarcă PDF</button>
+        <button type="button" class="btn" id="avDoc">Descarcă Word</button>
+        <button type="button" class="btn" id="avPrint">Printează</button>
+        <button type="button" class="btn" id="avHistBtn">Avize salvate</button>
+        <button type="button" class="btn danger" id="avNew">Aviz nou (gol)</button>
+      </div>
+    </div>
+    <section class="hist" id="avHist" hidden aria-label="Avize salvate">
+      <div class="hbar"><b>Avize salvate</b><span class="um" id="avHistCount"></span><span class="sp"></span><input id="avHistQ" placeholder="Caută după serie, număr, client, ofertă sau dată…" aria-label="Caută avize"></div>
+      <div class="tbl"><table class="htbl"><thead><tr><th>Aviz</th><th>Data</th><th>Client</th><th>Furnizor</th><th class="n">Poz.</th><th class="n">Valoare fără TVA</th><th></th></tr></thead><tbody id="avHistRows"></tbody></table></div>
+      <div class="confirm"><button type="button" class="btn" id="avHistClose">Închide</button></div>
+    </section>
+    <div class="notice noprint"><span>Deschide orice ofertă (NMC România, NMC Parteneri sau Deco&amp;Flair) și apasă <b>„Transformă în aviz”</b>: clientul și produsele, cu prețul final fără TVA, se copiază aici. <span id="avSursa"></span></span></div>
+    <main class="sheet" id="avSheet">
+      <header class="head avhead">
+        <img class="logo" id="avLogo" src="" alt="">
+        <div class="issuer" id="avSup"></div>
+        <div class="doc">
+          <h1>Aviz de însoțire a mărfii</h1>
+          <div class="meta">
+            <label for="avBrand">Furnizor</label><select id="avBrand" style="font:500 13px var(--f-body);border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:4px 7px;color:var(--ink)"><option value="nmc">NMC Stil Distribution</option><option value="df">Deco &amp; Flair Hub</option></select>
+            <label for="avSerie">Seria</label><input id="avSerie" autocomplete="off">
+            <label for="avNr">Nr. aviz</label><input id="avNr" autocomplete="off">
+            <label for="avData">Data</label><input id="avData" type="date">
+          </div>
+        </div>
+      </header>
+      <section aria-labelledby="hAvCli">
+        <h2 id="hAvCli">Cumpărător</h2>
+        <div class="client">
+          <div class="fld w2"><label for="avCNume">Denumire</label><input id="avCNume" placeholder=" "></div>
+          <div class="fld"><label for="avCCui">C.U.I.</label><input id="avCCui" placeholder=" "></div>
+          <div class="fld"><label for="avCReg">Nr. Reg. Com.</label><input id="avCReg" placeholder=" "></div>
+          <div class="fld w2"><label for="avCAdr">Sediul</label><input id="avCAdr" placeholder=" "></div>
+          <div class="fld w3"><label for="avCLivr">Adresa de livrare</label><input id="avCLivr" placeholder=" "></div>
+        </div>
+      </section>
+      <section aria-labelledby="hAvProd">
+        <h2 id="hAvProd">Produse</h2>
+        <div class="tbl"><table class="avtbl"><thead><tr><th>Nr.</th><th>Cod</th><th>Denumirea produselor</th><th>U.M.</th><th class="n">Cantitatea</th><th class="n">Preț unitar<br>fără TVA (lei)</th><th class="n">Valoarea<br>(lei)</th><th class="noprint"></th></tr></thead><tbody id="avRows"></tbody></table></div>
+        <div class="confirm noprint" style="margin-top:8px"><button type="button" class="btn" id="avAdd">+ Rând</button>
+          <label class="chk"><input type="checkbox" id="avPrices" checked> Aviz cu prețuri și valori</label></div>
+        <div class="totals avtot" id="avTot"></div>
+      </section>
+      <section aria-labelledby="hAvExp">
+        <h2 id="hAvExp">Date privind expediția</h2>
+        <div class="client">
+          <div class="fld w2"><label for="avDelegat">Numele delegatului</label><input id="avDelegat" placeholder=" "></div>
+          <div class="fld"><label for="avCi">B.I./C.I. seria și nr.</label><input id="avCi" placeholder=" "></div>
+          <div class="fld"><label for="avEliberat">Eliberat(ă) de</label><input id="avEliberat" placeholder=" "></div>
+          <div class="fld"><label for="avAuto">Mijloc de transport nr.</label><input id="avAuto" placeholder=" "></div>
+          <div class="fld"><label for="avExpData">Data expedierii</label><input id="avExpData" type="date"></div>
+          <div class="fld"><label for="avExpOra">Ora</label><input id="avExpOra" placeholder=" "></div>
+          <div class="fld w3"><label for="avObs">Observații</label><textarea id="avObs" rows="2" placeholder=" "></textarea></div>
+        </div>
+      </section>
+      <div class="sign avsign"><div>Semnătura și ștampila furnizorului</div><div>Semnătura de primire</div></div>
+    </main>
+  </section>
 
   <section id="bord" hidden aria-label="Borderou livrări">
     <div class="toolbar">
@@ -764,17 +836,25 @@ let tt; function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clea
 /*__PARTNER__*/
 /*__HISTORY__*/
 /*__BORD__*/
+/*__AVIZ__*/
 /* foi (NMC / NMC Parteneri / Deco&Flair) */
-const ID2HASH={nmc:"#nmc",np:"#parteneri",df:"#decoflair",bd:"#borderou"}, HASH2ID={"#nmc":"nmc","#parteneri":"np","#decoflair":"df","#borderou":"bd"};
-function setBordMode(on){
-  document.body.classList.toggle("bdmode",on); $("bord").hidden=!on;
-  for(const el of document.querySelectorAll(".wrap>*:not(.tabs):not(#bord)")) if(on){ el.dataset.bdHid=el.hidden?"1":""; el.hidden=true } else if(el.dataset.bdHid!==undefined){ el.hidden=el.dataset.bdHid==="1"; delete el.dataset.bdHid }
-  document.querySelectorAll(".tabs [role=tab]").forEach(t=>t.setAttribute("aria-selected",on?t.dataset.brand==="bd":t.dataset.brand===B.id));
-  if(on){ store.set("oferta_brand","bd"); if(location.hash!=="#borderou") history.replaceState(null,"","#borderou"); bdShow() }
+const ID2HASH={nmc:"#nmc",np:"#parteneri",df:"#decoflair",bd:"#borderou",av:"#avize"}, HASH2ID={"#nmc":"nmc","#parteneri":"np","#decoflair":"df","#borderou":"bd","#avize":"av"};
+/* foi speciale (nu sunt oferte): Borderou și Avize */
+const MODES={bd:{sec:"bord",cls:"bdmode",hash:"#borderou",show:()=>bdShow()},av:{sec:"avz",cls:"avmode",hash:"#avize",show:()=>avShow()}};
+let MODE=null;
+function setMode(id){
+  if(MODE){ document.body.classList.remove(MODES[MODE].cls); $(MODES[MODE].sec).hidden=true }
+  const secs=Object.values(MODES).map(m=>m.sec);
+  for(const el of document.querySelectorAll(".wrap>*:not(.tabs)")){ if(secs.includes(el.id)) continue;
+    if(id){ if(el.dataset.bdHid===undefined) el.dataset.bdHid=el.hidden?"1":""; el.hidden=true } else if(el.dataset.bdHid!==undefined){ el.hidden=el.dataset.bdHid==="1"; delete el.dataset.bdHid } }
+  MODE=id||null;
+  document.querySelectorAll(".tabs [role=tab]").forEach(t=>t.setAttribute("aria-selected",MODE?t.dataset.brand===MODE:t.dataset.brand===B.id));
+  if(MODE){ const m=MODES[MODE]; document.body.classList.add(m.cls); $(m.sec).hidden=false; store.set("oferta_brand",MODE); if(location.hash!==m.hash) history.replaceState(null,"",m.hash); m.show() }
 }
+function setBordMode(on){ setMode(on?"bd":null) }
 function openTab(id){
-  if(id==="bd"){ if(!document.body.classList.contains("bdmode")){ save(); setBordMode(true) } return }
-  if(document.body.classList.contains("bdmode")){ setBordMode(false); if(id===B.id){ applyBrand(id); return } }
+  if(MODES[id]){ if(MODE!==id){ if(!MODE) save(); setMode(id) } return }
+  if(MODE){ setMode(null); if(id===B.id){ applyBrand(id); return } }
   if(id!==B.id){ save(); applyBrand(id) }
 }
 function applyBrand(id){
@@ -797,5 +877,5 @@ function applyBrand(id){
 document.querySelectorAll(".tabs [role=tab]").forEach(t=>t.addEventListener("click",()=>openTab(t.dataset.brand)));
 window.addEventListener("hashchange",()=>{const id=HASH2ID[location.hash]||null; if(id) openTab(id)});
 { const start=HASH2ID[location.hash]||store.get("oferta_brand")||"nmc";
-  applyBrand(start==="bd"?(store.get("oferta_brand_last")||"nmc"):start); if(start==="bd") setBordMode(true) }
+  applyBrand(MODES[start]?(store.get("oferta_brand_last")||"nmc"):start); if(MODES[start]) setMode(start) }
 </script>

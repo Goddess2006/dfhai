@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Calculator ofertă — foaia „Avize” (ofertă → aviz) — Claude Code, 2026-12-08
+`aviz.js` (/*__AVIZ__*/), tab `#avize`. Comutarea foilor speciale e acum generică: `MODES` + `setMode(id)` (Borderou = `bd`, Avize = `av`; `setBordMode` rămâne ca alias). Buton `#toAviz` în bara ofertei → `avFromOffer()`: produse fără servicii, preț unitar = lineVal × factor discount general / 1,21 / cantitate (lei); totalul cu TVA al avizului = „Produse după discount” din ofertă. Furnizor NMC din captura avizului DistribNet (J40/1507/2004, RO16109528, sediu Str. Mânzului nr. 6 S1, punct de lucru Chiajna, cont RO77 BRDE 410S V749 2980 4100 BRD Militari, capital 30.200 RON) sau Deco & Flair Hub. Serii NMC / DF, contor `av_counter_<serie>`. Arhivă IndexedDB `avize_arhiva`. PDF (A4, trei coloane: furnizor · titlu+serie · cumpărător; tabel; casetă expediție/semnături) și Word.
+
 ## Calculator ofertă — imaginile produselor — Claude Code, 2026-12-08
 Cerere: ofertarea pentru decoflair.ro și nmcromania.ro să conțină imaginea produsului ca în magazinul online. Imaginea principală de pe pagina fiecărui produs (primul `<img>` din `.swiper.main-image`) → miniatură 160×160 JPEG q72 pe fundal alb, inclusă în HTML (base64): `data/imagini-nmc.json` (561, 1,1 MB), `data/imagini-decoflair.json` (989, 2,8 MB); fișierul calculatorului are acum ~7 MB. Afișare: tabelul de produse (52 px), lista de căutare, PDF (coloană „Imagine”, rând 15 mm, jsPDF addImage) și Word (imagini în `word/media/pN.jpg`, rId `rIdPN`). Bifa „Imaginile produselor în ofertă” (`S.showImg`) le ascunde. Liniile păstrează doar cheia (`l` / `im`), nu imaginea. Parteneri: imagine după model din catalogul NMC (unic). Refacere: `tools/scrape.py` salvează acum și `img`; `tools/imagini.py nmc|decoflair`.
 
