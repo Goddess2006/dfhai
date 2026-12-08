@@ -4,8 +4,8 @@ OpenCart 3.0.4.0 + Journal 3. Două variante, instalezi **una singură**:
 
 | Fișier | Butonul „Solicită ofertă” |
 |---|---|
-| `out/decoflair-pret-zero-oferta-whatsapp.ocmod.zip` | deschide WhatsApp spre **0765 740 280** cu mesajul gata scris (buton verde cu sigla WhatsApp) |
-| `out/decoflair-pret-zero-oferta.ocmod.zip` | deschide pagina de Contact cu mesajul gata scris |
+| `out/decoflair-pret-zero-whatsapp-v110.ocmod.zip` | deschide WhatsApp spre **0765 740 280** cu mesajul gata scris (buton verde cu sigla WhatsApp) |
+| `out/decoflair-pret-zero-oferta-v110.ocmod.zip` | deschide pagina de Contact cu mesajul gata scris |
 
 Mesajul WhatsApp se completează automat din pagina de pe care vine cererea:
 ```
@@ -58,6 +58,9 @@ Fișierele din `catalog/view/javascript/decoflair/` și `catalog/controller/exte
 - Testat în Chromium pe pagini simulate cu marcaj Journal 3 (listă, card încărcat prin AJAX, pagină produs). Nu a fost testat pe site-ul live.
 
 ## Butonul nu deschide WhatsApp
-- Verifică pe site, cu **Ctrl+U** pe pagina produsului, că scriptul are `pret-zero.js?v=1.1.0-wa`. Dacă vezi `?v=1.1.0` fără `-wa` sau `?v=1.0.0`, e instalată altă variantă sau modificările n-au fost reîmprospătate (Refresh).
+- Verifică pe site, cu **Ctrl+U** pe pagina produsului, că scriptul are `pret-zero.js?v=110-wa`. Dacă vezi `?v=110` fără `-wa` sau `?v=1.0.0`, e instalată altă variantă sau modificările n-au fost reîmprospătate (Refresh).
 - Pe calculator fără aplicația WhatsApp se deschide pagina WhatsApp cu „Continuă spre chat” → „folosește WhatsApp Web”. E comportamentul normal al WhatsApp.
 - Pe telefon, bannerul de cookie-uri acoperă butonul până se apasă „Acceptă toate” sau „Setări cookie”.
+
+## „Fișierul este invalid” la Upload
+OpenCart acceptă doar fișiere al căror nume se termină exact în `.ocmod.zip`. Dacă browserul a salvat arhiva ca `… (1).zip` sau `….ocmod(1).zip`, redenumește-o (șterge ` (1)`) sau folosește arhiva cu versiunea nouă în nume.
