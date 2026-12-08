@@ -1,7 +1,15 @@
 # Handoff
 
-Ultima actualizare: 2026-11-24
+Ultima actualizare: 2026-12-08
 Agent: Claude Code
+
+## 08.12.2026 · Claude Code · Listare Altex Marketplace: 24 de produse NMC
+- Folder: `altex-marketplace-nmc/` (vezi README). Produse: IL10, WL3, Z17, Z19, WT17, WT10, Nomastyl SL, IL12, IL3, IL4, FL9, FL1, FD2, WD2, FL1 Flex, WD2 Flex, WD4, WL11, WL7, Z13, Z13 Flex, Z10, plus seturile de colțare Z101 și Z103.
+- `Listare-Altex-NMC.xlsx` are foile: Instrucțiuni, Listare produse (45 de câmpuri: rubrică propusă, titlu, descrieri, atribute, preț, stoc, imagini, SEO), Oferte, Rubrici, Imagini, Control calitate.
+- Descrierile sunt unice, SEO, în HTML: `descrieri/<COD>.html`. Suprapunerea maximă între două descrieri este de 4%, iar cu textele nmcromania.ro de cel mult 1,7%.
+- Imaginile, 70 în total, sunt în `imagini/<COD>/`: imaginea 1 e pătrată, 1500 px, pe fundal alb. `previzualizare.html` arată toate listările.
+- Sursa: paginile nmcromania.ro din 08.12.2026 → `tools/sursa-nmcromania.json` (EAN, dimensiuni, preț, stoc). Refacere: `python3 build.py`. Originalele imaginilor sunt în `tools/cache/` (gitignored) și se descarcă din nou dacă lipsesc.
+- Deschise: taxonomia Altex nu e publică (rubricile sunt propuneri); greutatea și dimensiunile coletului trebuie completate; prețul trebuie ajustat după comision; Z101 apare cu 200 mm pe site, dar cu 232 mm în desenul tehnic.
 
 ## Calculator ofertă — imaginile produselor — Claude Code, 2026-12-08
 Cerere: ofertarea pentru decoflair.ro și nmcromania.ro să conțină imaginea produsului ca în magazinul online. Imaginea principală de pe pagina fiecărui produs (primul `<img>` din `.swiper.main-image`) → miniatură 160×160 JPEG q72 pe fundal alb, inclusă în HTML (base64): `data/imagini-nmc.json` (561, 1,1 MB), `data/imagini-decoflair.json` (989, 2,8 MB); fișierul calculatorului are acum ~7 MB. Afișare: tabelul de produse (52 px), lista de căutare, PDF (coloană „Imagine”, rând 15 mm, jsPDF addImage) și Word (imagini în `word/media/pN.jpg`, rId `rIdPN`). Bifa „Imaginile produselor în ofertă” (`S.showImg`) le ascunde. Liniile păstrează doar cheia (`l` / `im`), nu imaginea. Parteneri: imagine după model din catalogul NMC (unic). Refacere: `tools/scrape.py` salvează acum și `img`; `tools/imagini.py nmc|decoflair`.
