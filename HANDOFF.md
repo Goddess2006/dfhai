@@ -3,6 +3,11 @@
 Ultima actualizare: 2026-11-24
 Agent: Claude Code
 
+## Calculator ofertă — Parteneri: firmă ofertantă + imagini; bifa „Fără total” — Claude Code, 2026-12-08
+- Parteneri: select `#firma` (`S.firma` nmc/df) → `npApplyFirm()` copiază în `BRANDS.np` câmpurile vizuale (`FIRM_KEYS`: name, logo, issuer, culori, sign, fleet…) din NMC sau Deco&Flair, prefix NMCP/DFP (numărul ofertei curente se re-prefixează), atribut `data-firm="df"` pe `<html>` pentru culorile Deco&Flair (CSS duplicat pe `[data-firm="df"]`). Avizul din Parteneri ia furnizorul după `S.firma`.
+- Imagini Parteneri: `npLoadCatalog.byCode` = cod unic → slug din catalogul NMC, apoi Deco&Flair; potrivire pe `p.m`, `p.c` și pe cuvintele cu litere+cifre din denumire. `anyImg()` caută imaginea în B.imgs, NMC și DF. 233/361 produse din listele EUR au imagine.
+- `S.noTotal` (bifa `#noTotal`, toate foile): fără totaluri în pagină, PDF, Word, text, e-mail (mesaj „ofertă cu variante”).
+
 ## Listare Altex — transfer în noul șablon XLSM — Codex, 2026-12-08
 La cererea utilizatorului, migrat fișierul vechi al lui Claude `Listare-Altex-NMC.xlsx` în șablonul Altex „Plinte, izolații și accesorii parchet” furnizat în chat. Proiect: `altex-listare-2026-12/`. Sursele nemodificate sunt în `surse/`; livrări în `out/Listare-Altex-NMC-noul-sablon.xlsm` și `out/Anexa-Altex-continut-integral-si-verificari.xlsx`. Sunt 24 produse (rândurile 6–29), 24 descrieri HTML și titluri identice, EAN-uri ca text, prețuri/TVA/stocuri păstrate exact, 70 referințe la imagini păstrate în ordine. Fișierul sursă conține căi și URL-uri, nu fotografiile prelucrate; XLSM folosește URL-urile originale din foaia Imagini, iar căile/rezoluțiile rămân în anexă.
 Noul XLSM păstrează exact cele două foi ale șablonului. Anexa include toate cele șase foi originale intacte plus „De completat” și „Mapare coloane”; SEO, descrierile scurte și toate câmpurile fără echivalent rămân astfel disponibile. Normalizate doar valorile controlate de noua listă: material, tip produs, montaj și grosime; categoria este cea furnizată de noul șablon. Nu s-au rescris texte sau schimbat prețuri.

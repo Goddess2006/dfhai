@@ -75,7 +75,8 @@ function makePDF(){
     didDrawCell:c=>{ if(O.IMG&&c.section==="body"&&O.cols[c.column.index][4]==="img"){ const b=O.imgs[c.row.index]; if(b){ const h=Math.min(c.cell.height-2,14); d.addImage("data:image/jpeg;base64,"+b,"JPEG",c.cell.x+(c.cell.width-h)/2,c.cell.y+(c.cell.height-h)/2,h,h) } } },
     theme:"plain"});
   y=d.lastAutoTable.finalY+7;
-  const boxW=88, bx=R-boxW, rowH=6.4, need=(O.totals.length+2)*rowH+4;
+  const boxW=88, bx=R-boxW, rowH=6.4, need=S.noTotal?6:(O.totals.length+2)*rowH+4;
+  if(S.noTotal){ txt("Ofertă cu variante de produse — valorile nu se adună.",R,y+2,{s:8.5,c:C_MU,a:"right"}); y+=10 } else {
   if(y+need>277){d.addPage();y=20}
   O.totals.forEach(([k,v],i)=>{const yy=y+i*rowH; d.setDrawColor(...C_LINE);d.setLineWidth(.2);d.line(bx,yy+rowH,R,yy+rowH);
     txt(k,bx+2.5,yy+4.3,{s:8.8}); txt(v.replace("−","-"),R-2.5,yy+4.3,{s:8.8,b:1,a:"right",c:k.startsWith("Discount")?[30,142,78]:C_INK})});
@@ -83,7 +84,7 @@ function makePDF(){
   d.setFillColor(...B.rgb); d.rect(bx,gy,boxW,rowH+2.4,"F");
   txt("TOTAL DE PLATĂ",bx+2.5,gy+5.6,{b:1,s:10,c:[255,255,255]}); txt(O.grand,R-2.5,gy+5.8,{b:1,s:12.5,c:[255,255,255],a:"right"});
   txt(O.alt,R-2.5,gy+rowH+7,{s:7.5,c:C_MU,a:"right"});
-  y=gy+rowH+15;
+  y=gy+rowH+15; }
   if(O.info){
     d.setFont("Roboto","normal");d.setFontSize(9);const L=d.splitTextToSize(O.info,W-2*M);
     if(y+8+L.length*4.2>277){d.addPage();y=20}
@@ -139,7 +140,7 @@ function makeDOCX(){
   const TW=[3000,1900], trs=O.totals.map(([k,v])=>tr(cell(cp(k,{s:9.5}),TW[0])+cell(cp(v,{s:9.5,b:1,a:"right",c:k.startsWith("Discount")?"1E8E4E":undefined}),TW[1])));
   trs.push(tr(cell(cp("TOTAL DE PLATĂ",{s:11,b:1,c:"FFFFFF"}),TW[0],{fill:B.hex})+cell(cp(O.grand,{s:13,b:1,c:"FFFFFF",a:"right"}),TW[1],{fill:B.hex})));
   trs.push(tr(cell(cp(O.alt,{s:8,c:"6C6F76",a:"right"}),TW[0]+TW[1],{span:2})));
-  body+=table(TW,trs,{jc:"right"});
+  if(S.noTotal) body+=para("Ofertă cu variante de produse — valorile nu se adună.",{s:9,c:"6C6F76",a:"right"}); else body+=table(TW,trs,{jc:"right"});
   if(O.info){body+=heading("Informații / date suplimentare");body+=para(O.info,{s:10})}
   body+=para("",{after:600});
   body+=table([4700,1066,4700],[tr(cell(para("Întocmit,",{s:9,c:"6C6F76",border:4,bc:"9A9A9A"}),4700)+cell(cp(""),1066)+cell(para("Client,",{s:9,c:"6C6F76",border:4,bc:"9A9A9A"}),4700))],{noBorder:1});
@@ -176,12 +177,12 @@ function mailBody(){
   const L=[`Bună ziua${c.c_pers?" "+c.c_pers:c.c_nume?" "+c.c_nume:""},`,"",`Vă transmitem oferta ${B.name} nr. ${S.nr} din data de ${O.dateRo}.`,""];
   S.lines.forEach(l=>L.push(`• ${l.c} – ${l.n}: ${fmtN(l.q).replace(/,00$/,"")} ${l.u} x ${fmtN(conv(l.p))}${l.d&&!l.svc?` − ${String(l.d).replace(".",",")}%`:""} = ${fmt(conv(lineVal(l)))}`));
   if(O.lines.length)L.push("");
-  O.totals.forEach(([k,v])=>L.push(`${k}: ${v}`)); L.push(`TOTAL DE PLATĂ: ${O.grand} (TVA inclus)`);
+  if(S.noTotal) L.push("Produsele de mai sus sunt variante / opțiuni de ales."); else { O.totals.forEach(([k,v])=>L.push(`${k}: ${v}`)); L.push(`TOTAL DE PLATĂ: ${O.grand} (TVA inclus)`) }
   if(O.info)L.push("",O.info);
   L.push("","Oferta completă este atașată în format PDF.","","Cu stimă,",...B.sign);
   let b=L.join("\n");
   if(b.length>1700){ // limita practică a link-urilor mailto
-    const short=[L[0],"",L[2],"",`TOTAL DE PLATĂ: ${O.grand} (TVA inclus)`,"","Oferta completă (toate produsele) este atașată în format PDF.","","Cu stimă,",...B.sign];
+    const short=[L[0],"",L[2],"",S.noTotal?"Oferta conține mai multe variante de produse.":`TOTAL DE PLATĂ: ${O.grand} (TVA inclus)`,"","Oferta completă (toate produsele) este atașată în format PDF.","","Cu stimă,",...B.sign];
     b=short.join("\n");
   }
   return b;

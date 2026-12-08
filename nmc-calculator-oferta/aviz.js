@@ -20,7 +20,7 @@ function avFromOffer(){
   const t=calc(), afterLine=t.gross-t.lineDisc, genF=afterLine>0?t.prod/afterLine:1;
   const goods=S.lines.filter(l=>!l.svc&&(+l.q||0)>0);
   if(!goods.length){ toast("Oferta are doar servicii — nu e nimic de trecut pe aviz"); return }
-  AV=avBlank(B.id);
+  AV=avBlank(B.id==="np"?(S.firma==="df"?"df":"nmc"):B.id);
   AV.client={nume:S.client.c_nume||"",cui:S.client.c_cui||"",reg:S.client.c_reg||"",adr:S.client.c_adr||"",livr:S.client.c_livr||"",pers:S.client.c_pers||"",tel:S.client.c_tel||""};
   AV.lines=goods.map(l=>({c:l.c||"",n:l.n||"",u:l.u||"buc",q:+l.q,p:r4(lineVal(l)*genF/(1+TVA)/(+l.q))}));   // preț unitar final, fără TVA, în lei
   AV.sursa=`${B.name} · oferta ${S.nr} din ${roD(S.data)}`;

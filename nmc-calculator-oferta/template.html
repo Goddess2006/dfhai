@@ -18,9 +18,10 @@
   --bg:#141518; --paper:#1D1F23; --ink:#ECEBE8; --muted:#A3A6AD; --line:#34373D; --soft:#25272C;
   --accent:#FF7A38; --accent-ink:#FF9A66; --accent-soft:#3A2418; --good:#4CC27F; --bad:#FF6B6B; color-scheme:dark}
 /* a doua foaie: Deco&Flair (auriu + vișiniu, titluri Playfair) */
-:root[data-brand="df"]{--accent:#A9834A;--accent-ink:#8E2329;--accent-soft:#F6EFE3;--f-head:"Playfair Display",Georgia,"Times New Roman",serif}
-@media (prefers-color-scheme: dark){:root[data-brand="df"]:not([data-theme="light"]){--accent:#C6A468;--accent-ink:#E2BF86;--accent-soft:#2D2619}}
+:root[data-brand="df"],:root[data-firm="df"]{--accent:#A9834A;--accent-ink:#8E2329;--accent-soft:#F6EFE3;--f-head:"Playfair Display",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme: dark){:root[data-brand="df"]:not([data-theme="light"]),:root[data-firm="df"]:not([data-theme="light"]){--accent:#C6A468;--accent-ink:#E2BF86;--accent-soft:#2D2619}}
 :root[data-theme="dark"][data-brand="df"]{--accent:#C6A468;--accent-ink:#E2BF86;--accent-soft:#2D2619}
+:root[data-theme="dark"][data-firm="df"]{--accent:#C6A468;--accent-ink:#E2BF86;--accent-soft:#2D2619}
 *{box-sizing:border-box}
 .tabs{display:flex;gap:4px;align-items:flex-end;border-bottom:2px solid var(--line);overflow-x:auto}
 .tabs button{border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--muted);border-radius:8px 8px 0 0;padding:9px 18px 8px;font:500 14px var(--f-body);cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap;margin-bottom:-2px}
@@ -28,7 +29,7 @@
 .tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--line);border-bottom:2px solid var(--paper);font-weight:700}
 .tabs .t-bd i{background:#2E7D5B}.tabs .t-av i{background:#3E5BA9}
 .tabs .t-nmc i{background:#FF671F}.tabs .t-np i{background:#22252A;box-shadow:inset 0 0 0 2px #FF671F}
-:root:not([data-brand="np"]) .pcol{display:none!important}
+:root:not([data-brand="np"]) .pcol,:root:not([data-brand="np"]) .pfirm{display:none!important}
 td input.dd{width:58px}
 td.svc{text-align:center}td.svc input{width:16px;height:16px;accent-color:var(--accent)}
 tr.isvc td.name::after{content:"serviciu · fără discount";display:block;font-size:11px;color:var(--muted)}
@@ -123,11 +124,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:start;border-bottom:3px solid var(--accent);padding-bottom:20px}
 .logo{width:118px;height:auto;display:block}
 .issuer{font-size:12.5px;color:var(--muted);line-height:1.55}
-:root[data-brand="df"] .issuer{font-size:12px;line-height:1.5}
+:root[data-brand="df"] .issuer,:root[data-firm="df"] .issuer{font-size:12px;line-height:1.5}
 .issuer b{color:var(--ink);font-weight:500}
 .doc{text-align:right;display:grid;gap:8px;justify-items:end}
 .doc h1{font:700 30px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;margin:0}
-:root[data-brand="df"] .doc h1{letter-spacing:.02em;text-transform:none;font-size:32px}
+:root[data-brand="df"] .doc h1,:root[data-firm="df"] .doc h1{letter-spacing:.02em;text-transform:none;font-size:32px}
 .meta{display:grid;grid-template-columns:auto auto;gap:4px 10px;align-items:center;font-size:13px}
 .meta label{color:var(--muted);text-align:right}
 .meta input{font:500 13px var(--f-num);color:var(--ink);border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:4px 7px;width:170px;text-align:right}
@@ -343,6 +344,7 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
           <label for="nr">Nr. comandă</label><input id="nr" autocomplete="off">
           <label for="data">Data</label><input id="data" type="date">
           <label for="curShow">Moneda</label><input id="curShow" readonly tabindex="-1">
+          <label for="firma" class="pfirm noprint">Firma ofertantă</label><select id="firma" class="pfirm noprint" style="font:500 13px var(--f-body);border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:4px 7px;color:var(--ink)"><option value="nmc">NMC România</option><option value="df">Deco&amp;Flair</option></select>
         </div>
       </div>
     </header>
@@ -384,7 +386,8 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
         </table>
       </div>
       <div class="confirm noprint" style="margin-top:8px"><button type="button" class="btn addfree" id="addFree" style="margin-top:0">+ Rând liber (produs / serviciu în afara catalogului)</button>
-        <label class="chk"><input type="checkbox" id="showImg" checked> Imaginile produselor în ofertă (pagină, PDF, Word)</label></div>
+        <label class="chk"><input type="checkbox" id="showImg" checked> Imaginile produselor în ofertă (pagină, PDF, Word)</label>
+        <label class="chk" title="Pentru oferte cu variante: produsele apar unul sub altul, fără total"><input type="checkbox" id="noTotal"> Fără total (variante de produse)</label></div>
     </section>
 
     <section class="bottom">
@@ -623,6 +626,16 @@ const BRANDS = {
 };
 const EUR_LISTS = __EUR_LISTS__;
 BRANDS.np = Object.assign({}, BRANDS.nmc, {id:"np", prefix:"NMCP", catalog:[], example:[], partner:true});
+const FIRM_KEYS=["name","logo","logoMM","logoClass","issuer","fleet","sign","rgb","rgbInk","hex","hexInk","site","domain"];
+function npApplyFirm(changed){ // foaia Parteneri: firma care ofertează (NMC sau Deco&Flair) — antet, culori, PDF/Word, aviz
+  if(B.id!=="np"||!S) return; const f=S.firma==="df"?"df":"nmc", src=BRANDS[f];
+  FIRM_KEYS.forEach(k=>BRANDS.np[k]=src[k]); BRANDS.np.prefix=f==="df"?"DFP":"NMCP";
+  if(changed&&S.nr){ S.nr=S.nr.replace(/^(NMCP|DFP)-/,BRANDS.np.prefix+"-"); $("nr").value=S.nr }
+  if(f==="df") document.documentElement.dataset.firm="df"; else delete document.documentElement.dataset.firm;
+  const lg=$("logo"); lg.src=B.logo; lg.alt=B.name; lg.className="logo "+B.logoClass;
+  $("issuer").innerHTML=B.issuer.map(([b,t])=>(b?`<b>${esc(b)}</b>`:"")+esc(t)).join("<br>"); $("fleetName").textContent=B.fleet;
+  $("firma").value=f; if(changed) save();
+}
 let B = BRANDS.nmc;
 const TVA = 0.21;
 const SHIP = {"242":{ron:242},"150":{name:"Curier Fan Courier",ron:150},"0":{name:"Fără transport (ridicare de la depozit)",ron:0}};
@@ -638,7 +651,8 @@ function nextNr(){
   return B.prefix+"-"+y+"-"+String(c.n).padStart(4,"0");
 }
 function blank(){return {nr:nextNr(),data:todayISO(),cur:B.partner?"EUR":"RON",rate:store.get(B.id+"_rate")||5.09,ship:"242",disc:0,dType:"pct",client:{},info:"",lines:[],example:false}}
-const lineImg = l => { const k=l.im||l.l; return k&&B.imgs?B.imgs[k]||null:null }; // miniatura produsului (base64 JPEG)
+const anyImg = k => k ? ((B.imgs&&B.imgs[k])||BRANDS.nmc.imgs[k]||BRANDS.df.imgs[k]||null) : null;
+const lineImg = l => anyImg(l.im||l.l); // miniatura produsului (base64 JPEG), din catalogul NMC sau Deco&Flair
 const imgTag = (b,cls) => b ? `<img class="${cls}" src="data:image/jpeg;base64,${b}" alt="" loading="lazy">` : "";
 function lineFrom(p){
   const l={c:p.c,n:p.n,u:p.u,l:p.l,im:p.im||"",cat:true,q:1,p:p.p,base:p.p,o:p.o,d:0,svc:!!p.svc};
@@ -706,6 +720,7 @@ function renderRows(){
       <td class="noprint"><button class="x" data-del="${i}" aria-label="Șterge rândul ${i+1}">×</button></td></tr>`}).join("");
 }
 function renderTotals(){
+  if(S.noTotal){ $("totals").innerHTML=`<div class="sub"><span>Ofertă cu variante</span><span>fără total</span></div><div class="alt"><span>Produsele sunt prezentate ca opțiuni; valorile nu se adună.</span><span></span></div>`; return }
   const t=calc(), other=S.cur==="RON"?"EUR":"RON";
   const otherVal = other==="EUR" ? t.total/(S.rate||1) : t.total;
   $("totals").innerHTML = totalRows(t).map(([k,v,c])=>`<div${c?` class="${c}"`:""}><span>${esc(k)}</span><span>${v<0?"− ":""}${fmt(conv(Math.abs(v)))}</span></div>`).join("")+`
@@ -723,7 +738,7 @@ function renderMeta(){
 function renderAll(){ renderMeta(); renderRows(); renderTotals(); save(); }
 function fillForm(){
   $("nr").value=S.nr; $("data").value=S.data; $("rate").value=S.rate.toFixed(4); $("disc").value=String(S.disc).replace(".",",");
-  $("info").value=S.info; $("showImg").checked=S.showImg!==false; document.querySelector(`input[name=ship][value="${S.ship}"]`).checked=true;
+  $("info").value=S.info; $("showImg").checked=S.showImg!==false; $("noTotal").checked=!!S.noTotal; $("firma").value=S.firma||"nmc"; document.querySelector(`input[name=ship][value="${S.ship}"]`).checked=true;
   document.querySelectorAll(".client input").forEach(i=>i.value=S.client[i.id]||"");
 }
 
@@ -742,7 +757,7 @@ function search(){
 }
 function drawHits(){
   const r=$("res"); r.hidden=false; $("q").setAttribute("aria-expanded","true");
-  r.innerHTML = hits.length ? hits.map((p,i)=>`<div role="option" data-h="${i}" aria-selected="${i===sel}"><code>${imgTag(B.imgs&&B.imgs[p.im||p.l],"rimg")}${esc(p.c)}</code><span>${esc(p.n)}<small>${esc(p.k)} · ${esc(p.u)}${p.s===false?" · stoc epuizat":""}</small></span><span class="pr">${p.pc==="EUR"&&S.cur==="EUR"?fmt(p.pn,"EUR"):fmt(conv(catPrice(p)))}${p.pc?`<s style="text-decoration:none">listă în ${p.pc}</s>`:""}${p.o?`<s>${fmt(conv(p.o))}</s>`:""}</span></div>`).join("")
+  r.innerHTML = hits.length ? hits.map((p,i)=>`<div role="option" data-h="${i}" aria-selected="${i===sel}"><code>${imgTag(anyImg(p.im||p.l),"rimg")}${esc(p.c)}</code><span>${esc(p.n)}<small>${esc(p.k)} · ${esc(p.u)}${p.s===false?" · stoc epuizat":""}</small></span><span class="pr">${p.pc==="EUR"&&S.cur==="EUR"?fmt(p.pn,"EUR"):fmt(conv(catPrice(p)))}${p.pc?`<s style="text-decoration:none">listă în ${p.pc}</s>`:""}${p.o?`<s>${fmt(conv(p.o))}</s>`:""}</span></div>`).join("")
     : '<div class="empty">Niciun produs găsit. Încearcă alt cod sau folosește „Rând liber”.</div>';
   const a=r.querySelector('[aria-selected="true"]'); a&&a.scrollIntoView({block:"nearest"});
 }
@@ -804,6 +819,8 @@ $("nr").addEventListener("input",e=>{S.nr=e.target.value;save()});
 $("data").addEventListener("input",e=>{S.data=e.target.value;save()});
 $("info").addEventListener("input",e=>{S.info=e.target.value;save()});
 $("showImg").addEventListener("change",e=>{S.showImg=e.target.checked;renderRows();save()});
+$("noTotal").addEventListener("change",e=>{S.noTotal=e.target.checked;renderTotals();save()});
+$("firma").addEventListener("change",e=>{ S.firma=e.target.value; npApplyFirm(true); renderAll() });
 document.querySelectorAll(".client input").forEach(i=>i.addEventListener("input",()=>{
   if(S.example){ S.example=false; S.lines=[]; renderRows(); renderTotals(); renderMeta() } // începi o ofertă reală: produsele-exemplu dispar
   S.client[i.id]=i.value; save()}));
@@ -821,8 +838,8 @@ function asText(){
   const cl=[["Client",c.c_nume],["CUI/CNP",c.c_cui],["Reg. Com.",c.c_reg],["Contact",c.c_pers],["Telefon",c.c_tel],["E-mail",c.c_email],["Adresă facturare",c.c_adr],["Adresă livrare",c.c_livr]].filter(x=>x[1]);
   cl.forEach(x=>L.push(x[0]+": "+x[1])); if(cl.length)L.push("");
   S.lines.forEach((l,i)=>L.push(`${i+1}. ${l.c} – ${l.n} | ${fmtN(l.q)} ${l.u} x ${fmt(conv(l.p))}${l.d&&!l.svc?` − ${String(l.d).replace(".",",")}%`:""}${l.svc?" (serviciu)":""} = ${fmt(conv(lineVal(l)))}`));
-  L.push(""); totalRows(t).forEach(([k,v])=>L.push(`${k}: ${v<0?"-":""}${fmt(conv(Math.abs(v)))}`));
-  L.push(`TOTAL DE PLATĂ: ${fmt(conv(t.total))}`);
+  if(!S.noTotal){ L.push(""); totalRows(t).forEach(([k,v])=>L.push(`${k}: ${v<0?"-":""}${fmt(conv(Math.abs(v)))}`));
+    L.push(`TOTAL DE PLATĂ: ${fmt(conv(t.total))}`) } else L.push("","(Ofertă cu variante — valorile nu se adună)");
   if(S.info.trim())L.push("","Informații suplimentare:",S.info.trim());
   return L.join("\n");
 }
@@ -872,7 +889,7 @@ function applyBrand(id){
   fillCats(); $("q").value=""; $("res").hidden=true; $("mailBox").hidden=true; $("confirmNew").hidden=true;
   store.set("oferta_brand",B.id); store.set("oferta_brand_last",B.id);
   const h=ID2HASH[B.id]; if(location.hash!==h) history.replaceState(null,"",h);
-  load(); fillForm(); renderAll();
+  load(); if(B.id==="np") npApplyFirm(false); else delete document.documentElement.dataset.firm; fillForm(); renderAll();
 }
 document.querySelectorAll(".tabs [role=tab]").forEach(t=>t.addEventListener("click",()=>openTab(t.dataset.brand)));
 window.addEventListener("hashchange",()=>{const id=HASH2ID[location.hash]||null; if(id) openTab(id)});
