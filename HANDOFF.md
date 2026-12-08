@@ -3,6 +3,11 @@
 Ultima actualizare: 2026-12-08
 Agent: Claude Code
 
+## OCMOD decoflair.ro — buton WhatsApp flotant „Aș dori mai multe informații” — Claude Code, 2026-12-08
+Folder `decoflair-whatsapp-info/`, arhiva `out/decoflair-whatsapp-info-v100.ocmod.zip`, construită cu `build.sh` (`VER`). OCMOD `decoflair_whatsapp_info` pe `common/header`, care încarcă `wa-info.js`/`.css`. JS-ul apare doar pe `html.route-product-product` și `html.route-information-information` și nu rulează în iframe (quickview).
+- Mesaj: „Aș dori mai multe informații:” + H1 + URL canonic, către wa.me/40765740280. Desktop: buton cu text; ≤991 px: buton rotund. `place()` ridică butonul deasupra elementelor fixe `.scroll-top`, `.bottom-menu`, `.button-group-page` (bara sticky de pe mobil) și `.cc-window`/`.cc-revoke`. Click → `dataLayer` `whatsapp_click`.
+- Testat prin injectare pe paginile live, pe desktop și iPhone 13. Nu e instalat pe site.
+
 ## OCMOD decoflair.ro — preț 0 = „Solicită ofertă” — Claude Code, 2026-12-08
 Folder `decoflair-pret-zero-oferta/`. Livrabilul este `out/decoflair-pret-zero-oferta.ocmod.zip`; sursele sunt în `src/`, iar instalarea e descrisă în README.
 - Ruta nouă `extension/decoflair/pret_zero` întoarce JSON cu produsele active care au preț 0 (ține cont de discount la 1 bucată și de ofertele speciale active cu preț > 0).
