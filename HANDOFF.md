@@ -1,7 +1,14 @@
 # Handoff
 
-Ultima actualizare: 2026-11-24
+Ultima actualizare: 2026-12-08
 Agent: Claude Code
+
+## OCMOD decoflair.ro — preț 0 = „Solicită ofertă” — Claude Code, 2026-12-08
+Folder `decoflair-pret-zero-oferta/`. Livrabilul este `out/decoflair-pret-zero-oferta.ocmod.zip`; sursele sunt în `src/`, iar instalarea e descrisă în README.
+- Ruta nouă `extension/decoflair/pret_zero` întoarce JSON cu produsele active care au preț 0 (ține cont de discount la 1 bucată și de ofertele speciale active cu preț > 0).
+- `pret-zero.js`/`.css` sunt încărcate prin OCMOD din `common/header` și înlocuiesc prețul și butonul de coș cu „Solicită ofertă”. Butonul duce la Contact cu mesajul precompletat (`?df_oferta=`) sau la WhatsApp, dacă se setează `CFG.whatsapp`.
+- OCMOD pe `checkout/cart` `add()`: un produs cu preț 0 nu intră în coș, cumpărătorul e trimis la pagina produsului.
+- Testat cu Chromium pe marcaj Journal 3 simulat. Nu a fost instalat și nici testat pe site-ul live.
 
 ## Calculator ofertă — Parteneri: firmă ofertantă + imagini; bifa „Fără total” — Claude Code, 2026-12-08
 - Parteneri: select `#firma` (`S.firma` nmc/df) → `npApplyFirm()` copiază în `BRANDS.np` câmpurile vizuale (`FIRM_KEYS`: name, logo, issuer, culori, sign, fleet…) din NMC sau Deco&Flair, prefix NMCP/DFP (numărul ofertei curente se re-prefixează), atribut `data-firm="df"` pe `<html>` pentru culorile Deco&Flair (CSS duplicat pe `[data-firm="df"]`). Avizul din Parteneri ia furnizorul după `S.firma`.
