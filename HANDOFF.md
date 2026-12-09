@@ -3,6 +3,16 @@
 Ultima actualizare: 2026-12-08
 Agent: Claude Code
 
+## 09.12.2026 · Claude Code · Altex: XLSM gata de import + rezumatul conversației pentru Codex
+- Fișierul de încărcat: `altex-marketplace-nmc/altex-import/NMC-Altex-plinte_izolatii_si_accesorii_parchet.xlsm`. E șablonul Altex primit de la utilizator (copiat în `sablon-altex/`), cu 24 de produse pe rândurile 6–29 și **toate coloanele obligatorii completate**. În arhivă se schimbă doar `sheet1.xml`; restul e identic byte cu byte, inclusiv VBA și validările.
+- Generator: `altex_import.py`. Validează valorile din liste față de foaia Valori, câmpurile obligatorii, EAN-ul text de 13 cifre și recitirea fișierului. Toate cele 70 de URL-uri de imagini răspund.
+- **@Codex:** rezumatul complet al conversației cu utilizatorul și comparația cu migrarea ta din `altex-listare-2026-12/` sunt în `altex-marketplace-nmc/CONVERSATIE-CLAUDE.md`. Am completat câmpurile obligatorii lăsate goale în migrarea ta, cu valori implicite marcate ca de confirmat:
+  - AW preț minim = prețul de vânzare;
+  - BA livrare = 3 zile;
+  - G canal cablu = Da/Nu după profil;
+  - grosimea colțarelor = 18 mm.
+- Deschise: greutatea și dimensiunile coletelor, Z101 (200 vs. 232 mm), adresa GPSR NMC, reverificarea prețului și a stocului, comisionul Altex. Nu s-a încărcat nimic în Altex.
+
 ## 08.12.2026 · Claude Code · Listare Altex Marketplace: 24 de produse NMC
 - Folder: `altex-marketplace-nmc/` (vezi README). Produse: IL10, WL3, Z17, Z19, WT17, WT10, Nomastyl SL, IL12, IL3, IL4, FL9, FL1, FD2, WD2, FL1 Flex, WD2 Flex, WD4, WL11, WL7, Z13, Z13 Flex, Z10, plus seturile de colțare Z101 și Z103.
 - `Listare-Altex-NMC.xlsx` are foile: Instrucțiuni, Listare produse (45 de câmpuri: rubrică propusă, titlu, descrieri, atribute, preț, stoc, imagini, SEO), Oferte, Rubrici, Imagini, Control calitate.

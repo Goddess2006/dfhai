@@ -2,6 +2,10 @@
 
 Pachet de listare directă pe Altex Marketplace pentru profile decorative de interior NMC (Noël & Marquet), cu datele luate de pe nmcromania.ro la 08.12.2026.
 
+## Fișierul de încărcat pe Altex
+
+**`altex-import/NMC-Altex-plinte_izolatii_si_accesorii_parchet.xlsm`** este șablonul oficial Altex („Plinte, izolatii si accesorii parchet”), completat cu cele 24 de produse pe rândurile 6–29, cu toate câmpurile obligatorii. Se regenerează cu `python3 altex_import.py`. Ipotezele și diferențele față de migrarea Codex sunt în [CONVERSATIE-CLAUDE.md](CONVERSATIE-CLAUDE.md).
+
 ## Ce conține
 
 | Fișier | Rol |
