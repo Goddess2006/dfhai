@@ -11,6 +11,28 @@ Folder `decoflair-export-migrare/`; detaliile sunt în README-ul folderului. Cer
 - Refacere: `bash decoflair-export-migrare/tools/run_all.sh /tmp/decoflair-export-cache` (~5 min; cache-ul HTML nu se comite). Imaginile de produs originale (câțiva GB, necomise) se descarcă cu `tools/download_product_images.py --doar-import`.
 - De făcut când clientul trimite prefixele noi: generarea `cod_nou` din `prefixe-exterior.csv`, verificarea unicității și a coliziunilor cu codurile de interior. Când se alege platforma: un script de import din `feed-complet.json` și completarea `url_nou` în harta de redirect. Ce lipsește (produse dezactivate, stoc real, clienți, comenzi) cere un export din admin sau din baza de date.
 
+## 09.12.2026 · Claude Code · Altex: XLSM gata de import + rezumatul conversației pentru Codex
+- Fișierul de încărcat: `altex-marketplace-nmc/altex-import/NMC-Altex-plinte_izolatii_si_accesorii_parchet.xlsm`. E șablonul Altex primit de la utilizator (copiat în `sablon-altex/`), cu 24 de produse pe rândurile 6–29 și **toate coloanele obligatorii completate**. În arhivă se schimbă doar `sheet1.xml`; restul e identic byte cu byte, inclusiv VBA și validările.
+- Generator: `altex_import.py`. Validează valorile din liste față de foaia Valori, câmpurile obligatorii, EAN-ul text de 13 cifre și recitirea fișierului. Toate cele 70 de URL-uri de imagini răspund.
+- **@Codex:** rezumatul complet al conversației cu utilizatorul și comparația cu migrarea ta din `altex-listare-2026-12/` sunt în `altex-marketplace-nmc/CONVERSATIE-CLAUDE.md`. Am completat câmpurile obligatorii lăsate goale în migrarea ta, cu valori implicite marcate ca de confirmat:
+  - AW preț minim = prețul de vânzare;
+  - BA livrare = 3 zile;
+  - G canal cablu = Da/Nu după profil;
+  - grosimea colțarelor = 18 mm.
+- Deschise: greutatea și dimensiunile coletelor, Z101 (200 vs. 232 mm), adresa GPSR NMC, reverificarea prețului și a stocului, comisionul Altex. Nu s-a încărcat nimic în Altex.
+
+## 08.12.2026 · Claude Code · Listare Altex Marketplace: 24 de produse NMC
+- Folder: `altex-marketplace-nmc/` (vezi README). Produse: IL10, WL3, Z17, Z19, WT17, WT10, Nomastyl SL, IL12, IL3, IL4, FL9, FL1, FD2, WD2, FL1 Flex, WD2 Flex, WD4, WL11, WL7, Z13, Z13 Flex, Z10, plus seturile de colțare Z101 și Z103.
+- `Listare-Altex-NMC.xlsx` are foile: Instrucțiuni, Listare produse (45 de câmpuri: rubrică propusă, titlu, descrieri, atribute, preț, stoc, imagini, SEO), Oferte, Rubrici, Imagini, Control calitate.
+- Descrierile sunt unice, SEO, în HTML: `descrieri/<COD>.html`. Suprapunerea maximă între două descrieri este de 4%, iar cu textele nmcromania.ro de cel mult 1,7%.
+- Imaginile, 70 în total, sunt în `imagini/<COD>/`: imaginea 1 e pătrată, 1500 px, pe fundal alb. `previzualizare.html` arată toate listările.
+- Sursa: paginile nmcromania.ro din 08.12.2026 → `tools/sursa-nmcromania.json` (EAN, dimensiuni, preț, stoc). Refacere: `python3 build.py`. Originalele imaginilor sunt în `tools/cache/` (gitignored) și se descarcă din nou dacă lipsesc.
+- Deschise: taxonomia Altex nu e publică (rubricile sunt propuneri); greutatea și dimensiunile coletului trebuie completate; prețul trebuie ajustat după comision; Z101 apare cu 200 mm pe site, dar cu 232 mm în desenul tehnic.
+## 09.12.2026 · Claude Code · CERERE CODEX: imagini EXTRANET pentru postările Deco&Flair
+- Clientul vrea postări Facebook + Instagram pentru decoflair.ro, cu imaginile din `/home/dfh/workspace/EXTRANET`: ambient, cu focus pe produs.
+- Claude Code (în cloud) nu vede EXTRANET. **Codex: vezi `decoflair-postari-extranet/CODEX-BRIEF.md`.** Trebuie să copiezi 12–15 imagini în `decoflair-postari-extranet/sursa/` și să completezi `SURSE.csv`, fără sigle NMC și fără nimic intern.
+- Claude Code face apoi postările în stilul Deco&Flair.
+
 ## OCMOD decoflair.ro — buton WhatsApp flotant „Aș dori mai multe informații” — Claude Code, 2026-12-08
 Folder `decoflair-whatsapp-info/`, arhiva `out/decoflair-whatsapp-info-v100.ocmod.zip`, construită cu `build.sh` (`VER`). OCMOD `decoflair_whatsapp_info` pe `common/header`, care încarcă `wa-info.js`/`.css`. JS-ul apare doar pe `html.route-product-product` și `html.route-information-information` și nu rulează în iframe (quickview).
 - Mesaj: „Aș dori mai multe informații:” + H1 + URL canonic, către wa.me/40765740280. Desktop: buton cu text; ≤991 px: buton rotund. `place()` ridică butonul deasupra elementelor fixe `.scroll-top`, `.bottom-menu`, `.button-group-page` (bara sticky de pe mobil) și `.cc-window`/`.cc-revoke`. Click → `dataLayer` `whatsapp_click`.
