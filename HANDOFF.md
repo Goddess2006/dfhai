@@ -20,6 +20,11 @@ Agent: Claude Code
 - Imaginile, 70 în total, sunt în `imagini/<COD>/`: imaginea 1 e pătrată, 1500 px, pe fundal alb. `previzualizare.html` arată toate listările.
 - Sursa: paginile nmcromania.ro din 08.12.2026 → `tools/sursa-nmcromania.json` (EAN, dimensiuni, preț, stoc). Refacere: `python3 build.py`. Originalele imaginilor sunt în `tools/cache/` (gitignored) și se descarcă din nou dacă lipsesc.
 - Deschise: taxonomia Altex nu e publică (rubricile sunt propuneri); greutatea și dimensiunile coletului trebuie completate; prețul trebuie ajustat după comision; Z101 apare cu 200 mm pe site, dar cu 232 mm în desenul tehnic.
+## 09.12.2026 · Claude Code · CERERE CODEX: imagini EXTRANET pentru postările Deco&Flair
+- Clientul vrea postări Facebook + Instagram pentru decoflair.ro, cu imaginile din `/home/dfh/workspace/EXTRANET`: ambient, cu focus pe produs.
+- Claude Code (în cloud) nu vede EXTRANET. **Codex: vezi `decoflair-postari-extranet/CODEX-BRIEF.md`.** Trebuie să copiezi 12–15 imagini în `decoflair-postari-extranet/sursa/` și să completezi `SURSE.csv`, fără sigle NMC și fără nimic intern.
+- Claude Code face apoi postările în stilul Deco&Flair.
+
 ## OCMOD decoflair.ro — buton WhatsApp flotant „Aș dori mai multe informații” — Claude Code, 2026-12-08
 Folder `decoflair-whatsapp-info/`, arhiva `out/decoflair-whatsapp-info-v100.ocmod.zip`, construită cu `build.sh` (`VER`). OCMOD `decoflair_whatsapp_info` pe `common/header`, care încarcă `wa-info.js`/`.css`. JS-ul apare doar pe `html.route-product-product` și `html.route-information-information` și nu rulează în iframe (quickview).
 - Mesaj: „Aș dori mai multe informații:” + H1 + URL canonic, către wa.me/40765740280. Desktop: buton cu text; ≤991 px: buton rotund. `place()` ridică butonul deasupra elementelor fixe `.scroll-top`, `.bottom-menu`, `.button-group-page` (bara sticky de pe mobil) și `.cc-window`/`.cc-revoke`. Click → `dataLayer` `whatsapp_click`.
