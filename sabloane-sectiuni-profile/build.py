@@ -3,7 +3,7 @@
 
 Citește profile.json (puncte trasate pe fotografii), îndreaptă fiecare decupaj
 astfel încât muchia șablonului să fie verticală, apoi scrie:
-  out/svg/NN-cod.svg   desen contur cu cote estimative
+  out/svg/NN-cod.svg   schiță contur, fără cote
   out/dxf/NN-cod.dxf   același contur în mm (DXF R12, pentru CAD/CNC)
   out/planse.html      planșa cu toate secțiunile (+ decupajul din poză)
 Rulare: python3 sabloane-sectiuni-profile/build.py
@@ -109,25 +109,6 @@ def svg_drawing(pr, pts, segs, poly, standalone=True):
     a = ''
     # muchia șablonului (linie de referință)
     a += f'<line x1="0" y1="0" x2="0" y2="{fmt(Hc)}" stroke="#000" stroke-width="{fmt(sw*0.6)}" stroke-dasharray="{fmt(sw*6)} {fmt(sw*3)} {fmt(sw)} {fmt(sw*3)}"/>'
-    # cotă verticală H (în stânga)
-    cx = minx - pad * 0.7
-    a += f'<g stroke="#000" stroke-width="{fmt(sw*0.45)}" fill="none">'
-    xt = [q[0] for q in poly if abs(q[1] - miny) < 1e-6][0]
-    xb = [q[0] for q in poly if abs(q[1] - maxy) < 1e-6][0]
-    a += f'<line x1="{fmt(min(xt, 0) - pad*0.12)}" y1="{fmt(miny)}" x2="{fmt(cx - pad*0.15)}" y2="{fmt(miny)}"/>'
-    a += f'<line x1="{fmt(min(xb, 0) - pad*0.12)}" y1="{fmt(maxy)}" x2="{fmt(cx - pad*0.15)}" y2="{fmt(maxy)}"/>'
-    a += f'<line x1="{fmt(cx)}" y1="{fmt(miny)}" x2="{fmt(cx)}" y2="{fmt(maxy)}" marker-start="url(#ar)" marker-end="url(#ar)"/></g>'
-    ym = (miny + maxy) / 2
-    a += (f'<text x="{fmt(cx - fs*0.35)}" y="{fmt(ym)}" font-size="{fmt(fs)}" text-anchor="middle" '
-          f'transform="rotate(-90 {fmt(cx - fs*0.35)} {fmt(ym)})">≈ {round(H)}</text>')
-    # cotă orizontală D (dedesubt)
-    cy = maxy + pad * 0.55
-    a += f'<g stroke="#000" stroke-width="{fmt(sw*0.45)}" fill="none">'
-    a += f'<line x1="0" y1="{fmt(Hc + pad*0.12)}" x2="0" y2="{fmt(cy + pad*0.12)}"/>'
-    jy = [q for q in poly if abs(q[0] - Dmax) < 1e-6][0][1]
-    a += f'<line x1="{fmt(Dmax)}" y1="{fmt(jy + pad*0.12)}" x2="{fmt(Dmax)}" y2="{fmt(cy + pad*0.12)}"/>'
-    a += f'<line x1="0" y1="{fmt(cy)}" x2="{fmt(Dmax)}" y2="{fmt(cy)}" marker-start="url(#ar)" marker-end="url(#ar)"/></g>'
-    a += f'<text x="{fmt(Dmax/2)}" y="{fmt(cy - fs*0.35)}" font-size="{fmt(fs)}" text-anchor="middle">≈ {round(Dmax)}</text>'
     defs = (f'<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="{fmt(6)}" markerHeight="{fmt(6)}" '
             f'orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,2 L10,5 L0,8 z" fill="#000"/></marker></defs>')
     body = (defs + a + f'<path d="{d} Z" fill="none" stroke="#000" stroke-width="{fmt(sw*1.6)}" '
@@ -182,12 +163,12 @@ for pr in cfg['profile']:
     cards.append(f'''<section class="card">
 <header><b>{pr["id"]}</b> <span class="cod">{pr["cod"]}</span><span class="pl">placa {cfg["foto"][pr["foto"]]["placa"]} · {pr["foto"]}</span></header>
 <div class="draw">{inner}</div>
-<footer><img src="data:image/jpeg;base64,{crop_b64(pr["foto"], pr["p"])}" alt="decupaj în fotografie"><p>{pr["nota"]}<br><span class="dim">înălțime ≈ {round(H)} mm · adâncime ≈ {round(Dm)} mm</span></p></footer>
+<footer><img src="data:image/jpeg;base64,{crop_b64(pr["foto"], pr["p"])}" alt="decupaj în fotografie"><p>{pr["nota"]}</p></footer>
 </section>''')
 
-TH = '<tr><th>Nr.</th><th>Cod / decupaj</th><th>Placa</th><th>Poza</th><th>Înălțime ≈ mm</th><th>Adâncime ≈ mm</th></tr>'
+TH = '<tr><th>Nr.</th><th>Cod / decupaj</th><th>Placa</th><th>Poza</th></tr>'
 def _t(rs):
-    return '<table>' + TH + ''.join(f'<tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td><td>{r[5]}</td></tr>' for r in rs) + '</table>'
+    return '<table>' + TH + ''.join(f'<tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>' for r in rs) + '</table>'
 half = (len(rows) + 1) // 2
 tabel = '<div class="tabs">' + _t(rows[:half]) + _t(rows[half:]) + '</div>'
 html = f'''<!DOCTYPE html>
@@ -219,8 +200,8 @@ td, th {{ border: 0.3mm solid #999; padding: 1mm 3mm; text-align: left; }}
 <h1>Secțiuni tehnice: decupajele șabloanelor de profil</h1>
 <p>{len(rows)} decupaje, desenate în contur după fotografiile din 09.12.2026. Pentru fiecare decupaj: conturul secțiunii (linie plină) și muchia plăcii-șablon (linie-punct). Toate desenele sunt rotite la fel: muchia plăcii pe verticală, în stânga, iar profilul spre dreapta.</p>
 <ul>
-<li><b>Cotele sunt estimative.</b> Scara a fost dedusă presupunând o lățime a plăcii de {W_MM} mm. Dacă placa are altă lățime, se schimbă <code>latime_placa_mm</code> în <code>profile.json</code> și toate cotele se refac proporțional.</li>
-<li>Contururile sunt trasate pe poze făcute din mână, ușor în perspectivă, și cu mai multe plăci suprapuse. Pot exista abateri de câțiva milimetri. Pentru tăiere, măsurați fiecare decupaj pe șablon sau faceți o poză perpendiculară, cu o ruletă lângă.</li>
+<li><b>Schițe fără cote.</b> Desenele arată forma secțiunii, păstrând proporțiile din poză; dimensiunile reale nu se pot citi din fotografii și se măsoară pe șablon.</li>
+<li>Contururile sunt trasate pe poze făcute din mână, ușor în perspectivă, și cu mai multe plăci suprapuse. Proporțiile pot avea mici abateri.</li>
 <li>Unde pe placă sunt scrise mai multe coduri (de ex. NKCT 1207 / 1208), nu se vede cărui decupaj îi aparține fiecare cod. Decupajele fără cod scris poartă numărul plăcii.</li>
 <li>Nu au fost desenate: decupajul mic din dreapta jos al plăcii 238, care nu se distinge de plăcile din spate, și plăcile din spatele teancurilor. Poza 07 este aceeași placă 238 ca poza 08, fotografiată de mai departe.</li>
 </ul>
