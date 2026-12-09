@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Blog",
+  "url": "https://decoflair.ro/blog",
+  "slug": "blog",
+  "meta_title": "Blog - Deco&Flair",
+  "meta_description": "Profile Decorative de Interior – Ambient Elegant",
+  "description_html": "",
+  "post_urls": [
+   "https://decoflair.ro/blog/idei-gard-casa-modele-constructie-amenajare",
+   "https://decoflair.ro/blog/cele-mai-frumoase-fatade-de-case",
+   "https://decoflair.ro/blog/cornisa-led-iluminat-indirect-eleganta-interior",
+   "https://decoflair.ro/blog/profile-decorative-usi-ghid-montaj",
+   "https://decoflair.ro/blog/profile-decorative-pereti-tavan-2026",
+   "https://decoflair.ro/blog/montaj-baghete-polistiren-tavan-perete",
+   "https://decoflair.ro/blog/chenare-decorative-perete-modele-dimensiuni-proportii ",
+   "https://decoflair.ro/blog/coloane-decorative-exterior-ghid-alegere-montaj",
+   "https://decoflair.ro/blog/profile-decorative-exterior-ghid-complet-fatada-casei",
+   "https://decoflair.ro/blog/ghid-profile-decorative-interior-exterior-pentru-casa",
+   "https://decoflair.ro/blog/10-detalii-arhitecturale-care-cresc-valoarea-perceputa-a-unei-locuinte",
+   "https://decoflair.ro/blog/cum-faci-un-apartament-nou-sa-nu-arate-ca-toate-celelalte"
+  ]
+ },
+ {
+  "name": "Design exterior – stil arhitectural premium",
+  "url": "https://decoflair.ro/blog/design-exterior-profile-fatada",
+  "slug": "blog/design-exterior-profile-fatada",
+  "meta_title": "Profile decorative pentru fațade elegante – Deco&Flair",
+  "meta_description": "Amenajări de exterior în stil arhitectural premium cu profile ADRO. Fațade spectaculoase, protejate și elegante.",
+  "description_html": "<p>Soluții elegante pentru fațade sofisticate. Profile decorative, ancadramente, coloane, plinte de exterior și pervazuri pentru un look arhitectural memorabil. Funcționalitate și estetică într-un singur produs.</p>",
+  "post_urls": [
+   "https://decoflair.ro/blog/design-exterior-profile-fatada/cornise-decorative-exterior",
+   "https://decoflair.ro/blog/design-exterior-profile-fatada/profile-fatade-exterior",
+   "https://decoflair.ro/blog/design-exterior-profile-fatada/ancadramente-ferestre-polistiren"
+  ]
+ },
+ {
+  "name": "Acustică și funcționalitate",
+  "url": "https://decoflair.ro/blog/riflaje-acustice-design-functional",
+  "slug": "blog/riflaje-acustice-design-functional",
+  "meta_title": "Riflaje acustice decorative – design fonic & estetic – Deco&Flair",
+  "meta_description": "Transformă spațiul cu riflaje acustice elegante. Control fonic, texturi nobile, stil coerent – totul într-un decor rafinat și modern.",
+  "description_html": "<p>Riflaje acustice pentru un design echilibrat și un ambient controlat fonic. Descoperă soluții premium din lemn sau poliuretan, ideale pentru spații rezidențiale și comerciale. Estetică &amp; funcționalitate într-o singură mișcare.</p>",
+  "post_urls": []
+ },
+ {
+  "name": "Studio de idei",
+  "url": "https://decoflair.ro/blog/studio-de-idei-design-interior-exterior",
+  "slug": "blog/studio-de-idei-design-interior-exterior",
+  "meta_title": "Idei de design interior și exterior cu profile decorative – Deco&Flair",
+  "meta_description": "Descoperă inspirație și sfaturi pentru amenajări cu stil. Ghiduri și idei cu profile decorative, riflaje și finisaje premium în Studio de Idei – blogul Deco&Flair.",
+  "description_html": "<p style=\"text-align: center; \"><strong>Bine ai venit în \"Studio de Idei\" – locul unde rafinamentul întâlnește inspirația.</strong></p><p></p><div style=\"text-align: center;\"><br/></div><div style=\"text-align: center;\">Aici găsești sfaturi de la experți în design interior și exterior, idei de decor folosind profile decorative, tapet, riflaje acustice sau finisaje de lux.</div><div style=\"text-align: center;\">Indiferent dacă îți amenajezi casa, biroul sau un spațiu comercial – te ghidăm să îți transformi viziunea în realitate.</div>",
+  "post_urls": [
+   "https://decoflair.ro/blog/studio-de-idei-design-interior-exterior/design-interior-lux",
+   "https://decoflair.ro/blog/studio-de-idei-design-interior-exterior/cornise-decorative-exterior",
+   "https://decoflair.ro/blog/studio-de-idei-design-interior-exterior/ancadramente-ferestre-polistiren"
+  ]
+ },
+ {
+  "name": "Design interior - lux & funcționalitate",
+  "url": "https://decoflair.ro/blog/design-interior-lux-functionalitate",
+  "slug": "blog/design-interior-lux-functionalitate",
+  "meta_title": "Profile decorative & tapet pentru design interior rafinat – Deco&Flair",
+  "meta_description": "Design interior de lux. Soluții pentru living, dormitor, hol – cornise LED, plinte elegante și tapet textil premium.",
+  "description_html": "<p>Idei de amenajare interioară pentru un stil contemporan rafinat. Află cum să alegi profile decorative potrivite pentru living, dormitor sau hol, dar și cum să integrezi tapet textil și brauri moderne într-un ambient echilibrat.</p>",
+  "post_urls": []
+ }
+]

@@ -1,7 +1,15 @@
 # Handoff
 
-Ultima actualizare: 2026-12-08
+Ultima actualizare: 2026-12-09
 Agent: Claude Code
+
+## Export complet decoflair.ro pentru migrare pe domeniu nou — Claude Code, 2026-12-09
+Folder `decoflair-export-migrare/`; detaliile sunt în README-ul folderului. Cererea clientului: lista completă de produse în format feed și CSV, grupată pe categorii, cu toate informațiile (atribute, legături între produse, calea de mapare), plus o coloană goală pentru codurile noi de exterior (NA102 → DHA102, NS102 → DFS102…). Exportul trebuie să permită curățenia înainte de migrare. Se adaugă blogul cu imagini și texte, pentru importul pe o platformă încă neleasă (probabil custom).
+- Sursa sunt paginile publice decoflair.ro (sitemap + categorii), nu adminul: 998 de produse, 41 de categorii, 57 de atribute, 25 de articole de blog (50 de imagini descărcate în `blog/articole/<slug>/images/`), 17 pagini de informații și 13 producători.
+- Livrabile: `produse/decoflair-catalog.xlsx` (fișierul de lucru, 19 foi), `produse-complet.csv`, `pe-categorii/*.csv`, `feed-complet.xml|json` (grupat pe categorii), `feed-google-merchant.xml`, tabelele normalizate (atribute, imagini, legături, categorii), `exterior-recodificare/` (379 de produse, cu coloanele goale `prefix_nou` și `cod_nou`), `curatenie/RAPORT-CURATENIE.md` și `mapare-url/redirect-301.csv` (coloana `url_nou` goală).
+- Curățenie: 776 de produse OK și 222 de curățat. Principalele probleme: 91 de coduri duplicate (mostre de tapet, NFC în 4 diametre, arcade și frontoane cu codul profilului), 79 de EAN duplicate, 31 de EAN invalide, 75 de URL-uri cu diacritice sau ø/×, 9 produse cu preț 0, 17 fără categorie. Nu am marcat automat niciun produs „NU IMPORTA”; decizia se ia în coloana `decizie_finala`.
+- Refacere: `bash decoflair-export-migrare/tools/run_all.sh /tmp/decoflair-export-cache` (~5 min; cache-ul HTML nu se comite). Imaginile de produs originale (câțiva GB, necomise) se descarcă cu `tools/download_product_images.py --doar-import`.
+- De făcut când clientul trimite prefixele noi: generarea `cod_nou` din `prefixe-exterior.csv`, verificarea unicității și a coliziunilor cu codurile de interior. Când se alege platforma: un script de import din `feed-complet.json` și completarea `url_nou` în harta de redirect. Ce lipsește (produse dezactivate, stoc real, clienți, comenzi) cere un export din admin sau din baza de date.
 
 ## OCMOD decoflair.ro — buton WhatsApp flotant „Aș dori mai multe informații” — Claude Code, 2026-12-08
 Folder `decoflair-whatsapp-info/`, arhiva `out/decoflair-whatsapp-info-v100.ocmod.zip`, construită cu `build.sh` (`VER`). OCMOD `decoflair_whatsapp_info` pe `common/header`, care încarcă `wa-info.js`/`.css`. JS-ul apare doar pe `html.route-product-product` și `html.route-information-information` și nu rulează în iframe (quickview).
