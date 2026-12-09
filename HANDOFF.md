@@ -1,7 +1,13 @@
 # Handoff
 
-Ultima actualizare: 2026-12-08
+Ultima actualizare: 2026-12-09
 Agent: Claude Code
+
+## Secțiuni tehnice ale decupajelor din șabloanele de profil (desen contur) — Claude Code, 2026-12-09
+Cerere: secțiunile tehnice, în stil contur, pentru fiecare decupaj din pozele atașate (arhiva WhatsApp cu 10 poze de plăci-șablon din oțel). Folder nou: `sabloane-sectiuni-profile/`.
+- 20 de decupaje trasate manual pe poze (`profile.json`, în pixeli). `build.py` îndreaptă fiecare decupaj (muchia plăcii pe verticală, profilul spre dreapta), netezește curbele și scrie `out/svg/` (20 de desene cu cote), `out/dxf/` (contur în mm, R12), `out/planse.html` și `out/Sectiuni-sabloane-profile.pdf` (8 pagini A4 landscape: o pagină de note și tabel, apoi câte 3 fișe pe pagină, fiecare cu decupajul din poză alături).
+- Coduri: ST113, ST116, ST117, ST118, ST119, ST120, ST121, ST122, ST123, ST124, NP46 și NKCT 1207/1208 (nu se vede care cod aparține cărui decupaj). Decupajele fără cod poartă numărul plăcii: 229 sus/jos, 232, 233 stânga, 236 stânga jos, 238 stânga sus/jos.
+- **Cotele sunt estimative**: presupun o placă lată de 500 mm (`latime_placa_mm`). Pentru lățimea reală se schimbă valoarea și se rulează din nou `build.py`. Pozele sunt în perspectivă și cu plăci suprapuse, deci abaterile pot fi de câțiva mm. Cele mai nesigure contururi sunt 16 (ST122), 08 și 14. Decupajul mic din dreapta jos al plăcii 238 nu a fost desenat (nu se distinge de plăcile din spate).
 
 ## OCMOD decoflair.ro — buton WhatsApp flotant „Aș dori mai multe informații” — Claude Code, 2026-12-08
 Folder `decoflair-whatsapp-info/`, arhiva `out/decoflair-whatsapp-info-v100.ocmod.zip`, construită cu `build.sh` (`VER`). OCMOD `decoflair_whatsapp_info` pe `common/header`, care încarcă `wa-info.js`/`.css`. JS-ul apare doar pe `html.route-product-product` și `html.route-information-information` și nu rulează în iframe (quickview).
