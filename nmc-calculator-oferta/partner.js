@@ -46,8 +46,17 @@ function npLoadCatalog(){
   const db = (d ? d.items : []).filter(p=>!(rx && !/^Articol cod /.test(p.n) && rx.test(p.n)));
   B.catalog = [...EUR_ITEMS, ...db];
   // imagine din catalogul nmcromania.ro pentru produsele din liste după model (ex. „Z11”)
-  if(!npLoadCatalog.byCode){ npLoadCatalog.byCode={}; const cnt={}; BRANDS.nmc.catalog.forEach(x=>{ cnt[x.c]=(cnt[x.c]||0)+1; npLoadCatalog.byCode[x.c]=x.l }); for(const k in cnt) if(cnt[k]>1) delete npLoadCatalog.byCode[k] }
-  B.catalog.forEach(p=>{ if(!p.im){ const sl=npLoadCatalog.byCode[p.m||p.c]; if(sl) p.im=sl } });
+  // imagine după model / cod (ex. „Z11”, „NA102”) din catalogul nmcromania.ro, apoi decoflair.ro; și după cuvintele din denumire
+  if(!npLoadCatalog.byCode){ const m={}, key=x=>String(x).toUpperCase().replace(/\s+/g,"");
+    for(const cat of [BRANDS.nmc.catalog,BRANDS.df.catalog]){ const local={};
+      cat.forEach(x=>{ const c=key(x.c); (local[c]=local[c]||new Set()).add(x.l) });
+      for(const c in local) if(!(c in m) && local[c].size===1) m[c]=[...local[c]][0] }   // cod unic în catalog; NMC are prioritate
+    npLoadCatalog.byCode=m }
+  const BC=npLoadCatalog.byCode, key=x=>String(x||"").toUpperCase().replace(/\s+/g,"");
+  B.catalog.forEach(p=>{ if(p.im) return;
+    let sl=BC[key(p.m)]||BC[key(p.c)];
+    if(!sl&&p.n&&!/^Articol cod /.test(p.n)) for(const w of p.n.toUpperCase().split(/[\s,;()–-]+/)) if(/[A-Z]/.test(w)&&/\d/.test(w)&&w.length>=2&&BC[w]){ sl=BC[w]; break }
+    if(sl) p.im=sl });
   B.catalog.forEach(p=>{ if(!p._t){ p._c=norm(p.c).replace(/[\s.]/g,""); p._t=norm(p.c+" "+(p.m||"")+" "+p.n+" "+p.k) } });
   B.replaced = (d?d.items.length:0) - db.length;
 }

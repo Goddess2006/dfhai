@@ -1,0 +1,92 @@
+/* decoflair: pret 0 = Solicita oferta  v1.1.0  2026-12-08 */
+
+.df-quote-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #b08d57;
+    border-radius: 3px;
+    background: #faf6ef;
+    color: #8a6a3a;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.df-quote-btn,
+.df-quote-btn:visited {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 3px;
+    background: #b08d57;
+    color: #fff !important;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+a.df-quote-btn:hover,
+a.df-quote-btn:focus {
+    background: #8a6a3a !important;
+    color: #fff !important;
+}
+
+/* Carduri din liste: ascunde butonul de cos, ramane cel de oferta */
+.df-quote .btn-cart,
+.df-quote .cart-group .stepper,
+.df-quote .cart-group input[name="quantity"],
+.df-quote [onclick*="cart.add"]:not(.df-quote-btn) {
+    display: none !important;
+}
+
+.df-quote .df-quote-btn-card {
+    width: 100%;
+}
+
+/* Pagina produsului */
+.df-quote-price {
+    margin: 10px 0 15px;
+}
+
+.df-quote-price .df-quote-badge {
+    padding: 6px 14px;
+    font-size: 16px;
+}
+
+.df-quote-page .product-price-group,
+.df-quote-page #button-cart,
+.df-quote-page .product-info .stepper,
+.df-quote-page .product-info input[name="quantity"],
+.df-quote-page .button-group-page .btn-cart {
+    display: none !important;
+}
+
+.df-quote-btn-page {
+    margin: 0 0 15px;
+    padding: 12px 28px;
+    font-size: 16px;
+}
+
+/* Varianta WhatsApp (!important: tema Journal suprascrie culoarea butoanelor la hover) */
+a.df-quote-btn.df-wa,
+a.df-quote-btn.df-wa:visited {
+    background: #25d366 !important;
+    border-color: #25d366 !important;
+    color: #fff !important;
+}
+
+a.df-quote-btn.df-wa:hover,
+a.df-quote-btn.df-wa:focus,
+a.df-quote-btn.df-wa:active {
+    background: #1da851 !important;
+    border-color: #1da851 !important;
+    color: #fff !important;
+}
+
+.df-quote-btn.df-wa svg {
+    vertical-align: -4px;
+}

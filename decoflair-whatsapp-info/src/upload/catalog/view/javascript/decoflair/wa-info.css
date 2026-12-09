@@ -1,0 +1,68 @@
+/* decoflair: buton WhatsApp informatii  v1.0.0  2026-12-08 */
+
+a.df-wa-float,
+a.df-wa-float:visited {
+    position: fixed;
+    right: 24px;
+    bottom: 20px;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 22px 0 16px;
+    border-radius: 26px;
+    background: #25d366 !important;
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+    transition: bottom .25s ease, background .2s, transform .2s;
+}
+
+a.df-wa-float:hover,
+a.df-wa-float:focus {
+    background: #1da851 !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+a.df-wa-float svg {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+}
+
+/* Mobil si tableta: buton rotund, doar sigla */
+@media (max-width: 991px) {
+    a.df-wa-float,
+    a.df-wa-float:visited {
+        right: 16px;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        border-radius: 50%;
+        justify-content: center;
+    }
+
+    a.df-wa-float svg {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+    }
+
+    .df-wa-float-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@media print {
+    a.df-wa-float { display: none !important; }
+}

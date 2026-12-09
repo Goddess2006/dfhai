@@ -1,0 +1,981 @@
+{
+  "source": "Listare-Altex-NMC.xlsx",
+  "template": "6b179100a18a3_plinte_izolatii_si_accesorii_parchet_20261208050920.xlsm",
+  "products": 24,
+  "htmlDescriptionsPreserved": 24,
+  "imageReferencesPreserved": 70,
+  "EANsPreservedAsText": 24,
+  "pricesVatStocksPreserved": 24,
+  "macroSHA256": "9785f60eba2dde6a2aac2028d2cc9bb413a125bfb4a0050f66828d063ebf22de",
+  "onlyTemplatePartChanged": "xl/worksheets/sheet1.xml",
+  "validationRulesPreserved": 12,
+  "sourceSheetsPreservedInAnnex": [
+    "Instrucțiuni",
+    "Listare produse",
+    "Oferte",
+    "Rubrici",
+    "Imagini",
+    "Control calitate"
+  ],
+  "mandatoryMissingByColumn": {
+    "AW": 24,
+    "BA": 24,
+    "G": 18,
+    "I": 2,
+    "J": 2
+  },
+  "issues": [
+    {
+      "sku": "NMC-IL10",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL10",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL10",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-IL10",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 43 x 100 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-IL12",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL12",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL12",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL12",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-IL12",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 45 x 40 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-IL3",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL3",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL3",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL3",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-IL3",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 53 x 70 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-IL4",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL4",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL4",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-IL4",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-IL4",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 56 x 80 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-Z17",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z17",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z17",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z17",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z17",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 134 x 99 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-Z19",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z19",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z19",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z19",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z19",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 99 x 99 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WT17",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WT17",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WT17",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WT17",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WT17",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 115 x 115 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WT10",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WT10",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WT10",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WT10",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WT10",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 104 x 104 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-SL",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-SL",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-SL",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-SL",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-SL",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 120 x 120 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-FL9",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL9",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL9",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL9",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-FL9",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 28 x 120 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-FL1",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL1",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL1",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-FL1",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 33 x 100 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-FD2",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FD2",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FD2",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-FD2",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 35 x 130 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WD2",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD2",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD2",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WD2",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 35 x 90 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WD4",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD4",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD4",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD4",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WD4",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 32 x 78 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WL3",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL3",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL3",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL3",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WL3",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 36 x 58 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WL11",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL11",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL11",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL11",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WL11",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 35 x 69 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WL7",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL7",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL7",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WL7",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WL7",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 33 x 45 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-Z13",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z13",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z13",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z13",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 42 x 100 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-Z10",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z10",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z10",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z10",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z10",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 38 x 58 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-FL1FLEX",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL1FLEX",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL1FLEX",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-FL1FLEX",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-FL1FLEX",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 33 x 100 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-WD2FLEX",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD2FLEX",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD2FLEX",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-WD2FLEX",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-WD2FLEX",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 35 x 90 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-Z13FLEX",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z13FLEX",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z13FLEX",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z13FLEX",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "2020 x 42 x 100 mm (estimare; de măsurat)"
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Obligatoriu",
+      "column": "I",
+      "field": "Grosime",
+      "reason": "Grosimea profilului nu este furnizată; dimensiunea plană a colțarului nu este grosime.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Obligatoriu",
+      "column": "J",
+      "field": "Grosime",
+      "reason": "Grosimea profilului nu este furnizată; nu folosim lățimea în locul grosimii.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "de măsurat (cutie set 4 colțare)"
+    },
+    {
+      "sku": "NMC-Z101",
+      "level": "De confirmat",
+      "column": "K:L",
+      "field": "",
+      "reason": "Sursa semnalează 200 × 200 mm vs. cota 232 mm din desen. Valorile 200 × 200 au fost păstrate, fără a rezolva arbitrar diferența.",
+      "sourceValue": "200 × 200 / 232 mm"
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Obligatoriu",
+      "column": "G",
+      "field": "Canal cablu",
+      "reason": "Canalul de cablu nu este declarat explicit în conținutul sursă; nu presupunem Nu.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Obligatoriu",
+      "column": "I",
+      "field": "Grosime",
+      "reason": "Grosimea profilului nu este furnizată; dimensiunea plană a colțarului nu este grosime.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Obligatoriu",
+      "column": "J",
+      "field": "Grosime",
+      "reason": "Grosimea profilului nu este furnizată; nu folosim lățimea în locul grosimii.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Obligatoriu",
+      "column": "AW",
+      "field": "Pret minim de vanzare (RON cu TVA)",
+      "reason": "Prețul minim de vânzare nu este stabilit în sursă; necesită decizia vânzătorului.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Obligatoriu",
+      "column": "BA",
+      "field": "Timp de livrare (zile)",
+      "reason": "Sursa indică expediere, nu durata totală a livrării; confirmați timpul de livrare în zile.",
+      "sourceValue": ""
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Informativ",
+      "column": "Y",
+      "field": "Greutate",
+      "reason": "Greutatea produsului/coletului lipsește din sursă. Nu am convertit DE COMPLETAT într-o valoare.",
+      "sourceValue": "DE COMPLETAT"
+    },
+    {
+      "sku": "NMC-Z103",
+      "level": "Informativ",
+      "column": "AD:AG",
+      "field": "",
+      "reason": "Dimensiunile coletului sunt estimări, nu măsurători; păstrate în anexa originală, fără valori inventate în câmpurile numerice.",
+      "sourceValue": "de măsurat (cutie set 4 colțare)"
+    }
+  ]
+}

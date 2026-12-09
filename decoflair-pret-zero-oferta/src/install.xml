@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+    <name>Deco&amp;Flair - Pret 0 = Solicita oferta</name>
+    <code>decoflair_pret_zero_oferta</code>
+    <version>1.1.0</version>
+    <author>Deco&amp;Flair</author>
+    <link>https://decoflair.ro</link>
+
+    <!--
+        1) Incarca scriptul si stilul pe toate paginile magazinului.
+           JS-ul cere lista produselor cu pret 0 de la
+           index.php?route=extension/decoflair/pret_zero si inlocuieste
+           pretul si butonul de cos cu "Solicita oferta".
+    -->
+    <file path="catalog/controller/common/header.php">
+        <operation error="log">
+            <search><![CDATA[public function index() {]]></search>
+            <add position="after"><![CDATA[
+        // decoflair: pret 0 = Solicita oferta
+        $this->document->addStyle('catalog/view/javascript/decoflair/pret-zero.css?v=__VER__');
+        $this->document->addScript('catalog/view/javascript/decoflair/pret-zero.js?v=__VER__');
+]]></add>
+        </operation>
+    </file>
+
+    <!--
+        2) Protectie pe server: un produs cu pret 0 nu poate fi pus in cos
+           (nici din butoane uitate in tema, nici direct prin URL).
+           Clientul este trimis pe pagina produsului, unde vede "Solicita oferta".
+    -->
+    <file path="catalog/controller/checkout/cart.php">
+        <operation error="log">
+            <search><![CDATA[$product_info = $this->model_catalog_product->getProduct($product_id);]]></search>
+            <add position="after"><![CDATA[
+        // decoflair: pret 0 = Solicita oferta (nu se adauga in cos)
+        if ($product_info && (float)$product_info['price'] <= 0 && empty($product_info['special'])) {
+            $json['redirect'] = str_replace('&amp;', '&', $this->url->link('product/product', 'product_id=' . (int)$product_id));
+            $product_info = array();
+        }
+]]></add>
+        </operation>
+    </file>
+</modification>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+    <name>Deco&amp;Flair - Buton WhatsApp informatii</name>
+    <code>decoflair_whatsapp_info</code>
+    <version>1.0.0</version>
+    <author>Deco&amp;Flair</author>
+    <link>https://decoflair.ro</link>
+
+    <!--
+        Incarca butonul flotant WhatsApp. Scriptul decide singur unde apare
+        (pagini de produs si pagini de informatii, dupa clasa route-* a temei).
+    -->
+    <file path="catalog/controller/common/header.php">
+        <operation error="log">
+            <search><![CDATA[public function index() {]]></search>
+            <add position="after"><![CDATA[
+        // decoflair: buton WhatsApp informatii
+        $this->document->addStyle('catalog/view/javascript/decoflair/wa-info.css?v=__VER__');
+        $this->document->addScript('catalog/view/javascript/decoflair/wa-info.js?v=__VER__');
+]]></add>
+        </operation>
+    </file>
+</modification>
