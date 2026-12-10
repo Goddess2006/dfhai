@@ -2,8 +2,11 @@
 
 Sursa: 10 fotografii WhatsApp din 09.12.2026 cu plăci-șablon din oțel (229, 232, 233, 235, 236, 237, 238, 239, NKCT 1207/1208), salvate în `surse/foto-00…09.jpg`.
 
+Pe 10.12.2026 s-au adăugat 5 poze noi, de aproape (`surse/foto-10…14.jpg`), cu câte un decupaj fiecare: profilele 21–25.
+
 ## Livrabile (`out/`)
-- `Sectiuni-sabloane-profile.pdf`: planșa A4 landscape. Pagina 1 are notele și tabelul; urmează 20 de fișe, câte 3 pe pagină. Fiecare fișă are conturul secțiunii, muchia plăcii (linie-punct) și decupajul din poză. **Fără cote** (la cererea utilizatorului, 09.12).
+- `Sectiuni-profile-10-12.pdf` / `planse-10-12.html`: doar profilele 21–25.
+- `Sectiuni-sabloane-profile.pdf`: planșa A4 landscape. Pagina 1 are notele și tabelul; urmează 25 de fișe, câte 3 pe pagină. Fiecare fișă are conturul secțiunii, muchia plăcii (linie-punct) și decupajul din poză. **Fără cote** (la cererea utilizatorului, 09.12).
 - `planse.html`: aceeași planșă, de deschis în browser.
 - `svg/NN-cod.svg`: câte o schiță de secțiune în contur, fără cote pentru fiecare decupaj.
 - `dxf/NN-cod.dxf`: conturul închis, cu proporțiile din poză (DXF R12; scara presupune placă de 500 mm, neconfirmată, stratul `PROFIL`) plus muchia plăcii (stratul `MUCHIE`), pentru CAD/CNC.

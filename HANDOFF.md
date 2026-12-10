@@ -1,7 +1,10 @@
 # Handoff
 
-Ultima actualizare: 2026-12-09
+Ultima actualizare: 2026-12-10
 Agent: Claude Code
+
+## Secțiuni șabloane — 5 profile noi (21–25) — Claude Code, 2026-12-10
+Au venit 5 poze noi, de aproape (`sabloane-sectiuni-profile/surse/foto-10…14.jpg`). Am trasat profilele 21–25 în `profile.json`. Pentru ele, câmpul nou `unghi` dă înclinarea plăcii în poză, folosită la îndreptare în locul dreptei dintre capete; fără `unghi`, muchia nu se mai desenează. Planșe: `out/Sectiuni-sabloane-profile.pdf` (toate 25, fără cote) și `out/Sectiuni-profile-10-12.pdf` (doar cele noi). Nu au coduri scrise, deci poartă numele „10.12 – 1…5”.
 
 ## Secțiuni tehnice ale decupajelor din șabloanele de profil (desen contur) — Claude Code, 2026-12-09
 Cerere: secțiunile tehnice, în stil contur, pentru fiecare decupaj din pozele atașate (arhiva WhatsApp cu 10 poze de plăci-șablon din oțel). Folder nou: `sabloane-sectiuni-profile/`.

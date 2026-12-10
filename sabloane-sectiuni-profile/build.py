@@ -25,11 +25,11 @@ def slug(s):
     return s.strip('-')
 
 
-def normalize(p, mm_px):
+def normalize(p, mm_px, unghi=None):
     """Rotește punctele: muchia (primul→ultimul punct) verticală, de sus în jos,
     decupajul spre dreapta. Rezultat în mm, originea în capătul de sus al muchiei."""
     (x0, y0), (x1, y1) = p[0][:2], p[-1][:2]
-    a = math.atan2(x1 - x0, y1 - y0)          # unghiul muchiei față de verticală
+    a = math.atan2(x1 - x0, y1 - y0) if unghi is None else math.radians(unghi)  # muchie sau înclinarea plăcii
     c, s = math.cos(a), math.sin(a)
     pts = []
     for q in p:
@@ -108,7 +108,8 @@ def svg_drawing(pr, pts, segs, poly, standalone=True):
             d += f' C{fmt(sg[2][0])},{fmt(sg[2][1])} {fmt(sg[3][0])},{fmt(sg[3][1])} {fmt(sg[4][0])},{fmt(sg[4][1])}'
     a = ''
     # muchia șablonului (linie de referință)
-    a += f'<line x1="0" y1="0" x2="0" y2="{fmt(Hc)}" stroke="#000" stroke-width="{fmt(sw*0.6)}" stroke-dasharray="{fmt(sw*6)} {fmt(sw*3)} {fmt(sw)} {fmt(sw*3)}"/>'
+    if pr.get('unghi') is None:
+        a += f'<line x1="0" y1="0" x2="0" y2="{fmt(Hc)}" stroke="#000" stroke-width="{fmt(sw*0.6)}" stroke-dasharray="{fmt(sw*6)} {fmt(sw*3)} {fmt(sw)} {fmt(sw*3)}"/>'
     defs = (f'<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="{fmt(6)}" markerHeight="{fmt(6)}" '
             f'orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,2 L10,5 L0,8 z" fill="#000"/></marker></defs>')
     body = (defs + a + f'<path d="{d} Z" fill="none" stroke="#000" stroke-width="{fmt(sw*1.6)}" '
@@ -148,10 +149,11 @@ def crop_b64(foto, p):
 
 
 cards = []
+ids = []
 rows = []
 for pr in cfg['profile']:
     mm_px = W_MM / cfg['foto'][pr['foto']]['latime_placa_px']
-    pts, ang = normalize(pr['p'], mm_px)
+    pts, ang = normalize(pr['p'], mm_px, pr.get('unghi'))
     segs = bezier_segments(pts)
     poly = sample(segs)
     name = f'{pr["id"]}-{slug(pr["cod"])}'
@@ -160,6 +162,7 @@ for pr in cfg['profile']:
     open(os.path.join(OUT, 'dxf', name + '.dxf'), 'w', encoding='ascii').write(dxf(poly + [poly[0]]))
     inner, _, _ = svg_drawing(pr, pts, segs, poly, False)
     rows.append((pr['id'], pr['cod'], cfg['foto'][pr['foto']]['placa'], pr['foto'], round(H), round(Dm)))
+    ids.append(pr['id'])
     cards.append(f'''<section class="card">
 <header><b>{pr["id"]}</b> <span class="cod">{pr["cod"]}</span><span class="pl">placa {cfg["foto"][pr["foto"]]["placa"]} · {pr["foto"]}</span></header>
 <div class="draw">{inner}</div>
@@ -198,7 +201,7 @@ td, th {{ border: 0.3mm solid #999; padding: 1mm 3mm; text-align: left; }}
 </style></head><body>
 <div class="intro">
 <h1>Secțiuni tehnice: decupajele șabloanelor de profil</h1>
-<p>{len(rows)} decupaje, desenate în contur după fotografiile din 09.12.2026. Pentru fiecare decupaj: conturul secțiunii (linie plină) și muchia plăcii-șablon (linie-punct). Toate desenele sunt rotite la fel: muchia plăcii pe verticală, în stânga, iar profilul spre dreapta.</p>
+<p>{len(rows)} decupaje, desenate în contur după fotografiile din 09.12.2026 (01–20) și 10.12.2026 (21–25). Pentru fiecare decupaj: conturul secțiunii (linie plină) și muchia plăcii-șablon (linie-punct). Toate desenele sunt rotite la fel: muchia plăcii pe verticală, în stânga, iar profilul spre dreapta.</p>
 <ul>
 <li><b>Schițe fără cote.</b> Desenele arată forma secțiunii, păstrând proporțiile din poză; dimensiunile reale nu se pot citi din fotografii și se măsoară pe șablon.</li>
 <li>Contururile sunt trasate pe poze făcute din mână, ușor în perspectivă, și cu mai multe plăci suprapuse. Proporțiile pot avea mici abateri.</li>
@@ -212,6 +215,11 @@ td, th {{ border: 0.3mm solid #999; padding: 1mm 3mm; text-align: left; }}
 </div>
 </body></html>'''
 open(os.path.join(OUT, 'planse.html'), 'w', encoding='utf-8').write(html)
+# planșă separată doar cu profilele din 10.12 (21–25)
+a, b = html.index('<div class="intro">'), html.index('<div class="grid">')
+noi = ''.join(c for i, c in zip(ids, cards) if int(i) >= 21)
+h2 = html[:a] + '<div class="grid">' + noi + '</div></body></html>'
+open(os.path.join(OUT, 'planse-10-12.html'), 'w', encoding='utf-8').write(h2)
 print(f'{len(rows)} profile → out/svg, out/dxf, out/planse.html')
 for r in rows:
     print(' ', r)
