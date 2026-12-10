@@ -1,0 +1,75 @@
+"""Aplicația comună decoflairhub (exterior + interior, listare + comparator), versiune publică.
+
+Unește data.json din aplicațiile de exterior și interior și scoate datele interne:
+vânzări, categorii de marjă, avertismente de preț partener, note private-label/lanțuri.
+Utilizare: python3 aplicatie_comuna.py <dir_exterior> <dir_interior> <dir_iesire>
+"""
+import json, re, shutil, sys
+from pathlib import Path
+
+EXT, INT, OUT = map(Path, sys.argv[1:4])
+OFF = 8  # pachetele de imagini ale interiorului vin după cele 8 ale exteriorului
+INTERN = re.compile(r'buc|v[aâ]nz|cerere|private-label|lan[țt]|brico|marj|cost|partener|prefix ad', re.I)
+
+
+def curat_motiv(m):
+    parti = [p.strip() for p in (m or '').split(';')]
+    return '; '.join(p for p in parti if p and not INTERN.search(p))
+
+
+def curat_item(it, zona):
+    it['zona'] = zona
+    it['fam'] = ('Exterior · ' if zona == 'ext' else 'Interior · ') + it['fam']
+    it['vanz'] = 0
+    it['pl'] = 0
+    it['marja'] = ''
+    it['motiv'] = curat_motiv(it.get('motiv'))
+    it['conf'] = [c for c in it.get('conf', []) if c.startswith('Pe Dedeman')]
+    c = it.get('cmp')
+    if c:
+        c['fam'] = zona + ':' + c['fam']
+        c.pop('marja_ok', None)
+        c['rec'] = re.sub(r'\s*Atenție: ținta e sub prețul[^.]*\([^)]*\)\.?', '', c.get('rec', '')).strip()
+        c['rec'] = re.sub(r'\s*Atenție:[^.]*partener[^.]*\.', '', c['rec']).strip()
+    return it
+
+
+e = json.load(open(EXT / 'data.json'))
+i = json.load(open(INT / 'data.json'))
+assert not ({x['k'] for x in e['items']} & {x['k'] for x in i['items']})
+
+for it in i['items']:
+    it['pk'] += OFF
+for v in i['ext'].values():
+    v['pk'] += OFF
+
+FN_EXT = {'anc': 'Ancadramente', 'cor': 'Cornișe', 'sol': 'Solbancuri', 'col': 'Colțare'}
+fn = {'ext:' + k: 'Ext · ' + v for k, v in FN_EXT.items()}
+fn.update({'int:' + k: 'Int · ' + v for k, v in i['fn'].items()})
+
+ded = [dict(x, fam='ext:' + x['fam']) for x in e['dedeman']] + [dict(x, fam='int:' + x['fam']) for x in i['dedeman']]
+curbe = {'ext:' + k: v for k, v in e['curbe'].items()}
+curbe.update({'int:' + k: v for k, v in i['curbe'].items()})
+
+items = [curat_item(x, 'ext') for x in e['items']] + [curat_item(x, 'int') for x in i['items']]
+data = {'generat': e['generat'], 'prefix': e['prefix'], 'fn': fn, 'coduri': i['coduri'], 'ext': i['ext'],
+        'dedeman': ded, 'curbe': curbe, 'kituri': e['kituri'], 'items': items}
+
+s = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+for w in ('"marja_ok"', 'partener', 'cerere dovedita', 'private-label', 'Brico Depot', 'costul'):
+    assert w not in s, w
+assert all(x['vanz'] == 0 and x['marja'] == '' for x in items)
+
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / 'img').mkdir(exist_ok=True)
+(OUT / 'data.json').write_text(s)
+chei = set()
+for src, off in ((EXT, 0), (INT, OFF)):
+    for p in sorted((src / 'img').glob('p*.json')):
+        n = int(p.stem[1:]) + off
+        o = json.load(open(p))
+        dup = chei & set(o)
+        assert not dup, list(dup)[:5]
+        chei |= set(o)
+        shutil.copy(p, OUT / 'img' / f'p{n}.json')
+print('items', len(items), 'ext', len(e['items']), 'int', len(i['items']), 'ded', len(ded), 'imagini', len(chei))
