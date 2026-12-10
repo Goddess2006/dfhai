@@ -229,3 +229,29 @@
     result.textContent = "Dimensiunile s-au schimbat. Calculează din nou.";
   });
 })();
+
+(() => {
+  const designs = ["studio", "heritage", "type"];
+  const options = document.querySelector(".brand-options");
+  let selection = "studio";
+  try {
+    const saved = sessionStorage.getItem("decoflairhub-header-design");
+    if (designs.includes(saved)) selection = saved;
+  } catch {
+    // Previews still work on the comparison page without session storage.
+  }
+  document.body.dataset.headerDesign = selection;
+  if (!options) return;
+  options.querySelectorAll('input[name="header-design"]').forEach(input => {
+    input.checked = input.value === selection;
+  });
+  options.addEventListener("change", event => {
+    if (event.target.name !== "header-design" || !designs.includes(event.target.value)) return;
+    document.body.dataset.headerDesign = event.target.value;
+    try {
+      sessionStorage.setItem("decoflairhub-header-design", event.target.value);
+    } catch {
+      // The picked design is already visible on this page.
+    }
+  });
+})();

@@ -98,8 +98,10 @@ def emit(path, title, description, main, schema=(), catalog=True, canonical_prev
                    (("interior", "Interior"), ("exterior", "Exterior"), ("categorii", "Categorii"),
                     ("servicii", "Servicii"), ("inspiratie", "Inspirație")))
     brand = (f'<a class="brand" href="{base}index.html" aria-label="Deco&amp;Flair Hub · Acasă">'
-             f'<span><img src="{base}assets/logo-decoflair.png" width="450" height="173" alt="Deco&amp;Flair"></span>'
-             '<small>HUB</small></a>')
+             '<span class="brand-symbol" aria-hidden="true"></span>'
+             f'<img class="brand-original" src="{base}assets/logo-decoflair.png" width="450" height="173" alt="">'
+             '<span class="brand-type" aria-hidden="true">Deco<span>&amp;</span>Flair<small>HUB</small></span>'
+             '<small class="brand-original-hub" aria-hidden="true">HUB</small></a>')
     page = f"""<!doctype html>
 <html lang="ro">
 <head>
@@ -648,6 +650,26 @@ def site_map(site):
          in_wrap(content), [schema])
 
 
+def brand_preview():
+    title = "Variante de antet"
+    crumb, _ = breadcrumbs("../", (title, "identitate/"))
+    variants = [
+        ("studio", "Simbol original, antet ivoriu", "Simbolul auriu și numele Deco&Flair Hub formează o singură semnătură."),
+        ("heritage", "Logo original, antet cărbune", "Sigla aurie integrală și meniul împart același fundal închis."),
+        ("type", "Semnătură tipografică", "Numele complet, într-o singură linie, pe fundalul deschis al magazinului."),
+    ]
+    content = [intro(crumb, title, "Alege o variantă pentru a o vedea în antet. Varianta aleasă se păstrează când navighezi în fila curentă.")]
+    content.append('<fieldset class="brand-options"><legend>Previzualizează sigla</legend>')
+    for i, (key, name, desc) in enumerate(variants):
+        checked = " checked" if i == 0 else ""
+        content.append(f'''<label class="brand-option"><input type="radio" name="header-design" value="{key}"{checked}>
+          <span><strong>{name}</strong><span class="brand-description">{desc}</span></span></label>''')
+    content.append('</fieldset>')
+    content.append('<p><a class="textlink" href="../index.html">Înapoi la demo →</a></p>')
+    emit("identitate/", title, "Compară cele trei direcții pentru sigla Deco&Flair Hub.",
+         in_wrap("".join(content)), catalog=False)
+
+
 def migration(site, featured):
     display_ids = {row["id"] for row in featured}
     with (OUT / "mapare-migrare.csv").open("w", encoding="utf-8-sig", newline="") as stream:
@@ -698,6 +720,7 @@ def main():
     brand_pages(site)
     tool_pages(items)
     site_map(site)
+    brand_preview()
     migration(site, items)
 
 

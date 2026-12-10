@@ -4,7 +4,7 @@ Demo independent pentru noul magazin de profile decorative. Prima pagină pune �
 
 ## Pornește demo-ul
 
-[Deschide site-ul de test](https://decoflairhub-demo.nmcromania-5784.chatgpt.site) din orice browser, fără autentificare. Versiunea include 1.116 pagini cu noindex.
+[Deschide site-ul de test](https://decoflairhub-demo.nmcromania-5784.chatgpt.site) din orice browser, fără autentificare. Versiunea include 1.117 pagini cu noindex.
 
 Din rădăcina repository-ului:
 
@@ -24,7 +24,7 @@ Deschide `http://127.0.0.1:8765/`. Poți deschide și `dist/index.html` direct, 
 - Pagina de contact preia datele publice verificate pe 10 decembrie 2026. Contul, formularul de retur și newsletterul trimit la operațiunile magazinului actual. Textele de plată, retur și confidențialitate sunt copii pentru revizie înainte de aprobare pe noul site. [Contact Deco&Flair](https://decoflair.ro/contact)
 - Magazinul final are nevoie de prețuri și stocuri sincronizate, livrare, plăți, comenzi, facturare, istoric, politici aprobate, transferul imaginilor încă servite de domeniul vechi și validarea fluxului de ofertare.
 
-Am păstrat logoul original Deco&Flair din biblioteca deja folosită de brand. „HUB” apare ca descriptor separat în antet și subsol. Fundalul cărbune susține lizibilitatea auriului, iar interfața rămâne în paleta caldă a demo-ului.
+[Variantele de antet](https://decoflairhub-demo.nmcromania-5784.chatgpt.site/identitate/) se aplică în fila curentă. Varianta implicită păstrează simbolul auriu original și îl așază lângă numele Deco&Flair Hub pe fundalul ivoriu al meniului. Se pot compara sigla integrală pe un antet cărbune și semnătura tipografică pe ivoriu.
 
 ## Imagini pentru integrare
 

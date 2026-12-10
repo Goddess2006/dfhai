@@ -30,8 +30,25 @@ p { margin: .65rem 0 1.1rem; }
 .demo { text-align: center; padding: 5px 16px; background: var(--olive); color: var(--white); font-size: .75rem; letter-spacing: .04em; }
 .sitehead { border-bottom: 1px solid var(--line); background: var(--paper); }
 .headrow { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; }
-.brand { display: inline-flex; gap: 7px; align-items: baseline; font: 1.55rem/1 var(--serif); white-space: nowrap; text-decoration: none; }
-.brand small { font: .6rem/1 system-ui, sans-serif; letter-spacing: .16em; font-weight: 650; }
+.brand { display: inline-flex; gap: .55rem; min-height: 48px; align-items: center; white-space: nowrap; text-decoration: none; color: #362d25; }
+.brand-symbol { display: block; width: clamp(29px, 3.25vw, 43px); aspect-ratio: 207 / 173; background: #88643a; mask: url("assets/logo-decoflair.png") left center / auto 100% no-repeat; }
+.brand-type { font: clamp(1.3rem, 2.25vw, 2.05rem)/.95 var(--serif); letter-spacing: -.055em; }
+.brand-type > span { color: #88643a; }
+.brand small { font: 650 .56rem/1 system-ui, sans-serif; letter-spacing: .21em; }
+.brand-type small { display: block; margin-top: .33rem; letter-spacing: .25em; }
+.brand-original, .brand-original-hub { display: none; }
+[data-header-design="heritage"] .sitehead,
+[data-header-design="heritage"] .foot { color: #fffaf1; background: #302822; }
+[data-header-design="heritage"] .sitehead .brand,
+[data-header-design="heritage"] .foot .brand { color: #f0d7a4; }
+[data-header-design="heritage"] .brand-original { display: block; width: clamp(100px, 10.5vw, 147px); aspect-ratio: 450 / 173; }
+[data-header-design="heritage"] .brand-original-hub { display: block; padding-left: .5rem; border-left: 1px solid #b7975f; }
+[data-header-design="heritage"] .brand-symbol,
+[data-header-design="heritage"] .brand-type,
+[data-header-design="type"] .brand-symbol { display: none; }
+[data-header-design="heritage"] .count { color: var(--ink); }
+[data-header-design="heritage"] :is(.sitehead, .foot) :focus-visible { outline-color: #efcf97; }
+[data-header-design="type"] .brand-type small { display: inline; margin-left: .38rem; }
 .nav, .actions, .inline { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .nav a, .actions a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .89rem; }
 .nav a:hover, .actions a:hover { text-decoration: underline; }
@@ -113,7 +130,6 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
   .hero img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
   .nav a, .actions a { font-size: .8rem; }
   .actions { gap: 10px; }
-  .brand { font-size: 1.3rem; }
   .grid:not(.products) { grid-template-columns: minmax(0, 1fr); }
   .card-copy { padding: 10px; }
   .card h3 { font-size: .92rem; }
@@ -127,11 +143,7 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
   .hero-copy .button { padding-inline: .7rem; }
 }
 .filter-field { display: grid; gap: .3rem; max-width: 100%; }
-.brand { gap: .45rem; align-items: center; }
-.brand span { display: block; width: clamp(94px, 11vw, 150px); padding: 5px 7px; background: #302b28; }
-.brand img { aspect-ratio: 450 / 173; }
-.brand small { letter-spacing: .12em; }
-.headrow { min-height: 82px; }
+
 .nav { gap: 0 clamp(10px, 1.4vw, 20px); }
 .page-intro { padding: clamp(24px, 4vw, 60px); background: var(--wash); margin-bottom: clamp(24px, 4vw, 48px); }
 .page-intro.with-visual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 28px; align-items: center; }
@@ -184,3 +196,10 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
 @media (min-width: 1180px) {
   .shape-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+.brand-options { border: 0; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.brand-options legend { margin-bottom: .6rem; font-weight: 650; }
+.brand-option { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .85rem; padding: .8rem 1rem; border: 1px solid var(--line); cursor: pointer; }
+.brand-option:has(input:checked) { border-color: #88643a; background: #f2ece1; }
+.brand-option input { width: 1.1rem; min-height: unset; aspect-ratio: 1; accent-color: #654624; margin: 0; }
+.brand-description { display: block; color: var(--muted); font-weight: 400; }

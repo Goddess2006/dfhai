@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-10
 Agent: Codex
 
+## Deco&Flair Hub — variante de siglă și comparație Claude — Codex, 2026-12-10
+Demo-ul are trei antete testabile în aceeași filă la https://decoflairhub-demo.nmcromania-5784.chatgpt.site/identitate/. Implicit, simbolul original auriu și numele Deco&Flair Hub se află pe fundalul ivoriu al meniului, fără caseta separată. Variante: sigla integrală aurie cu antet cărbune și semnătură exclusiv tipografică pe ivoriu. Testate la 320/390/1440 px, inclusiv persistența în filă, căutarea după formă și configuratorul de ferestre. Noul demo are 1.117 pagini cu noindex.
+Cererea de comparație pentru chatul „variante interfata site nou” este în `decoflairhub-demo/CLAUDE-REVIZIE.md`, cu scenariu de telefon pentru ambele fluxuri și formatul verdictului. Reluarea sesiunii țintă prin Claude Code nu a reușit. CLI nu este autentificat, iar livrarea în acel chat și comparația cu varianta Claude rămân neconfirmate. Indicator pentru evaluare: terminarea alegerii formei și a calculului pe mobil, cu pasul spre produs identificat.
+
 ## Deco&Flair Hub — demo de test fără cont — Codex, 2026-12-10
 Linkul https://decoflairhub-demo.nmcromania-5784.chatgpt.site este accesibil oricui îl are. Pagina principală, căutarea după formă, configuratoarele, serviciile și o subcategorie de exterior au răspuns HTTP 200 fără sesiune și păstrează `noindex, follow`. Toate cele 1.116 pagini au aceeași directivă în pachetul publicat. robots.txt permite citirea directivei. A fost actualizat brief-ul comun pentru Claude. Încercarea directă de revizie prin CLI a întâmpinat OAuth expirat.
 
