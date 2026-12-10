@@ -72,7 +72,15 @@ def main():
                       'pret': PS.pret(r['cod']), 'vanz': int(r['vanzari_2ani_cod_nmc'] or 0), 'pl': int(r['vanzari_2ani_private_label'] or 0),
                       'dim': r['dimensiuni_matrita'], 'marja': r['marja_categorie'], 'conf': PS.conflict(r), 'motiv': r['motive'],
                       'ved': vedete.get(r['cod'], ''), 'kit': kit.get(r['cod'], []), 'img': im, 'pk': pack.get(r['cod']), 'var': V})
-    json.dump({'generat': '2026-12-10', 'prefix': PREFIX, 'kituri': [{'id': k['id'], 'nume': k['nume']} for k in PS.KITURI], 'items': items},
+    cmpf = os.path.join(H, 'date', 'comparator.json')
+    C = json.load(open(cmpf)) if os.path.exists(cmpf) else {'produse': [], 'dedeman': [], 'curbe': {}}
+    CP = {o['cod']: o for o in C['produse']}
+    for it in items:
+        o = CP.get(it['cod'])
+        if o:
+            it['cmp'] = {k: o[k] for k in ('fam', 'W', 'D', 'L', 'ml', 'piata_ml', 'index', 'twin', 'gap', 'verdict', 'motiv', 'tinta', 'marja_ok', 'rec', 'alt', 'same', 'unic')}
+    json.dump({'generat': '2026-12-10', 'prefix': PREFIX, 'dedeman': [{k: x[k] for k in ('cod', 'fam', 'pret', 'ml', 'W', 'D', 'L', 'xps', 'sec', 'url')} for x in C['dedeman']],
+               'curbe': C['curbe'], 'kituri': [{'id': k['id'], 'nume': k['nume']} for k in PS.KITURI], 'items': items},
               open(os.path.join(OUT, 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     shutil.copy(os.path.join(H, 'tools', 'aplicatie', 'index.html'), os.path.join(OUT, 'index.html'))
 
