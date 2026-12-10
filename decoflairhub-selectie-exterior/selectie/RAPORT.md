@@ -10,6 +10,7 @@ Pe decoflairhub nu listăm profilele pe care le vând lanțurile DIY. Toate sunt
 |---|---:|---|
 | A - CREM DE LA CREM | 77 | Nu se găsește în lanțuri, are cerere dovedită (cel puțin 40 buc în 2 ani, sau cel puțin 15 buc pentru profilele premium), se poate produce și marja e de cel puțin 2× costul. **Cu acestea pornim.** |
 | B - COMPLETARE GAMA | 132 | Nu se găsește în lanțuri, dar s-a vândut puțin, are marjă mică, sau e un profil premium prezent pe site care nu s-a vândut în 2 ani. Completează gama după lansare. |
+| ACC - ACCESORII | 10 | Accesorii de montaj ADRo (adezivi, rășină, amorsă, vopsea, cutie de tăiere, fierăstrău). Rămân pe site, deși sunt și pe Dedeman (decizia ta, 10.12.2026). |
 | C - LA CERERE / PROIECT | 158 | Nu s-a vândut în 2 ani (și adesea nu e nici pe site). Se oferă doar la cerere, pentru proiecte, prin formularul de ofertă. |
 | X - EXCLUS (lanturi DIY) | 118 | Exclus: listat pe Dedeman, vândut cu cod propriu la Brico Dépôt (BD*), Hornbach (HN*) sau sub prefixul AD* sau din linia XPS de 1,2 m. |
 
@@ -108,17 +109,32 @@ Total vânzări pe nivelul A: 26800 buc în 2 ani.
 - **11 coduri din nivelul A se vând bine, dar nu sunt pe decoflair.ro:** NA115, NA236, NPC1, NCB119, NCB118, NCB106, NCL113, NCL114, NCD105, NC174, NS166. Pentru ele trebuie făcute pagini noi (poze, descriere, specificații) înainte de lansare.
 - **Liniile 2xx (NA201–206, NC201–204) se vând doar la Hornbach.** Fiind dedicate unui lanț, rămân excluse.
 - **Termosistemul decorativ (Sidding, Fuga) și colțarele mari NCL108/NCL109 nu se găsesc pe Dedeman**, dar au vânzări mari. Sunt candidați buni pentru vitrina decoflairhub.
-- **Adezivii și consumabilele ADRo (Fix, Kit, Quartz, Prime, Eps) sunt toți pe Dedeman.** Nu sunt în selecție. Rămâne de decis dacă îi păstrăm ca accesorii la același preț sau trimitem clientul spre distribuitori.
+- **Adezivii și consumabilele ADRo** rămân ca accesorii (nivelul ACC), la decizia ta. Pe decoflair.ro sunt cu 10–32% mai scumpi decât pe Dedeman (Kit 3 kg, Fix 4 kg, Quartz 1,5 kg, Prime 1 și 4 l). Prețul lor pe decoflairhub e de decis.
 - **Variantele de 1,25 m** urmează decizia luată pentru profilul de 2 m.
 - **12 coduri sunt excluse doar din cauza prefixului AD** (nu sunt la Dedeman, Brico Dépôt sau Hornbach): NA210, NA232, NA231, NA213, NA229, NA182, NA190, NC159, NC168, NC116, MA3, NS108. Dacă AD nu e un lanț DIY, acestea trec în A sau B.
+
+## Poze și secțiuni
+
+Am descărcat 532 imagini în `imagini/<COD>/` (`<COD>-NN-<tip>.jpg`): 273 poze de produs, 152 poze aplicate pe fațadă și 107 desene de secțiune. Sursele sunt decoflair.ro (509), nmcromania.ro (23). Lista completă, cu URL-ul original, este în `imagini/imagini.csv`. Toate se pot vedea în `selectie/galerie.html`.
+
+| Nivel | Coduri | Cu imagini | Cu secțiune |
+|---|---:|---:|---:|
+| A | 77 | 70 | 52 |
+| ACC | 10 | 10 | 0 |
+| B | 132 | 119 | 52 |
+
+- **Nivelul A, fără nicio imagine (7):** NA236, NCB119, NCB118, NCB106, NCD105, NC174, NS166.
+- **Nivelul A, fără desen de secțiune (18):** NA230, NA115, NA151, NPB1, ST105, ST103, NCC104, NCC105, NPC1, NCB111, NCB109, NCL112, NC173, A119, NS162, NS163, FUGA5, FUGA10.
+- Desenele din centralizatorul de matrițe ar fi fost folosite doar pentru codurile fără nicio secțiune găsită pe site-uri. Codurile care au desen în centralizator aveau deja o secțiune, așa că niciun desen din centralizator nu a fost folosit.
+- Pentru codurile de mai sus e nevoie de poze din producție sau de desenele tehnice din SharePoint.
 
 ## De confirmat de tine
 
 1. Ce lanț sau client se află în spatele prefixelor **AD** (ADA/ADC/ADS/ADCL/ADMA)? (BD = Brico Dépôt, HN = Hornbach și codurile de catalog NMC la Dedeman sunt confirmate.)
 2. Este corectă echivalența prefix lanț + număr = profilul NMC cu același număr (BDA102 = NA102, HCL101 = NCL101, HNA201 = NA201)?
-3. Hornbach și Brico Dépôt: o listă de coduri listate la ei (din extranetul lor sau din comenzile lor) ar înlocui presupunerea de la punctul 2.
-4. Folderul SharePoint `sproductie - Documente` nu poate fi deschis din sesiunea cloud, fiind o cale locală Windows. Dacă acolo sunt fișe tehnice, poze sau desene pentru codurile din nivelul A care nu au pagină pe site, pune-le în `BAZE/` pe calculatorul de lucru și le poate prelua Codex local, sau trimite-le aici.
-5. Centralizatorul de matrițe nu e complet: unele coduri nu au dimensiuni sau cost. Marja lor nu a putut fi verificată.
+3. Folderul SharePoint `sproductie - Documente` nu poate fi deschis din sesiunea cloud, fiind o cale locală Windows. Dacă acolo sunt fișe tehnice, poze sau desene pentru codurile din nivelul A care nu au pagină pe site, pune-le în `BAZE/` pe calculatorul de lucru și le poate prelua Codex local, sau trimite-le aici.
+4. Centralizatorul de matrițe nu e complet: unele coduri nu au dimensiuni sau cost. Marja lor nu a putut fi verificată.
+5. Poze și secțiuni lipsă pentru codurile din nivelul A (lista din secțiunea de mai sus).
 
 ## Refacere
 
