@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-10
 Agent: Codex
 
+## Deco&Flair Hub — demo de test fără cont — Codex, 2026-12-10
+Linkul https://decoflairhub-demo.nmcromania-5784.chatgpt.site este accesibil oricui îl are. Pagina principală, căutarea după formă, configuratoarele, serviciile și o subcategorie de exterior au răspuns HTTP 200 fără sesiune și păstrează `noindex, follow`. Toate cele 1.116 pagini au aceeași directivă în pachetul publicat. robots.txt permite citirea directivei. A fost actualizat brief-ul comun pentru Claude. Încercarea directă de revizie prin CLI a întâmpinat OAuth expirat.
+
 ## Deco&Flair Hub — link HTML de consultare — Codex, 2026-12-10
 Pagina de distribuit este https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site/listari.htm. Include listările de exterior și interior, descărcările CSV și comparatorul Dedeman. Calculatorul de ofertă a fost scos din interfața și pachetul Site-ului.
 Destinatarii autorizați consultă datele și modificările sincronizate. Site-ul a rămas privat, cu invitații pe e-mail disponibile. Revizuirea automată a respins schimbarea la acces public. Editarea rămâne disponibilă proprietarului autentificat, prin `LISTARE_EDITOR_EMAIL` în mediul Site-ului. Notele de lucru sunt disponibile doar proprietarului. Build: `python3 decoflairhub-lucru/build.py`.
@@ -16,7 +19,7 @@ Verificarea surselor și inventarul comercial sunt în `tapet-distributie-europa
 Exclusivitățile locale și importatorul Bartoline pe lot necesită documente comerciale. Verificarea locală a inclus denumirile fișierelor și câmpurile de nomenclator din `BAZE/furnizor.dbf` și `BAZE/produse.dbf`, citite în regim read-only. Catalogul public NMC confirmă oferta, iar sursele consultate nu probează un mandat pentru România.
 
 ## Deco&Flair Hub — link de test și siglă pe cărbune — Codex, 2026-12-10
-Demo-ul complet (1.116 pagini) este publicat pe un Site de test cu acces de proprietar, la https://decoflairhub-demo.nmcromania-5784.chatgpt.site. Se intră din browser cu același cont ChatGPT. Paginile sunt noindex. Sigla aurie a rămas, iar suportul din antet și subsol este cărbune cald în loc de verde.
+Demo-ul complet (1.116 pagini) a fost publicat inițial cu acces de proprietar, la https://decoflairhub-demo.nmcromania-5784.chatgpt.site. La publicarea inițială, accesul cerea același cont ChatGPT. Paginile sunt noindex. Sigla aurie a rămas, iar suportul din antet și subsol este cărbune cald în loc de verde.
 Testele Chromium la 320/390/768/1440 px au trecut pentru categorii, servicii, căutare după formă, cele trei configuratoare și traseul până la coș. Același link este în `decoflairhub-demo/CLAUDE-REVIZIE.md`, cu rutele de verificat. CLI Claude returnează OAuth expirat, deci revizia rămâne neconfirmată. Indicator de test: utilizatorul găsește un profil după formă și obține un necesar de bare pe mobil.
 
 ## Deco&Flair Hub — structura migrată, servicii și configuratoare — Codex, 2026-12-10

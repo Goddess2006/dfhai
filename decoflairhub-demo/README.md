@@ -4,7 +4,7 @@ Demo independent pentru noul magazin de profile decorative. Prima pagină pune �
 
 ## Pornește demo-ul
 
-[Deschide site-ul de test](https://decoflairhub-demo.nmcromania-5784.chatgpt.site) din browser și autentifică-te în același cont ChatGPT. Versiunea include 1.116 pagini cu noindex.
+[Deschide site-ul de test](https://decoflairhub-demo.nmcromania-5784.chatgpt.site) din orice browser, fără autentificare. Versiunea include 1.116 pagini cu noindex.
 
 Din rădăcina repository-ului:
 

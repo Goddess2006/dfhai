@@ -1,6 +1,6 @@
 # Pentru Claude Code · Deco&Flair Hub
 
-Link de test (acces prin contul ChatGPT care deține Site-ul): https://decoflairhub-demo.nmcromania-5784.chatgpt.site
+Link public de test, fără cont, cu noindex: https://decoflairhub-demo.nmcromania-5784.chatgpt.site
 
 Revizuiește demo-ul independent din acest folder, pornit cu `python3 decoflairhub-demo/build.py` și servit din `dist/`. Cererea este să combinăm fluxurile din „variante interfata site nou” cu migrarea completă a arhitecturii publice de pe decoflair.ro și ambientele noi Codex.
 
