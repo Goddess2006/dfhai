@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Scrie selectie/RAPORT.md din selectie/selectie-exterior.csv (rulează după tools/selectie.py)."""
+import csv, collections, os, statistics
+H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = list(csv.DictReader(open(os.path.join(H, 'selectie', 'selectie-exterior.csv'), encoding='utf-8-sig')))
+cnt = collections.Counter(r['nivel'] for r in R)
+X = [r for r in R if r['nivel'][0] == 'X']
+d = [(float(r['pret_site_cu_tva']), float(r['dedeman_pret'])) for r in X
+     if r['pret_site_cu_tva'] and r['dedeman_pret'] and float(r['pret_site_cu_tva']) > 0]
+mai_scump = sum(1 for a, b in d if a > b)
+med = statistics.median([(a - b) / b * 100 for a, b in d]) if d else 0
+A = [r for r in R if r['nivel'][0] == 'A']
+noA = [r['cod'] for r in A if r['pe_decoflair_ro'] == 'NU']
+desc = {'A': 'Nu se găsește în lanțuri, are cerere dovedită (cel puțin 40 buc în 2 ani, sau cel puțin 15 buc pentru profilele premium), se poate produce și marja e de cel puțin 2× costul. **Cu acestea pornim.**',
+        'B': 'Nu se găsește în lanțuri, dar s-a vândut puțin, are marjă mică, sau e un profil premium prezent pe site care nu s-a vândut în 2 ani. Completează gama după lansare.',
+        'C': 'Nu s-a vândut în 2 ani (și adesea nu e nici pe site). Se oferă doar la cerere, pentru proiecte, prin formularul de ofertă.',
+        'X': 'Exclus: listat pe Dedeman, vândut ca private-label (prefixele BD*/HN*/AD* din vânzări) sau din linia XPS de 1,2 m.'}
+L = ['# Selecție exterior pentru decoflairhub — „crème de la crème”', '',
+     'Data: 2026-12-10. Fișierul de lucru este `selectie/selectie-exterior.xlsx`, cu o foaie pe fiecare nivel. Coloanele aurii `cod_nou` și `decizie_finala` sunt de completat.', '',
+     '## Regula de bază', '',
+     f'Pe decoflairhub nu listăm profilele pe care le vând lanțurile DIY. Toate sunt produse NMC, iar lanțurile le vând mai ieftin. Din cele {len(d)} coduri care apar și pe decoflair.ro și pe Dedeman, la {mai_scump} decoflair.ro are prețul mai mare (diferența mediană: +{med:.0f}%).', '',
+     '| Nivel | Coduri | Ce înseamnă |', '|---|---:|---|']
+L += [f'| {k} | {v} | {desc[k[0]]} |' for k, v in sorted(cnt.items())]
+L += ['', 'Cum s-a decis:',
+      '- **Concurența DIY.** Am căutat produsele NMC/ADRo pe dedeman.ro și am găsit 89 de coduri de exterior (prețurile din 10.12.2026 sunt în `date/`). Hornbach și Brico Dépôt blochează accesul automat, așa că acolo m-am bazat pe liniile private-label din vânzări: `BDA/BDC/BDS/BDCB/BDCL`, `HNA/HNC/HNS/HCL/HNSE` și `ADA/ADC/ADS/ADCL/ADMA`. Am presupus că prefixul lanțului plus număr înseamnă același profil NMC cu același număr (de exemplu BDA102 = NA102). **Trebuie confirmat**, la fel ca lanțul din spatele prefixului „AD”.',
+      '- **Cererea.** Am adunat vânzările din ultimii 2 ani pe codul de bază, cu toate variantele lui (2 m, 1,25 m, C90, CFC). Vânzările private-label sunt într-o coloană separată.',
+      '- **Marja.** Am comparat prețul de pe site fără TVA cu costul de producție din centralizatorul de matrițe. În tabelele publice apare doar categoria (mare ≥3×, medie 2–3×, mică <2×). Multiplicatorul exact e în `date-interne/selectie-exterior-INTERN.xlsx`, care nu se urcă pe GitHub.',
+      '- **Profil premium** = preț ≥ 150 lei, înălțimea secțiunii ≥ 180 mm, sau familie ornamentală (coloane, capiteluri, console, baze, accente 3D).', '',
+      '## Nivelul A — lista de pornire', '',
+      '| Familie | Cod | Vânzări 2 ani | Pe decoflair.ro | Preț site (lei cu TVA) | Dimensiuni (matriță) | Marjă | Observații |',
+      '|---|---|---:|---|---:|---|---|---|']
+for r in A:
+    obs = []
+    if r['pe_decoflair_ro'] == 'NU':
+        obs.append('**fără pagină pe site**')
+    if 'pagina de produs de curatat' in r['motive']:
+        obs.append('pagina de produs trebuie curățată')
+    if r['cost_cunoscut'] == 'NU':
+        obs.append('cost lipsă în centralizator')
+    L.append(f"| {r['familie']} | {r['cod']} | {r['vanzari_2ani_cod_nmc']} | {r['pe_decoflair_ro']} | {r['pret_site_cu_tva'] or ''} | "
+             f"{r['dimensiuni_matrita'].replace(' L = ', ', L ')} | {r['marja_categorie']} | {'; '.join(obs)} |")
+L += ['', f'Total vânzări pe nivelul A: {sum(int(r["vanzari_2ani_cod_nmc"]) for r in A)} buc în 2 ani.', '',
+      '## Ce reiese din date', '',
+      f'- **{len(noA)} coduri din nivelul A se vând bine, dar nu sunt pe decoflair.ro:** {", ".join(noA)}. Pentru ele trebuie făcute pagini noi (poze, descriere, specificații) înainte de lansare.',
+      '- **Liniile 2xx (NA201–206, NC201–204) apar doar ca private-label HN.** Fiind dedicate unui lanț, rămân excluse.',
+      '- **Termosistemul decorativ (Sidding, Fuga) și colțarele mari NCL108/NCL109 nu se găsesc pe Dedeman**, dar au vânzări mari. Sunt candidați buni pentru vitrina decoflairhub.',
+      '- **Adezivii și consumabilele ADRo (Fix, Kit, Quartz, Prime, Eps) sunt toți pe Dedeman.** Nu sunt în selecție. Rămâne de decis dacă îi păstrăm ca accesorii la același preț sau trimitem clientul spre distribuitori.',
+      '- **Variantele de 1,25 m** urmează decizia luată pentru profilul de 2 m.', '',
+      '## De confirmat de tine', '',
+      '1. Ce lanț se află în spatele prefixelor **AD** (ADA/ADC/ADS/ADCL/ADMA)? Sunt corecte BD = Brico Dépôt și HN = Hornbach?',
+      '2. Este corectă echivalența prefix lanț + număr = profilul NMC cu același număr (BDA102 = NA102, HCL101 = NCL101, HNA201 = NA201)?',
+      '3. Hornbach și Brico Dépôt: o listă de coduri listate la ei (din extranetul lor sau din comenzile lor) ar înlocui presupunerea de la punctul 2.',
+      '4. Folderul SharePoint `sproductie - Documente` nu poate fi deschis din sesiunea cloud, fiind o cale locală Windows. Dacă acolo sunt fișe tehnice, poze sau desene pentru codurile din nivelul A care nu au pagină pe site, pune-le în `BAZE/` pe calculatorul de lucru și le poate prelua Codex local, sau trimite-le aici.',
+      '5. Centralizatorul de matrițe nu e complet: unele coduri nu au dimensiuni sau cost. Marja lor nu a putut fi verificată.', '',
+      '## Refacere', '', '```bash',
+      'node decoflairhub-selectie-exterior/tools/dedeman_scrape.js <termeni>   # opțional, reîmprospătează listările Dedeman',
+      'python3 decoflairhub-selectie-exterior/tools/selectie.py',
+      'python3 decoflairhub-selectie-exterior/tools/raport.py', '```',
+      'Pragurile (40 buc, 15 buc premium, marjă 2×, 150 lei, 180 mm) sunt în `tools/selectie.py`. Centralizatorul de matrițe trebuie pus local în `date-interne/centralizator-matrite.xlsx` (nu se comite, conține costuri).']
+open(os.path.join(H, 'selectie', 'RAPORT.md'), 'w').write('\n'.join(L) + '\n')
+print(len(A), noA)
