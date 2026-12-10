@@ -1,7 +1,12 @@
 # Handoff
 
 Ultima actualizare: 2026-12-10
-Agent: Claude Code
+Agent: Codex
+
+## Deco&Flair Hub — ambiente și demo de magazin — Codex, 2026-12-10
+Demo independent reproductibil în `decoflairhub-demo/`, folosind exportul public de migrare și o mostră de șase produse. Direcția „De la interior până la fațadă” are două intrări comerciale clare, cinci ambiente noi optimizate în WebP și fotografii reale pe fișele SKU. Categorii, căutare, sortare, galerie, coș și rezumat demonstrativ. Rulează `python3 decoflairhub-demo/build.py`; ieșirea e în `dist/`.
+SEO: HTML cu legături categorie–produs, canonical-uri propuse, metadate, date structurate și sitemap de lansare. Demo-ul e noindex. Harta de probă are nouă destinații din export. Plățile, comenzile și datele comerciale în timp real depind de implementarea finală. Validat Chromium la 320/390/768/1440 px, inclusiv filtre, sortare, galerie și coș.
+Destinație: demo-ul noului magazin. Artefactul Claude Code din chatul „variante interfata site nou” a returnat HTTP 403 și sursa lui nu apare în branch-urile disponibile. Pentru integrarea în original, preia `decoflairhub-demo/assets/` și tabelul de plasare din README când sursa artefactului este exportată. Consultarea la concept și revizie a fost încercată prin fluxul comun; OAuth Claude expirat la ambele etape, fără feedback confirmat. Indicator propus după lansare: rata de adăugare în coș din vizitele pe fișe, comparată pe mobil și desktop.
 
 ## 10.12.2026 · Codex · Fișe de microeconomie
 
