@@ -24,11 +24,11 @@ EXT_PREFIX = {'NA': 'Ancadramente', 'REMA': 'Ancadramente', 'NS': 'Solbancuri', 
               'SIDDING': 'Termosistem decorativ', 'FUGA': 'Termosistem decorativ', 'FA': 'Ornamente', 'MA': 'Ornamente',
               'NAE': 'XPS 1,2 m (linie DIY)', 'NSE': 'XPS 1,2 m (linie DIY)', 'NCE': 'XPS 1,2 m (linie DIY)'}
 # linii private-label pentru lanțuri, identificate în vânzări (prefix lanț + număr = profilul NMC cu același număr; DE CONFIRMAT)
-PRIVATE_LABEL = {'BDA': ('NA', 'BD (probabil Brico Dépôt)'), 'BDC': ('NC', 'BD (probabil Brico Dépôt)'),
-                 'BDS': ('NS', 'BD (probabil Brico Dépôt)'), 'BDCB': ('NCB', 'BD (probabil Brico Dépôt)'),
-                 'BDCL': ('NCL', 'BD (probabil Brico Dépôt)'),
-                 'HNA': ('NA', 'HN (probabil Hornbach)'), 'HNC': ('NC', 'HN (probabil Hornbach)'), 'HNS': ('NS', 'HN (probabil Hornbach)'),
-                 'HNSE': ('NSE', 'HN (probabil Hornbach)'), 'HCL': ('NCL', 'HN (probabil Hornbach)'),
+PRIVATE_LABEL = {'BDA': ('NA', 'Brico Depot'), 'BDC': ('NC', 'Brico Depot'),
+                 'BDS': ('NS', 'Brico Depot'), 'BDCB': ('NCB', 'Brico Depot'),
+                 'BDCL': ('NCL', 'Brico Depot'),
+                 'HNA': ('NA', 'Hornbach'), 'HNC': ('NC', 'Hornbach'), 'HNS': ('NS', 'Hornbach'),
+                 'HNSE': ('NSE', 'Hornbach'), 'HCL': ('NCL', 'Hornbach'),
                  'ADA': ('NA', 'AD (lanț de confirmat)'), 'ADC': ('NC', 'AD (lanț de confirmat)'), 'ADS': ('NS', 'AD (lanț de confirmat)'),
                  'ADCL': ('NCL', 'AD (lanț de confirmat)'), 'ADMA': ('MA', 'AD (lanț de confirmat)')}
 DIY_LINES = {'NAE', 'NSE', 'NCE'}  # linia XPS 1,2 m există pentru retail (Dedeman)
