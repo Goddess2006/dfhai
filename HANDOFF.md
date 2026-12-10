@@ -1,7 +1,16 @@
 # Handoff
 
-Ultima actualizare: 2026-12-09
+Ultima actualizare: 2026-12-10
 Agent: Claude Code
+
+## decoflairhub — selecția produselor de exterior („crème de la crème”), fără concurență DIY — Claude Code, 2026-12-10
+Folder `decoflairhub-selectie-exterior/`; detaliile sunt în README și în `selectie/RAPORT.md`. Cererea: pe noul site decoflairhub vrem doar produse de top și nu vrem să concurăm cu lanțurile DIY, care vând aceleași profile NMC mai ieftin. Începem cu exteriorul.
+- Intrări: vânzările pe 2 ani (export SCAI, 382 de coduri), centralizatorul de matrițe (incomplet; are și foaia Costuri), exportul decoflair.ro și listările de pe dedeman.ro scanate pe 10.12 (89 de coduri NMC de exterior).
+- Hornbach și Brico Dépôt blochează accesul automat. Pentru ele am folosit liniile private-label din vânzări (BD*/HN*/AD*), presupunând că prefix lanț + număr = codul NMC cu același număr. **De confirmat de client**, inclusiv ce lanț e „AD”.
+- Rezultat: 77 de coduri A (cu ele pornim), 132 B (completare gamă), 158 C (doar la cerere) și 118 X (excluse: Dedeman, private-label sau XPS 1,2 m). 11 coduri A nu au pagină pe decoflair.ro: NA115, NA236, NPC1, NCB119, NCB118, NCB106, NCL113, NCL114, NCD105, NC174, NS166. Decoflair.ro e mai scump decât Dedeman la 74 din 77 de coduri comune (median +17%).
+- Costurile sunt date interne: `date-interne/` e în `.gitignore`. În CSV-ul și Excel-ul comise apare doar categoria de marjă.
+- Folderul SharePoint `sproductie - Documente` (cale locală Windows) nu e accesibil din cloud. Codex îl poate folosi local pentru fișe tehnice și poze la codurile A fără pagină.
+- Urmează: confirmarea prefixelor de lanț, `decizie_finala` și `cod_nou` de la client, apoi paginile pentru cele 11 coduri și selecția pentru interior.
 
 ## Export complet decoflair.ro pentru migrare pe domeniu nou — Claude Code, 2026-12-09
 Folder `decoflair-export-migrare/`; detaliile sunt în README-ul folderului. Cererea clientului: lista completă de produse în format feed și CSV, grupată pe categorii, cu toate informațiile (atribute, legături între produse, calea de mapare), plus o coloană goală pentru codurile noi de exterior (NA102 → DHA102, NS102 → DFS102…). Exportul trebuie să permită curățenia înainte de migrare. Se adaugă blogul cu imagini și texte, pentru importul pe o platformă încă neleasă (probabil custom).
