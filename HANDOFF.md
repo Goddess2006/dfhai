@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-10
 Agent: Codex
 
+## Tapet și adezivi — licențe și distribuție în România și Europa — Codex, 2026-12-10
+Verificarea surselor și inventarul comercial sunt în `tapet-distributie-europa/RAPORT.md`. Emiliana Parati confirmă licențe exclusive mondiale pentru tapetele Roberto Cavalli și Blumarine. Pentru Dolce&Gabbana Casa există dovadă de producție Emiliana Parati la SKU-ul TCW007TCAI9UL037, iar întinderea drepturilor rămâne neconfirmată. A.S. Création are canale proprii în DE, FR, NL și UK. Bartoline este în portofoliul Tetrosyl, iar Majidi Kft. oferă produsele din Ungaria, inclusiv prin catalogul în română.
+Exclusivitățile locale și importatorul Bartoline pe lot necesită documente comerciale. Verificarea locală a inclus denumirile fișierelor și câmpurile de nomenclator din `BAZE/furnizor.dbf` și `BAZE/produse.dbf`, citite în regim read-only. Catalogul public NMC confirmă oferta, iar sursele consultate nu probează un mandat pentru România.
+
 ## Deco&Flair Hub — link de test și siglă pe cărbune — Codex, 2026-12-10
 Demo-ul complet (1.116 pagini) este publicat pe un Site de test cu acces de proprietar, la https://decoflairhub-demo.nmcromania-5784.chatgpt.site. Se intră din browser cu același cont ChatGPT. Paginile sunt noindex. Sigla aurie a rămas, iar suportul din antet și subsol este cărbune cald în loc de verde.
 Testele Chromium la 320/390/768/1440 px au trecut pentru categorii, servicii, căutare după formă, cele trei configuratoare și traseul până la coș. Același link este în `decoflairhub-demo/CLAUDE-REVIZIE.md`, cu rutele de verificat. CLI Claude returnează OAuth expirat, deci revizia rămâne neconfirmată. Indicator de test: utilizatorul găsește un profil după formă și obține un necesar de bare pe mobil.
