@@ -14,7 +14,7 @@ noA = [r['cod'] for r in A if r['pe_decoflair_ro'] == 'NU']
 desc = {'A': 'Nu se găsește în lanțuri, are cerere dovedită (cel puțin 40 buc în 2 ani, sau cel puțin 15 buc pentru profilele premium), se poate produce și marja e de cel puțin 2× costul. **Cu acestea pornim.**',
         'B': 'Nu se găsește în lanțuri, dar s-a vândut puțin, are marjă mică, sau e un profil premium prezent pe site care nu s-a vândut în 2 ani. Completează gama după lansare.',
         'C': 'Nu s-a vândut în 2 ani (și adesea nu e nici pe site). Se oferă doar la cerere, pentru proiecte, prin formularul de ofertă.',
-        'X': 'Exclus: listat pe Dedeman, vândut ca private-label (prefixele BD*/HN*/AD* din vânzări) sau din linia XPS de 1,2 m.'}
+        'X': 'Exclus: listat pe Dedeman, vândut cu cod propriu la Brico Dépôt (BD*), Hornbach (HN*) sau sub prefixul AD* sau din linia XPS de 1,2 m.'}
 L = ['# Selecție exterior pentru decoflairhub — „crème de la crème”', '',
      'Data: 2026-12-10. Fișierul de lucru este `selectie/selectie-exterior.xlsx`, cu o foaie pe fiecare nivel. Coloanele aurii `cod_nou` și `decizie_finala` sunt de completat.', '',
      '## Regula de bază', '',
@@ -22,7 +22,7 @@ L = ['# Selecție exterior pentru decoflairhub — „crème de la crème”', '
      '| Nivel | Coduri | Ce înseamnă |', '|---|---:|---|']
 L += [f'| {k} | {v} | {desc[k[0]]} |' for k, v in sorted(cnt.items())]
 L += ['', 'Cum s-a decis:',
-      '- **Concurența DIY.** Am căutat produsele NMC/ADRo pe dedeman.ro și am găsit 89 de coduri de exterior (prețurile din 10.12.2026 sunt în `date/`). Hornbach și Brico Dépôt blochează accesul automat, așa că acolo m-am bazat pe liniile private-label din vânzări: `BDA/BDC/BDS/BDCB/BDCL`, `HNA/HNC/HNS/HCL/HNSE` și `ADA/ADC/ADS/ADCL/ADMA`. Am presupus că prefixul lanțului plus număr înseamnă același profil NMC cu același număr (de exemplu BDA102 = NA102). **Trebuie confirmat**, la fel ca lanțul din spatele prefixului „AD”.',
+      '- **Concurența DIY.** Am căutat produsele NMC/ADRo pe dedeman.ro și am găsit 89 de coduri de exterior (prețurile din 10.12.2026 sunt în `date/`). Dedeman vinde sub codurile de catalog NMC (confirmat). Hornbach și Brico Dépôt blochează accesul automat, așa că pentru ei am folosit codurile proprii din vânzări: **BD = Brico Dépôt** (`BDA/BDC/BDS/BDCB/BDCL`) și **HN = Hornbach** (`HNA/HNC/HNS/HCL/HNSE`), ambele confirmate. Am presupus că prefixul lanțului plus număr înseamnă profilul NMC cu același număr (BDA102 = NA102). Prefixul `AD` (ADA/ADC/ADS/ADCL/ADMA) nu e încă identificat; până atunci îl tratez tot ca lanț și exclud codurile respective.',
       '- **Cererea.** Am adunat vânzările din ultimii 2 ani pe codul de bază, cu toate variantele lui (2 m, 1,25 m, C90, CFC). Vânzările private-label sunt într-o coloană separată.',
       '- **Marja.** Am comparat prețul de pe site fără TVA cu costul de producție din centralizatorul de matrițe. În tabelele publice apare doar categoria (mare ≥3×, medie 2–3×, mică <2×). Multiplicatorul exact e în `date-interne/selectie-exterior-INTERN.xlsx`, care nu se urcă pe GitHub.',
       '- **Profil premium** = preț ≥ 150 lei, înălțimea secțiunii ≥ 180 mm, sau familie ornamentală (coloane, capiteluri, console, baze, accente 3D).', '',
@@ -42,12 +42,13 @@ for r in A:
 L += ['', f'Total vânzări pe nivelul A: {sum(int(r["vanzari_2ani_cod_nmc"]) for r in A)} buc în 2 ani.', '',
       '## Ce reiese din date', '',
       f'- **{len(noA)} coduri din nivelul A se vând bine, dar nu sunt pe decoflair.ro:** {", ".join(noA)}. Pentru ele trebuie făcute pagini noi (poze, descriere, specificații) înainte de lansare.',
-      '- **Liniile 2xx (NA201–206, NC201–204) apar doar ca private-label HN.** Fiind dedicate unui lanț, rămân excluse.',
+      '- **Liniile 2xx (NA201–206, NC201–204) se vând doar la Hornbach.** Fiind dedicate unui lanț, rămân excluse.',
       '- **Termosistemul decorativ (Sidding, Fuga) și colțarele mari NCL108/NCL109 nu se găsesc pe Dedeman**, dar au vânzări mari. Sunt candidați buni pentru vitrina decoflairhub.',
       '- **Adezivii și consumabilele ADRo (Fix, Kit, Quartz, Prime, Eps) sunt toți pe Dedeman.** Nu sunt în selecție. Rămâne de decis dacă îi păstrăm ca accesorii la același preț sau trimitem clientul spre distribuitori.',
-      '- **Variantele de 1,25 m** urmează decizia luată pentru profilul de 2 m.', '',
+      '- **Variantele de 1,25 m** urmează decizia luată pentru profilul de 2 m.',
+      '- **12 coduri sunt excluse doar din cauza prefixului AD** (nu sunt la Dedeman, Brico Dépôt sau Hornbach): ' + ', '.join(r['cod'] for r in X if 'AD (' in r['private_label'] and not r['dedeman_pret'] and 'Brico' not in r['private_label'] and 'Hornbach' not in r['private_label']) + '. Dacă AD nu e un lanț DIY, acestea trec în A sau B.', '',
       '## De confirmat de tine', '',
-      '1. Ce lanț se află în spatele prefixelor **AD** (ADA/ADC/ADS/ADCL/ADMA)? Sunt corecte BD = Brico Dépôt și HN = Hornbach?',
+      '1. Ce lanț sau client se află în spatele prefixelor **AD** (ADA/ADC/ADS/ADCL/ADMA)? (BD = Brico Dépôt, HN = Hornbach și codurile de catalog NMC la Dedeman sunt confirmate.)',
       '2. Este corectă echivalența prefix lanț + număr = profilul NMC cu același număr (BDA102 = NA102, HCL101 = NCL101, HNA201 = NA201)?',
       '3. Hornbach și Brico Dépôt: o listă de coduri listate la ei (din extranetul lor sau din comenzile lor) ar înlocui presupunerea de la punctul 2.',
       '4. Folderul SharePoint `sproductie - Documente` nu poate fi deschis din sesiunea cloud, fiind o cale locală Windows. Dacă acolo sunt fișe tehnice, poze sau desene pentru codurile din nivelul A care nu au pagină pe site, pune-le în `BAZE/` pe calculatorul de lucru și le poate prelua Codex local, sau trimite-le aici.',
