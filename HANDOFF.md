@@ -11,6 +11,15 @@ Folder `decoflairhub-selectie-exterior/`; detaliile sunt în README și în `sel
 - Costurile sunt date interne: `date-interne/` e în `.gitignore`. În CSV-ul și Excel-ul comise apare doar categoria de marjă.
 - Folderul SharePoint `sproductie - Documente` (cale locală Windows) nu e accesibil din cloud. Codex îl poate folosi local pentru fișe tehnice și poze la codurile A fără pagină.
 - Adăugat tot pe 10.12, la cererea clientului: adezivii și consumabilele ADRo rămân pe site ca accesorii (nivelul ACC, 10 coduri). Imaginile sunt în `imagini/<COD>/`: 532 de poze de produs, de aplicare și secțiuni, preluate de pe decoflair.ro și nmcromania.ro (indexul e în `imagini/imagini.csv`, galeria în `selectie/galerie.html`). Acoperirea pe nivelul A: 70 din 77 de coduri au imagini și 52 au secțiune. Lipsesc complet: NA236, NCB119, NCB118, NCB106, NCD105, NC174, NS166. Pentru acestea și pentru cele 18 coduri fără secțiune (lista e în RAPORT), Codex poate căuta local în SharePoint.
+- Vedete și kituri (cererea clientului, 10.12):
+  - Vedetele, adică produse mici și ieftine sau cu caracter: NA147, NA175 (ramă în stil tablou), NA206 (minimalist), NC158 (cornișă, merge și deasupra ușii), NC164 (pereche cu NA175) și NA210 (preț foarte bun).
+  - Kituri și cross-selling:
+    - NA110 + NS109;
+    - NA225 + NC104 + NC168 (NC168 poate fi solbanc sau cornișă);
+    - NA175 + NC164, cu solbancul de ales dintre NS117, NS143 și NS136 (propunerea mea).
+  - Conflicte DIY: NA206 se vinde la Hornbach ca HNA206 (4.591 buc). NA210 și NC168 au prefix AD. NA110, NS109 și NC104 sunt pe Dedeman. Propunerea mea: acestea se vând doar în kit, cu preț pe fereastră.
+  - Fișiere: `selectie/vedete-si-kituri.csv` și pagina de alegere cu poze (`tools/pagina_selectie.py` + `tools/pagina/index.html`), publicată ca artefact. Imaginile acoperă acum toate cele 316 coduri care au poze, pe toate nivelurile.
+  - Clientul marchează codurile pe pagină și trimite lista copiată.
 - Urmează: confirmarea prefixelor de lanț, `decizie_finala` și `cod_nou` de la client, apoi paginile pentru cele 11 coduri și selecția pentru interior.
 
 ## Export complet decoflair.ro pentru migrare pe domeniu nou — Claude Code, 2026-12-09
