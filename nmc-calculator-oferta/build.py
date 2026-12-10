@@ -1,6 +1,6 @@
 """Genereaza calculatorul (fisier unic, offline) cu doua foi: NMC Romania si Deco&Flair.
 Iesire: index.html si Calculator-Oferta.html (identice)."""
-import base64, json, os, datetime
+import base64, json, os, datetime, sys
 D = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(D, *a)
 def cat(f): return json.dumps(json.load(open(P('data', f))), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -24,6 +24,10 @@ for k, v in {'__LIBS__': libs, '/*__EXPORT__*/': open(P('export.js'), encoding='
              '__DATE_NMC__': date('catalog.json'), '__DATE_DF__': date('catalog-decoflair.json')}.items():
     assert k in html, k
     html = html.replace(k, v)
-for name in ('index.html', 'Calculator-Oferta.html'):
-    open(P(name), 'w', encoding='utf8').write(html)
+if len(sys.argv) == 2:
+    with open(sys.argv[1], 'w', encoding='utf8') as output:
+        output.write(html)
+else:
+    for name in ('index.html', 'Calculator-Oferta.html'):
+        open(P(name), 'w', encoding='utf8').write(html)
 print('OK', len(html) // 1024, 'KB')
