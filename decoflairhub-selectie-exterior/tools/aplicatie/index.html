@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listare exterior decoflairhub</title>
+<meta name="claude:search" content="Aplicație de listare pentru profilele decorative de exterior: fiecare produs are poze, secțiune, variante, preț, atribute și codul nou generat cu un prefix ales. Produsele se pot lista sau scoate pe game și individual, se pot muta între clasele A, B, C și X, iar listarea finală se descarcă în CSV. Arată ca un panou de administrare de magazin, cu bară laterală de game și o fișă de produs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool: a shop back-office, calm and dense
+   IDEA the product master sheet of a facade-profile maker: old code, new code, class, listed or not, with the photo beside it
+   PICTURE the product list itself, each row led by its photo; the open product sheet with big photos and section on the right
+   COLOUR white ground, charcoal ink, profile sand for ranges and headers, deep blue for listed, red for chain conflicts
+   TYPE Archivo 700 for codes and titles + Inter text
+   LAYOUT laptop: top bar, ranges sidebar, list, product sheet as side panel; phone: ranges as a select, sheet full screen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#1d1d1b,#ecebe6);--mute:light-dark(#66645e,#a6a39a);--line:light-dark(#e4e0d7,#30302e);--sand:light-dark(#efe4cf,#2a251c);--sandk:light-dark(#8a6a35,#d8b77c);--pick:light-dark(#1b4f8a,#86b6ef);--pickbg:light-dark(#e6eef8,#18293d);--red:light-dark(#b3261e,#ff8a80);--panel:light-dark(#faf8f4,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px max(2vw,14px);border-bottom:1px solid var(--line);background:var(--sand)}
+.top h1{font-size:clamp(20px,2.4vw,26px)}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.stat b{color:var(--ink);font:700 18px Archivo,Inter}
+.pref{display:flex;align-items:center;gap:6px;font-size:14px}
+.pref input{width:64px;font-size:16px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-transform:uppercase;font-weight:600}
+.sp{flex:1}
+.btn{min-height:40px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.save{font-size:13px;color:var(--mute);white-space:nowrap}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,0fr);min-height:0}
+.app.open{grid-template-columns:240px minmax(0,1fr) minmax(360px,44%)}
+aside{border-right:1px solid var(--line);overflow:auto;padding:10px 0;background:var(--panel)}
+.gm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 12px;cursor:pointer}
+.gm:hover{background:var(--sand)}
+.gm.on{background:var(--pickbg)}
+.gm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm small{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gm input{width:18px;height:18px;margin:0}
+.ghead{padding:4px 12px 8px;font-size:13px;color:var(--mute)}
+main{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools select,.tools input[type=search]{min-height:40px;font-size:16px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.tools input[type=search]{width:min(220px,100%)}
+#gsel{display:none}
+.bulk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;background:var(--pickbg);border-bottom:1px solid var(--line);font-size:14px}
+.bulk[hidden]{display:none}
+.list{overflow:auto}
+.row{display:grid;grid-template-columns:28px 76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--panel)}
+.row.cur{background:var(--pickbg)}
+.row.off .ph,.row.off .tx{opacity:.5}
+.row input[type=checkbox]{width:20px;height:20px;margin:0}
+.ph{width:76px;height:60px;background:#fff;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.ph img{max-width:100%;max-height:100%;object-fit:contain}
+.ph.none{font-size:11px;color:#8a877f;text-align:center}
+.codes{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.c1{font:700 17px Archivo,Inter}
+.c2{font-size:13px;color:var(--mute);white-space:nowrap}
+.c2 b{color:var(--sandk)}
+.nm{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.mt b{color:var(--ink);font-weight:600}
+.warn{color:var(--red);font-size:13px;font-weight:600}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.cls{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cls button{min-width:34px;min-height:36px;border:0;background:var(--bg);font-weight:700;font-size:13px;padding:0 6px}
+.cls button+button{border-left:1px solid var(--line)}
+.cls button[aria-pressed=true]{background:var(--sandk);color:var(--bg)}
+.sw{min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:13px;white-space:nowrap}
+.sw[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--bg)}
+.tag{font-size:12px;border-radius:4px;padding:0 6px;background:var(--sand);white-space:nowrap;color:var(--ink)}
+.empty{padding:40px 16px;color:var(--mute)}
+.sheet{border-left:1px solid var(--line);overflow:auto;background:var(--bg);display:none}
+.app.open .sheet{display:block}
+.sh{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);z-index:2}
+.sh h2{font-size:24px;flex:1}
+.sb{padding:14px 16px;display:grid;gap:16px}
+.big{aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.big img{max-width:100%;max-height:100%;object-fit:contain}
+.ths{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}
+.ths button{flex:none;scroll-snap-align:start;width:64px;height:64px;padding:0;background:#fff;border:1px solid var(--line);border-radius:4px}
+.ths button img{width:100%;height:100%;object-fit:contain}
+.ths button.s{border:2px solid var(--sandk)}
+.ths button[aria-current=true]{outline:2px solid var(--pick)}
+.fld{display:grid;gap:4px}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld textarea,.fld select{min-height:42px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.desc{font-size:14px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:1000px){.app,.app.open{grid-template-columns:minmax(0,1fr)}aside{display:none}#gsel{display:block}.sheet{position:fixed;inset:0;z-index:20}.app:not(.open) .sheet{display:none}}
+@media(max-width:600px){.row{grid-template-columns:24px 60px minmax(0,1fr)}.ph{width:60px;height:50px}.ctl{grid-column:2/-1;justify-content:flex-start}.two{grid-template-columns:minmax(0,1fr)}.top .stat{order:3;width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Listare exterior decoflairhub</h1>
+  <div class="stat" id="stat"></div>
+  <span class="sp"></span>
+  <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
+  <span class="save" id="save">Se încarcă…</span>
+  <button class="btn pri" id="dl">Descarcă listarea (CSV)</button>
+</header>
+<div class="app" id="app">
+  <aside><div class="ghead">Game · listate / total. Bifa listează sau scoate toată gama.</div><div id="games"></div></aside>
+  <main>
+    <div class="tools">
+      <select id="gsel" aria-label="Gama"></select>
+      <div class="tabs" id="tabs"></div>
+      <select id="fl" aria-label="Listare"><option value="">Listate și nelistate</option><option value="1">Doar listate</option><option value="0">Doar nelistate</option></select>
+      <input type="search" id="q" placeholder="Caută cod vechi, cod nou, nume" aria-label="Caută">
+      <select id="so" aria-label="Ordine"><option value="k">După clasă, apoi vânzări</option><option value="v">După vânzări</option><option value="c">După cod</option><option value="p">După preț</option></select>
+      <label class="note"><input type="checkbox" id="all"> toate din listă</label>
+    </div>
+    <div class="bulk" id="bulk" hidden><b id="bn"></b>
+      <button class="btn" data-b="l1">Listez</button><button class="btn" data-b="l0">Nu listez</button>
+      <span>Mută în clasa</span><button class="btn" data-b="cA">A</button><button class="btn" data-b="cB">B</button><button class="btn" data-b="cC">C</button><button class="btn" data-b="cX">X</button>
+      <button class="btn" data-b="x">Deselectează</button></div>
+    <div class="list" id="list"><p class="empty">Se încarcă produsele…</p></div>
+  </main>
+  <section class="sheet" id="sheet" aria-label="Fișa produsului"></section>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BL='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const CLS=['A','B','C','X'],TABS=['Toate','A','B','ACC','C','X'];
+const TIP={produs:'produs',aplicare:'pe fațadă',sectiune:'secțiune'};
+const LKEY='dfh-listare-ext-v1';
+let D,I={},st={prefix:'DF',it:{}},sel=new Set(),fG='',fT='Toate',cur='',db=null;
+try{Object.assign(st,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
+const PK={},IMG={};
+const pack=n=>PK[n]||(PK[n]=fetch(`img/p${n}.json`).then(r=>r.json()).then(o=>{Object.assign(IMG,o);return o}).catch(()=>({})));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}},{rootMargin:'400px'});
+function fill(im){const f=im.dataset.f;if(!f)return;if(IMG[f]){im.src=IMG[f];return}pack(im.dataset.pk).then(()=>{if(IMG[f]&&im.dataset.f===f)im.src=IMG[f]})}
+function hydrate(root){root.querySelectorAll('img[data-f]').forEach(im=>{if(IMG[im.dataset.f])im.src=IMG[im.dataset.f];else io.observe(im)})}
+const lei=v=>v==null?'—':v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+// aceeași regulă ca tools/aplicatie_listare.py (cod_nou)
+function auto(c,niv){const p=st.prefix||'DF';if(niv==='ACC')return c;let m=c.match(/^N([A-Z]+)(\d+)(.*)$/);if(m)return p+m[1]+m[2]+m[3];m=c.match(/^A\s*(\d+)(.*)$/);if(m)return p+'3D'+m[1]+m[2];return p+c.replace(/\s+/g,'')}
+const S=k=>st.it[k]||{};
+const cls=it=>S(it.k).c||(it.niv==='ACC'?'ACC':it.niv);
+const listed=it=>S(it.k).l!=null?S(it.k).l:(it.niv==='A'||it.niv==='ACC'||!!it.ved||it.kit.length>0);
+const nou=it=>S(it.k).n||auto(it.cod,it.niv);
+function nouVar(it,vc){const o=S(it.k).n,a=auto(vc,it.niv);if(!o)return a;const b=auto(it.cod,it.niv);return a.startsWith(b)?o+a.slice(b.length):o}
+function dupes(){const m={};for(const it of D.items){if(!listed(it)||it.niv==='ACC')continue;const n=nou(it);(m[n]=m[n]||[]).push(it.cod)}return Object.fromEntries(Object.entries(m).filter(([,v])=>v.length>1))}
+
+// salvare: localStorage + db (un document pe cod, ca să le pot citi și eu)
+let saving=0;const pend={};
+function persist(keys){try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
+  if(!db)return;for(const k of keys)pend[k]=1;clearTimeout(persist.t);persist.t=setTimeout(flush,600)}
+async function flush(){const ks=Object.keys(pend);for(const k of ks)delete pend[k];if(!ks.length)return;saving++;$('#save').textContent='Se salvează…';
+  try{for(const k of ks){const id=k==='__setari'?'setari':docId(k);
+      if(k==='__setari')await db.collection('stare').doc('setari').set({prefix:st.prefix,t:Date.now()});
+      else{const v=st.it[k];if(v&&Object.keys(v).length)await db.collection('alegeri').doc(id).set({...v,k,t:Date.now()});else await db.collection('alegeri').doc(id).delete()}}
+    $('#save').textContent='Salvat';}catch(e){$('#save').textContent='Salvat doar în acest browser'}finally{saving--}}
+const docId=k=>k.replace(/[^A-Za-z0-9._-]/g,'_');
+function setIt(k,patch){const v={...S(k),...patch};for(const x in v)if(v[x]==null||v[x]==='')delete v[x];if(Object.keys(v).length)st.it[k]=v;else delete st.it[k];persist([k])}
+
+function view(){
+  const q=$('#q').value.trim().toLowerCase(),fl=$('#fl').value,so=$('#so').value;
+  let L=D.items.filter(it=>(!fG||it.fam===fG)&&(fT==='Toate'||cls(it)===fT)&&(fl===''||String(+listed(it))===fl)&&(!q||(it.cod+' '+nou(it)+' '+it.nume).toLowerCase().includes(q)));
+  const R={A:0,B:1,ACC:2,C:3,X:4};const k={k:(a,b)=>R[cls(a)]-R[cls(b)]||b.vanz-a.vanz,v:(a,b)=>b.vanz-a.vanz,c:(a,b)=>a.cod.localeCompare(b.cod,'ro',{numeric:true}),p:(a,b)=>(a.pret??1e9)-(b.pret??1e9)}[so];
+  return L.sort(k);
+}
+function rowHtml(it){
+  const c=cls(it),l=listed(it),dn=nou(it)!==it.cod;
+  return `<div class="row ${l?'':'off'} ${cur===it.k?'cur':''}" data-k="${esc(it.k)}">
+    <input type="checkbox" data-sel="${esc(it.k)}" ${sel.has(it.k)?'checked':''} aria-label="Selectează ${esc(it.cod)}">
+    <div class="ph ${it.img.length?'':'none'}">${it.img.length?`<img data-f="${esc(it.img[0].f)}" data-pk="${it.pk}" src="${BL}" alt="${esc(it.cod)}">`:'fără poză'}</div>
+    <div class="tx"><div class="codes"><span class="c1">${esc(it.cod)}</span>${dn?`<span class="c2">→ <b>${esc(nou(it))}</b></span>`:''}${it.ved?'<span class="tag">vedetă</span>':''}${it.kit.map(k=>`<span class="tag">kit ${esc(k)}</span>`).join('')}</div>
+      <div class="nm">${esc(it.nume||'fără pagină pe decoflair.ro')}</div>
+      <div class="mt"><span>${esc(it.fam)}</span><span><b>${lei(it.pret)}</b> lei</span><span>vândut <b>${it.vanz}</b></span>${it.var.length>1?`<span>${it.var.length} variante</span>`:''}${it.conf.length?`<span class="warn">${it.conf.map(esc).join(' · ')}</span>`:''}</div></div>
+    <div class="ctl">${c==='ACC'?'<span class="tag">accesoriu</span>':`<div class="cls" role="group" aria-label="Clasa">${CLS.map(x=>`<button data-c="${x}" aria-pressed="${c===x}" title="Mută în clasa ${x}">${x}</button>`).join('')}</div>`}
+      <button class="sw" data-l aria-pressed="${l}">${l?'Listat':'Nelistat'}</button></div></div>`;
+}
+let shownL=[];
+function render(){
+  shownL=view();const el=$('#list');
+  el.innerHTML=shownL.length?shownL.map(rowHtml).join(''):'<p class="empty">Niciun produs pentru filtrele alese.</p>';
+  hydrate(el);games();stats();bulk();
+}
+function refreshRow(k){const it=I[k],old=document.querySelector(`.row[data-k="${CSS.escape(k)}"]`);if(!old)return;const t=document.createElement('div');t.innerHTML=rowHtml(it);const n=t.firstElementChild;old.replaceWith(n);hydrate(n)}
+function games(){
+  const g={};for(const it of D.items){const x=g[it.fam]=g[it.fam]||{t:0,l:0};x.t++;if(listed(it))x.l++}
+  const fams=Object.keys(g).sort((a,b)=>g[b].t-g[a].t);
+  $('#games').innerHTML=`<div class="gm ${fG?'':'on'}" data-g=""><span></span><span>Toate gamele</span><small>${D.items.filter(listed).length} / ${D.items.length}</small></div>`+
+    fams.map(f=>`<div class="gm ${fG===f?'on':''}" data-g="${esc(f)}"><input type="checkbox" data-gl="${esc(f)}" ${g[f].l===g[f].t?'checked':''} aria-label="Listează toată gama ${esc(f)}"><span>${esc(f)}</span><small>${g[f].l} / ${g[f].t}</small></div>`).join('');
+  document.querySelectorAll('[data-gl]').forEach(c=>{const x=g[c.dataset.gl];c.indeterminate=x.l>0&&x.l<x.t});
+  $('#gsel').innerHTML=`<option value="">Toate gamele (${D.items.length})</option>`+fams.map(f=>`<option value="${esc(f)}" ${fG===f?'selected':''}>${esc(f)} (${g[f].l}/${g[f].t})</option>`).join('');
+}
+function stats(){
+  const L=D.items.filter(listed),c={};for(const it of L)c[cls(it)]=(c[cls(it)]||0)+1;
+  const nv=L.reduce((s,it)=>s+Math.max(1,it.var.length),0),du=dupes();
+  $('#stat').innerHTML=`<span><b>${L.length}</b> coduri listate</span><span><b>${nv}</b> rânduri de import</span>`+['A','B','ACC','C','X'].filter(x=>c[x]).map(x=>`<span>${x}: <b>${c[x]}</b></span>`).join('')+(Object.keys(du).length?`<span class="warn">${Object.keys(du).length} coduri noi duplicate</span>`:'');
+}
+function bulk(){$('#bulk').hidden=!sel.size;$('#bn').textContent=`${sel.size} selectate`;$('#all').checked=shownL.length>0&&shownL.every(it=>sel.has(it.k))}
+
+function sheet(k){
+  cur=k;const it=I[k];document.querySelectorAll('.row.cur').forEach(r=>r.classList.remove('cur'));document.querySelector(`.row[data-k="${CSS.escape(k)}"]`)?.classList.add('cur');
+  if(!it){$('#app').classList.remove('open');return}
+  $('#app').classList.add('open');const c=cls(it),v0=it.var[0],du=dupes()[nou(it)];
+  $('#sheet').innerHTML=`<div class="sh"><h2>${esc(it.cod)} <span class="c2">→ <b>${esc(nou(it))}</b></span></h2><button class="btn" id="prev" aria-label="Produsul anterior">↑</button><button class="btn" id="next" aria-label="Produsul următor">↓</button><button class="btn" id="close" aria-label="Închide">✕</button></div>
+  <div class="sb">
+    ${it.img.length?`<div class="big"><img id="bigi" data-f="${esc(it.img[0].f)}" data-pk="${it.pk}" src="${BL}" alt="${esc(it.cod)}"></div>
+    <div class="ths">${it.img.map((m,i)=>`<button class="${m.t==='sectiune'?'s':''}" data-im="${i}" aria-current="${i===0}" title="${esc(TIP[m.t]||m.t)}"><img data-f="${esc(m.f)}" data-pk="${it.pk}" src="${BL}" alt="${esc(it.cod)} ${esc(TIP[m.t]||m.t)}"></button>`).join('')}</div>
+    <p class="note">${it.img.length} poze · chenar auriu = secțiune${it.img.some(m=>m.t==='sectiune')?'':' · <span class="warn">fără secțiune</span>'}</p>`:'<p class="warn">Nu am găsit nicio poză pentru acest cod.</p>'}
+    <div class="ctl" style="justify-content:flex-start">${c==='ACC'?'<span class="tag">accesoriu ADRo</span>':`<div class="cls" role="group" aria-label="Clasa">${CLS.map(x=>`<button data-c="${x}" data-k="${esc(k)}" aria-pressed="${c===x}">Clasa ${x}</button>`).join('')}</div>`}
+      <button class="sw" data-l data-k="${esc(k)}" aria-pressed="${listed(it)}">${listed(it)?'Listat':'Nelistat'}</button></div>
+    ${it.conf.length?`<p class="warn">Atenție: ${it.conf.map(esc).join(' · ')}</p>`:''}
+    <div class="two"><div class="fld"><label for="cn">Cod nou (gol = automat ${esc(auto(it.cod,it.niv))})</label><input id="cn" value="${esc(S(k).n||'')}" placeholder="${esc(auto(it.cod,it.niv))}"></div>
+      <div class="fld"><label>Clasa din analiză</label><input value="${esc(it.niv)}${S(k).c&&S(k).c!==it.niv?' (mutat în '+esc(S(k).c)+')':''}" disabled></div></div>
+    ${du?`<p class="warn">Codul nou ${esc(nou(it))} e folosit și de: ${du.filter(x=>x!==it.cod).map(esc).join(', ')}</p>`:''}
+    <div class="fld"><label for="nt">Notă</label><textarea id="nt" rows="2">${esc(S(k).o||'')}</textarea></div>
+    <div class="mt"><span>Vândut 2 ani <b>${it.vanz}</b>${it.pl?` (+${it.pl} la lanțuri)`:''}</span>${it.dim?`<span>Matriță <b>${esc(it.dim)}</b></span>`:''}${it.marja?`<span>Marjă <b>${esc(it.marja)}</b></span>`:''}</div>
+    ${it.ved?`<p><b>Vedetă:</b> ${esc(it.ved)}</p>`:''}
+    <p class="note">De ce e în clasa ${esc(it.niv)}: ${esc(it.motiv)}</p>
+    <div><h3 style="font-size:17px;margin-bottom:6px">Variante pe decoflair.ro (${it.var.length})</h3>
+    ${it.var.length?`<div class="scroll"><table><thead><tr><th>Cod vechi</th><th>Cod nou</th><th>Nume</th><th class="n">Preț</th><th>EAN</th><th>Stoc</th></tr></thead><tbody>${it.var.map(v=>`<tr><td>${esc(v.cod)}</td><td><b>${esc(nouVar(it,v.cod))}</b></td><td>${esc(v.nume)}</td><td class="n">${lei(v.pret)}</td><td>${esc(v.ean)}</td><td>${esc(v.stoc)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nu are pagină pe decoflair.ro: descrierea și pozele trebuie făcute de la zero.</p>'}</div>
+    ${v0?`<details open><summary>Descriere</summary><div class="desc" id="desc"></div></details>
+    <details><summary>Atribute (${v0.atr.length})</summary><div class="scroll"><table><tbody>${v0.atr.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div></details>
+    <details><summary>Legături și SEO</summary><p class="note">Asemănătoare: ${esc(v0.sim.map(x=>x+' → '+(I[x]?nou(I[x]):auto(x,'A'))).join(', ')||'—')}</p><p class="note">Cumpărate împreună: ${esc(v0.imp.join(', ')||'—')}</p><p class="note">Categorie: ${esc(v0.cat)}</p><p class="note">Meta title: ${esc(v0.mt)}</p>${/^https:\/\//.test(v0.url)?`<p class="note"><a href="${esc(v0.url)}" target="_blank" rel="noopener">Pagina actuală pe decoflair.ro</a></p>`:''}</details>`:''}
+  </div>`;
+  if(v0){const d=$('#desc');d.innerHTML=safeHtml(v0.desc)}
+  hydrate($('#sheet'));
+}
+// descrierea vine din magazinul nostru, dar o curăț: doar text și etichete simple de formatare
+function safeHtml(h){const t=document.createElement('template');t.innerHTML=h||'';const ok=new Set(['P','BR','B','STRONG','I','EM','UL','OL','LI','H2','H3','H4','SPAN','DIV','TABLE','TBODY','TR','TD','TH']);
+  const walk=n=>{for(const c of[...n.childNodes]){if(c.nodeType===1){if(!ok.has(c.tagName)){c.replaceWith(...c.childNodes);continue}[...c.attributes].forEach(a=>c.removeAttribute(a.name));walk(c)}else if(c.nodeType!==3)c.remove()}};walk(t.content);return t.innerHTML}
+
+function act(keys,b){
+  for(const k of keys){const it=I[k];if(b==='l1')setIt(k,{l:true});else if(b==='l0')setIt(k,{l:false});else if(b[0]==='c'&&it.niv!=='ACC'){const c=b[1];setIt(k,{c:c===it.niv?null:c})}}
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const g=t.closest('[data-g]');if(g&&!t.matches('[data-gl]')){fG=g.dataset.g;sel.clear();render();return}
+  const bb=t.closest('[data-b]');if(bb){const b=bb.dataset.b;if(b==='x')sel.clear();else act([...sel],b);render();if(cur)sheet(cur);return}
+  if(t.id==='close'){sheet('');return}
+  if(t.id==='prev'||t.id==='next'){const i=shownL.findIndex(x=>x.k===cur);const n=shownL[i+(t.id==='next'?1:-1)];if(n){sheet(n.k);document.querySelector(`.row[data-k="${CSS.escape(n.k)}"]`)?.scrollIntoView({block:'nearest'})}return}
+  const im=t.closest('[data-im]');if(im){const it=I[cur],m=it.img[+im.dataset.im],bi=$('#bigi');bi.dataset.f=m.f;bi.src=BL;fill(bi);im.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x===im));return}
+  const cb=t.closest('[data-c]');const lb=t.closest('[data-l]');
+  if(cb||lb){const k=(cb||lb).dataset.k||t.closest('.row')?.dataset.k;const it=I[k];
+    if(cb){const c=cb.dataset.c;setIt(k,{c:c===it.niv?null:c})}else setIt(k,{l:!listed(it)});
+    refreshRow(k);games();stats();if(cur===k)sheet(k);return}
+  if(t.matches('[data-sel]'))return;
+  const row=t.closest('.row');if(row)sheet(row.dataset.k);
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('[data-sel]')){t.checked?sel.add(t.dataset.sel):sel.delete(t.dataset.sel);bulk();return}
+  if(t.matches('[data-gl]')){const f=t.dataset.gl;for(const it of D.items)if(it.fam===f)setIt(it.k,{l:t.checked});render();if(cur)sheet(cur);return}
+  if(t.id==='all'){for(const it of shownL)t.checked?sel.add(it.k):sel.delete(it.k);render();return}
+  if(t.id==='cn'){setIt(cur,{n:t.value.trim().toUpperCase()});refreshRow(cur);stats();sheet(cur);return}
+  if(t.id==='nt'){setIt(cur,{o:t.value.trim()});return}
+  if(t.id==='gsel'){fG=t.value;sel.clear();render();return}
+});
+['#q','#fl','#so'].forEach(s=>$(s).addEventListener('input',render));
+$('#pref').addEventListener('change',e=>{st.prefix=(e.target.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'DF');e.target.value=st.prefix;persist(['__setari']);render();if(cur)sheet(cur)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)sheet('')});
+
+// export: un rând pe variantă de pe site, ca selectie/listare-exterior.csv
+const COLS=['listez','clasa','gama','cod_baza','cod_baza_nou','cod_vechi','cod_nou','nume_nou','pret_cu_tva','ean','stoc','vanzari_2ani','dimensiuni','vedeta','kit','conflict_diy','nota','atribute','imagini_decoflair','imagini_locale','produse_asemanatoare_cod_nou','cumparate_impreuna_cod_nou','url_vechi','slug_nou','descriere_html'];
+function csv(){
+  const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rx=c=>new RegExp('(?<![A-Za-z0-9])'+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![0-9])','g');
+  const out=[COLS.join(',')];
+  const mapN=x=>{for(const it of D.items){if(it.cod===x)return nou(it);const v=it.var.find(v=>v.cod===x);if(v)return nouVar(it,x)}return x};
+  for(const it of D.items){if(!listed(it))continue;
+    for(const v of(it.var.length?it.var:[null])){const cv=v?v.cod:it.cod,cn=v?nouVar(it,cv):nou(it),rep=s=>cn===cv?(s||''):(s||'').replace(rx(cv),cn);
+      const r={listez:'DA',clasa:cls(it),gama:it.fam,cod_baza:it.cod,cod_baza_nou:nou(it),cod_vechi:cv,cod_nou:cn,nume_nou:rep(v?v.nume:it.nume),pret_cu_tva:(v&&v.pret)||it.pret||'',ean:v?v.ean:'',stoc:v?v.stoc:'',vanzari_2ani:it.vanz,dimensiuni:it.dim,vedeta:it.ved,kit:it.kit.join(' '),conflict_diy:it.conf.join('; '),nota:S(it.k).o||'',
+        atribute:v?v.atr.map(([a,b])=>a+': '+b).join('; '):'',imagini_decoflair:v?v.img:'',imagini_locale:it.img.map(m=>'imagini/'+m.f).join(' | '),produse_asemanatoare_cod_nou:v?v.sim.map(mapN).join(' | '):'',cumparate_impreuna_cod_nou:v?v.imp.map(mapN).join(' | '):'',url_vechi:v?v.url:'',slug_nou:v?rep(v.slug).toLowerCase():'',descriere_html:v?rep(v.desc):''};
+      out.push(COLS.map(c=>q(r[c])).join(','))}}
+  return '﻿'+out.join('\r\n');
+}
+$('#dl').addEventListener('click',async()=>{
+  const name=`listare-exterior-decoflairhub-${st.prefix}.csv`,data=csv();
+  try{const dw=await window.claude?.use?.('downloads');if(!dw)throw 0;try{await dw.save({filename:name,data})}catch(e){await dw.save({filename:name,data:new Blob([data],{type:'text/csv'})})}$('#save').textContent='Descărcat '+name}
+  catch(e){try{await navigator.clipboard.writeText(data);$('#save').textContent='Descărcarea nu e disponibilă aici; CSV-ul a fost copiat'}catch(err){$('#save').textContent='Descărcarea nu e disponibilă aici'}}
+});
+
+fetch('data.json').then(r=>r.json()).then(async d=>{
+  D=d;for(const it of d.items)I[it.k]=it;$('#pref').value=st.prefix;
+  $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
+  $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
+  render();$('#save').textContent='Salvat în acest browser';
+  try{
+    db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
+    if(!db)return;
+    const [a,s]=await Promise.all([db.collection('alegeri').get(),db.doc('stare/setari').get()]);
+    if(!a.metadata?.fromCache&&!a.docs.length&&Object.keys(st.it).length)persist([...Object.keys(st.it),'__setari']);
+    if(!a.metadata?.fromCache||a.docs.length){for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
+    if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;
+    $('#pref').value=st.prefix;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
+    render();if(cur)sheet(cur);$('#save').textContent='Salvat în cont';
+  }catch(e){db=null;$('#save').textContent='Salvat doar în acest browser'}
+}).catch(()=>{$('#list').innerHTML='<p class="empty warn">Datele nu s-au putut încărca.</p>'});
+}
+</script>
+</body>
+</html>

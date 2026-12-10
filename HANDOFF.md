@@ -20,6 +20,12 @@ Folder `decoflairhub-selectie-exterior/`; detaliile sunt în README și în `sel
   - Conflicte DIY: NA206 se vinde la Hornbach ca HNA206 (4.591 buc). NA210 și NC168 au prefix AD. NA110, NS109 și NC104 sunt pe Dedeman. Propunerea mea: acestea se vând doar în kit, cu preț pe fereastră.
   - Fișiere: `selectie/vedete-si-kituri.csv` și pagina de alegere cu poze (`tools/pagina_selectie.py` + `tools/pagina/index.html`), publicată ca artefact. Imaginile acoperă acum toate cele 316 coduri care au poze, pe toate nivelurile.
   - Clientul marchează codurile pe pagină și trimite lista copiată.
+- Aplicația de listare (10.12): `tools/aplicatie_listare.py` + `tools/aplicatie/index.html`, publicată ca artefact Claude.
+  - Conține toate cele 495 de coduri de exterior, cu poze, variante, atribute și descriere.
+  - Permite listarea pe game sau pe produs, mutarea între clasele A/B/C/X și codul nou, cu prefix configurabil.
+  - Prefixul implicit e DF, nu BD: BD este prefixul Brico Dépôt, iar BDA102 ar fi exact codul lor pentru NA102.
+  - Fișierul de listare implicit este `selectie/listare-exterior.xlsx|csv`, cu 586 de rânduri (variante), dintre care 114 sunt listate implicit: A, ACC, vedetele și kiturile.
+  - Alegerile clientului ajung în baza de date a artefactului (colecția `alegeri`, un document pe cod, plus `stare/setari` pentru prefix). Claude le poate citi cu db_list.
 - Urmează: confirmarea prefixelor de lanț, `decizie_finala` și `cod_nou` de la client, apoi paginile pentru cele 11 coduri și selecția pentru interior.
 
 ## Export complet decoflair.ro pentru migrare pe domeniu nou — Claude Code, 2026-12-09

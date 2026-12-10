@@ -9,7 +9,7 @@ import base64, csv, io, json, os, shutil, sys
 from PIL import Image
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'selectie', 'pagina')
+OUT = sys.argv[1] if len(sys.argv) > 1 and __name__ == '__main__' else os.path.join(H, 'selectie', 'pagina')
 R = list(csv.DictReader(open(os.path.join(H, 'selectie', 'selectie-exterior.csv'), encoding='utf-8-sig')))
 M = list(csv.DictReader(open(os.path.join(H, 'imagini', 'imagini.csv'), encoding='utf-8-sig')))
 BY = {r['cod']: r for r in R}
@@ -54,8 +54,9 @@ def conflict(r):
     return out
 
 
-def main():
-    os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
+def build_packs(out):
+    """Scrie out/img/p<N>.json; întoarce (imgs, pack): pozele pe cod și pachetul fiecărui cod."""
+    os.makedirs(os.path.join(out, 'img'), exist_ok=True)
     imgs, blob = {}, {}
     for m in M:
         rel = os.path.splitext(m['fisier'])[0] + '.jpg'
@@ -79,13 +80,18 @@ def main():
         if c not in imgs:
             continue
         if size > 1_500_000:
-            json.dump(cur, open(os.path.join(OUT, 'img', f'p{n}.json'), 'w'), separators=(',', ':'))
+            json.dump(cur, open(os.path.join(out, 'img', f'p{n}.json'), 'w'), separators=(',', ':'))
             cur, size, n = {}, 0, n + 1
         for x in imgs[c]:
             cur[x['f']] = 'data:image/jpeg;base64,' + base64.b64encode(blob[x['f']]).decode()
             size += len(blob[x['f']])
         pack[c] = n
-    json.dump(cur, open(os.path.join(OUT, 'img', f'p{n}.json'), 'w'), separators=(',', ':'))
+    json.dump(cur, open(os.path.join(out, 'img', f'p{n}.json'), 'w'), separators=(',', ':'))
+    return imgs, pack
+
+
+def main():
+    imgs, pack = build_packs(OUT)
     ordine = {'produs': 0, 'aplicare': 1, 'sectiune': 2}
     prod = []
     for r in R:
@@ -125,4 +131,5 @@ def main():
     print(len(prod), 'produse,', sum(len(v) for v in imgs.values()), 'imagini ->', OUT)
 
 
-main()
+if __name__ == '__main__':
+    main()
