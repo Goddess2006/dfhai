@@ -10,6 +10,7 @@ Folder `decoflairhub-selectie-exterior/`; detaliile sunt în README și în `sel
 - Rezultat: 77 de coduri A (cu ele pornim), 132 B (completare gamă), 158 C (doar la cerere) și 118 X (excluse: Dedeman, private-label sau XPS 1,2 m). 11 coduri A nu au pagină pe decoflair.ro: NA115, NA236, NPC1, NCB119, NCB118, NCB106, NCL113, NCL114, NCD105, NC174, NS166. Decoflair.ro e mai scump decât Dedeman la 74 din 77 de coduri comune (median +17%).
 - Costurile sunt date interne: `date-interne/` e în `.gitignore`. În CSV-ul și Excel-ul comise apare doar categoria de marjă.
 - Folderul SharePoint `sproductie - Documente` (cale locală Windows) nu e accesibil din cloud. Codex îl poate folosi local pentru fișe tehnice și poze la codurile A fără pagină.
+- Adăugat tot pe 10.12, la cererea clientului: adezivii și consumabilele ADRo rămân pe site ca accesorii (nivelul ACC, 10 coduri). Imaginile sunt în `imagini/<COD>/`: 532 de poze de produs, de aplicare și secțiuni, preluate de pe decoflair.ro și nmcromania.ro (indexul e în `imagini/imagini.csv`, galeria în `selectie/galerie.html`). Acoperirea pe nivelul A: 70 din 77 de coduri au imagini și 52 au secțiune. Lipsesc complet: NA236, NCB119, NCB118, NCB106, NCD105, NC174, NS166. Pentru acestea și pentru cele 18 coduri fără secțiune (lista e în RAPORT), Codex poate căuta local în SharePoint.
 - Urmează: confirmarea prefixelor de lanț, `decizie_finala` și `cod_nou` de la client, apoi paginile pentru cele 11 coduri și selecția pentru interior.
 
 ## Export complet decoflair.ro pentru migrare pe domeniu nou — Claude Code, 2026-12-09

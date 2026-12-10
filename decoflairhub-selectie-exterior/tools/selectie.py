@@ -31,6 +31,10 @@ PRIVATE_LABEL = {'BDA': ('NA', 'Brico Depot'), 'BDC': ('NC', 'Brico Depot'),
                  'HNSE': ('NSE', 'Hornbach'), 'HCL': ('NCL', 'Hornbach'),
                  'ADA': ('NA', 'AD (lanț de confirmat)'), 'ADC': ('NC', 'AD (lanț de confirmat)'), 'ADS': ('NS', 'AD (lanț de confirmat)'),
                  'ADCL': ('NCL', 'AD (lanț de confirmat)'), 'ADMA': ('MA', 'AD (lanț de confirmat)')}
+# cod pe decoflair.ro -> fragment de căutat în denumirea Dedeman (pentru comparația de preț)
+ACCESORII = {'ADRo-Kit A+B': 'adro-kit', 'Adro-Fix1.5': '', 'Adro-Fix4': 'adro-fix, exterior, 4 kg', 'Adro-Quartz1.5': 'quartz 1.5',
+             'Adro-Prime1': 'prime, interior / exterior, 1 l', 'Adro-Prime4': 'prime, interior / exterior, 4 l',
+             'Adro-Optim4': '', 'AD MITRE BOX': '', 'FIERASTRAU 60CM': ''}
 DIY_LINES = {'NAE', 'NSE', 'NCE'}  # linia XPS 1,2 m există pentru retail (Dedeman)
 
 
@@ -86,10 +90,15 @@ def main():
             b = base(c)
             pr = num(x['price'].replace(' lei', '').replace('.', '').replace(',', '.')) if x['price'].count('.') > 1 else num(x['price'].replace(' lei', ''))
             ded.setdefault(b, {'pret': pr, 'nume': x['name']})
+    ded_names = {x['name']: {'pret': num(x['price'].replace(' lei', '')), 'nume': x['name']}
+                 for x in json.load(open(os.path.join(H, 'date', 'dedeman-listari-20261210.json'), encoding='utf-8'))}
     # ---- site decoflair.ro
     site = collections.defaultdict(list)
+    acc_rows = []
     with open(os.path.join(H, '..', 'decoflair-export-migrare', 'produse', 'produse-complet.csv'), encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):
+            if r['cod_produs'].strip() in ACCESORII:
+                acc_rows.append(r)
             if r['este_exterior'] != 'DA':
                 continue
             site[base(r['cod_produs'])].append(r)
@@ -177,11 +186,37 @@ def main():
             'cod_initial_matrita': ', '.join(x['cod_initial'] for x in m_ if x['cod_initial']), 'dimensiuni_matrita': dims,
             'cost_cunoscut': 'DA' if cst else 'NU', 'marja_categorie': ('mare (>=3x)' if mult >= 3 else 'medie (2-3x)' if mult >= 2 else 'MICA (<2x)') if mult else '',
             'scor_pagina_site': main_['scor_calitate'] if main_ else '', 'url_site': main_['url_vechi'] if main_ else '',
-            'motive': '; '.join(motive), 'decizie_finala': '',
+            'motive': '; '.join(motive), 'decizie_finala': '', 'nr_imagini': '', 'are_sectiune': '', 'folder_imagini': '',
             '_mult': mult, '_cost': cst,
         })
-    order = {'A': 0, 'B': 1, 'C': 2, 'X': 3}
-    rows.sort(key=lambda r: (order[r['nivel'][0]], r['familie'], -r['vanzari_2ani_cod_nmc'], r['cod']))
+    # accesorii: adezivii / consumabilele ADRo rămân pe site ca accesorii (decizia clientului, 10.12.2026), deși sunt și la Dedeman
+    for r in acc_rows:
+        d = next((v for k, v in ded_names.items() if ACCESORII[r['cod_produs'].strip()] and ACCESORII[r['cod_produs'].strip()] in k.lower()), None)
+        if '6kg' in r['nume'].lower().replace(' ', ''):
+            d = None  # Dedeman are doar varianta de 3 kg
+        rows.append({'nivel': 'ACC - ACCESORII', 'familie': 'Accesorii montaj (ADRo)', 'cod': r['cod_produs'].strip(), 'cod_nou': '',
+                     'variante_vandute': '', 'vanzari_2ani_cod_nmc': 0, 'vanzari_2ani_private_label': 0, 'pe_decoflair_ro': 'DA',
+                     'nr_pagini_site': 1, 'nume_site': r['nume'], 'pret_site_cu_tva': num(r['pret_cu_tva']),
+                     'pret_site_fara_tva': num(r['pret_fara_tva']), 'dedeman_pret': d['pret'] if d else None,
+                     'dedeman_produs': d['nume'] if d else '', 'private_label': '', 'matrita_nr': '', 'cod_initial_matrita': '',
+                     'dimensiuni_matrita': '', 'cost_cunoscut': '', 'marja_categorie': '', 'scor_pagina_site': r['scor_calitate'],
+                     'url_site': r['url_vechi'], 'motive': 'accesoriu de montaj pastrat la cererea clientului (si pe Dedeman)',
+                     'decizie_finala': '', 'nr_imagini': '', 'are_sectiune': '', 'folder_imagini': '',
+                     '_mult': None, '_cost': None})
+    # imagini adunate de tools/imagini.py (dacă au fost generate)
+    ip = os.path.join(H, 'imagini', 'imagini.csv')
+    if os.path.exists(ip):
+        im = collections.defaultdict(list)
+        for x in csv.DictReader(open(ip, encoding='utf-8-sig')):
+            im[(x['cod'], x['folder'])].append(x)
+        for r in rows:
+            folder = re.sub(r'[^A-Za-z0-9._-]+', '-', r['cod'] if not r['nivel'].startswith('ACC') else r['nume_site'][:40]).strip('-')
+            xs = im.get((r['cod'], folder), [])
+            r['nr_imagini'] = len(xs)
+            r['are_sectiune'] = 'DA' if any(x['tip'] == 'sectiune' for x in xs) else ('NU' if xs else '')
+            r['folder_imagini'] = 'imagini/' + folder if xs else ''
+    order = {'A': 0, 'B': 1, 'ACC': 2, 'C': 3, 'X': 4}
+    rows.sort(key=lambda r: (order[r['nivel'].split(' ')[0]], r['familie'], -r['vanzari_2ani_cod_nmc'], r['cod']))
     os.makedirs(OUT, exist_ok=True)
     pub = [k for k in rows[0] if not k.startswith('_')]
     with open(os.path.join(OUT, 'selectie-exterior.csv'), 'w', newline='', encoding='utf-8-sig') as f:
@@ -197,8 +232,8 @@ def main():
             '', 'Coloanele aurii (cod_nou, decizie_finala) sunt de completat.', 'Detalii si reguli: RAPORT.md']:
         ws.append([l])
     ws.column_dimensions['A'].width = 100
-    for name, pre in (('A - Crem de la crem', 'A'), ('B - Completare gama', 'B'), ('C - La cerere', 'C'), ('X - Exclus DIY', 'X')):
-        rs = [r for r in rows if r['nivel'].startswith(pre)]
+    for name, pre in (('A - Crem de la crem', 'A'), ('B - Completare gama', 'B'), ('Accesorii', 'ACC'), ('C - La cerere', 'C'), ('X - Exclus DIY', 'X')):
+        rs = [r for r in rows if r['nivel'].split(' ')[0] == pre]
         s = wb.create_sheet(name)
         cols = pub + (['multiplicator_pret_cost', 'cost_productie'] if os.path.exists(mp) and INTERNAL else [])
         s.append(cols)
