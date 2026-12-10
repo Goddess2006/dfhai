@@ -2,7 +2,7 @@
 
 [Deschide pagina HTML de distribuit](https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site/listari.htm)
 
-Linkul oferă acces de consultare la listările de exterior și interior, comparatorul Dedeman și descărcarea CSV. Oricine primește linkul îl poate deschide fără cont. Din comparator, codul produsului deschide fișa acestuia. În pagina partajată, notele de lucru sunt vizibile doar proprietarului.
+Linkul oferă acces de consultare la listările de exterior și interior, comparatorul Dedeman și descărcarea CSV. Accesul se acordă destinatarilor prin adresele lor de e-mail din setările Site-ului. Din comparator, codul produsului deschide fișa acestuia. În pagina partajată, notele de lucru sunt vizibile doar proprietarului.
 
 Proprietarul intră prin „Autentificare pentru editare”, cu contul ChatGPT care deține Site-ul. Prefixul, decizia de listare, clasa, codul nou, prețul și nota se salvează în baza comună D1. Modificările se văd în comparator imediat în sesiunea de editare și după sincronizare pentru vizitatori. Schimbările simultane ale unor câmpuri diferite se păstrează ambele. Pentru același câmp se păstrează ultima valoare primită de server. Pagina arată starea sincronizării și reîncearcă automat în caz de întrerupere.
 
