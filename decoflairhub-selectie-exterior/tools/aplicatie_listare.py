@@ -90,7 +90,7 @@ def main():
         nou_map[it['cod']] = cod_nou(it['cod'], it['niv'])
         for v in it['var']:
             nou_map[v['cod']] = cod_nou(v['cod'], it['niv'])
-    cols = ['listez', 'clasa', 'gama', 'cod_baza', 'cod_baza_nou', 'cod_vechi', 'cod_nou', 'nume_nou', 'pret_cu_tva', 'ean', 'stoc',
+    cols = ['listez', 'clasa', 'gama', 'cod_baza', 'cod_baza_nou', 'cod_vechi', 'cod_nou', 'nume_nou', 'pret_cu_tva', 'pret_decoflairhub', 'verdict_pret', 'ean', 'stoc',
             'vanzari_2ani', 'dimensiuni', 'vedeta', 'kit', 'conflict_diy', 'atribute', 'imagini_decoflair', 'imagini_locale',
             'produse_asemanatoare_cod_nou', 'cumparate_impreuna_cod_nou', 'url_vechi', 'slug_nou', 'descriere_html']
     rows = []
@@ -101,7 +101,15 @@ def main():
             cv = v['cod'] if v else it['cod']
             cn = nou_map.get(cv, cod_nou(cv, it['niv']))
             rep = (lambda s: re.sub(r'(?<![A-Za-z0-9])' + re.escape(cv) + r'(?![0-9])', cn, s or '')) if cn != cv else (lambda s: s or '')
-            rows.append({'listez': listez, 'clasa': it['niv'], 'gama': it['fam'], 'cod_baza': it['cod'], 'cod_baza_nou': nou_map[it['cod']],
+            pv = (v or {}).get('pret') or it['pret'] or ''
+            tg = (it.get('cmp') or {}).get('tinta')
+            if tg and pv and it['pret']:
+                # ținta e calculată pentru varianta de bază; celelalte variante păstrează același raport
+                pdh = round(tg * pv / it['pret']) - 0.01 if cv != it['cod'] else tg
+            else:
+                pdh = pv
+            rows.append({'pret_decoflairhub': pdh, 'verdict_pret': (it.get('cmp') or {}).get('verdict', ''),
+                         'listez': listez, 'clasa': it['niv'], 'gama': it['fam'], 'cod_baza': it['cod'], 'cod_baza_nou': nou_map[it['cod']],
                          'cod_vechi': cv, 'cod_nou': cn, 'nume_nou': rep(v['nume'] if v else it['nume']), 'pret_cu_tva': (v or {}).get('pret') or it['pret'] or '',
                          'ean': (v or {}).get('ean', ''), 'stoc': (v or {}).get('stoc', ''), 'vanzari_2ani': it['vanz'], 'dimensiuni': it['dim'],
                          'vedeta': it['ved'], 'kit': ' '.join(it['kit']), 'conflict_diy': '; '.join(it['conf']),

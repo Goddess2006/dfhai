@@ -410,7 +410,7 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
     if(!db)return;
     const [a,s]=await Promise.all([db.collection('alegeri').get(),db.doc('stare/setari').get()]);
     if(!a.metadata?.fromCache&&!a.docs.length&&Object.keys(st.it).length)persist([...Object.keys(st.it),'__setari']);
-    if(!a.metadata?.fromCache||a.docs.length){for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
+    if(!a.metadata?.fromCache||a.docs.length){if(!a.metadata?.fromCache&&a.docs.length)st.it={};for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
     if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;
     $('#pref').value=st.prefix;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
     if(vw==='cmp')renderCmp();else render();if(cur)sheet(cur);$('#save').textContent='Salvat în cont';
