@@ -153,3 +153,79 @@
   }
   updateCount();
 })();
+
+(() => {
+  const shapeFilter = document.querySelector("[data-shape-filter]");
+  if (shapeFilter) {
+    const cards = [...document.querySelectorAll("[data-shape]")];
+    const status = document.querySelector("[data-shape-status]");
+    function filterShapes() {
+      const { shape, zone } = shapeFilter.elements;
+      let count = 0;
+      cards.forEach(card => {
+        card.hidden = Boolean((shape.value && shape.value !== card.dataset.shape) ||
+          (zone.value && zone.value !== card.dataset.zone));
+        if (!card.hidden) count += 1;
+      });
+      status.textContent = count ? `Modele găsite: ${count}` : "Nu există modele pentru combinația aleasă.";
+    }
+    shapeFilter.addEventListener("change", filterShapes);
+    shapeFilter.addEventListener("submit", event => event.preventDefault());
+    filterShapes();
+  }
+
+  const calculator = document.querySelector("[data-config]");
+  if (!calculator) return;
+  const result = document.querySelector("[data-config-result]");
+  const formatLength = new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 3 });
+
+  calculator.addEventListener("submit", event => {
+    event.preventDefault();
+    const fields = calculator.elements;
+    const mm = field => Math.round(fields[field].valueAsNumber * 1000);
+    const width = mm("width");
+    const height = mm("height");
+    const bar = mm("bar");
+    const reserve = fields.reserve.valueAsNumber;
+    let length;
+    let bars;
+
+    if (calculator.dataset.config === "plinte") {
+      length = 2 * (width + height) - mm("openings");
+      if (length <= 0) {
+        result.textContent = "Totalul golurilor trebuie să fie mai mic decât perimetrul camerei.";
+        return;
+      }
+      bars = Math.ceil(length / bar);
+    } else {
+      const count = fields.count.valueAsNumber;
+      const twoWidths = fields.sides?.value !== "3";
+      const segments = Array.from({ length: count }, () =>
+        twoWidths ? [width, width, height, height] : [width, height, height]).flat();
+      length = segments.reduce((sum, segment) => sum + segment, 0);
+      // Allow 5 mm per cut. Pack longest pieces first, keeping reusable offcuts.
+      const cuts = segments.map(segment => segment + 5).sort((a, b) => b - a);
+      if (cuts[0] > bar) {
+        result.textContent = "O latură, cu adaosul de tăiere de 5 mm, depășește lungimea barei.";
+        return;
+      }
+      const remaining = [];
+      cuts.forEach(cut => {
+        const index = remaining.findIndex(free => free >= cut);
+        if (index === -1) remaining.push(bar - cut);
+        else remaining[index] -= cut;
+      });
+      bars = remaining.length;
+    }
+
+    const extra = Math.ceil((length * reserve) / (100 * bar));
+    const total = bars + extra;
+    const label = total === 1 ? "bară estimată" : "bare estimate";
+    result.textContent = `${formatLength.format(length / 1000)} m utili · ${total} ${label}`
+      + (extra ? ` (inclusiv ${extra} rezervă).` : ".");
+  });
+
+  calculator.addEventListener("input", () => {
+    result.textContent = "Dimensiunile s-au schimbat. Calculează din nou.";
+  });
+})();
