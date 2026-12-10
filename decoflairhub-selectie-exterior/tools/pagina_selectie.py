@@ -66,6 +66,12 @@ def build_packs(out):
             im = im.convert('RGBA')
             bg.paste(im, mask=im.split()[-1])
             im = bg
+        if m['tip'] == 'sectiune':  # desenele au mult alb în jur: decupez pe contur, cu o margine mică
+            g = im.convert('L').point(lambda v: 255 if v < 240 else 0)
+            bb = g.getbbox()
+            if bb:
+                pad = max(8, int(0.04 * max(im.size)))
+                im = im.crop((max(0, bb[0] - pad), max(0, bb[1] - pad), min(im.size[0], bb[2] + pad), min(im.size[1], bb[3] + pad)))
         im.thumbnail((640, 640))
         b = io.BytesIO()
         im.save(b, 'JPEG', quality=76, optimize=True, progressive=True)

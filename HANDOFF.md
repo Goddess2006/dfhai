@@ -26,6 +26,12 @@ Folder `decoflairhub-selectie-exterior/`; detaliile sunt în README și în `sel
   - Prefixul implicit e DF, nu BD: BD este prefixul Brico Dépôt, iar BDA102 ar fi exact codul lor pentru NA102.
   - Fișierul de listare implicit este `selectie/listare-exterior.xlsx|csv`, cu 586 de rânduri (variante), dintre care 114 sunt listate implicit: A, ACC, vedetele și kiturile.
   - Alegerile clientului ajung în baza de date a artefactului (colecția `alegeri`, un document pe cod, plus `stare/setari` pentru prefix). Claude le poate citi cu db_list.
+- Comparatorul de preț cu Dedeman (10.12): `tools/comparator.py` scrie `selectie/comparator-pret.csv`; în aplicație e vizualizarea „Comparator preț”.
+  - Pe Dedeman, la exterior, există doar profile NMC (79). Celelalte mărci găsite sunt brâuri de interior.
+  - Rezultatul pentru cele 63 de profile listate implicit: 16 competitive, 22 ușor peste piață, 14 scumpe, 8 fără preț, 3 cu același cod la Dedeman.
+  - Prețurile țintă înseamnă o reducere mediană de 16%. 35 din 36 de ținte păstrează marja ≥2×; o țintă nu are cost cunoscut.
+  - Perechi aproape identice: NA212≈NA110, NA211≈NA106, NA147≈NA103, NA108≈REMA21/NA106, NS117≈NS118.
+  - NA175 nu are pereche la Dedeman: e o formă unică.
 - Urmează: confirmarea prefixelor de lanț, `decizie_finala` și `cod_nou` de la client, apoi paginile pentru cele 11 coduri și selecția pentru interior.
 
 ## Export complet decoflair.ro pentru migrare pe domeniu nou — Claude Code, 2026-12-09

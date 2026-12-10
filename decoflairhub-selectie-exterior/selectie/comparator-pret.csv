@@ -1,0 +1,307 @@
+﻿cod,familie,clasa,dimensiuni_mm,pret_decoflair_bara,pret_decoflair_ml,piata_dedeman_ml_estimat,index_fata_de_piata,cel_mai_asemanator_dedeman,asemanare,pret_dedeman_asemanator_bara,pret_dedeman_asemanator_ml,diferenta_fata_de_asemanator,acelasi_cod_la_dedeman,verdict,pret_tinta_bara,marja_tinta_peste_2x,recomandare,alte_alternative
+NA108,Ancadramente,A,120 x 30,119.09,59.55,42.31,1.41,NA106,0.89,66.63,33.31,0.79,,scump,69.99,DA,Coboară la ~69.99 lei/bară.,REMA21 99.99 lei (0.89) | NA145 87.36 lei (0.86) | REMA22 113.00 lei (0.84) | NAE104 25.94 lei (0.89)
+NA214,Ancadramente,A,120 x 30,88.38,44.19,46.36,0.95,REMA12,0.9,110.0,55.0,-0.2,,competitiv,,,Listează la prețul actual.,NA132 99.99 lei (0.84) | NA106 66.63 lei (0.83) | NA145 87.36 lei (0.82) | NAE104 25.94 lei (0.91)
+NA230,Ancadramente,A,110 x 45,79.53,39.77,55.55,0.72,NA123,0.92,85.72,42.86,-0.07,,competitiv,,,Listează la prețul actual.,NA114 146.00 lei (0.89) | NA116 102.00 lei (0.85) | NA109 84.94 lei (0.85) | NAE110 24.78 lei (0.64)
+NA211,Ancadramente,A,130 x 30,85.95,42.98,47.87,0.9,NA106,0.91,66.63,33.31,0.29,,scump,69.99,DA,Coboară la ~69.99 lei/bară.,REMA12 110.00 lei (0.84) | REMA22 113.00 lei (0.84) | NA112 109.00 lei (0.83) | NAE104 25.94 lei (0.86)
+REMA16,Ancadramente,A,100 x 30,132.74,66.37,40.75,1.63,NA145,0.89,87.36,43.68,0.52,,scump,85.99,DA,Coboară la ~85.99 lei/bară.,NA102 62.09 lei (0.84) | NA122 95.03 lei (0.82) | REMA12 110.00 lei (0.8) | NAE102 16.78 lei (0.84)
+NA129,Ancadramente,A,120 x 40,118.69,59.34,52.04,1.14,NA117,0.96,116.0,58.0,0.02,,ușor peste,109.99,DA,Coboară la ~109.99 lei/bară sau vinde-l în kit.,REMA14 124.00 lei (0.92) | NA107 71.00 lei (0.9) | NA116 102.00 lei (0.88) | NAE121 32.74 lei (0.79)
+NA161,Ancadramente,A,150 x 40,134.52,67.26,53.29,1.26,NA124,0.89,118.0,59.0,0.14,,ușor peste,111.99,DA,Coboară la ~111.99 lei/bară sau vinde-l în kit.,REMA14 124.00 lei (0.87) | NA121 76.47 lei (0.84) | NA125 111.00 lei (0.84) | NAE121 32.74 lei (0.84)
+NA212,Ancadramente,A,90 x 55,83.87,41.94,38.79,1.08,NA110,0.94,68.35,34.17,0.23,,ușor peste,71.99,DA,Coboară la ~71.99 lei/bară sau vinde-l în kit.,NA141 98.41 lei (0.81) | NA103 66.22 lei (0.72) | NA130 152.00 lei (0.68) | NAE110 24.78 lei (0.94)
+NA115,Ancadramente,A,70 x 30,,,38.48,,NA102,0.74,62.09,31.05,,,fără preț,,,Preț de pornire propus: ~76.99 lei/bară (nivelul pieței pentru mărimea asta).,NA145 87.36 lei (0.7) | NA101 82.32 lei (0.69) | NA103 66.22 lei (0.62) | NAE102 16.78 lei (0.74)
+NA236,Ancadramente,A,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA147,Ancadramente,A,80 x 35,102.58,51.29,43.48,1.18,NA103,0.81,66.22,33.11,0.55,,scump,69.99,DA,Coboară la ~69.99 lei/bară.,NA122 95.03 lei (0.74) | NA128 102.00 lei (0.72) | NA102 62.09 lei (0.71) | NAE103 16.44 lei (0.81)
+NA151,Ancadramente,A,200 x 50,163.33,81.67,82.3,0.99,REMA10,0.8,234.0,117.0,-0.3,,competitiv,,DA,Listează la prețul actual.,NA126 122.00 lei (0.8) | NA131 136.00 lei (0.75) | REMA15 128.00 lei (0.7)
+NA136,Ancadramente,A,225 x 40,169.84,84.92,80.03,1.06,NA126,0.82,122.0,61.0,0.39,,scump,128.99,DA,Coboară la ~128.99 lei/bară.,REMA10 234.00 lei (0.73) | REMA15 128.00 lei (0.71) | REMA20 130.00 lei (0.68) | NAE121 32.74 lei (0.65)
+NA194,Ancadramente,A,120 x 30,122.32,61.16,42.38,1.44,NA145,0.89,87.36,43.68,0.4,,scump,89.99,DA,Coboară la ~89.99 lei/bară.,REMA21 99.99 lei (0.85) | NA106 66.63 lei (0.84) | REMA12 110.00 lei (0.83) | NAE104 25.94 lei (0.89)
+NA186,Ancadramente,A,120 x 40,124.46,62.23,52.18,1.19,NA117,0.94,116.0,58.0,0.07,,ușor peste,109.99,DA,Coboară la ~109.99 lei/bară sau vinde-l în kit.,REMA14 124.00 lei (0.92) | NA107 71.00 lei (0.87) | NA116 102.00 lei (0.87) | NAE121 32.74 lei (0.77)
+NA149,Ancadramente,A,170 x 60,152.94,76.47,87.17,0.88,NA130,0.82,152.0,76.0,0.01,,competitiv,,DA,Listează la prețul actual.,REMA10 234.00 lei (0.77) | NA131 136.00 lei (0.72) | REMA11 115.00 lei (0.7) | NAE121 32.74 lei (0.68)
+NA223,Ancadramente,A,200 x 25,147.86,73.93,58.68,1.26,REMA20,0.75,130.0,65.0,0.14,,ușor peste,123.99,DA,Coboară la ~123.99 lei/bară sau vinde-l în kit.,REMA21 99.99 lei (0.73) | NA126 122.00 lei (0.69) | NA132 99.99 lei (0.69) | NAE104 25.94 lei (0.61)
+NCL108,Colțare / bosaje,A,350 x 30,272.92,272.92,,,NCL101,0.39,54.01,180.03,,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (0.39) | NCL107 308.00 lei (0.33)
+NCL109,Colțare / bosaje,A,330 x 30,297.72,297.72,,,NCL101,0.4,54.01,180.03,,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (0.4) | NCL107 308.00 lei (0.23)
+NCL113,Colțare / bosaje,A,,,,218.67,,NCL101,0.73,54.01,180.03,,,fără preț,,,Preț de pornire propus: ~437.99 lei/bară (nivelul pieței pentru mărimea asta).,NCL102 51.57 lei (0.72) | NCL107 308.00 lei (0.2)
+NCL114,Colțare / bosaje,A,,,,217.34,,NCL101,0.76,54.01,180.03,,,fără preț,,,Preț de pornire propus: ~434.99 lei/bară (nivelul pieței pentru mărimea asta).,NCL102 51.57 lei (0.7) | NCL107 308.00 lei (0.19)
+NCL112,Colțare / bosaje,A,300 x 40,237.39,237.39,,,NCL101,0.42,54.01,180.03,,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (0.42) | NCL107 308.00 lei (0.13)
+NC158,Cornișe,A,200 x 127,276.76,138.38,118.02,1.17,NC111,0.78,270.0,135.0,0.03,,ușor peste,247.99,DA,Coboară la ~247.99 lei/bară sau vinde-l în kit.,NC112 187.00 lei (0.73) | NC110 249.00 lei (0.72) | NC109 168.00 lei (0.68)
+NC160,Cornișe,A,190 x 60,172.57,86.28,70.84,1.22,NC103,0.79,146.91,73.45,0.17,,ușor peste,148.99,DA,Coboară la ~148.99 lei/bară sau vinde-l în kit.,NC101 103.00 lei (0.71) | NC102 175.00 lei (0.7) | NC104 156.89 lei (0.67) | NCE101 45.38 lei (0.67)
+NC113,Cornișe,A,170 x 110,181.96,90.98,102.52,0.89,NC109,0.82,168.0,84.0,0.08,,competitiv,,DA,Listează la prețul actual.,NC112 187.00 lei (0.73) | NC111 270.00 lei (0.67) | NC110 249.00 lei (0.62)
+NC146,Cornișe,A,290 x 130,298.58,149.29,135.32,1.1,NC110,0.89,249.0,124.5,0.2,,ușor peste,261.99,DA,Coboară la ~261.99 lei/bară sau vinde-l în kit.,NC107 298.00 lei (0.72) | NC111 270.00 lei (0.68) | NC105 294.00 lei (0.68)
+NC114,Cornișe,A,250 x 170,316.38,158.19,135.83,1.16,NC111,0.81,270.0,135.0,0.17,,ușor peste,283.99,DA,Coboară la ~283.99 lei/bară sau vinde-l în kit.,NC105 294.00 lei (0.76) | NC110 249.00 lei (0.69) | NC112 187.00 lei (0.66)
+NC174,Cornișe,A,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC140,Cornișe,A,225 x 145,232.22,116.11,118.38,0.98,NC111,0.88,270.0,135.0,-0.14,,competitiv,,DA,Listează la prețul actual.,NC112 187.00 lei (0.77) | NC110 249.00 lei (0.74) | NC105 294.00 lei (0.65)
+NC145,Cornișe,A,200 x 200,248.9,124.45,124.91,1.0,NC111,0.74,270.0,135.0,-0.08,,competitiv,,DA,Listează la prețul actual.,NC112 187.00 lei (0.66) | NC105 294.00 lei (0.6) | NC108 346.00 lei (0.6)
+NC165,Cornișe,A,275 x 120,286.06,143.03,138.97,1.03,NC110,0.85,249.0,124.5,0.15,,ușor peste,261.99,DA,Coboară la ~261.99 lei/bară sau vinde-l în kit.,NC107 298.00 lei (0.69) | NC105 294.00 lei (0.67) | NC111 270.00 lei (0.66)
+NC164,Cornișe,A,180 x 180,284.31,142.16,117.43,1.21,NC111,0.77,270.0,135.0,0.05,,ușor peste,246.99,DA,Coboară la ~246.99 lei/bară sau vinde-l în kit.,NC112 187.00 lei (0.74) | NC110 249.00 lei (0.59) | NC105 294.00 lei (0.58)
+NC161,Cornișe,A,300 x 236,347.96,173.98,148.75,1.17,NC105,0.69,294.0,147.0,,,competitiv,,DA,Listează la prețul actual.,NC108 346.00 lei (0.68) | NC110 249.00 lei (0.63) | NC111 270.00 lei (0.57)
+NC134,Cornișe,A,215 x 160,301.44,150.72,125.33,1.2,NC111,0.9,270.0,135.0,0.12,,ușor peste,263.99,DA,Coboară la ~263.99 lei/bară sau vinde-l în kit.,NC112 187.00 lei (0.75) | NC105 294.00 lei (0.7) | NC110 249.00 lei (0.67)
+NC121,Cornișe,A,250 x 200,344.77,172.38,151.22,1.14,NC111,0.72,270.0,135.0,0.28,,scump,283.99,DA,Coboară la ~283.99 lei/bară.,NC108 346.00 lei (0.66) | NC105 294.00 lei (0.64) | NC110 249.00 lei (0.63)
+NC169,Cornișe,A,270 x 125,283.71,141.85,135.11,1.05,NC110,0.83,249.0,124.5,0.14,,ușor peste,261.99,DA,Coboară la ~261.99 lei/bară sau vinde-l în kit.,NC111 270.00 lei (0.67) | NC107 298.00 lei (0.64) | NC105 294.00 lei (0.62)
+NC153,Cornișe,A,250 x 250,392.08,196.04,150.98,1.3,NC111,0.66,270.0,135.0,,,ușor peste,362.99,DA,Coboară la ~362.99 lei/bară sau vinde-l în kit.,NC108 346.00 lei (0.58) | NC105 294.00 lei (0.56) | NC110 249.00 lei (0.56)
+NC117,Cornișe,A,250 x 240,382.61,191.31,143.82,1.33,NC111,0.66,270.0,135.0,,,ușor peste,345.99,DA,Coboară la ~345.99 lei/bară sau vinde-l în kit.,NC110 249.00 lei (0.59) | NC108 346.00 lei (0.59) | NC105 294.00 lei (0.56)
+NC173,Cornișe,A,120 x 90,192.39,96.19,84.0,1.15,NC109,0.79,168.0,84.0,0.15,,ușor peste,176.99,,Coboară la ~176.99 lei/bară sau vinde-l în kit.,NC104 156.89 lei (0.43) | NC112 187.00 lei (0.4) | NC101 103.00 lei (0.21)
+NC137,Cornișe,A,280 x 150,313.62,156.81,135.36,1.16,NC110,0.76,249.0,124.5,0.26,,scump,261.99,DA,Coboară la ~261.99 lei/bară.,NC105 294.00 lei (0.73) | NC111 270.00 lei (0.7) | NC112 187.00 lei (0.64)
+NC118,Cornișe,A,275 x 150,310.87,155.44,135.36,1.15,NC110,0.78,249.0,124.5,0.25,,ușor peste,261.99,DA,Coboară la ~261.99 lei/bară sau vinde-l în kit.,NC111 270.00 lei (0.75) | NC105 294.00 lei (0.75) | NC112 187.00 lei (0.71)
+NS162,Solbancuri,A,110 x 65,98.37,49.19,57.45,0.86,NS111,0.87,91.08,45.54,0.08,,competitiv,,,Listează la prețul actual.,NS104 125.00 lei (0.87) | REFA12 130.99 lei (0.74) | NS110 112.00 lei (0.73) | NSE111 39.95 lei (0.87)
+NS166,Solbancuri,A,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS163,Solbancuri,A,135 x 80,127.21,63.6,68.3,0.93,NS112,0.94,148.0,74.0,-0.14,,competitiv,,,Listează la prețul actual.,NS118 149.00 lei (0.9) | NS110 112.00 lei (0.89) | NS105 149.00 lei (0.87) | NSE110 46.73 lei (0.89)
+NS117,Solbancuri,A,150 x 95,172.57,86.28,72.88,1.18,NS118,0.86,149.0,74.5,0.16,,ușor peste,153.99,DA,Coboară la ~153.99 lei/bară sau vinde-l în kit.,NS105 149.00 lei (0.85) | REFA10 139.00 lei (0.82) | NS119 153.00 lei (0.8) | NSE110 46.73 lei (0.76)
+NS136,Solbancuri,A,150 x 130,183.36,91.68,72.82,1.26,NS118,0.73,149.0,74.5,0.23,,ușor peste,152.99,DA,Coboară la ~152.99 lei/bară sau vinde-l în kit.,REFA10 139.00 lei (0.73) | NS105 149.00 lei (0.71) | NS119 153.00 lei (0.69) | NSE110 46.73 lei (0.64)
+NS107,Solbancuri,A,140 x 100,196.13,98.06,73.28,1.34,REFA10,0.85,139.0,69.5,0.41,,scump,145.99,DA,Coboară la ~145.99 lei/bară.,NS119 153.00 lei (0.82) | REFA11 148.00 lei (0.8) | NS105 149.00 lei (0.78) | NSE110 46.73 lei (0.73)
+NS143,Solbancuri,A,150 x 75,156.01,78.0,74.34,1.05,NS118,0.91,149.0,74.5,0.05,,competitiv,,DA,Listează la prețul actual.,NS105 149.00 lei (0.86) | NS112 148.00 lei (0.85) | NS116 116.99 lei (0.84) | NSE110 46.73 lei (0.8)
+NS124,Solbancuri,A,130 x 65,142.66,71.33,56.26,1.27,NS116,0.81,116.99,58.49,0.22,,ușor peste,118.99,DA,Coboară la ~118.99 lei/bară sau vinde-l în kit.,NS109 72.44 lei (0.79) | NS112 148.00 lei (0.79) | REFA11 148.00 lei (0.77) | NSE110 46.73 lei (0.77)
+NS129,Solbancuri,A,200 x 100,194.47,97.23,74.63,1.3,REFA10,0.75,139.0,69.5,0.4,,scump,145.99,DA,Coboară la ~145.99 lei/bară.,NS103 156.00 lei (0.74) | NS119 153.00 lei (0.72) | NS105 149.00 lei (0.71) | NSE110 46.73 lei (0.64)
+NS161,Solbancuri,A,155 x 80,165.58,82.79,68.57,1.21,NS118,0.92,149.0,74.5,0.11,,ușor peste,143.99,DA,Coboară la ~143.99 lei/bară sau vinde-l în kit.,NS105 149.00 lei (0.86) | NS110 112.00 lei (0.84) | NS112 148.00 lei (0.82) | NSE110 46.73 lei (0.84)
+NS160,Solbancuri,A,270 x 85,207.08,103.54,75.89,1.36,NS103,0.82,156.0,78.0,0.33,,scump,159.99,DA,Coboară la ~159.99 lei/bară.,NS105 149.00 lei (0.64) | NS118 149.00 lei (0.61) | NS116 116.99 lei (0.54)
+NS137,Solbancuri,A,150 x 90,161.09,80.55,74.35,1.08,NS118,0.9,149.0,74.5,0.08,,competitiv,,DA,Listează la prețul actual.,NS105 149.00 lei (0.89) | NS112 148.00 lei (0.78) | REFA10 139.00 lei (0.78) | NSE110 46.73 lei (0.76)
+NS159,Solbancuri,A,200 x 150,221.14,110.57,74.07,1.49,NS103,0.62,156.0,78.0,,,ușor peste,177.99,DA,Coboară la ~177.99 lei/bară sau vinde-l în kit.,REFA10 139.00 lei (0.59) | NS105 149.00 lei (0.59) | NS118 149.00 lei (0.57)
+NS126,Solbancuri,A,140 x 125,179.71,89.86,73.23,1.23,REFA10,0.78,139.0,69.5,0.29,,scump,145.99,DA,Coboară la ~145.99 lei/bară.,REFA11 148.00 lei (0.72) | NS119 153.00 lei (0.72) | NS105 149.00 lei (0.7) | NSE110 46.73 lei (0.67)
+NA175,Ancadramente,B,80 x 80,124.05,62.02,38.86,1.6,NA110,0.61,68.35,34.17,,,scump,93.99,DA,Coboară la ~93.99 lei/bară.,NA141 98.41 lei (0.61) | NA103 66.22 lei (0.6) | NA120 93.97 lei (0.58) | NAE110 24.78 lei (0.61)
+NA134,Ancadramente,B,160 x 60,143.91,71.95,71.8,1.0,NA130,0.84,152.0,76.0,-0.05,,competitiv,,DA,Listează la prețul actual.,NA131 136.00 lei (0.77) | REMA13 142.00 lei (0.75) | REMA10 234.00 lei (0.73) | NAE121 32.74 lei (0.67)
+NA157,Ancadramente,B,68 x 20,,,47.21,,NA111,0.71,106.0,53.0,,,fără preț,,,Preț de pornire propus: ~94.99 lei/bară (nivelul pieței pentru mărimea asta).,NA101 82.32 lei (0.68) | NA102 62.09 lei (0.38) | REMA21 99.99 lei (0.37)
+NA227,Ancadramente,B,130 x 55,135.65,67.83,63.27,1.07,REMA13,0.8,142.0,71.0,-0.04,,competitiv,,DA,Listează la prețul actual.,NA123 85.72 lei (0.79) | NA130 152.00 lei (0.78) | NA131 136.00 lei (0.78) | NAE110 24.78 lei (0.76)
+NA228,Ancadramente,B,165 x 60,144.61,72.31,86.69,0.83,NA130,0.86,152.0,76.0,-0.05,,competitiv,,DA,Listează la prețul actual.,REMA10 234.00 lei (0.76) | NA131 136.00 lei (0.74) | REMA13 142.00 lei (0.73) | NAE121 32.74 lei (0.67)
+NA173,Ancadramente,B,225 x 140,239.75,119.88,96.5,1.24,NA127,0.5,193.0,96.5,,,competitiv,,DA,Listează la prețul actual.,NA114 146.00 lei (0.44) | NA113 102.00 lei (0.44) | NA109 84.94 lei (0.44)
+NA237,Ancadramente,B,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA165,Ancadramente,B,115 x 50,129.03,64.52,39.73,1.62,NA123,0.84,85.72,42.86,0.51,,scump,83.99,DA,Coboară la ~83.99 lei/bară.,NA109 84.94 lei (0.81) | NA118 67.32 lei (0.8) | REMA13 142.00 lei (0.79) | NAE110 24.78 lei (0.75)
+NA135,Ancadramente,B,220 x 40,,,78.54,,NA126,0.91,122.0,61.0,,,fără preț,,,Preț de pornire propus: ~157.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA15 128.00 lei (0.78) | REMA10 234.00 lei (0.71) | REMA20 130.00 lei (0.69) | NAE121 32.74 lei (0.68)
+NA140,Ancadramente,B,120 x 60,,,56.95,,NA130,0.86,152.0,76.0,,,fără preț,,,Preț de pornire propus: ~113.99 lei/bară (nivelul pieței pentru mărimea asta).,NA123 85.72 lei (0.75) | NA141 98.41 lei (0.75) | REMA13 142.00 lei (0.69) | NAE110 24.78 lei (0.67)
+NA191,Ancadramente,B,70 x 55,114.28,57.14,41.6,1.37,NA110,0.75,68.35,34.17,0.67,,scump,71.99,DA,Coboară la ~71.99 lei/bară.,NA123 85.72 lei (0.68) | NA141 98.41 lei (0.62) | NA103 66.22 lei (0.61) | NAE110 24.78 lei (0.75)
+REMA10,Ancadramente,B,180 x 45,273.04,136.52,54.47,2.51,NA126,0.82,122.0,61.0,1.24,234.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA121 76.47 lei (0.77) | REMA15 128.00 lei (0.75) | REMA11 115.00 lei (0.75) | NAE121 32.74 lei (0.77)
+NA238,Ancadramente,B,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA,Ancadramente,B,70 x 20,253.05,126.53,47.38,2.67,NA111,0.73,106.0,53.0,1.39,,scump,99.99,,Coboară la ~99.99 lei/bară.,NA101 82.32 lei (0.66) | NA102 62.09 lei (0.4) | NA103 66.22 lei (0.38)
+NA142,Ancadramente,B,150 x 75,152.7,76.35,80.83,0.94,NA130,0.77,152.0,76.0,0.0,,competitiv,,DA,Listează la prețul actual.,REMA13 142.00 lei (0.69) | NA127 193.00 lei (0.67) | NA131 136.00 lei (0.67) | NAE121 32.74 lei (0.66)
+NCL115,Colțare / bosaje,B,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NCL111,Colțare / bosaje,B,310 x 40,265.74,132.87,,,NCL101,0.4,54.01,180.03,,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (0.4) | NCL107 308.00 lei (0.1)
+NC142,Cornișe,B,515 x 140,451.89,225.94,155.84,1.45,NC107,0.68,298.0,149.0,,,ușor peste,374.99,DA,Coboară la ~374.99 lei/bară sau vinde-l în kit.,NC105 294.00 lei (0.56) | NC108 346.00 lei (0.56) | NC106 665.00 lei (0.52)
+NC149,Cornișe,B,290 x 150,318.91,159.46,135.31,1.18,NC110,0.77,249.0,124.5,0.28,,scump,261.99,DA,Coboară la ~261.99 lei/bară.,NC105 294.00 lei (0.73) | NC111 270.00 lei (0.71) | NC112 187.00 lei (0.64)
+NC167,Cornișe,B,300 x 140,301.83,150.91,139.95,1.08,NC105,0.82,294.0,147.0,0.03,,competitiv,,DA,Listează la prețul actual.,NC110 249.00 lei (0.82) | NC107 298.00 lei (0.76) | NC111 270.00 lei (0.68)
+NS167,Solbancuri,B,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS164,Solbancuri,B,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS132,Solbancuri,B,175 x 130,211.57,105.78,75.16,1.41,NS118,0.66,149.0,74.5,,,ușor peste,180.99,DA,Coboară la ~180.99 lei/bară sau vinde-l în kit.,NS119 153.00 lei (0.65) | NS105 149.00 lei (0.65) | REFA10 139.00 lei (0.64)
+NS148,Solbancuri,B,120 x 100,150.42,75.21,67.62,1.11,REFA10,0.93,139.0,69.5,0.08,,ușor peste,142.99,DA,Coboară la ~142.99 lei/bară sau vinde-l în kit.,NS119 153.00 lei (0.93) | NS110 112.00 lei (0.86) | NS111 91.08 lei (0.79) | NSE110 46.73 lei (0.86)
+NS152,Solbancuri,B,180 x 150,209.83,104.92,73.58,1.43,NS119,0.64,153.0,76.5,,,ușor peste,176.99,DA,Coboară la ~176.99 lei/bară sau vinde-l în kit.,NS118 149.00 lei (0.62) | REFA10 139.00 lei (0.6) | NS105 149.00 lei (0.6)
+NA133,Ancadramente,C,245 x 50,,,91.71,,NA127,0.65,193.0,96.5,,,fără preț,,,Preț de pornire propus: ~183.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA10 234.00 lei (0.63) | NA126 122.00 lei (0.62) | NA131 136.00 lei (0.61)
+NA137,Ancadramente,C,120 x 50,127.0,63.5,65.57,0.97,NA117,0.83,116.0,58.0,0.09,,competitiv,,DA,Listează la prețul actual.,NA131 136.00 lei (0.8) | REMA13 142.00 lei (0.8) | NA116 102.00 lei (0.79) | NAE110 24.78 lei (0.71)
+NA138,Ancadramente,C,220 x 35,,,63.39,,REMA15,0.91,128.0,64.0,,,fără preț,,,Preț de pornire propus: ~126.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA20 130.00 lei (0.82) | NA126 122.00 lei (0.78) | REMA10 234.00 lei (0.6)
+NA139,Ancadramente,C,150 x 80,,,71.83,,NA130,0.68,152.0,76.0,,,fără preț,,,Preț de pornire propus: ~143.99 lei/bară (nivelul pieței pentru mărimea asta).,NA131 136.00 lei (0.62) | REMA13 142.00 lei (0.56) | NA127 193.00 lei (0.54)
+NA143,Ancadramente,C,200 x 40,,,78.56,,NA126,1.0,122.0,61.0,,,fără preț,,,Preț de pornire propus: ~157.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA15 128.00 lei (0.88) | REMA10 234.00 lei (0.79) | REMA20 130.00 lei (0.78) | NAE121 32.74 lei (0.75)
+NA144,Ancadramente,C,150 x 40,,,51.58,,NA121,1.0,76.47,38.23,,,fără preț,,,Preț de pornire propus: ~103.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA11 115.00 lei (1.0) | NA124 118.00 lei (1.0) | REMA14 124.00 lei (0.87) | NAE121 32.74 lei (1.0)
+NA146,Ancadramente,C,220 x 20,,,50.39,,REMA15,0.48,128.0,64.0,,,fără preț,,,Preț de pornire propus: ~100.99 lei/bară (nivelul pieței pentru mărimea asta).,NA111 106.00 lei (0.44) | NA126 122.00 lei (0.41) | REMA20 130.00 lei (0.39)
+NA148,Ancadramente,C,170 x 100,,,86.85,,NA127,0.43,193.0,96.5,,,fără preț,,,Preț de pornire propus: ~173.99 lei/bară (nivelul pieței pentru mărimea asta).,NA130 152.00 lei (0.42) | REMA10 234.00 lei (0.39) | NA131 136.00 lei (0.38)
+NA150,Ancadramente,C,50 x 20,,,46.51,,NA101,0.63,82.32,41.16,,,fără preț,,,Preț de pornire propus: ~93.99 lei/bară (nivelul pieței pentru mărimea asta).,NA111 106.00 lei (0.52) | REMA21 99.99 lei (0.22) | NA102 62.09 lei (0.19)
+NA152,Ancadramente,C,180 x 40,,,80.99,,NA126,0.9,122.0,61.0,,,fără preț,,,Preț de pornire propus: ~161.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA10 234.00 lei (0.89) | REMA20 130.00 lei (0.88) | NA121 76.47 lei (0.83) | NAE121 32.74 lei (0.83)
+NA153,Ancadramente,C,130 x 50,,,61.2,,REMA13,0.93,142.0,71.0,,,fără preț,,,Preț de pornire propus: ~122.99 lei/bară (nivelul pieței pentru mărimea asta).,NA131 136.00 lei (0.87) | NA123 85.72 lei (0.82) | REMA14 124.00 lei (0.8) | NAE121 32.74 lei (0.67)
+NA154,Ancadramente,C,285 x 75,,,96.5,,NA127,0.88,193.0,96.5,,,fără preț,,,Preț de pornire propus: ~193.99 lei/bară (nivelul pieței pentru mărimea asta).,NA130 152.00 lei (0.29) | NA126 122.00 lei (0.24) | REMA10 234.00 lei (0.23)
+NA155,Ancadramente,C,40 x 35,,,31.78,,NA122,0.4,95.03,47.52,,,fără preț,,,Preț de pornire propus: ~63.99 lei/bară (nivelul pieței pentru mărimea asta).,NA101 82.32 lei (0.38) | NA103 66.22 lei (0.38) | NA113 102.00 lei (0.36)
+NA156,Ancadramente,C,150 x 40,,,51.58,,NA121,1.0,76.47,38.23,,,fără preț,,,Preț de pornire propus: ~103.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA11 115.00 lei (1.0) | NA124 118.00 lei (1.0) | REMA14 124.00 lei (0.87) | NAE121 32.74 lei (1.0)
+NA158,Ancadramente,C,100 x 80,,,43.59,,NA141,0.69,98.41,49.2,,,fără preț,,,Preț de pornire propus: ~87.99 lei/bară (nivelul pieței pentru mărimea asta).,NA110 68.35 lei (0.59) | NA120 93.97 lei (0.5) | NA130 152.00 lei (0.46)
+NA159,Ancadramente,C,100 x 30,,,42.0,,NA145,0.88,87.36,43.68,,,fără preț,,,Preț de pornire propus: ~83.99 lei/bară (nivelul pieței pentru mărimea asta).,NA102 62.09 lei (0.83) | NA119 103.00 lei (0.8) | NA122 95.03 lei (0.78) | NAE102 16.78 lei (0.83)
+NA160,Ancadramente,C,180 x 40,,,80.99,,NA126,0.9,122.0,61.0,,,fără preț,,,Preț de pornire propus: ~161.99 lei/bară (nivelul pieței pentru mărimea asta).,REMA10 234.00 lei (0.89) | REMA20 130.00 lei (0.88) | NA121 76.47 lei (0.83) | NAE121 32.74 lei (0.83)
+NA162,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA163,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA164,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA166,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA167,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA168,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA169,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA170,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA171,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA172,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA174,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA177,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA178,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA179,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA180,Ancadramente,C,112 x 80,138.7,69.35,52.72,1.32,NA110,0.69,68.35,34.17,,,ușor peste,126.99,DA,Coboară la ~126.99 lei/bară sau vinde-l în kit.,NA141 98.41 lei (0.66) | NA130 152.00 lei (0.65) | NA116 102.00 lei (0.63) | NAE110 24.78 lei (0.69)
+NA181,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA183,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA184,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA185,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA187,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA188,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA189,Ancadramente,C,110 x 55,,,44.04,,NA123,0.84,85.72,42.86,,,fără preț,,,Preț de pornire propus: ~88.99 lei/bară (nivelul pieței pentru mărimea asta).,NA110 68.35 lei (0.77) | NA125 111.00 lei (0.75) | NA109 84.94 lei (0.75) | NAE110 24.78 lei (0.77)
+NA192,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA193,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA195,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA196,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA197,Ancadramente,C,100 x 80,133.0,66.5,52.0,1.28,NA110,0.74,68.35,34.17,0.95,,scump,71.99,NU,Coboară la ~71.99 lei/bară (marja ar scădea sub 2×: mai bine kit sau premium cu argument de formă).,NA141 98.41 lei (0.69) | NA130 152.00 lei (0.63) | NA122 95.03 lei (0.6) | NAE110 24.78 lei (0.74)
+NA198,Ancadramente,C,130 x 100,,,63.27,,NA130,0.62,152.0,76.0,,,fără preț,,,Preț de pornire propus: ~126.99 lei/bară (nivelul pieței pentru mărimea asta).,NA123 85.72 lei (0.61) | REMA13 142.00 lei (0.59) | NA118 67.32 lei (0.58)
+NA199,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA200,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA207,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA208,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA215,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA216,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA217,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA218,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA219,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA220,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA221,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA222,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA224,Ancadramente,C,100 x 32,,,40.73,,NA145,0.84,87.36,43.68,,,fără preț,,,Preț de pornire propus: ~81.99 lei/bară (nivelul pieței pentru mărimea asta).,NA102 62.09 lei (0.83) | NA122 95.03 lei (0.82) | NA128 102.00 lei (0.78) | NAE102 16.78 lei (0.83)
+NA225,Ancadramente,C,105 x 54,119.98,59.99,43.75,1.37,NA141,0.84,98.41,49.2,0.22,,scump,91.99,DA,Coboară la ~91.99 lei/bară.,NA120 93.97 lei (0.75) | NA110 68.35 lei (0.73) | NA130 152.00 lei (0.71) | NAE110 24.78 lei (0.73)
+NA226,Ancadramente,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC115,Cornișe,C,185 x 85,,,78.66,,NC104,0.78,156.89,78.44,,,fără preț,,,Preț de pornire propus: ~157.99 lei/bară (nivelul pieței pentru mărimea asta).,NC109 168.00 lei (0.58) | NC103 146.91 lei (0.56) | NC101 103.00 lei (0.45)
+NC119,Cornișe,C,170 x 115,,,101.68,,NC109,0.66,168.0,84.0,,,fără preț,,,Preț de pornire propus: ~203.99 lei/bară (nivelul pieței pentru mărimea asta).,NC112 187.00 lei (0.65) | NC111 270.00 lei (0.51) | NC110 249.00 lei (0.48)
+NC120,Cornișe,C,225 x 150,,,124.85,,NC111,0.81,270.0,135.0,,,fără preț,,,Preț de pornire propus: ~249.99 lei/bară (nivelul pieței pentru mărimea asta).,NC112 187.00 lei (0.75) | NC105 294.00 lei (0.69) | NC110 249.00 lei (0.69)
+NC122,Cornișe,C,305 x 70,,,78.44,,NC104,0.6,156.89,78.44,,,fără preț,,,Preț de pornire propus: ~156.99 lei/bară (nivelul pieței pentru mărimea asta).,NC110 249.00 lei (0.47) | NC105 294.00 lei (0.39) | NC103 146.91 lei (0.34)
+NC123,Cornișe,C,460 x 80,,,149.0,,NC107,0.5,298.0,149.0,,,fără preț,,,Preț de pornire propus: ~298.99 lei/bară (nivelul pieței pentru mărimea asta).,NC104 156.89 lei (0.48) | NC108 346.00 lei (0.26) | NC110 249.00 lei (0.23)
+NC124,Cornișe,C,170 x 55,,,69.14,,NC101,0.82,103.0,51.5,,,fără preț,,,Preț de pornire propus: ~138.99 lei/bară (nivelul pieței pentru mărimea asta).,NC103 146.91 lei (0.8) | NC102 175.00 lei (0.6) | NC104 156.89 lei (0.46) | NCE101 45.38 lei (0.73)
+NC125,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC126,Cornișe,C,480 x 290,,,259.79,,NC106,0.74,665.0,332.5,,,fără preț,,,Preț de pornire propus: ~519.99 lei/bară (nivelul pieței pentru mărimea asta).,NC108 346.00 lei (0.62) | NC107 298.00 lei (0.46) | NC111 270.00 lei (0.42)
+NC127,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC128,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC129,Cornișe,C,587 x 280,,,332.5,,NC106,0.66,665.0,332.5,,,fără preț,,,Preț de pornire propus: ~665.99 lei/bară (nivelul pieței pentru mărimea asta).,NC108 346.00 lei (0.41) | NC107 298.00 lei (0.15) | NC105 294.00 lei (0.12)
+NC130,Cornișe,C,205 x 90,,,95.56,,NC104,0.82,156.89,78.44,,,fără preț,,,Preț de pornire propus: ~191.99 lei/bară (nivelul pieței pentru mărimea asta).,NC109 168.00 lei (0.56) | NC111 270.00 lei (0.52) | NC103 146.91 lei (0.48)
+NC131,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC132,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC133,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC135,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC136,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC138,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC139,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC141,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC143,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC144,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC147,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC148,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC150,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC151,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC152,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC154,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC155,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC156,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC157,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC162,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC163,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC166,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC170,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC171,Cornișe,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS106,Solbancuri,C,120 x 75,,,54.68,,NS110,0.9,112.0,56.0,,,fără preț,,,Preț de pornire propus: ~109.99 lei/bară (nivelul pieței pentru mărimea asta).,NS111 91.08 lei (0.89) | NS104 125.00 lei (0.89) | NS112 148.00 lei (0.85) | NSE110 46.73 lei (0.9)
+NS120,Solbancuri,C,145 x 80,,,74.34,,NS118,0.97,149.0,74.5,,,fără preț,,,Preț de pornire propus: ~148.99 lei/bară (nivelul pieței pentru mărimea asta).,NS105 149.00 lei (0.94) | NS112 148.00 lei (0.87) | REFA11 148.00 lei (0.84) | NSE110 46.73 lei (0.83)
+NS121,Solbancuri,C,145 x 140,,,72.82,,NS105,0.61,149.0,74.5,,,fără preț,,,Preț de pornire propus: ~145.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA10 139.00 lei (0.58) | NS118 149.00 lei (0.54) | NS119 153.00 lei (0.54)
+NS122,Solbancuri,C,205 x 110,,,74.38,,NS103,0.7,156.0,78.0,,,fără preț,,,Preț de pornire propus: ~148.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA10 139.00 lei (0.52) | NS119 153.00 lei (0.49) | NS105 149.00 lei (0.48)
+NS123,Solbancuri,C,145 x 95,,,72.89,,NS105,0.89,149.0,74.5,,,fără preț,,,Preț de pornire propus: ~145.99 lei/bară (nivelul pieței pentru mărimea asta).,NS118 149.00 lei (0.83) | REFA10 139.00 lei (0.82) | NS119 153.00 lei (0.77) | NSE110 46.73 lei (0.75)
+NS125,Solbancuri,C,220 x 90,,,75.93,,NS103,0.81,156.0,78.0,,,fără preț,,,Preț de pornire propus: ~151.99 lei/bară (nivelul pieței pentru mărimea asta).,NS105 149.00 lei (0.6) | NS118 149.00 lei (0.57) | REFA10 139.00 lei (0.47)
+NS127,Solbancuri,C,100 x 90,,,61.45,,NS111,0.74,91.08,45.54,,,fără preț,,,Preț de pornire propus: ~122.99 lei/bară (nivelul pieței pentru mărimea asta).,NS104 125.00 lei (0.74) | NS119 153.00 lei (0.73) | NS110 112.00 lei (0.72) | NSE111 39.95 lei (0.74)
+NS128,Solbancuri,C,80 x 50,,,55.88,,REFA14,0.83,128.0,64.0,,,fără preț,,,Preț de pornire propus: ~111.99 lei/bară (nivelul pieței pentru mărimea asta).,NS102 76.73 lei (0.78) | REFA12 130.99 lei (0.72) | REFA15 120.00 lei (0.71)
+NS130,Solbancuri,C,150 x 100,,,72.81,,REFA10,0.83,139.0,69.5,,,fără preț,,,Preț de pornire propus: ~145.99 lei/bară (nivelul pieței pentru mărimea asta).,NS105 149.00 lei (0.82) | NS118 149.00 lei (0.8) | NS119 153.00 lei (0.8) | NSE110 46.73 lei (0.6)
+NS131,Solbancuri,C,180 x 100,,,72.83,,NS118,0.77,149.0,74.5,,,fără preț,,,Preț de pornire propus: ~145.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA10 139.00 lei (0.77) | NS105 149.00 lei (0.77) | NS103 156.00 lei (0.76) | NSE110 46.73 lei (0.66)
+NS133,Solbancuri,C,105 x 55,,,48.98,,NS109,0.81,72.44,36.22,,,fără preț,,,Preț de pornire propus: ~97.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA12 130.99 lei (0.77) | NS111 91.08 lei (0.69) | NS104 125.00 lei (0.69) | NSE111 39.95 lei (0.69)
+NS134,Solbancuri,C,105 x 60,,,58.7,,REFA12,0.86,130.99,65.5,,,fără preț,,,Preț de pornire propus: ~117.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA14 128.00 lei (0.76) | NS111 91.08 lei (0.75) | NS104 125.00 lei (0.75) | NSE111 39.95 lei (0.75)
+NS135,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS138,Solbancuri,C,165 x 130,,,72.82,,REFA10,0.53,139.0,69.5,,,fără preț,,,Preț de pornire propus: ~145.99 lei/bară (nivelul pieței pentru mărimea asta).,NS105 149.00 lei (0.53) | NS118 149.00 lei (0.52) | NS103 156.00 lei (0.52)
+NS139,Solbancuri,C,260 x 190,,,116.82,,NS103,0.18,156.0,78.0,,,fără preț,,,Preț de pornire propus: ~233.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA10 139.00 lei (0.01) | NS105 149.00 lei (0.01) | NS109 72.44 lei (0.0)
+NS140,Solbancuri,C,220 x 110,,,78.0,,NS103,0.64,156.0,78.0,,,fără preț,,,Preț de pornire propus: ~156.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA10 139.00 lei (0.48) | NS119 153.00 lei (0.45) | NS105 149.00 lei (0.43)
+NS141,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS142,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS144,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS145,Solbancuri,C,215 x 140,,,73.03,,NS119,0.52,153.0,76.5,,,fără preț,,,Preț de pornire propus: ~146.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA10 139.00 lei (0.51) | NS103 156.00 lei (0.49) | NS118 149.00 lei (0.48)
+NS146,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS147,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS149,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS150,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS151,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS153,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS154,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS155,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS156,Solbancuri,C,150 x 50,,,59.56,,NS109,0.78,72.44,36.22,,,fără preț,,,Preț de pornire propus: ~119.99 lei/bară (nivelul pieței pentru mărimea asta).,REFA13 142.00 lei (0.77) | REFA11 148.00 lei (0.65) | NS116 116.99 lei (0.65)
+NS157,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS158,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS114,Solbancuri,C,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA102,Ancadramente,X,95 x 30,71.06,35.53,41.76,0.85,NA145,0.9,87.36,43.68,-0.19,62.09,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA122 95.03 lei (0.8) | NA106 66.63 lei (0.75) | REMA12 110.00 lei (0.75) | NAE102 16.78 lei (1.0)
+NA107,Ancadramente,X,120 x 40,81.3,40.65,51.47,0.79,REMA14,0.92,124.0,62.0,-0.34,71.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA117 116.00 lei (0.89) | NA118 67.32 lei (0.87) | NA121 76.47 lei (0.85) | NAE121 32.74 lei (0.85)
+NA118,Ancadramente,X,120 x 40,77.08,38.54,46.9,0.82,REMA14,0.92,124.0,62.0,-0.38,67.32,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA109 84.94 lei (0.9) | NA107 71.00 lei (0.87) | NA125 111.00 lei (0.87) | NAE121 32.74 lei (0.78)
+NA103,Ancadramente,X,80 x 40,75.82,37.91,46.78,0.81,NA120,0.75,93.97,46.98,-0.19,66.22,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA107 71.00 lei (0.74) | NA117 116.00 lei (0.73) | NA116 102.00 lei (0.72) | NAE103 16.44 lei (1.0)
+NA106,Ancadramente,X,135 x 30,82.0,41.0,53.71,0.76,REMA22,0.88,113.0,56.5,-0.27,66.63,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA112 109.00 lei (0.85) | NA132 99.99 lei (0.84) | NA119 103.00 lei (0.82) | NAE104 25.94 lei (0.84)
+NA110,Ancadramente,X,90 x 55,84.91,42.45,52.28,0.81,NA141,0.8,98.41,49.2,-0.14,68.35,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA103 66.22 lei (0.7) | NA130 152.00 lei (0.67) | REMA13 142.00 lei (0.67) | NAE110 24.78 lei (1.0)
+NA104,Ancadramente,X,120 x 30,91.55,45.77,40.1,1.14,REMA12,0.88,110.0,55.0,-0.17,,ușor peste,84.99,DA,Coboară la ~84.99 lei/bară sau vinde-l în kit.,NA106 66.63 lei (0.84) | NA102 62.09 lei (0.82) | NA145 87.36 lei (0.81) | NAE104 25.94 lei (1.0)
+NA210,Ancadramente,X,120 x 40,77.52,38.76,52.01,0.75,NA117,0.92,116.0,58.0,-0.33,,competitiv,,DA,Listează la prețul actual.,REMA14 124.00 lei (0.92) | NA107 71.00 lei (0.89) | NA116 102.00 lei (0.88) | NAE121 32.74 lei (0.81)
+NA121,Ancadramente,X,150 x 40,89.23,44.62,59.48,0.75,REMA11,0.9,115.0,57.5,-0.22,76.47,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA124 118.00 lei (0.87) | REMA14 124.00 lei (0.87) | NA107 71.00 lei (0.85) | NAE121 32.74 lei (1.0)
+NA232,Ancadramente,X,120 x 45,79.53,39.77,37.56,1.06,NA123,1.0,85.72,42.86,-0.07,,competitiv,,,Listează la prețul actual.,NA107 71.00 lei (0.89) | NA118 67.32 lei (0.89) | NA117 116.00 lei (0.89) | NAE121 32.74 lei (0.69)
+NA231,Ancadramente,X,80 x 40,73.42,36.71,49.01,0.75,NA103,1.0,66.22,33.11,0.11,,ușor peste,69.99,,Coboară la ~69.99 lei/bară sau vinde-l în kit.,NA120 93.97 lei (0.8) | NA114 146.00 lei (0.73) | NA116 102.00 lei (0.7) | NAE103 16.44 lei (1.0)
+NA105,Ancadramente,X,175 x 40,163.7,81.85,72.91,1.12,REMA10,0.88,234.0,117.0,-0.3,,ușor peste,153.99,DA,Coboară la ~153.99 lei/bară sau vinde-l în kit.,NA126 122.00 lei (0.87) | NA121 76.47 lei (0.82) | REMA11 115.00 lei (0.8) | NAE121 32.74 lei (0.82)
+NA213,Ancadramente,X,95 x 30,71.84,35.92,40.58,0.89,NA145,0.89,87.36,43.68,-0.18,,competitiv,,DA,Listează la prețul actual.,NA102 62.09 lei (0.88) | NA122 95.03 lei (0.81) | NA113 102.00 lei (0.79) | NAE102 16.78 lei (0.88)
+NA229,Ancadramente,X,95 x 40,69.59,34.8,51.03,0.68,NA120,0.95,93.97,46.98,-0.26,,competitiv,,,Listează la prețul actual.,NA114 146.00 lei (0.86) | NA103 66.22 lei (0.84) | NA116 102.00 lei (0.83) | NAE103 16.44 lei (0.84)
+NA101,Ancadramente,X,60 x 25,96.0,48.0,41.73,1.15,REMA21,0.66,99.99,49.99,,82.32,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA145 87.36 lei (0.65) | NA102 62.09 lei (0.63) | NA111 106.00 lei (0.61) | NAE102 16.78 lei (0.63)
+NA126,Ancadramente,X,200 x 45,142.78,71.39,76.0,0.94,REMA10,0.87,234.0,117.0,-0.39,122.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REMA15 128.00 lei (0.77) | NA121 76.47 lei (0.7) | NA124 118.00 lei (0.7) | NAE121 32.74 lei (0.7)
+REMA3,Ancadramente,X,135 x 25,88.69,44.34,44.59,0.99,REMA21,0.82,99.99,49.99,-0.11,,competitiv,,DA,Listează la prețul actual.,NA132 99.99 lei (0.81) | NA106 66.63 lei (0.78) | REMA12 110.00 lei (0.77) | NAE104 25.94 lei (0.74)
+NA117,Ancadramente,X,120 x 40,82.98,41.49,49.62,0.84,REMA14,0.92,124.0,62.0,-0.33,116.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA107 71.00 lei (0.89) | NA116 102.00 lei (0.86) | NA125 111.00 lei (0.86) | NAE121 32.74 lei (0.79)
+NA122,Ancadramente,X,100 x 35,110.72,55.36,50.02,1.11,NA113,0.84,102.0,51.0,0.09,95.03,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA145 87.36 lei (0.83) | NA125 111.00 lei (0.81) | NA102 62.09 lei (0.8) | NAE102 16.78 lei (0.8)
+NA128,Ancadramente,X,120 x 35,111.61,55.8,49.57,1.13,NA117,0.86,116.0,58.0,-0.04,102.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA107 71.00 lei (0.84) | REMA12 110.00 lei (0.84) | NA118 67.32 lei (0.81) | NAE104 25.94 lei (0.82)
+NA111,Ancadramente,X,96 x 20,123.27,61.63,41.61,1.48,REMA21,0.73,99.99,49.99,0.23,106.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA102 62.09 lei (0.72) | NA145 87.36 lei (0.72) | NA122 95.03 lei (0.66) | NAE102 16.78 lei (0.72)
+NA125,Ancadramente,X,120 x 40,129.12,64.56,46.47,1.39,REMA14,0.92,124.0,62.0,0.04,111.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA118 67.32 lei (0.87) | NA123 85.72 lei (0.87) | NA117 116.00 lei (0.86) | NAE121 32.74 lei (0.76)
+REMA20,Ancadramente,X,180 x 35,151.47,75.73,49.73,1.52,REMA22,0.78,113.0,56.5,0.34,130.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA124 118.00 lei (0.76) | NA106 66.63 lei (0.75) | NA112 109.00 lei (0.75) | NAE121 32.74 lei (0.69)
+REMA22,Ancadramente,X,150 x 30,132.86,66.43,45.87,1.45,NA106,0.88,66.63,33.31,0.99,113.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA112 109.00 lei (0.88) | NA132 99.99 lei (0.84) | NA124 118.00 lei (0.79) | NAE104 25.94 lei (0.79)
+NA206,Ancadramente,X,50 x 50,,,39.41,,NA123,0.61,85.72,42.86,,,fără preț,,,Preț de pornire propus: ~78.99 lei/bară (nivelul pieței pentru mărimea asta).,NA110 68.35 lei (0.59) | NA101 82.32 lei (0.56) | NA109 84.94 lei (0.54)
+NA112,Ancadramente,X,145 x 30,127.88,63.94,46.75,1.37,NA132,0.88,99.99,49.99,0.28,109.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REMA22 113.00 lei (0.88) | NA106 66.63 lei (0.85) | NA119 103.00 lei (0.8) | NAE104 25.94 lei (0.8)
+REMA11,Ancadramente,X,150 x 40,134.09,67.05,52.98,1.27,NA121,0.9,76.47,38.23,0.75,115.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA124 118.00 lei (0.9) | REMA14 124.00 lei (0.87) | NA117 116.00 lei (0.81) | NAE121 32.74 lei (0.9)
+NA120,Ancadramente,X,100 x 40,109.59,54.8,48.31,1.13,NA117,0.81,116.0,58.0,-0.06,93.97,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA116 102.00 lei (0.8) | NA107 71.00 lei (0.78) | REMA14 124.00 lei (0.77) | NAE103 16.44 lei (0.75)
+NA145,Ancadramente,X,100 x 30,109.3,54.65,42.76,1.28,NA102,0.9,62.09,31.05,0.76,87.36,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA122 95.03 lei (0.83) | NA113 102.00 lei (0.8) | NA106 66.63 lei (0.77) | NAE102 16.78 lei (0.9)
+REMA21,Ancadramente,X,120 x 25,116.97,58.48,44.35,1.32,NA106,0.79,66.63,33.31,0.76,99.99,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA145 87.36 lei (0.77) | REMA22 113.00 lei (0.76) | REMA12 110.00 lei (0.75) | NAE104 25.94 lei (0.8)
+NA127,Ancadramente,X,250 x 75,225.91,112.95,84.7,1.33,NA130,0.59,152.0,76.0,,193.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REMA10 234.00 lei (0.57) | NA126 122.00 lei (0.56) | REMA15 128.00 lei (0.5)
+NA114,Ancadramente,X,110 x 40,170.08,85.04,45.97,1.85,NA109,0.87,84.94,42.47,1.0,146.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA118 67.32 lei (0.86) | REMA14 124.00 lei (0.85) | NA113 102.00 lei (0.83) | NAE102 16.78 lei (0.67)
+NA182,Ancadramente,X,70 x 40,101.05,50.52,48.98,1.03,NA103,0.88,66.22,33.11,0.53,,scump,69.99,DA,Coboară la ~69.99 lei/bară.,NA120 93.97 lei (0.7) | NA114 146.00 lei (0.64) | NA116 102.00 lei (0.61) | NAE103 16.44 lei (0.88)
+NA190,Ancadramente,X,100 x 70,132.7,66.35,41.43,1.6,NA110,0.71,68.35,34.17,,,scump,99.99,DA,Coboară la ~99.99 lei/bară.,NA123 85.72 lei (0.71) | NA122 95.03 lei (0.68) | NA141 98.41 lei (0.67) | NAE110 24.78 lei (0.71)
+REMA1,Ancadramente,X,140 x 30,127.88,63.94,51.93,1.23,NA132,0.87,99.99,49.99,0.28,,scump,104.99,DA,Coboară la ~104.99 lei/bară.,NA119 103.00 lei (0.83) | NA112 109.00 lei (0.8) | NA106 66.63 lei (0.77) | NAE104 25.94 lei (0.73)
+NA141,Ancadramente,X,100 x 55,123.13,61.56,51.76,1.19,NA110,0.8,68.35,34.17,0.8,98.41,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA120 93.97 lei (0.76) | NA130 152.00 lei (0.73) | NA116 102.00 lei (0.68) | NAE110 24.78 lei (0.8)
+NA116,Ancadramente,X,115 x 40,127.16,63.58,52.04,1.22,REMA14,0.88,124.0,62.0,0.03,102.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA117 116.00 lei (0.86) | NA107 71.00 lei (0.84) | NA118 67.32 lei (0.83) | NAE121 32.74 lei (0.75)
+NA131,Ancadramente,X,150 x 50,158.9,79.45,56.37,1.41,REMA13,0.93,142.0,71.0,0.12,136.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA121 76.47 lei (0.8) | REMA11 115.00 lei (0.8) | NA124 118.00 lei (0.8) | NAE121 32.74 lei (0.8)
+NA123,Ancadramente,X,120 x 45,99.98,49.99,44.01,1.14,NA125,0.87,111.0,55.5,-0.1,85.72,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA118 67.32 lei (0.84) | NA109 84.94 lei (0.84) | REMA14 124.00 lei (0.81) | NAE104 25.94 lei (0.71)
+NA113,Ancadramente,X,110 x 35,118.82,59.41,54.21,1.1,NA109,0.85,84.94,42.47,0.4,102.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA122 95.03 lei (0.84) | NA114 146.00 lei (0.83) | NA145 87.36 lei (0.8) | NAE102 16.78 lei (0.75)
+NA130,Ancadramente,X,140 x 60,177.53,88.77,63.11,1.41,REMA13,0.81,142.0,71.0,0.25,152.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA131 136.00 lei (0.77) | NA141 98.41 lei (0.73) | REMA10 234.00 lei (0.71) | NAE121 32.74 lei (0.7)
+REMA14,Ancadramente,X,140 x 50,144.01,72.0,71.49,1.01,REMA13,1.0,142.0,71.0,0.01,124.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA131 136.00 lei (0.93) | NA130 152.00 lei (0.83) | NA123 85.72 lei (0.76) | NAE121 32.74 lei (0.73)
+REMA12,Ancadramente,X,120 x 30,127.88,63.94,50.83,1.26,NA128,0.82,102.0,51.0,0.25,110.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA132 99.99 lei (0.81) | NA119 103.00 lei (0.8) | NA106 66.63 lei (0.79) | NAE104 25.94 lei (0.88)
+REMA13,Ancadramente,X,140 x 50,165.09,82.55,68.85,1.2,NA131,0.93,136.0,68.0,0.21,142.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA130 152.00 lei (0.81) | REMA14 124.00 lei (0.73) | REMA10 234.00 lei (0.72) | NAE121 32.74 lei (0.71)
+REMA15,Ancadramente,X,200 x 35,148.98,74.49,80.55,0.92,NA126,0.81,122.0,61.0,0.22,128.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REMA10 234.00 lei (0.75) | REMA20 130.00 lei (0.74) | NA121 76.47 lei (0.71) | NAE121 32.74 lei (0.71)
+NA109,Ancadramente,X,115 x 40,99.09,49.55,55.99,0.89,NA118,0.9,67.32,33.66,0.47,84.94,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REMA14 124.00 lei (0.88) | NA114 146.00 lei (0.87) | NA125 111.00 lei (0.85) | NAE104 25.94 lei (0.74)
+NA132,Ancadramente,X,145 x 30,117.01,58.51,48.2,1.21,NA112,0.88,109.0,54.5,0.07,99.99,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA106 66.63 lei (0.84) | REMA22 113.00 lei (0.84) | NA119 103.00 lei (0.83) | NAE104 25.94 lei (0.79)
+NA119,Ancadramente,X,130 x 30,129.01,64.5,46.04,1.4,NA132,0.83,99.99,49.99,0.29,103.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA106 66.63 lei (0.82) | REMA12 110.00 lei (0.8) | NA112 109.00 lei (0.8) | NAE104 25.94 lei (0.8)
+NA124,Ancadramente,X,150 x 40,137.82,68.91,52.63,1.31,REMA11,0.9,115.0,57.5,0.2,118.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NA121 76.47 lei (0.87) | REMA14 124.00 lei (0.87) | NA118 67.32 lei (0.8) | NAE121 32.74 lei (0.87)
+NA201,Ancadramente,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA202,Ancadramente,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA203,Ancadramente,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA204,Ancadramente,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NA205,Ancadramente,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NCL107,Colțare / bosaje,X,300 x 30,248.09,248.09,,,NCL101,0.46,54.01,180.03,,308.0,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NCL102 51.57 lei (0.46)
+NCL106,Colțare / bosaje,X,250 x 30,223.29,223.29,218.94,1.02,NCL101,0.54,54.01,180.03,,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (0.54) | NCL107 308.00 lei (0.42)
+NCL101,Colțare / bosaje,X,200 x 30,67.12,33.56,257.85,0.13,NCL102,0.94,51.57,257.85,-0.87,54.01,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NCL107 308.00 lei (0.12)
+NCL110,Colțare / bosaje,X,200 x 30,86.84,43.42,218.94,0.2,NCL101,1.0,54.01,180.03,-0.76,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (1.0) | NCL107 308.00 lei (0.0)
+NCL102,Colțare / bosaje,X,200 x 30,64.09,32.05,180.03,0.18,NCL101,0.94,54.01,180.03,-0.82,51.57,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NCL107 308.00 lei (0.13)
+NCL103,Colțare / bosaje,X,250 x 40,74.86,37.43,218.15,0.17,NCL101,0.75,54.01,180.03,-0.79,,competitiv,,,Listează la prețul actual.,NCL102 51.57 lei (0.72) | NCL107 308.00 lei (0.13)
+NC104,Cornișe,X,220 x 80,194.74,97.37,97.13,1.0,NC103,0.59,146.91,73.45,,156.89,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC109 168.00 lei (0.58) | NC111 270.00 lei (0.57) | NC105 294.00 lei (0.54)
+NC103,Cornișe,X,190 x 50,182.37,91.19,72.07,1.27,NC102,0.73,175.0,87.5,0.04,146.91,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC101 103.00 lei (0.73) | NC104 156.89 lei (0.59) | NC109 168.00 lei (0.46) | NCE101 45.38 lei (0.68)
+NC101,Cornișe,X,170 x 45,120.1,60.05,79.93,0.75,NC103,0.73,146.91,73.45,-0.18,103.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC102 175.00 lei (0.73) | NC104 156.89 lei (0.53) | NC109 168.00 lei (0.48) | NCE101 45.38 lei (0.94)
+NC159,Cornișe,X,220 x 80,187.43,93.72,78.63,1.19,NC104,0.95,156.89,78.44,0.19,,ușor peste,164.99,DA,Coboară la ~164.99 lei/bară sau vinde-l în kit.,NC109 168.00 lei (0.62) | NC103 146.91 lei (0.61) | NC111 270.00 lei (0.6)
+NC110,Cornișe,X,285 x 130,289.15,144.57,143.84,1.01,NC107,0.72,298.0,149.0,-0.03,249.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC105 294.00 lei (0.67) | NC111 270.00 lei (0.66) | NC112 187.00 lei (0.58)
+NC111,Cornișe,X,215 x 160,315.22,157.61,120.83,1.3,NC112,0.73,187.0,93.5,0.69,270.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC105 294.00 lei (0.67) | NC110 249.00 lei (0.66) | NC104 156.89 lei (0.57)
+NC168,Cornișe,X,150 x 100,,,85.57,,NC109,0.86,168.0,84.0,,,fără preț,,,Preț de pornire propus: ~171.99 lei/bară (nivelul pieței pentru mărimea asta).,NC112 187.00 lei (0.7) | NC104 156.89 lei (0.59) | NC111 270.00 lei (0.54)
+NC108,Cornișe,X,400 x 203,403.28,201.64,200.09,1.01,NC107,0.75,298.0,149.0,0.35,346.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC105 294.00 lei (0.7) | NC106 665.00 lei (0.57) | NC110 249.00 lei (0.56)
+NC109,Cornișe,X,135 x 100,196.13,98.06,100.97,0.97,NC112,0.71,187.0,93.5,,168.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC104 156.89 lei (0.58) | NC111 270.00 lei (0.54) | NC110 249.00 lei (0.5)
+NC102,Cornișe,X,195 x 40,218.32,109.16,66.55,1.64,NC103,0.73,146.91,73.45,0.49,175.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC101 103.00 lei (0.73) | NC104 156.89 lei (0.5) | NC111 270.00 lei (0.36) | NCE101 45.38 lei (0.78)
+NC116,Cornișe,X,300 x 200,376.31,188.16,152.24,1.24,NC108,0.76,346.0,173.0,0.09,,ușor peste,319.99,DA,Coboară la ~319.99 lei/bară sau vinde-l în kit.,NC105 294.00 lei (0.74) | NC111 270.00 lei (0.69) | NC110 249.00 lei (0.68)
+NC105,Cornișe,X,320 x 160,342.5,171.25,152.6,1.12,NC108,0.7,346.0,173.0,,294.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC107 298.00 lei (0.69) | NC111 270.00 lei (0.67) | NC110 249.00 lei (0.67)
+NC107,Cornișe,X,405 x 130,,,148.53,,NC108,0.75,346.0,173.0,,298.0,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC110 249.00 lei (0.72) | NC105 294.00 lei (0.69) | NC111 270.00 lei (0.51)
+NC112,Cornișe,X,,,,129.33,,NC109,0.68,168.0,84.0,,187.0,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC111 270.00 lei (0.66) | NC108 346.00 lei (0.62) | NC110 249.00 lei (0.61) | NCE101 45.38 lei (0.6)
+NC106,Cornișe,X,500 x 290,,,173.0,,NC108,0.63,346.0,173.0,,665.0,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NC107 298.00 lei (0.48) | NC105 294.00 lei (0.41) | NC111 270.00 lei (0.37)
+NC201,Cornișe,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC202,Cornișe,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NC204,Cornișe,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS111,Solbancuri,X,110 x 75,104.21,52.1,64.03,0.81,NS104,0.93,125.0,62.5,-0.17,91.08,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS110 112.00 lei (0.89) | NS112 148.00 lei (0.86) | NS118 149.00 lei (0.77) | NSE111 39.95 lei (1.0)
+NS109,Solbancuri,X,130 x 55,89.99,44.99,67.87,0.66,REFA13,0.85,142.0,71.0,-0.37,72.44,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS116 116.99 lei (0.78) | NS112 148.00 lei (0.76) | NS110 112.00 lei (0.74) | NSE110 46.73 lei (0.74)
+NS110,Solbancuri,X,120 x 90,118.83,59.41,64.05,0.93,REFA10,0.89,139.0,69.5,-0.15,112.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS119 153.00 lei (0.86) | NS111 91.08 lei (0.84) | NS104 125.00 lei (0.82) | NSE110 46.73 lei (0.94)
+NS108,Solbancuri,X,125 x 100,116.12,58.06,67.84,0.86,REFA10,0.93,139.0,69.5,-0.16,,competitiv,,DA,Listează la prețul actual.,NS119 153.00 lei (0.93) | NS110 112.00 lei (0.81) | NS105 149.00 lei (0.79) | NSE110 46.73 lei (0.81)
+NS118,Solbancuri,X,150 x 80,173.79,86.89,68.36,1.27,NS105,0.9,149.0,74.5,0.17,149.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS112 148.00 lei (0.84) | NS110 112.00 lei (0.83) | NS116 116.99 lei (0.83) | NSE110 46.73 lei (0.83)
+NS112,Solbancuri,X,135 x 75,172.56,86.28,60.56,1.42,NS111,0.86,91.08,45.54,0.89,148.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS104 125.00 lei (0.84) | REFA11 148.00 lei (0.84) | NS110 112.00 lei (0.84) | NSE111 39.95 lei (0.86)
+REFA12,Solbancuri,X,90 x 60,123.42,61.71,49.74,1.24,REFA14,0.84,128.0,64.0,-0.04,130.99,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS111 91.08 lei (0.77) | NS102 76.73 lei (0.77) | NS109 72.44 lei (0.73) | NSE111 39.95 lei (0.77)
+NS116,Solbancuri,X,140 x 70,146.29,73.14,74.17,0.99,NS112,0.84,148.0,74.0,-0.01,116.99,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REFA11 148.00 lei (0.83) | NS118 149.00 lei (0.83) | REFA13 142.00 lei (0.82) | NSE110 46.73 lei (0.76)
+NS102,Solbancuri,X,70 x 55,89.49,44.74,63.24,0.71,REFA14,0.82,128.0,64.0,-0.3,76.73,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REFA12 130.99 lei (0.77) | REFA15 120.00 lei (0.73) | NS182 80.76 lei (0.73) | NSE111 39.95 lei (0.6)
+NS103,Solbancuri,X,190 x 85,181.25,90.62,69.62,1.3,NS105,0.74,149.0,74.5,0.22,156.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS118 149.00 lei (0.72) | NS116 116.99 lei (0.64) | NS112 148.00 lei (0.63) | NSE110 46.73 lei (0.63)
+REFA15,Solbancuri,X,75 x 65,140.3,70.15,56.19,1.25,REFA14,0.82,128.0,64.0,0.1,120.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS102 76.73 lei (0.73) | REFA12 130.99 lei (0.71) | REFA11 148.00 lei (0.65) | NSE111 39.95 lei (0.62)
+NS104,Solbancuri,X,110 x 75,145.26,72.63,58.03,1.25,NS111,0.93,91.08,45.54,0.59,125.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS110 112.00 lei (0.88) | NS112 148.00 lei (0.84) | NS118 149.00 lei (0.76) | NSE111 39.95 lei (0.93)
+REFA11,Solbancuri,X,140 x 70,172.56,86.28,67.85,1.27,NS112,0.84,148.0,74.0,0.17,148.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REFA13 142.00 lei (0.83) | NS116 116.99 lei (0.83) | NS118 149.00 lei (0.78) | NSE111 39.95 lei (0.76)
+REFA10,Solbancuri,X,125 x 100,162.64,81.32,68.99,1.18,NS119,0.88,153.0,76.5,0.06,139.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS110 112.00 lei (0.84) | NS105 149.00 lei (0.78) | NS111 91.08 lei (0.76) | NSE110 46.73 lei (0.84)
+REFA14,Solbancuri,X,80 x 60,148.98,74.49,54.71,1.36,REFA12,0.84,130.99,65.5,0.14,128.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REFA15 120.00 lei (0.82) | NS102 76.73 lei (0.82) | REFA13 142.00 lei (0.71) | NSE111 39.95 lei (0.66)
+NS119,Solbancuri,X,120 x 100,177.53,88.77,57.6,1.54,REFA10,0.88,139.0,69.5,0.28,153.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS110 112.00 lei (0.81) | NS111 91.08 lei (0.76) | NS112 148.00 lei (0.75) | NSE110 46.73 lei (0.81)
+NS101,Solbancuri,X,,,,,,,,,,,,fără preț,,,Stabilește prețul pornind de la piață.,
+NS105,Solbancuri,X,145 x 85,173.79,86.89,69.17,1.26,NS118,0.9,149.0,74.5,0.17,149.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,NS112 148.00 lei (0.82) | NS116 116.99 lei (0.82) | NS110 112.00 lei (0.81) | NSE110 46.73 lei (0.81)
+NS182,Solbancuri,X,,,,,,,,,,,80.76,la Dedeman,,,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,
+REFA13,Solbancuri,X,140 x 60,165.09,82.55,56.07,1.47,NS109,0.85,72.44,36.22,1.28,142.0,la Dedeman,,DA,Nu-l lista separat: clientul îl găsește mai ieftin la Dedeman.,REFA11 148.00 lei (0.83) | NS116 116.99 lei (0.82) | NS112 148.00 lei (0.78) | NSE110 46.73 lei (0.71)
