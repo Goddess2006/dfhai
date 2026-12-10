@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const zones = ["exterior", "interior"];
-const tabs = ["calculator", ...zones, "comparator"];
+const tabs = [...zones, "comparator"];
 const tabLinks = [...document.querySelectorAll("nav a")];
 const money = new Intl.NumberFormat("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const percent = new Intl.NumberFormat("ro-RO", { style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 0 });
@@ -12,18 +12,15 @@ const safeLink = value => typeof value === "string" && value.startsWith("https:/
 const image = value => safeLink(value) ? `<img loading="lazy" src="${escapeHTML(value)}" alt="">` : "";
 
 let active;
-let transfer = [];
 let timer;
 function route() {
   const section = location.hash.slice(1);
-  active = tabs.includes(section) ? section : "calculator";
+  active = tabs.includes(section) ? section : "exterior";
   for (const id of tabs) $(id === "comparator" ? "cmp" : id).hidden = active !== id;
   for (const link of tabLinks) {
     if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  $("calc-note").hidden = active !== "calculator";
-  if (active === "calculator" && !$("calculator").hasAttribute("src")) $("calculator").src = $("calculator").dataset.src;
   if (active === "comparator") render();
 }
 
@@ -36,24 +33,11 @@ window.listareStatus = (zone, text) => {
   const node = $("status-" + zone);
   if (node.textContent !== text) node.textContent = text;
 };
+window.listareAccess = editable => { $("editor-login").hidden = editable; };
 window.listareChanged = () => {
   clearTimeout(timer);
   if (active === "comparator") timer = setTimeout(render, 100);
 };
-function transferNow() {
-  const accept = $("calculator").contentWindow?.acceptCommercialProduct;
-  if (accept) {
-    for (const item of transfer) accept(item);
-    transfer = [];
-  }
-}
-window.addToOffer = item => {
-  transfer.push(item);
-  open("calculator");
-  transferNow();
-  $("calculator").focus();
-};
-$("calculator").addEventListener("load", transferNow);
 
 function render() {
   const lists = zones.map(zone => ({ zone, rows: $(zone).contentWindow?.commercialRows?.() }));

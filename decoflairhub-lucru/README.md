@@ -1,12 +1,12 @@
-# Deco&Flair Hub · Listare și ofertare
+# Deco&Flair Hub · Listări și comparator
 
-[Deschide spațiul privat](https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site)
+[Deschide pagina HTML de distribuit](https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site/listari.htm)
 
-Pagina HTML reunește calculatorul original de ofertă NMC și Deco&Flair, listările de exterior și interior și comparatorul comun cu Dedeman. Din comparator, codul produsului deschide fișa editabilă. Din fișă, butonul „Adaugă la oferta Deco&Flair” preia codul și prețul de la momentul adăugării. Prețurile din rândurile deja adăugate pot fi editate în calculator.
+Linkul oferă acces de consultare la listările de exterior și interior, comparatorul Dedeman și descărcarea CSV. Oricine primește linkul îl poate deschide fără cont. Din comparator, codul produsului deschide fișa acestuia. În pagina partajată, notele de lucru sunt vizibile doar proprietarului.
 
-În pagina găzduită, prefixul, decizia de listare, clasa, codul nou, prețul și nota se salvează în baza comună. Modificările se văd în comparator imediat în sesiunea curentă și în celelalte sesiuni conectate după sincronizare. Schimbările simultane ale unor câmpuri diferite se păstrează ambele. Pentru același câmp se păstrează ultima valoare primită de server. Pagina arată starea sincronizării și reîncearcă automat în caz de întrerupere. Descărcările CSV includ alegerile curente. Ofertele, ciornele, avizele și borderourile folosesc în continuare stocarea locală din calculator.
+Proprietarul intră prin „Autentificare pentru editare”, cu contul ChatGPT care deține Site-ul. Prefixul, decizia de listare, clasa, codul nou, prețul și nota se salvează în baza comună D1. Modificările se văd în comparator imediat în sesiunea de editare și după sincronizare pentru vizitatori. Schimbările simultane ale unor câmpuri diferite se păstrează ambele. Pentru același câmp se păstrează ultima valoare primită de server. Pagina arată starea sincronizării și reîncearcă automat în caz de întrerupere.
 
-Sursele din depozit includ selecțiile și prețurile de lansare de exterior. Modificările făcute în baze private ale artefactelor Claude au nevoie de un export din acele artefacte pentru migrare. Referința Dedeman vine din snapshot-urile versionate ale celor două selecții.
+Sursele din depozit includ selecțiile și prețurile de lansare de exterior. Modificările făcute în bazele private ale artefactelor Claude au nevoie de un export din acele artefacte pentru migrare. Referința Dedeman vine din snapshot-urile versionate ale celor două selecții.
 
 ## Actualizarea surselor HTML și a cataloagelor
 
@@ -17,6 +17,6 @@ python3 decoflairhub-lucru/build.py
 python3 -m http.server 8765 --bind 127.0.0.1 --directory decoflairhub-lucru/dist/client
 ```
 
-[Previzualizare locală](http://127.0.0.1:8765/). Previzualizarea salvează deciziile în browser. Imaginile folosesc URL-urile originale din cataloage.
+[Previzualizare locală](http://127.0.0.1:8765/listari.htm). Previzualizarea salvează deciziile în browser. Imaginile folosesc URL-urile originale din cataloage.
 
-Build-ul preia versiunea curentă a calculatorului din `nmc-calculator-oferta/` și datele de listare și Dedeman din cele două proiecte `decoflairhub-selectie-*/`. Prețul implicit curent de exterior este preluat din CSV-ul de listare când există pentru codul de bază. La interior se pornește de la prețul de pe site, iar coloana „Țintă” rămâne disponibilă pentru decizia comercială. Regenerarea și publicarea unei noi versiuni la același Site actualizează interfața și cataloagele. Baza D1 păstrează modificările comerciale pe produs și câmp între publicări.
+Build-ul preia datele de listare și Dedeman din cele două proiecte `decoflairhub-selectie-*/`. Prețul implicit curent de exterior este preluat din CSV-ul de listare când există pentru codul de bază. La interior se pornește de la prețul de pe site, iar coloana „Țintă” rămâne disponibilă pentru decizia comercială. Regenerarea și publicarea unei noi versiuni la același Site actualizează interfața și cataloagele. Baza păstrează modificările comerciale pe produs și câmp între publicări. Variabila de mediu `LISTARE_EDITOR_EMAIL` identifică proprietarul autorizat să editeze.

@@ -23,16 +23,21 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    if (!request.headers.get("oai-authenticated-user-id")) return json({ error: "Autentificare necesară" }, 401);
+    const email = request.headers.get("oai-authenticated-user-email")?.trim().toLowerCase();
+    const editor = env.LISTARE_EDITOR_EMAIL?.trim().toLowerCase();
+    const editable = Boolean(request.headers.get("oai-authenticated-user-id") && editor && email === editor);
     const zone = /^\/api\/alegeri\/(exterior|interior)$/.exec(url.pathname)?.[1];
     if (!zone) return json({ error: "Pagină inexistentă" }, 404);
 
     if (request.method === "GET") {
-      const { results } = await env.DB.prepare("SELECT cod, camp, valoare FROM alegeri WHERE zona = ?").bind(zone).all();
-      return json(results.map(row => [row.cod, row.camp, JSON.parse(row.valoare)]));
+      const { results } = await env.DB.prepare(
+        "SELECT cod, camp, valoare FROM alegeri WHERE zona = ? AND (? = 1 OR camp <> 'o')"
+      ).bind(zone, Number(editable)).all();
+      return json({ editable, rows: results.map(row => [row.cod, row.camp, JSON.parse(row.valoare)]) });
     }
 
     if (request.method !== "PATCH") return json({ error: "Metodă neacceptată" }, 405);
+    if (!editable) return json({ error: "Editează doar proprietarul" }, 403);
     if (request.headers.get("Origin") !== url.origin) return json({ error: "Origine neacceptată" }, 403);
     const body = await request.text();
     if (body.length > 250_000) return json({ error: "Cerere prea mare" }, 413);

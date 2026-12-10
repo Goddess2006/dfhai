@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construiește HTML-ul intern din versiunile curente ale surselor din depozit."""
+"""Construiește pagina de listare din versiunile curente ale surselor."""
 import csv
 import json
 from pathlib import Path
@@ -36,7 +36,13 @@ def listing(zone):
 
     page = dest / 'index.html'
     text = page.read_text()
-    text = replace(text, '<head>', '<head>\n<meta name="referrer" content="no-referrer">')
+    text = replace(text, '<head>', '''<head>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<style>
+html:not([data-editabil]) :is(.pref, [data-sel], .edit-help, .tools label:has(#all), #bulk, [data-gl], [data-tinta], [data-preset], .fld:has(#cn), .fld:has(#nt), .fld:has(#pp)) { display: none; }
+html:not([data-editabil]) :is(button[data-c], button[data-l]) { pointer-events: none; cursor: default; }
+</style>''')
     text = replace(text, '<script>\n{', '<script src="../sync.js"></script>\n<script>\n{')
     start = text.index('const LKEY=')
     end = text.index('const lei=', start)
@@ -48,19 +54,20 @@ function fill(im){
 }
 function hydrate(root){
   root.querySelectorAll('img[data-f]').forEach(im=>{im.loading='lazy';fill(im)});
+  applyEditability(root);
 }
 """ + text[end:]
     start = text.index('// salvare: localStorage')
     end = text.index('\nfunction view()', start)
     text = text[:start] + (HERE / 'listare-bridge.js').read_text().replace('__ZONE__', zone) + text[end:]
     text = replace(text, 'const price=it=>S(it.k).p??it.pret;', 'const price=it=>S(it.k).p??it.pret_hub??it.pret;')
-    text = replace(text, '    ${cmpBlock(it)}', '''    ${cmpBlock(it)}
-    ${price(it)?'<div><button class="btn pri" data-offer>Adaugă la oferta Deco&amp;Flair</button></div>':''}''')
     text = replace(text, 'if(!ok.has(c.tagName)){c.replaceWith', 'if(!ok.has(c.tagName)){walk(c);c.replaceWith')
     text = replace(text, 'id="save"', 'id="save" role="status"')
     text = replace(text, 'id="cn" value=', 'id="cn" maxlength="120" value=')
     text = replace(text, 'id="nt" rows=', 'id="nt" maxlength="4000" rows=')
     text = replace(text, 'isFinite(v)&&v>0?', 'isFinite(v)&&v>0&&v<=1e9?')
+    text = replace(text, 'Game · listate / total. Bifa listează sau scoate toată gama.',
+                   'Game · listate / total.<span class="edit-help"> Bifa listează sau scoate toată gama.</span>')
     start = text.index("  try{const dw=await window.claude")
     end = text.index("\n});", start)
     text = text[:start] + """  const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));
@@ -84,26 +91,15 @@ function hydrate(root){
     page.write_text(text)
 
 
-def calculator():
-    dest = PUBLIC / 'calculator'
-    dest.mkdir(exist_ok=True)
-    page = dest / 'index.html'
-    subprocess.run([sys.executable, ROOT / 'nmc-calculator-oferta/build.py', page], check=True)
-    text = page.read_text()
-    text = replace(text, 'return window.self!==window.top', 'return window.self!==window.top && !window.frameElement?.hasAttribute("data-calculator")')
-    if not text.rstrip().endswith('</script>'):
-        raise ValueError('Integrarea trebuie actualizată pentru noul final al calculatorului')
-    text += '<script src="../calculator-bridge.js"></script>\n</body>\n</html>\n'
-    page.write_text(text)
-
-
 def main():
     PUBLIC.mkdir(parents=True, exist_ok=True)
-    for name in ('index.html', 'hub.js', 'sync.js', 'calculator-bridge.js'):
+    shutil.rmtree(PUBLIC / 'calculator', ignore_errors=True)
+    (PUBLIC / 'calculator-bridge.js').unlink(missing_ok=True)
+    for name in ('index.html', 'hub.js', 'sync.js'):
         shutil.copyfile(HERE / name, PUBLIC / name)
+    shutil.copyfile(HERE / 'index.html', PUBLIC / 'listari.htm')
     for zone in ('exterior', 'interior'):
         listing(zone)
-    calculator()
     server = DIST / 'server'
     server.mkdir(exist_ok=True)
     shutil.copyfile(HERE / 'worker.js', server / 'index.js')

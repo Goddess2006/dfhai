@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-10
 Agent: Codex
 
+## Deco&Flair Hub — link HTML de consultare — Codex, 2026-12-10
+Pagina de distribuit este https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site/listari.htm. Include listările de exterior și interior, descărcările CSV și comparatorul Dedeman. Calculatorul de ofertă a fost scos din interfața și pachetul Site-ului.
+Vizitatorii consultă datele și modificările sincronizate fără cont. Editarea rămâne disponibilă proprietarului autentificat, prin `LISTARE_EDITOR_EMAIL` în mediul Site-ului. Notele de lucru sunt disponibile doar proprietarului. Build: `python3 decoflairhub-lucru/build.py`.
+
 ## Deco&Flair Hub — listare, comparator și ofertare într-o pagină HTML — Codex, 2026-12-10
 Spațiul de lucru este în `decoflairhub-lucru/` și combină calculatorul original cu listările de exterior (495 coduri), interior (270 coduri) și comparatorul Dedeman. Comparatorul recitește lista, codul și prețul pe măsură ce se editează. Fișa transferă un produs la prețul curent în oferta Deco&Flair. Deciziile comerciale din Site se sincronizează prin D1 pe produs și câmp. Ciornele, documentele și arhiva calculatorului sunt locale browserului.
 Site privat de lucru: https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site. Sursele din repo, inclusiv lista de prețuri de exterior, au fost preluate cu `python3 decoflairhub-lucru/build.py`. Pentru alte schimbări făcute anterior în bazele private ale artefactelor Claude e necesar exportul deciziilor. Pașii de regenerare și preview local sunt în README.

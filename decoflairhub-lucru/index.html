@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Listare și ofertare · Deco&amp;Flair Hub</title>
+<title>Listări și comparator · Deco&amp;Flair Hub</title>
 <style>
 :root{color-scheme:light;--text:#211d1a;--muted:#62574f;--line:#ded5cb;--surface:#fff;--bg:#f8f6f3;--accent:#794624;--pill:#f2e7db}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:1rem/1.5 system-ui,sans-serif}
@@ -17,7 +17,7 @@ nav a[aria-current="page"]{background:var(--accent);color:white;border-color:var
 .sync{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin:0;padding:.35rem clamp(.85rem,4vw,3rem);background:var(--pill);color:var(--muted);font-size:.875rem}
 .layout{min-height:100dvh;display:flex;flex-direction:column}.layout main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .frame{border:0;display:block;width:100%;height:100%;min-height:70dvh;background:var(--surface)}
-.quick{background:var(--surface);padding:.3rem clamp(.85rem,4vw,3rem);font-size:.875rem;color:var(--muted)}.quick a{display:inline-flex;align-items:center;min-height:44px;margin-right:.65rem}
+.sync a{margin-inline-start:auto}
 #cmp{width:100%;min-width:0;max-width:96rem;padding:clamp(.85rem,4vw,2.5rem);margin-inline:auto}
 h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;margin:0 0 .45rem}.note{color:var(--muted);margin:0 0 1.15rem}
 .filters{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin:.75rem 0}.filters label{display:grid;gap:.2rem;font-size:.9rem;font-weight:650}
@@ -33,9 +33,8 @@ table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:52rem}th,td{
 </head>
 <body>
 <div class="layout">
-<header><p>Deco&amp;Flair Hub</p><h1>Listare și ofertare</h1></header>
+<header><p>Deco&amp;Flair Hub</p><h1>Listări și comparator</h1></header>
 <nav aria-label="Instrumente">
-  <a href="#calculator">Calculator ofertă</a>
   <a href="#exterior">Listare exterior</a>
   <a href="#interior">Listare interior</a>
   <a href="#comparator">Comparator Dedeman</a>
@@ -43,15 +42,14 @@ table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:52rem}th,td{
 <div class="sync" aria-live="polite">
   <span>Exterior · <span id="status-exterior">Se încarcă…</span></span>
   <span>Interior · <span id="status-interior">Se încarcă…</span></span>
+  <a id="editor-login" href="/signin-with-chatgpt?return_to=%2Flistari.htm" target="_top" hidden>Autentificare pentru editare</a>
 </div>
-<div class="quick" id="calc-note" hidden><a href="calculator/" target="_blank" rel="noopener">Deschide calculatorul separat pentru tipărire</a> Ofertele și arhivele se salvează în acest browser.</div>
 <main id="main">
-  <iframe class="frame" id="calculator" data-calculator data-src="calculator/" title="Calculator de ofertă" hidden></iframe>
   <iframe class="frame" id="exterior" title="Aplicație de listare exterior" hidden></iframe>
   <iframe class="frame" id="interior" title="Aplicație de listare interior" hidden></iframe>
   <section id="cmp" hidden>
     <h2 tabindex="-1">Comparator de preț cu Dedeman</h2>
-    <p class="note">Prețuri cu TVA. Listarea, codul și prețul Deco&amp;Flair se actualizează din fișa produsului. Referință Dedeman din 10 decembrie 2026.</p>
+    <p class="note">Prețuri cu TVA. Referință Dedeman din 10 decembrie 2026.</p>
     <div class="filters">
       <label>Caută produs <input type="search" id="q" placeholder="Cod sau denumire"></label>
       <label>Zonă <select id="zone"><option value="">Interior și exterior</option><option value="exterior">Exterior</option><option value="interior">Interior</option></select></label>

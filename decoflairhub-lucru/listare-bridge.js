@@ -1,10 +1,22 @@
 let savedState;
 let lastState = "";
+let editable = false;
 const syncWrite = window.syncListare("__ZONE__", applyShared, message => {
   const save = $("#save");
   save.textContent = message;
   window.parent.listareStatus?.("__ZONE__", message);
+}, permission => {
+  editable = permission;
+  document.documentElement.toggleAttribute("data-editabil", permission);
+  applyEditability(document);
+  window.parent.listareAccess?.(permission);
 });
+
+function applyEditability(root) {
+  for (const control of root.querySelectorAll("button[data-c], button[data-l]")) {
+    control.disabled = !editable;
+  }
+}
 
 function publishChanges() {
   window.parent.listareChanged?.();
@@ -25,6 +37,7 @@ function applyShared(next) {
 }
 
 function setIt(k, patch) {
+  if (!editable) return;
   const product = st.it[k] ||= {};
   const rows = [];
   for (const [field, raw] of Object.entries(patch)) {
@@ -39,6 +52,7 @@ function setIt(k, patch) {
 }
 
 function persist() {
+  if (!editable) return;
   lastState = JSON.stringify(st);
   syncWrite([["__setari", "prefix", st.prefix]]);
   publishChanges();
@@ -64,12 +78,3 @@ window.openCommercialProduct = key => {
   sheet(key);
   $("#close").focus();
 };
-
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-offer]");
-  if (!button || !I[cur]) return;
-  const it = I[cur];
-  const p = price(it);
-  if (!p) return;
-  window.parent.addToOffer?.({ code: nou(it), oldCode: it.cod, title: it.nume || it.cod, price: p });
-});
