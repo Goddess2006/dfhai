@@ -128,7 +128,7 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
 }
 .filter-field { display: grid; gap: .3rem; max-width: 100%; }
 .brand { gap: .45rem; align-items: center; }
-.brand span { display: block; width: clamp(94px, 11vw, 150px); padding: 5px 7px; background: var(--olive); }
+.brand span { display: block; width: clamp(94px, 11vw, 150px); padding: 5px 7px; background: #302b28; }
 .brand img { aspect-ratio: 450 / 173; }
 .brand small { letter-spacing: .12em; }
 .headrow { min-height: 82px; }

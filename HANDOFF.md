@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-10
 Agent: Codex
 
+## Deco&Flair Hub — link de test și siglă pe cărbune — Codex, 2026-12-10
+Demo-ul complet (1.116 pagini) este publicat pe un Site de test cu acces de proprietar, la https://decoflairhub-demo.nmcromania-5784.chatgpt.site. Se intră din browser cu același cont ChatGPT. Paginile sunt noindex. Sigla aurie a rămas, iar suportul din antet și subsol este cărbune cald în loc de verde.
+Testele Chromium la 320/390/768/1440 px au trecut pentru categorii, servicii, căutare după formă, cele trei configuratoare și traseul până la coș. Același link este în `decoflairhub-demo/CLAUDE-REVIZIE.md`, cu rutele de verificat. CLI Claude returnează OAuth expirat, deci revizia rămâne neconfirmată. Indicator de test: utilizatorul găsește un profil după formă și obține un necesar de bare pe mobil.
+
 ## Deco&Flair Hub — structura migrată, servicii și configuratoare — Codex, 2026-12-10
 Demo-ul independent `decoflairhub-demo/` extinde aceeași direcție vizuală la 41 de categorii, 998 de fișe, 25 de articole, cinci grupări de blog, 13 branduri și 17 pagini CMS din export, plus servicii, contact, cont, retur și harta site-ului. Șase produse fac parte din selecția cu coș de test. Restul fișelor documentează migrarea până la aprobarea selecției comerciale. Logoul auriu original rămâne, cu HUB ca descriptor separat.
 Adăugate două trasee de alegere cerute de client: „Caută după formă” pentru cinci modele etichetate manual după geometrie și utilizare, plus calculatoare de necesar pentru plinte, chenare și ferestre. Rezultatele sunt estimări pe lungime și debitare, cu rezervă. Formularele live de cont/retur/newsletter rămân pe magazinul actual. `dist/mapare-migrare.csv` are 1.142 de destinații propuse, iar sitemap-ul are 109 URL-uri candidat. Paginile demo sunt noindex, fără schimbări de domeniu sau redirecturi active.
