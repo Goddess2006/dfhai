@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-10
 Agent: Claude Code
 
+## 10.12.2026 · Codex · Fișe de microeconomie
+
+Cele trei fișe Word completate și arhiva lor sunt disponibile în folderul local `fise-microeconomie/`. Am verificat calculele și integritatea documentelor. Datele de identificare ale studentului sunt libere, iar ipotezele pentru cerințele ambigue apar lângă răspunsuri. Materialele didactice și fișele completate sunt păstrate local.
+
 ## decoflairhub — selecția produselor de exterior („crème de la crème”), fără concurență DIY — Claude Code, 2026-12-10
 Folder `decoflairhub-selectie-exterior/`; detaliile sunt în README și în `selectie/RAPORT.md`. Cererea: pe noul site decoflairhub vrem doar produse de top și nu vrem să concurăm cu lanțurile DIY, care vând aceleași profile NMC mai ieftin. Începem cu exteriorul.
 - Intrări: vânzările pe 2 ani (export SCAI, 382 de coduri), centralizatorul de matrițe (incomplet; are și foaia Costuri), exportul decoflair.ro și listările de pe dedeman.ro scanate pe 10.12 (89 de coduri NMC de exterior).
