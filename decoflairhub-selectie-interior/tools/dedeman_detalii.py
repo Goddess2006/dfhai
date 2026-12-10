@@ -13,7 +13,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       'Accept-Language': 'ro-RO'}
 TIP = [('scafa', r'scaf|iluminat|led'), ('rozeta', r'rozet'), ('panou', r'panou|riflaj|lamel'), ('plinta', r'plint'),
        ('cornisa', r'corni[sș]'), ('brau', r'br[aâ]u|bagheta|profil decorativ|chenar'), ('coltar', r'col[tț]ar')]
-EXCL = r'exterior|parchet|gresie|faian|tapet|vopsea|adeziv|spuma|silicon|aluminiu|inox|pentru gresie|treapta|cablu|sursa de alimentare|lampa|corp de iluminat|perdea|galerie|sina'
+EXCL = r'exterior|gresie|portelanat|cada|mobilier|antistrop|mocheta|blat|faian|tapet|vopsea|adeziv|spuma|silicon|aluminiu|inox|pentru gresie|treapta|cablu|sursa de alimentare|lampa|corp de iluminat|perdea|galerie|sina'
 
 
 def get(u):
@@ -46,6 +46,8 @@ def main():
         if not u or u in seen or re.search(EXCL, low):
             continue
         tip = next((t for t, rx in TIP if re.search(rx, low)), None)
+        if tip == 'plinta' and not re.search(r'\balb', low):
+            continue  # doar plintele albe, vopsibile, sunt alternative la plintele decorative
         if not tip:
             continue
         seen.add(u)

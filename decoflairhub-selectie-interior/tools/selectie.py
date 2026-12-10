@@ -72,7 +72,7 @@ def same_at_dedeman(cod, brand, W, D, ded):
     c = cod_curat(cod)
     if brand not in ('ARSTYL', 'WALLSTYL', 'NOMASTYL') or len(c) < 1:
         return None
-    rx = re.compile(r'(?<![A-Za-z0-9])' + re.escape(c) + r'(?![A-Za-z0-9])', re.I if len(c) > 2 else 0)
+    rx = re.compile(r'(?<![A-Za-z0-9])' + re.escape(c) + r'(?![A-Za-z0-9]|-\d)', re.I if len(c) > 2 else 0)
     flex = 'flex' in c.lower()
     for x in ded:
         n = x['nume']

@@ -3,6 +3,13 @@
 Ultima actualizare: 2026-12-10
 Agent: Claude Code
 
+## decoflairhub — interior + comparator de preț vs Dedeman — Claude Code, 2026-12-10
+- Exterior: selecția de ancadramente ștearsă din greșeală a fost refăcută în baza aplicației. Prețurile țintă sunt aplicate (54 de produse); `listare-exterior.csv` are coloana `pret_decoflairhub`. Linkurile Dedeman erau greșite (scraperul vechi lega produsele după primele 30 de caractere din nume) și au fost corectate cu `decoflairhub-selectie-interior/tools/dedeman_cautare.js`.
+- Interior: folder `decoflairhub-selectie-interior/` (vezi README). A 117, B 72, ACC 4, C 22, X 55, fără date de vânzări. Aplicația de listare de interior: https://claude.ai/artifact/UfXqvNhpNKiAjXWKBtKtGr.
+- Comparatorul pentru client: `decoflairhub-comparator-preturi/` (Excel cu o foaie pe gamă + HTML): https://claude.ai/artifact/Wh9ovRbzRLEFh31D2N1yxJ. Interiorul iese scump față de Dedeman la plinte și scafe (Wallstyl / Arstyl vs Vox, Wood Class); ținta e de multe ori sub prețul de listă NMC pentru parteneri, deci e o decizie comercială, nu doar de preț.
+- Termenii de căutare Dedeman: cornisa polistiren/poliuretan/polimer/tavan/decorativa, bagheta decorativa, brau decorativ, profil decorativ perete, coltar decorativ, plinta polistiren/poliuretan/polimer/MDF alba/decorativa, rozeta decorativa/tavan, scafa tavan, profil iluminat indirect, bagheta LED, panou decorativ 3d/perete, riflaj, profil flexibil decorativ, ancadrament ferestre, solbanc, profil decorativ exterior.
+- Deschis: vânzările de interior pe 2 ani (export DistribNet) ca să confirmăm clasele A/B; vedetele și perechile de interior le alege clientul.
+
 ## 10.12.2026 · Codex · Fișe de microeconomie
 
 Cele trei fișe Word completate și arhiva lor sunt disponibile în folderul local `fise-microeconomie/`. Am verificat calculele și integritatea documentelor. Datele de identificare ale studentului sunt libere, iar ipotezele pentru cerințele ambigue apar lângă răspunsuri. Materialele didactice și fișele completate sunt păstrate local.

@@ -204,7 +204,7 @@ const nou=it=>S(it.k).n||auto(it.cod,it.niv);
 const price=it=>S(it.k).p??it.pret;
 const VN={competitiv:'competitiv','ușor peste':'ușor peste',scump:'scump','la Dedeman':'la Dedeman','fără preț':'fără preț'};
 // verdictul se recalculează când schimbi prețul (aceleași praguri ca tools/comparator.py)
-function verd(it){const c=it.cmp;if(!c)return null;if(c.same)return 'la Dedeman';const p=price(it);if(!p)return 'fără preț';
+function verd(it){const c=it.cmp;if(!c)return null;if(c.same)return 'la Dedeman';const p=price(it);if(!p)return 'fără preț';if(c.fe)return 'fără echivalent';
   const ml=p/(c.L/1000),idx=c.piata_ml?ml/c.piata_ml:null,tw=c.twin&&c.alt.find(a=>a.cod===c.twin),gap=tw?ml/tw.ml-1:null;
   if(!tw&&idx!=null)return idx<=1.25?'competitiv':idx<=1.55?'ușor peste':'scump';
   if((idx==null||idx<=1.10)&&(gap==null||gap<=.10))return 'competitiv';if((idx==null||idx<=1.30)&&(gap==null||gap<=.25))return 'ușor peste';return 'scump'}
@@ -305,15 +305,15 @@ function cmpBlock(it){const c=it.cmp;if(!c)return '';const v=verd(it),p=price(it
 // ---------- vizualizarea Comparator ----------
 let vw='lst',cFam='',cVer='toate';
 let FN={};
-const VERS=['toate','competitiv','ușor peste','scump','fără preț','la Dedeman'];
+const VERS=['toate','competitiv','ușor peste','scump','fără echivalent','fără preț','la Dedeman'];
 function cmpList(){return D.items.filter(it=>it.cmp&&it.cmp.fam===cFam&&(!$('#conly').checked||listed(it))&&(cVer==='toate'||verd(it)===cVer))}
 function renderCmp(){
   const all=D.items.filter(it=>it.cmp&&listed(it)),cnt={};for(const it of all){const v=verd(it);cnt[v]=(cnt[v]||0)+1}
   const ch=all.filter(it=>S(it.k).p!=null).length;
-  $('#kp').innerHTML=[['competitiv','competitive'],['ușor peste','ușor peste piață'],['scump','scumpe'],['fără preț','fără preț'],['la Dedeman','același cod la Dedeman']].map(([k,l])=>`<div class="${vcls(k)}"><b class="vd">${cnt[k]||0}</b><span>${l}, din ${all.length} profile listate</span></div>`).join('')+`<div><b>${ch}</b><span>prețuri schimbate de tine</span></div>`;
+  $('#kp').innerHTML=[['competitiv','competitive'],['ușor peste','ușor peste piață'],['scump','scumpe'],['fără preț','fără preț'],['la Dedeman','același cod la Dedeman'],['fără echivalent','fără echivalent la Dedeman']].map(([k,l])=>`<div class="${vcls(k)}"><b class="vd">${cnt[k]||0}</b><span>${l}, din ${all.length} profile listate</span></div>`).join('')+`<div><b>${ch}</b><span>prețuri schimbate de tine</span></div>`;
   $('#cfam').innerHTML=Object.entries(FN).map(([k,l])=>`<button data-cf="${k}" aria-pressed="${k===cFam}">${l}</button>`).join('');
   $('#cver').innerHTML=VERS.map(v=>`<button data-cv="${esc(v)}" aria-pressed="${v===cVer}">${esc(v)}</button>`).join('');
-  const L=cmpList().sort((a,b)=>({scump:0,'ușor peste':1,competitiv:2,'fără preț':3,'la Dedeman':4}[verd(a)]-{scump:0,'ușor peste':1,competitiv:2,'fără preț':3,'la Dedeman':4}[verd(b)])||b.vanz-a.vanz);
+  const L=cmpList().sort((a,b)=>({scump:0,'ușor peste':1,competitiv:2,'fără echivalent':3,'fără preț':4,'la Dedeman':5}[verd(a)]-{scump:0,'ușor peste':1,competitiv:2,'fără echivalent':3,'fără preț':4,'la Dedeman':5}[verd(b)])||b.vanz-a.vanz);
   $('#ctb').innerHTML=L.map(it=>{const c=it.cmp,v=verd(it),p=price(it),a=c.alt[0],ml=p?p/(c.L/1000):null,gap=ml&&a?ml/a.ml-1:null;
     return `<tr data-open="${esc(it.k)}" class="${vcls(v)}"><td><div class="sx">${sx(it.cod)}</div></td><td><b>${esc(it.cod)}</b><br><span class="note">${esc(nou(it))}${c.unic?' · fără echivalent':''}</span></td><td class="n">${p?lei(p):'—'}${S(it.k).p!=null?'<br><span class="note">era '+lei(it.pret)+'</span>':''}</td><td class="n">${ml?lei(ml):'—'}</td>
     <td>${a?`<div style="display:flex;gap:8px;align-items:center"><div class="sx">${sx(a.sec,a.cod)}</div><span><b>${esc(a.cod)}</b> ${lei(a.pret)} lei<br><span class="note">asemănare ${Math.round(a.scor*100)}%</span></span></div>`:'—'}</td><td class="n">${a?lei(a.ml):'—'}</td><td class="n">${gap==null?'—':(gap>0?'+':'')+Math.round(gap*100)+'%'}</td><td><span class="vd">${esc(v)}</span></td><td class="n">${c.tinta?lei(c.tinta):'—'}</td><td>${c.tinta&&S(it.k).p!==c.tinta?`<button class="btn" data-tinta="${esc(it.k)}">Aplică</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="10" class="note">Niciun profil pentru filtrele alese.</td></tr>';
