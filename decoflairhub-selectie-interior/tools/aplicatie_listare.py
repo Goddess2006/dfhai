@@ -122,7 +122,7 @@ def main():
               'pk': pack.get(r['cod']), 'var': V}
         o = CP.get(r['cod'])
         if o:
-            it['cmp'] = {k: o[k] for k in ('fam', 'W', 'D', 'L', 'ml', 'piata_ml', 'index', 'twin', 'gap', 'verdict', 'motiv', 'tinta', 'marja_ok', 'rec', 'alt', 'same', 'unic')}
+            it['cmp'] = {k: o[k] for k in ('fam', 'W', 'D', 'L', 'ml', 'piata_ml', 'index', 'twin', 'gap', 'verdict', 'motiv', 'tinta', 'marja_ok', 'rec', 'alt', 'same', 'unic', 'fe')}
         items.append(it)
     fn = {'cor': 'Cornișe', 'sca': 'Scafe și LED', 'pli': 'Plinte', 'bra': 'Brâuri'}
     json.dump({'generat': '2026-12-10', 'prefix': PREFIX, 'fn': fn, 'coduri': nou, 'ext': ext,

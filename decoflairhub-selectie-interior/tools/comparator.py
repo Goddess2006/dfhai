@@ -52,6 +52,8 @@ for i, x in enumerate(DED):
         continue
     if not x.get('pret') or not x.get('W') or not x.get('D') or not x.get('L') or x['L'] < 500 or re.search(NEMAT, (x['material'] or '').lower()):
         continue
+    if x['tip'] == 'scafa' and re.search(r'pvc|terminal', (x['material'] + ' ' + x['nume']).lower()):
+        continue  # profile de finisaj din PVC, nu scafe decorative
     fams = [TIP_FAM.get(x['tip'])]
     if 'baghet' in x['nume'].lower() and x['tip'] == 'brau':
         fams = ['bra', 'cor']  # baghetele Dedeman sunt și cornișe mici, și brâuri
@@ -75,7 +77,7 @@ for d in ded:
 curve = {}
 for fam in FAM_NUME:
     for mc in ('dur', 'eps', ''):
-        pts = [(math.log(x['W'] * x['D']), math.log(x['ml'])) for x in ded if x['fam'] == fam and (not mc or x['mat'] == mc)]
+        pts = [(math.log(x['W'] * x['D']), math.log(x['ml'])) for x in ded if x['fam'] == fam and (not mc or x['mat'] == mc) and 'flex' not in x['nume'].lower()]
         if len(pts) < 5:
             continue
         X, Y = np.array([p[0] for p in pts]), np.array([p[1] for p in pts])
@@ -87,6 +89,17 @@ for fam in FAM_NUME:
 def market(fam, mc, W, D):
     c = curve.get(f'{fam}:{mc}') or curve.get(fam)
     return math.exp(c['a'] + c['b'] * math.log(W * D)) if c and W and D else None
+
+
+# prețul de listă NMC pentru parteneri (EUR fără TVA) -> lei cu TVA: ținta de sub el primește o atenționare (valoarea nu iese din script)
+CURS = 5.1
+PART = {}
+try:
+    for it in json.load(open(os.path.join(H, '..', 'nmc-calculator-oferta', 'data', 'parteneri-eur.json')))['items']:
+        if it.get('src') == 'Interior Premium' and it.get('e'):
+            PART.setdefault(re.sub(r'[^A-Z0-9]', '', str(it['m']).upper()), it['e'] * CURS * 1.21)
+except Exception:
+    pass
 
 
 def round_price(x):
@@ -106,9 +119,10 @@ for r in R:
     ml = round(p / (L / 1000), 2) if p else None
     mc = mat_cls(r['material'])
     cands = []
+    flex = 'flex' in r['cod'].lower()
     for x in ded:
-        if x['fam'] != fam:
-            continue
+        if x['fam'] != fam or ('flex' in x['nume'].lower()) != flex:
+            continue  # profilele flexibile se compară doar între ele
         if not W:
             continue
         dd = (abs(W - x['W']) / max(W, x['W']) + abs(D - x['D']) / max(D, x['D'])) / 2
@@ -123,11 +137,14 @@ for r in R:
     mk = sum(c['ml'] * c['scor'] for c in top) / sum(c['scor'] for c in top) if top else market(fam, mc, W, D)
     idx = round(ml / mk, 2) if ml and mk else None
     twin = alt[0] if alt and alt[0]['scor'] >= 0.8 else None
+    fe = not top  # niciun produs Dedeman cu asemănare >= 60%: nu are sens comparația
     gap = round(ml / twin['ml'] - 1, 2) if ml and twin else None
     if same:
         verdict, why = 'la Dedeman', f"Același cod e la Dedeman la {same['pret']:.2f} lei"
     elif not ml:
         verdict, why = 'fără preț', 'Nu are preț pe decoflair.ro'
+    elif fe:
+        verdict, why = 'fără echivalent', 'Dedeman nu are un produs comparabil (asemănare sub 60%)'
     elif not twin and idx is not None and idx <= 1.25:
         verdict, why = 'competitiv', 'Fără echivalent apropiat la Dedeman; prețul e rezonabil pentru mărimea lui'
     elif not twin and idx is not None and idx <= 1.55:
@@ -142,15 +159,21 @@ for r in R:
     if ml and mk and verdict in ('ușor peste', 'scump'):
         ref = min(mk, twin['ml']) * 1.05 if twin else mk * 1.20
         target = round_price(min(p, ref * L / 1000))
-    rec = {'competitiv': 'Listează la prețul actual.',
+    floor = PART.get(re.sub(r'[^A-Z0-9]', '', r['cod'].upper()))
+    marja_ok = None
+    if target and floor:
+        marja_ok = target >= floor
+    rec = {'competitiv': 'Listează la prețul actual.', 'fără echivalent': 'Păstrează prețul: Dedeman nu are ceva comparabil, e argument de unicitate.',
            'ușor peste': f'Coboară la ~{target} lei/bară sau vinde-l în pereche (colțare, varianta flex).' if target else 'Vinde-l în pereche.',
            'scump': f'Coboară la ~{target} lei/bară sau argumentează materialul (poliuretan / polimer dur, nu polistiren).' if target else 'Vinde-l ca produs premium.',
            'la Dedeman': 'Nu-l lista separat: clientul îl găsește la Dedeman.', 'fără preț': 'Stabilește prețul pornind de la piață.'}[verdict]
+    if marja_ok is False:
+        rec += ' Atenție: ținta e sub prețul de listă NMC pentru parteneri (decizie de politică comercială).'
     if verdict == 'fără preț' and mk:
         rec = f'Preț de pornire propus: ~{round_price(mk * L / 1000)} lei/bară (nivelul pieței pentru mărimea asta).'
     o = {'cod': r['cod'], 'fam': fam, 'niv': niv, 'W': W, 'D': D, 'L': L, 'pret': p, 'ml': ml, 'piata_ml': round(mk, 2) if mk else None,
          'index': idx, 'twin': twin['cod'] if twin else None, 'gap': gap, 'verdict': verdict, 'motiv': why, 'tinta': target,
-         'marja_ok': None, 'rec': rec, 'alt': alt, 'same': same, 'unic': not twin}
+         'marja_ok': marja_ok, 'rec': rec, 'fe': fe, 'alt': alt, 'same': same, 'unic': not twin}
     out.append(o)
     b = twin or (alt[0] if alt else {})
     rows.append({'cod': r['cod'], 'familie': r['familie'], 'clasa': niv, 'material': r['material'], 'dimensiuni_mm': f'{W:g} x {D:g}' if W else '',
@@ -158,7 +181,7 @@ for r in R:
                  'index_fata_de_piata': idx or '', 'cel_mai_asemanator_dedeman': b.get('nume', ''), 'asemanare': b.get('scor', ''),
                  'pret_dedeman_asemanator_bara': b.get('pret', ''), 'pret_dedeman_asemanator_ml': b.get('ml', ''),
                  'diferenta_fata_de_asemanator': gap if gap is not None else '', 'acelasi_cod_la_dedeman': same['pret'] if same else '',
-                 'verdict': verdict, 'pret_tinta_bara': target or '', 'recomandare': rec, 'url_dedeman': b.get('url', '')})
+                 'verdict': verdict, 'pret_tinta_bara': target or '', 'tinta_peste_pret_partener': {True: 'DA', False: 'NU', None: ''}[marja_ok], 'recomandare': rec, 'url_dedeman': b.get('url', '')})
 
 json.dump({'curbe': {k: v for k, v in curve.items() if ':' not in k} | {k.replace(':', '_'): v for k, v in curve.items() if ':' in k},
            'dedeman': ded, 'produse': out}, open(os.path.join(H, 'date', 'comparator.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

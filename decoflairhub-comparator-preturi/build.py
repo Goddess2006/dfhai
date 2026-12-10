@@ -24,7 +24,7 @@ SURSE = {
     'Interior': {'dir': 'decoflairhub-selectie-interior', 'listare': 'listare-interior.csv', 'cod_col': 'cod_vechi',
                  'fam': {'cor': 'Cornișe', 'sca': 'Scafe și LED', 'pli': 'Plinte', 'bra': 'Brâuri'}},
 }
-CULORI = {'competitiv': 'D8EBD9', 'ușor peste': 'FBE9C6', 'scump': 'F6D0CC', 'la Dedeman': 'E3E3E3', 'fără preț': 'EFEFEF'}
+CULORI = {'fără echivalent': 'DCE6F2', 'competitiv': 'D8EBD9', 'ușor peste': 'FBE9C6', 'scump': 'F6D0CC', 'la Dedeman': 'E3E3E3', 'fără preț': 'EFEFEF'}
 
 
 def fetch(u):
@@ -66,7 +66,7 @@ def lei(v):
     return '' if v in (None, '') else f'{v:,.2f}'.replace(',', ' ').replace('.', ',')
 
 
-def actiune(o, p):
+def actiune(o, p, zona):
     v, t = o['verdict'], o.get('tinta')
     if v == 'la Dedeman':
         return f"Același cod e la Dedeman cu {lei(o['same']['pret'])} lei: nu-l lista separat (doar în kit)."
@@ -74,8 +74,13 @@ def actiune(o, p):
         return o['rec']
     if v == 'competitiv':
         return 'Păstrează prețul.'
+    if v == 'fără echivalent':
+        return o['rec']
     if t and p and t < p:
-        return f"De micșorat de la {lei(p)} la {lei(t)} lei ({round((t / p - 1) * 100)}%)."
+        w = ''
+        if o.get('marja_ok') is False:
+            w = (' Atenție: sub prețul de listă NMC pentru parteneri.' if zona == 'Interior' else ' Atenție: marja ar scădea sub 2× costul.')
+        return f"De micșorat de la {lei(p)} la {lei(t)} lei ({round((t / p - 1) * 100)}%).{w}"
     return o['rec']
 
 
@@ -118,7 +123,7 @@ def main():
                  'asem': b['scor'] if b else None, 'ded_url': (dn or {}).get('url', ''),
                  'dif': round(o['ml'] / b['ml'] - 1, 2) if b and o['ml'] else None, 'piata_ml': o['piata_ml'],
                  'same': o['same']['pret'] if o.get('same') else None, 'verdict': o['verdict'], 'tinta': o.get('tinta'),
-                 'actiune': actiune(o, p), 'alte': ' | '.join(f"{x['cod']}: {lei(x['pret'])} lei ({lei(x['ml'])} lei/ml)" for x in o['alt'][1:3])}
+                 'actiune': actiune(o, p, zona), 'alte': ' | '.join(f"{x['cod']}: {lei(x['pret'])} lei ({lei(x['ml'])} lei/ml)" for x in o['alt'][1:3])}
             rows.append(r)
             k = (zona, o['cod'])
             if o['cod'] in mine:
@@ -130,7 +135,7 @@ def main():
                     d = fetch(dimg[b['sec']])
                     imgs[(zona, 'D', b['sec'])] = thumb(d) if d else ''
                 r['ded_img'] = (zona, 'D', b['sec'])
-    order = {'scump': 0, 'ușor peste': 1, 'la Dedeman': 2, 'competitiv': 3, 'fără preț': 4}
+    order = {'scump': 0, 'ușor peste': 1, 'la Dedeman': 2, 'competitiv': 3, 'fără echivalent': 4, 'fără preț': 5}
     rows.sort(key=lambda r: (r['zona'] != 'Exterior', list(SURSE[r['zona']]['fam'].values()).index(r['gama']), order[r['verdict']], r['cod']))
 
     # ---------------- Excel ----------------
@@ -141,14 +146,14 @@ def main():
     ws['A1'].font = Font(bold=True, size=14)
     ws.append(['Generat 10.12.2026. Prețuri cu TVA. lei/ml = prețul barei împărțit la lungimea ei. Dedeman: prețurile de pe dedeman.ro din 10.12.2026.'])
     ws.append([])
-    ws.append(['Zonă', 'Gamă', 'Profile', 'competitiv', 'ușor peste', 'scump', 'la Dedeman', 'fără preț', 'De micșorat'])
+    ws.append(['Zonă', 'Gamă', 'Profile', 'competitiv', 'ușor peste', 'scump', 'fără echivalent', 'la Dedeman', 'fără preț', 'De micșorat'])
     for c in ws[4]:
         c.font = Font(bold=True)
     for zona, S in SURSE.items():
         for g in S['fam'].values():
             rr = [r for r in rows if r['zona'] == zona and r['gama'] == g]
             if rr:
-                ws.append([zona, g, len(rr)] + [sum(1 for r in rr if r['verdict'] == v) for v in ('competitiv', 'ușor peste', 'scump', 'la Dedeman', 'fără preț')]
+                ws.append([zona, g, len(rr)] + [sum(1 for r in rr if r['verdict'] == v) for v in ('competitiv', 'ușor peste', 'scump', 'fără echivalent', 'la Dedeman', 'fără preț')]
                           + [sum(1 for r in rr if r['tinta'] and r['pret'] and r['tinta'] < r['pret'])])
     ws.append([])
     ws.append(['Cum se citește: „ușor peste” = până la +30% față de piață / +25% față de cel mai asemănător; „scump” = peste atât. '
@@ -201,7 +206,7 @@ def main():
         mi = imgs.get((r['zona'], r['cod']), '')
         di = imgs.get(r.get('ded_img'), '') if r.get('ded_img') else ''
         dif = '' if r['dif'] is None else f"{'+' if r['dif'] > 0 else ''}{round(r['dif'] * 100)}%"
-        return f"""<article class="c v-{r['verdict'].split(' ')[0]}" data-v="{E(r['verdict'])}" data-q="{E((r['cod'] + ' ' + r['cod_nou'] + ' ' + r['produs'] + ' ' + r['ded_nume']).lower())}">
+        return f"""<article class="c v-{'fe' if r['verdict'] == 'fără echivalent' else r['verdict'].split(' ')[0]}" data-v="{E(r['verdict'])}" data-q="{E((r['cod'] + ' ' + r['cod_nou'] + ' ' + r['produs'] + ' ' + r['ded_nume']).lower())}">
 <header><b>{E(r['cod'])}</b><span class="nou">{E(r['cod_nou'])}</span><span class="vd">{E(r['verdict'])}</span></header>
 <div class="pp"><figure><div class="im">{f'<img src="{mi}" alt="{E(r["cod"])}">' if mi else ''}</div><figcaption><span class="lb">decoflair</span><span class="pr">{lei(r['pret']) or '—'} <small>lei</small></span><span class="ml">{lei(r['ml'])} lei/ml · {E(r['dim'])}</span></figcaption></figure>
 <div class="vs">vs<br><b>{dif}</b></div>
@@ -211,7 +216,7 @@ def main():
     sec = []
     for i, (z, g) in enumerate(tabs):
         rr = [r for r in rows if r['zona'] == z and r['gama'] == g]
-        cnt = {v: sum(1 for r in rr if r['verdict'] == v) for v in ('competitiv', 'ușor peste', 'scump', 'la Dedeman', 'fără preț')}
+        cnt = {v: sum(1 for r in rr if r['verdict'] == v) for v in ('competitiv', 'ușor peste', 'scump', 'fără echivalent', 'la Dedeman', 'fără preț')}
         sm = ' · '.join(f'{n} {v}' for v, n in cnt.items() if n)
         sec.append(f'<section id="t{i}" {"hidden" if i else ""}><p class="sm">{len(rr)} profile listate: {E(sm)}</p><div class="g">' + ''.join(card(r) for r in rr) + '</div></section>')
     nav = ''.join(f'<button data-t="t{i}" aria-pressed="{str(i == 0).lower()}"><small>{E(z)}</small>{E(g)}</button>' for i, (z, g) in enumerate(tabs))
@@ -225,11 +230,11 @@ nav{{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px soli
 nav button{{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer;display:grid;text-align:left;min-height:44px}}
 nav button small{{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em}}nav button[aria-pressed=true]{{background:var(--ink);color:#fff;border-color:var(--ink)}}nav button[aria-pressed=true] small{{color:#ddd}}
 .tools{{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1400px;margin:12px auto 0;padding:0 20px}}
-.tools input{{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:240px;min-height:44px}}.tools label{{display:flex;gap:6px;align-items:center;min-height:44px}}
+.tools input[type=search]{{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:240px;min-height:44px}}.tools label{{display:flex;gap:6px;align-items:center;min-height:44px}}
 main{{max-width:1400px;margin:auto;padding:8px 20px 40px}}.sm{{color:var(--mute)}}
 .g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}}
 .c{{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}}
-.v-competitiv{{border-left-color:var(--ok)}}.v-ușor{{border-left-color:var(--mid)}}.v-scump{{border-left-color:var(--bad)}}
+.v-competitiv{{border-left-color:var(--ok)}}.v-fe{{border-left-color:#5b7fa8}}.v-fe .vd{{background:#dce6f2;color:#2c4a6b}}.v-ușor{{border-left-color:var(--mid)}}.v-scump{{border-left-color:var(--bad)}}
 .c header{{display:flex;gap:8px;align-items:baseline}}.c header b{{font-size:18px}}.nou{{color:var(--mute);font-size:13px}}
 .vd{{margin-left:auto;font-weight:600;font-size:13px;padding:2px 8px;border-radius:999px;background:#eee}}
 .v-competitiv .vd{{background:#d8ebd9;color:#1d5434}}.v-ușor .vd{{background:#fbe9c6;color:#7a4c08}}.v-scump .vd{{background:#f6d0cc;color:#86241b}}
