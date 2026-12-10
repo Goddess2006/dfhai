@@ -1,7 +1,19 @@
 # Handoff
 
 Ultima actualizare: 2026-12-10
-Agent: Claude Code
+Agent: Codex
+
+## Deco&Flair Hub — ambiente și demo de magazin — Codex, 2026-12-10
+Demo independent reproductibil în `decoflairhub-demo/`, folosind exportul public de migrare și o mostră de șase produse. Direcția „De la interior până la fațadă” are două intrări comerciale clare, cinci ambiente noi optimizate în WebP și fotografii reale pe fișele SKU. Categorii, căutare, sortare, galerie, coș și rezumat demonstrativ. Rulează `python3 decoflairhub-demo/build.py`; ieșirea e în `dist/`.
+SEO: HTML cu legături categorie–produs, canonical-uri propuse, metadate, date structurate și sitemap de lansare. Demo-ul e noindex. Harta de probă are nouă destinații din export. Plățile, comenzile și datele comerciale în timp real depind de implementarea finală. Validat Chromium la 320/390/768/1440 px, inclusiv filtre, sortare, galerie și coș.
+Destinație: demo-ul noului magazin. Artefactul Claude Code din chatul „variante interfata site nou” a returnat HTTP 403 și sursa lui nu apare în branch-urile disponibile. Pentru integrarea în original, preia `decoflairhub-demo/assets/` și tabelul de plasare din README când sursa artefactului este exportată. Consultarea la concept și revizie a fost încercată prin fluxul comun; OAuth Claude expirat la ambele etape, fără feedback confirmat. Indicator propus după lansare: rata de adăugare în coș din vizitele pe fișe, comparată pe mobil și desktop.
+
+## decoflairhub — interior + comparator de preț vs Dedeman — Claude Code, 2026-12-10
+- Exterior: selecția de ancadramente ștearsă din greșeală a fost refăcută în baza aplicației. Prețurile țintă sunt aplicate (54 de produse); `listare-exterior.csv` are coloana `pret_decoflairhub`. Linkurile Dedeman erau greșite (scraperul vechi lega produsele după primele 30 de caractere din nume) și au fost corectate cu `decoflairhub-selectie-interior/tools/dedeman_cautare.js`.
+- Interior: folder `decoflairhub-selectie-interior/` (vezi README). A 117, B 72, ACC 4, C 22, X 55, fără date de vânzări. Aplicația de listare de interior: https://claude.ai/artifact/UfXqvNhpNKiAjXWKBtKtGr.
+- Comparatorul pentru client: `decoflairhub-comparator-preturi/` (Excel cu o foaie pe gamă + HTML): https://claude.ai/artifact/Wh9ovRbzRLEFh31D2N1yxJ. Interiorul iese scump față de Dedeman la plinte și scafe (Wallstyl / Arstyl vs Vox, Wood Class); ținta e de multe ori sub prețul de listă NMC pentru parteneri, deci e o decizie comercială, nu doar de preț.
+- Termenii de căutare Dedeman: cornisa polistiren/poliuretan/polimer/tavan/decorativa, bagheta decorativa, brau decorativ, profil decorativ perete, coltar decorativ, plinta polistiren/poliuretan/polimer/MDF alba/decorativa, rozeta decorativa/tavan, scafa tavan, profil iluminat indirect, bagheta LED, panou decorativ 3d/perete, riflaj, profil flexibil decorativ, ancadrament ferestre, solbanc, profil decorativ exterior.
+- Deschis: vânzările de interior pe 2 ani (export DistribNet) ca să confirmăm clasele A/B; vedetele și perechile de interior le alege clientul.
 
 ## decoflairhub — interior + comparator de preț vs Dedeman — Claude Code, 2026-12-10
 - Exterior: selecția de ancadramente ștearsă din greșeală a fost refăcută în baza aplicației. Prețurile țintă sunt aplicate (54 de produse); `listare-exterior.csv` are coloana `pret_decoflairhub`. Linkurile Dedeman erau greșite (scraperul vechi lega produsele după primele 30 de caractere din nume) și au fost corectate cu `decoflairhub-selectie-interior/tools/dedeman_cautare.js`.
