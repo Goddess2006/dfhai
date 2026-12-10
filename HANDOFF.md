@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-10
 Agent: Codex
 
+## Deco&Flair Hub — listare, comparator și ofertare într-o pagină HTML — Codex, 2026-12-10
+Spațiul de lucru este în `decoflairhub-lucru/` și combină calculatorul original cu listările de exterior (495 coduri), interior (270 coduri) și comparatorul Dedeman. Comparatorul recitește lista, codul și prețul pe măsură ce se editează. Fișa transferă un produs la prețul curent în oferta Deco&Flair. Deciziile comerciale din Site se sincronizează prin D1 pe produs și câmp. Ciornele, documentele și arhiva calculatorului sunt locale browserului.
+Site privat de lucru: https://decoflairhub-listare-ofertare.nmcromania-5784.chatgpt.site. Sursele din repo, inclusiv lista de prețuri de exterior, au fost preluate cu `python3 decoflairhub-lucru/build.py`. Pentru alte schimbări făcute anterior în bazele private ale artefactelor Claude e necesar exportul deciziilor. Pașii de regenerare și preview local sunt în README.
+
 ## Tapet și adezivi — licențe și distribuție în România și Europa — Codex, 2026-12-10
 Verificarea surselor și inventarul comercial sunt în `tapet-distributie-europa/RAPORT.md`. Emiliana Parati confirmă licențe exclusive mondiale pentru tapetele Roberto Cavalli și Blumarine. Pentru Dolce&Gabbana Casa există dovadă de producție Emiliana Parati la SKU-ul TCW007TCAI9UL037, iar întinderea drepturilor rămâne neconfirmată. A.S. Création are canale proprii în DE, FR, NL și UK. Bartoline este în portofoliul Tetrosyl, iar Majidi Kft. oferă produsele din Ungaria, inclusiv prin catalogul în română.
 Exclusivitățile locale și importatorul Bartoline pe lot necesită documente comerciale. Verificarea locală a inclus denumirile fișierelor și câmpurile de nomenclator din `BAZE/furnizor.dbf` și `BAZE/produse.dbf`, citite în regim read-only. Catalogul public NMC confirmă oferta, iar sursele consultate nu probează un mandat pentru România.

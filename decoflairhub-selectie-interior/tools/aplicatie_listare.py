@@ -6,7 +6,6 @@ Scrie și selectie/listare-interior.csv + .xlsx (starea implicită: clasele din 
 Rulare: python3 tools/aplicatie_listare.py <iesire>
 """
 import base64, csv, hashlib, io, json, os, re, shutil, sys, urllib.request
-from PIL import Image
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'selectie', 'aplicatie')
@@ -29,6 +28,8 @@ def fetch(u):
 
 
 def jpeg(im, px=640, crop=False):
+    from PIL import Image
+
     if im.mode != 'RGB':
         bg = Image.new('RGB', im.size, (255, 255, 255))
         im = im.convert('RGBA')
@@ -46,7 +47,10 @@ def jpeg(im, px=640, crop=False):
     return b.getvalue()
 
 
-def main():
+def main(hub=False):
+    if not hub:
+        from PIL import Image
+
     R = list(csv.DictReader(open(os.path.join(H, 'selectie', 'selectie-interior.csv'), encoding='utf-8-sig')))
     M = list(csv.DictReader(open(os.path.join(H, 'imagini', 'imagini.csv'), encoding='utf-8-sig')))
     C = json.load(open(os.path.join(H, 'date', 'comparator.json')))
@@ -55,6 +59,9 @@ def main():
     # ---- pozele noastre
     imgs, blob = {}, {}
     for m in M:
+        if hub:
+            imgs.setdefault(m['cod'], []).append({'f': m['fisier'], 'src': m['url_original'], 't': m['tip']})
+            continue
         rel = os.path.splitext(m['fisier'])[0] + '.jpg'
         blob[rel] = jpeg(Image.open(os.path.join(H, 'imagini', m['fisier'])), crop=m['tip'] == 'sectiune')
         imgs.setdefault(m['cod'], []).append({'f': rel, 't': m['tip']})
@@ -63,6 +70,9 @@ def main():
     dimg = {}
     for x in C['dedeman']:
         if x['sec'] in used and x.get('img'):
+            if hub:
+                dimg[x['sec']] = x['img']
+                continue
             d = fetch(x['img'])
             if d:
                 try:
@@ -77,7 +87,7 @@ def main():
 
     def flush():
         json.dump(cur, open(os.path.join(OUT, 'img', f'p{n}.json'), 'w'), separators=(',', ':'))
-    for r in order:
+    for r in ([] if hub else order):
         if r['cod'] not in imgs:
             continue
         if size > 1_500_000:
@@ -88,13 +98,17 @@ def main():
             size += len(blob[x['f']])
         pack[r['cod']] = n
     for sec, rel in dimg.items():
+        if hub:
+            ext[sec] = {'f': f'ded/{sec}.jpg', 'src': rel}
+            continue
         if size > 1_500_000:
             flush()
             cur, size, n = {}, 0, n + 1
         cur[rel] = 'data:image/jpeg;base64,' + base64.b64encode(blob[rel]).decode()
         size += len(blob[rel])
         ext[sec] = {'f': rel, 'pk': n}
-    flush()
+    if not hub:
+        flush()
     # ---- produsele
     CP = {o['cod']: o for o in C['produse']}
     ordine = {'produs': 0, 'aplicare': 1, 'sectiune': 2}
@@ -130,6 +144,8 @@ def main():
                'curbe': C['curbe'], 'kituri': [], 'items': items},
               open(os.path.join(OUT, 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     shutil.copy(os.path.join(H, 'tools', 'aplicatie', 'index.html'), os.path.join(OUT, 'index.html'))
+    if hub:
+        return
 
     # ---- fișierul implicit de listare
     cols = ['listez', 'clasa', 'gama', 'brand', 'material', 'cod_vechi', 'cod_nou', 'nume_nou', 'pret_cu_tva', 'pret_decoflairhub', 'verdict_pret',
@@ -185,4 +201,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(hub='--hub' in sys.argv[2:])

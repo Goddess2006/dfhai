@@ -31,8 +31,14 @@ def cod_nou(c, niv, prefix=PREFIX):
     return prefix + re.sub(r'\s+', '', c)
 
 
-def main():
-    imgs, pack = PS.build_packs(OUT)
+def main(hub=False):
+    if hub:
+        os.makedirs(OUT, exist_ok=True)
+        imgs, pack = {}, {}
+        for m in PS.M:
+            imgs.setdefault(m['cod'], []).append({'f': m['fisier'], 'src': m['url_original'], 't': m['tip']})
+    else:
+        imgs, pack = PS.build_packs(OUT)
     prod = list(csv.DictReader(open(os.path.join(E, 'produse-complet.csv'), encoding='utf-8-sig')))
     by_base, by_url = {}, {}
     for p in prod:
@@ -83,6 +89,8 @@ def main():
                'curbe': C['curbe'], 'kituri': [{'id': k['id'], 'nume': k['nume']} for k in PS.KITURI], 'items': items},
               open(os.path.join(OUT, 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     shutil.copy(os.path.join(H, 'tools', 'aplicatie', 'index.html'), os.path.join(OUT, 'index.html'))
+    if hub:
+        return
 
     # fișierul implicit de listare (un rând pe variantă de pe site; codurile fără pagină au un rând fără variantă)
     nou_map = {}
@@ -150,4 +158,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(hub='--hub' in sys.argv[2:])

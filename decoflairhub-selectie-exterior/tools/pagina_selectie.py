@@ -6,7 +6,6 @@ Scrie și selectie/vedete-si-kituri.csv (pentru Codex / import).
 Rulare: python3 tools/pagina_selectie.py <iesire>
 """
 import base64, csv, io, json, os, shutil, sys
-from PIL import Image
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 and __name__ == '__main__' else os.path.join(H, 'selectie', 'pagina')
@@ -56,6 +55,8 @@ def conflict(r):
 
 def build_packs(out):
     """Scrie out/img/p<N>.json; întoarce (imgs, pack): pozele pe cod și pachetul fiecărui cod."""
+    from PIL import Image
+
     os.makedirs(os.path.join(out, 'img'), exist_ok=True)
     imgs, blob = {}, {}
     for m in M:

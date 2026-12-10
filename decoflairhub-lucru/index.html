@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Listare și ofertare · Deco&amp;Flair Hub</title>
+<style>
+:root{color-scheme:light;--text:#211d1a;--muted:#62574f;--line:#ded5cb;--surface:#fff;--bg:#f8f6f3;--accent:#794624;--pill:#f2e7db}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:1rem/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #97622d;outline-offset:3px}
+header{background:#282320;color:#fffbf6;padding:clamp(.65rem,2vw,1.15rem) clamp(.9rem,4vw,3rem)}header h1{font-size:clamp(1.15rem,3vw,1.75rem);letter-spacing:-.03em;margin:0}header p{margin:0 0 .1rem;color:#edd6bd;font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;background:var(--surface);padding:.55rem clamp(.8rem,4vw,3rem);border-bottom:1px solid var(--line)}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.42rem .85rem;border-radius:.5rem;color:var(--accent);border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+nav a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent)}
+.sync{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin:0;padding:.35rem clamp(.85rem,4vw,3rem);background:var(--pill);color:var(--muted);font-size:.875rem}
+.layout{min-height:100dvh;display:flex;flex-direction:column}.layout main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.frame{border:0;display:block;width:100%;height:100%;min-height:70dvh;background:var(--surface)}
+.quick{background:var(--surface);padding:.3rem clamp(.85rem,4vw,3rem);font-size:.875rem;color:var(--muted)}.quick a{display:inline-flex;align-items:center;min-height:44px;margin-right:.65rem}
+#cmp{width:100%;min-width:0;max-width:96rem;padding:clamp(.85rem,4vw,2.5rem);margin-inline:auto}
+h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;margin:0 0 .45rem}.note{color:var(--muted);margin:0 0 1.15rem}
+.filters{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin:.75rem 0}.filters label{display:grid;gap:.2rem;font-size:.9rem;font-weight:650}
+.filters input,.filters select{max-width:100%;min-height:44px;border:1px solid #988c81;color:var(--text);background:var(--surface);border-radius:.45rem;padding:.45rem .6rem;font:inherit}
+.filters .check{min-height:44px;display:flex;align-items:center;gap:.45rem}.check input{min-height:auto;width:1.12rem;height:1.12rem;accent-color:var(--accent)}
+.table{border:1px solid var(--line);border-radius:.55rem;background:white;overflow:auto;max-height:70dvh}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:52rem}th,td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);padding:.65rem .7rem}thead th{position:sticky;top:0;background:#f3ede6;z-index:1}.number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td small{display:block;color:var(--muted);font-size:.84rem}
+.product{display:flex;align-items:center;gap:.6rem;min-width:10rem}.product img{width:40px;height:40px;object-fit:contain;flex:none}.product button{padding:.25rem .55rem}.product .compareimg{width:34px;height:34px}
+.badge{white-space:nowrap;font-weight:650}.scump{color:#982a1a}.competitiv{color:#176247}
+@media(max-width:550px){nav a{flex:1 1 43%;padding-inline:.4rem} .filters label:not(.check){width:100%}}
+</style>
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<header><p>Deco&amp;Flair Hub</p><h1>Listare și ofertare</h1></header>
+<nav aria-label="Instrumente">
+  <a href="#calculator">Calculator ofertă</a>
+  <a href="#exterior">Listare exterior</a>
+  <a href="#interior">Listare interior</a>
+  <a href="#comparator">Comparator Dedeman</a>
+</nav>
+<div class="sync" aria-live="polite">
+  <span>Exterior · <span id="status-exterior">Se încarcă…</span></span>
+  <span>Interior · <span id="status-interior">Se încarcă…</span></span>
+</div>
+<div class="quick" id="calc-note" hidden><a href="calculator/" target="_blank" rel="noopener">Deschide calculatorul separat pentru tipărire</a> Ofertele și arhivele se salvează în acest browser.</div>
+<main id="main">
+  <iframe class="frame" id="calculator" data-calculator data-src="calculator/" title="Calculator de ofertă" hidden></iframe>
+  <iframe class="frame" id="exterior" title="Aplicație de listare exterior" hidden></iframe>
+  <iframe class="frame" id="interior" title="Aplicație de listare interior" hidden></iframe>
+  <section id="cmp" hidden>
+    <h2 tabindex="-1">Comparator de preț cu Dedeman</h2>
+    <p class="note">Prețuri cu TVA. Listarea, codul și prețul Deco&amp;Flair se actualizează din fișa produsului. Referință Dedeman din 10 decembrie 2026.</p>
+    <div class="filters">
+      <label>Caută produs <input type="search" id="q" placeholder="Cod sau denumire"></label>
+      <label>Zonă <select id="zone"><option value="">Interior și exterior</option><option value="exterior">Exterior</option><option value="interior">Interior</option></select></label>
+      <label>Gamă <select id="family"><option value="">Toate gamele</option></select></label>
+      <label>Verdict <select id="verdict"><option value="">Toate verdictele</option><option>competitiv</option><option>ușor peste</option><option>scump</option><option>la Dedeman</option><option>fără echivalent</option><option>fără preț</option></select></label>
+      <label class="check"><input type="checkbox" id="listed" checked> Doar produse listate</label>
+    </div>
+    <p class="note" id="count" role="status">Se încarcă produsele…</p>
+    <div class="table" tabindex="0" role="region" aria-label="Rezultatele comparației de preț">
+      <table>
+        <thead><tr><th scope="col">Produs</th><th scope="col">Zonă și gamă</th><th scope="col" class="number">Lei / bară</th><th scope="col" class="number">Lei / ml</th><th scope="col">Echivalent Dedeman</th><th scope="col" class="number">Dedeman lei / ml</th><th scope="col" class="number">Diferență</th><th scope="col">Verdict</th><th scope="col" class="number">Țintă lei / bară</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

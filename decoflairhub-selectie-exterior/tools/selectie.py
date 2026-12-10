@@ -9,9 +9,6 @@ Intrări:
 Rulare:  python3 tools/selectie.py      -> selectie/*.csv, selectie/selectie-exterior.xlsx, selectie/RAPORT.md
 """
 import csv, json, os, re, collections
-import openpyxl
-from openpyxl.styles import Font, PatternFill, Alignment
-from openpyxl.utils import get_column_letter
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(H, 'selectie')
@@ -65,6 +62,10 @@ def num(s):
 
 
 def main():
+    import openpyxl
+    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.utils import get_column_letter
+
     # ---- vânzări
     sales, pl_sales, pl_chain = collections.Counter(), collections.Counter(), collections.defaultdict(set)
     variants = collections.defaultdict(dict)
