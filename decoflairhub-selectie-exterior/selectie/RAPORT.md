@@ -115,7 +115,7 @@ Total vânzări pe nivelul A: 26800 buc în 2 ani.
 
 ## Poze și secțiuni
 
-Am descărcat 532 imagini în `imagini/<COD>/` (`<COD>-NN-<tip>.jpg`): 273 poze de produs, 152 poze aplicate pe fațadă și 107 desene de secțiune. Sursele sunt decoflair.ro (509), nmcromania.ro (23). Lista completă, cu URL-ul original, este în `imagini/imagini.csv`. Toate se pot vedea în `selectie/galerie.html`.
+Am descărcat 972 imagini în `imagini/<COD>/` (`<COD>-NN-<tip>.jpg`): 396 poze de produs, 367 poze aplicate pe fațadă și 209 desene de secțiune. Sursele sunt decoflair.ro (892), nmcromania.ro (73), matrita (7). Lista completă, cu URL-ul original, este în `imagini/imagini.csv`. Toate se pot vedea în `selectie/galerie.html`.
 
 | Nivel | Coduri | Cu imagini | Cu secțiune |
 |---|---:|---:|---:|
