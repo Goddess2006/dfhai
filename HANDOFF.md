@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — audit de culoare OpenCart / Journal 3.2.5 — Codex, 2026-12-11
+Specificatie in `decoflair-audit-culori/JOURNAL-3-PALETA-2027.md`. Verificate HTML/CSS live si stiluri calculate in Chromium pe homepage, categoria Riflaje acustice 3D si fisa stejar deschis, inclusiv headerul mobil la 390 px. Propunere: fildes #FAF7F2, roz pudra #EEE3E0, cacao #58403C pentru CTA, text #3A2F2C, footer #F2EBE5. Include coduri HEX, trasee in Journal, ID-uri publice si contrast. Nicio setare de productie schimbata. Consultarea Claude Code la concept si revizie a fost incercata, cu OAuth expirat.
+
 ## Deco&Flair.ro — variantă de card cu profiluri și living — Codex, 2026-12-11
 Alternativa verticală este `decoflair-home-flori/profile-perete-living-870x1180.jpg`, JPEG progresiv fără text. ImageGen a extins cadrul variantei cu chenare fildeș și brâu, lăsând vizibile în partea inferioară o canapea crem, podeaua de stejar și marginea măsuței. Promptul este în `decoflair-home-flori/PROMPTURI.md`. Încadrare verificată în cardul Journal 3 (Simple Banners / Bento 9 / Left, 798, elementul 2) prin înlocuire locală în Chromium, la 1888 și 390 px.
 Destinația cardului: https://decoflair.ro/profile-decorative-interior. Indicator: rata de clic spre categorie în primele 14 zile, față de același slot. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. Punct de revizie: raportul dintre porțiunea de mobilier și chenarele care trebuie să rămână distincte sub eticheta mobilă.
