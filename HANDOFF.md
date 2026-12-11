@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — variante foto cu vila si bloc rezidential — Codex, 2026-12-11
+Patru JPEG-uri in `decoflair-slider-exterior-foto/`: fiecare cladire la desktop 1480 × 800 si mobil 900 × 1200, pentru sliderul live Journal 3. Textul este „Profile de exterior” si „Vezi gama”. Cadraj si ton ajustate, fara generare sau retus generativ. Fotografiile ilustreaza geometria si ramele fatadei, fara asociere cu un SKU. Vila: Raymond Petrik, [Pexels 36540391](https://www.pexels.com/photo/modern-white-villa-with-elegant-design-in-the-canary-islands-36540391/). Bloc: Brett Sayles, [Pexels 5033768](https://www.pexels.com/photo/exterior-of-modern-white-residential-condominium-5033768/). [Licenta Pexels](https://www.pexels.com/license/). Verificare vizuala desktop si la 390 px.
+Destinatie: https://decoflair.ro/profile-decorative-exterior. Indicator: rata de click spre categorie in acelasi slot, in primele 14 zile. Adobe Stock nu s-a initializat, iar descarcarea oficiala Pexels a reusit prin curl. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Brief de revizie: compara lizibilitatea la 390 px si daca fotografia indica suficient zona de ancadrament, fara promisiune de model montat.
+
 ## Configurator NMC — copertele articolelor de blog — Codex, 2026-12-11
 Cele trei carduri de blog („Cum calculezi necesarul de profile”, „Cum alegi profilele de exterior”, „Montajul profilelor, pas cu pas”) afișează copertele originale ale articolelor publice, preluate din og:image și încorporate în HTML ca WebP 600 × 315. Coperta și titlul deschid articolul prin același link. Verificat pe mobil și desktop. Destinație de test: https://nmc-configurator-exterior-test.nmcromania-5784.chatgpt.site, fără cont. Indicator: clickuri spre articole din secțiunea de blog. Consultarea Claude Code despre poziția copertelor a întâmpinat OAuth expirat.
 
