@@ -3,6 +3,11 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — ambient cu flori decorative pe homepage — Codex, 2026-12-11
+Două JPEG-uri fără text în `decoflair-home-flori/`: card vertical 870 × 1180 px și banner panoramic 1480 × 590 px. Ambient creat și adaptat cu ImageGen integrat: flori decorative roz pudrat și fildeș, vază ceramică, consolă de stejar, chenare discrete. Prompturile sunt în folder.
+Dimensiuni verificate în HTML-ul public Deco&Flair și Chromium. Cardul de interior este al doilea element în Journal 3, Simple Banners / Bento 9 / Left (modul 798). Dimensiuni declarate 435 × 590 și 870 × 1180 la 2×, randate 434 × 589 la 1888 px și 165 × 224 la 390 px. Grila de sub slider ocupă aproximativ 1480 × 590 vizual pe desktop; varianta panoramică este pentru înlocuirea întregii grile cu un banner. Cardul a fost testat prin înlocuirea locală a imaginii în Chromium. Fișierele sunt pregătite pentru încărcare, fără publicare pe magazin.
+Destinația cardului actual: https://decoflair.ro/profile-decorative-interior. Indicator: rata de clic spre categorie în primele 14 zile, față de același slot. Consultare Claude Code încercată la concept și revizie, cu OAuth expirat. Punct de revizie: lizibilitatea buchetului și a chenarelor pe telefon și vizibilitatea vazei în format panoramic.
+
 ## Deco&Flair.ro — slider foto pentru riflaje acustice 3D — Codex, 2026-12-11
 In `decoflair-slider-riflaje-foto/` sunt doua JPEG-uri, desktop 1480 × 800 si mobil 900 × 1200. Panou nude cu roz pudra stins #EEE3E0, copy „Riflaje acustice 3D” / „Vezi gama”. Prim-plan din [galeria produsului in stejar deschis](https://decoflair.ro/riflaj-acustic-panou-3d-stejar-deschis), original `image/catalog/produse/panouri%203D/riflaje%203d/IMG-20250225-WA0013.jpg`. Fara generare. Decupaj separat pe mobil, cu fibra, fantele si suportul vizibile la 390 px.
 Destinatie: https://decoflair.ro/riflaje-acustice-3d. Fisiere verificate prin decodare JPEG si inspectie vizuala. Indicator propus: rata de clic spre categorie in acelasi slot in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: contrastul intre lamelele deschise si rosturi la 390 px.
