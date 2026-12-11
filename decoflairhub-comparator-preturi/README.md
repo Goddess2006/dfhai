@@ -9,3 +9,11 @@ Pentru profilele din selecția noastră (listate DA): prețul decoflair.ro lâng
 ## Aplicația comună (publică)
 
 `aplicatie_comuna.py` unește aplicațiile de listare de exterior și de interior într-o singură aplicație (listare + comparator), fără date interne: vânzări, marje, prețuri partener, note private-label. Artefact: https://claude.ai/artifact/VrYEqLznCFuHDQ6uC7p7AV.
+
+Pagina aplicației comune e `aplicatie-comuna/index.html`; scriptul o copiază lângă data.json.
+
+## Propunerea de listare pentru dev (11.12.2026)
+
+`propunere-listare/` conține fișierele de import date mai departe către dev, cu documentul „Propunere de listare decoflairhub.ro” (https://claude.ai/artifact/CnMNJ1s9WSw1vx9E2ChGPD):
+- `listare-decoflairhub.xlsx` (foaia Toate + o foaie pe categoria de pe site) și `listare-decoflairhub.csv`: 271 de produse, 291 de rânduri.
+- `export_dev.py`: refacere din CSV-ul descărcat din aplicația comună (`python3 export_dev.py listare-decoflairhub-DF.csv propunere-listare`). Adaugă `categorie_site`, căi complete la imagini și scoate coloanele de comparație cu Dedeman.

@@ -1,6 +1,6 @@
 # Handoff
 
-Ultima actualizare: 2026-12-10
+Ultima actualizare: 2026-12-11
 Agent: Claude Code
 
 ## Deco&Flair Hub — variante de siglă și comparație Claude — Codex, 2026-12-10
@@ -35,6 +35,12 @@ Pentru Claude: citește `decoflairhub-demo/CLAUDE-REVIZIE.md`, apoi verifică pa
 Demo independent reproductibil în `decoflairhub-demo/`, folosind exportul public de migrare și o mostră de șase produse. Direcția „De la interior până la fațadă” are două intrări comerciale clare, cinci ambiente noi optimizate în WebP și fotografii reale pe fișele SKU. Categorii, căutare, sortare, galerie, coș și rezumat demonstrativ. Rulează `python3 decoflairhub-demo/build.py`; ieșirea e în `dist/`.
 SEO: HTML cu legături categorie–produs, canonical-uri propuse, metadate, date structurate și sitemap de lansare. Demo-ul e noindex. Harta de probă are nouă destinații din export. Plățile, comenzile și datele comerciale în timp real depind de implementarea finală. Validat Chromium la 320/390/768/1440 px, inclusiv filtre, sortare, galerie și coș.
 Destinație: demo-ul noului magazin. Artefactul Claude Code din chatul „variante interfata site nou” a returnat HTTP 403 și sursa lui nu apare în branch-urile disponibile. Pentru integrarea în original, preia `decoflairhub-demo/assets/` și tabelul de plasare din README când sursa artefactului este exportată. Consultarea la concept și revizie a fost încercată prin fluxul comun; OAuth Claude expirat la ambele etape, fără feedback confirmat. Indicator propus după lansare: rata de adăugare în coș din vizitele pe fișe, comparată pe mobil și desktop.
+
+## decoflairhub — propunere de listare pentru dev + prețuri țintă interior — Claude Code, 2026-12-11
+- Documentul pentru dev: https://claude.ai/artifact/CnMNJ1s9WSw1vx9E2ChGPD (clase, reguli de cod nou, prețuri, imagini, SEO/redirecturi, categorii, lista completă, puncte deschise). Fișierele de import: `decoflairhub-comparator-preturi/propunere-listare/` (271 de produse, 291 de rânduri).
+- Prețurile țintă de interior sunt aplicate în aplicația comună (90 de produse; Z42 e set de colțuri și și-a păstrat prețul). În bază erau deja 84 de produse de interior bifate manual ca listate; prețurile s-au adăugat fără să le schimbe.
+- Aplicația comună: coduri noi corecte pentru variante (DFREMA16 1.25, DFFUGA-PANEL2 1.25), slug nou generat din numele nou, înlocuirea codului vechi în texte nu mai atinge cuvintele (bug „DFCornisa” / „DFAceasta” la codurile dintr-o literă). Pagina e acum în repo: `decoflairhub-comparator-preturi/aplicatie-comuna/index.html`.
+- Deschis: 13 produse fără pagină pe decoflair.ro (nume, preț, poze), 5 coduri cu două pagini vechi, 37 de cornișe de interior X bifate ca listate (confirmare), prețuri foarte mici la câteva profile de interior.
 
 ## decoflairhub — aplicația comună publică (exterior + interior) — Claude Code, 2026-12-10
 - Link: https://claude.ai/artifact/VrYEqLznCFuHDQ6uC7p7AV (slug e9aa9420-c404-4835-98ce-ebb24b66c316). Listare + comparator de preț pentru exterior și interior, 765 de produse; game „Exterior · …” / „Interior · …”, comparatorul are „Ext · …” / „Int · …”.
