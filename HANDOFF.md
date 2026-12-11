@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — slider foto pentru tapet — Codex, 2026-12-11
+In `decoflair-slider-tapet-foto/` sunt doua JPEG-uri, desktop 1480 × 800 si mobil 900 × 1200, pentru slotul Tapet din sliderul Journal 3. Panou nude cu roz pudra stins #EEE3E0, copy „Tapet decorativ” / „Vezi gama”. Cadraj separat pe mobil, cu modelul ton pe ton vizibil deasupra tabliei si la 390 px. Sursa: fotografie Lisa Anna [Pexels 19878512](https://www.pexels.com/photo/neural-colour-bedroom-with-cushions-on-a-bed-19878512/), [licenta Pexels](https://www.pexels.com/license/). Folosita ca inspiratie pentru categorie, fara asociere cu un SKU. Fara imagine generata.
+Destinatie: https://decoflair.ro/tapet-premium-design-interior. Fisiere verificate prin decodare JPEG si inspectie vizuala. Indicator propus: rata de clic spre categorie in acelasi slot in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: lizibilitatea modelului si a CTA-ului la 390 px.
+
 ## Deco&Flair.ro — slider pentru iluminat LED — Codex, 2026-12-11
 Patru JPEG-uri in `decoflair-slider-iluminat-foto/`: cornisa cu lumina la tavan si plinta cu iluminare la pardoseala, fiecare desktop 1480 × 800 si mobil 900 × 1200. Panou nude-roz stins #EEE3E0, copy fara diacritice „Profile pentru LED” / „Vezi gama”. Cadre existente, fara generare noua: tavan din articolul public Deco&Flair „Cornisa LED pentru iluminare indirecta”, imaginea `decoflair-26.png` din exportul de blog; pardoseala din originalul NMC `EXTRANET/source/3c/*NMC_02_003118_original.jpg`. In proiect sunt numai JPEG-urile compuse, originalul EXTRANET ramane local. Exportate cu Pillow si verificate vizual la 390 px, dupa blocarea verificarii Chromium de revizuirea automata (workspace fara credite).
 Destinatie slider: https://decoflair.ro/profil-banda-led. Indicator propus: rata de clic spre categorie in acelasi slot in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: citirea liniei LED si a muchiei profilului in cele doua cadre la 390 px.
