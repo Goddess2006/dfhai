@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — slider pentru iluminat LED — Codex, 2026-12-11
+Patru JPEG-uri in `decoflair-slider-iluminat-foto/`: cornisa cu lumina la tavan si plinta cu iluminare la pardoseala, fiecare desktop 1480 × 800 si mobil 900 × 1200. Panou nude-roz stins #EEE3E0, copy fara diacritice „Profile pentru LED” / „Vezi gama”. Cadre existente, fara generare noua: tavan din articolul public Deco&Flair „Cornisa LED pentru iluminare indirecta”, imaginea `decoflair-26.png` din exportul de blog; pardoseala din originalul NMC `EXTRANET/source/3c/*NMC_02_003118_original.jpg`. In proiect sunt numai JPEG-urile compuse, originalul EXTRANET ramane local. Exportate cu Pillow si verificate vizual la 390 px, dupa blocarea verificarii Chromium de revizuirea automata (workspace fara credite).
+Destinatie slider: https://decoflair.ro/profil-banda-led. Indicator propus: rata de clic spre categorie in acelasi slot in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: citirea liniei LED si a muchiei profilului in cele doua cadre la 390 px.
+
 ## Deco&Flair.ro — slider interior si paleta nude 2027 — Codex, 2026-12-11
 Directie creativa ceruta de utilizator pentru materialele urmatoare: tonuri deschise, nude cu tenta de roz pudra, pale si desaturate. Referinte vizuale: biblioteca comuna, cadrele 01/08 pentru chenare si 07 pentru iluminat indirect. Paleta folosita aici: panou nude-roz #EEE3E0, text brun #3A2F2C, CTA #58403C, tenta foto #F1D8D1 aplicata discret. Pe fotografii se pastreaza contrastul profilelor. Copy scurt, fara diacritice.
 Livrat in `decoflair-slider-interior-foto/`: doua variante (Chenare / Lumina indirecta), fiecare desktop 1480 × 800 si mobil 900 × 1200. Imagini existente, fara generare noua, decupate din [portofoliul public](https://decoflair.ro/portofoliu), cadrele 16 si 26. Text: „Profile de interior” si „Vezi gama”. Cadraj si lizibilitate verificate la 390 px. Destinatie: https://decoflair.ro/profile-decorative-interior. Fisiere gata de incarcat. Indicator: rata de clic spre categorie in primele 14 zile, in acelasi slot.
