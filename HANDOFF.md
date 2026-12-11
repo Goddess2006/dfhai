@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — ambient de vila pentru riflaje acustice 3D — Codex, 2026-12-11
+In `decoflair-slider-riflaje-ambient/` sunt patru JPEG-uri: desktop 1480 × 800 si mobil 900 × 1200, fiecare cu si fara text. Doua cadre generate ale aceluiasi living dintr-o vila moderna din Romania, cu mobilier in stil IKEA/JYSK, tonuri nude si un accent de roz pudra stins. Lamelele au ca reper [fotografia de produs in stejar deschis](https://decoflair.ro/riflaj-acustic-panou-3d-stejar-deschis). Ambientul este ilustrativ. Pe slide: „Riflaje acustice 3D” si „Vezi gama”.
+Destinatie: https://decoflair.ro/riflaje-acustice-3d. Exporturile JPEG sunt verificate prin decodare si inspectie vizuala, inclusiv la 390 px. Indicator propus: rata de clic spre categorie in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: contrastul lamelelor, incadrarea pe telefon si lizibilitatea titlului.
+
 ## Deco&Flair.ro — ambient cu flori decorative pe homepage — Codex, 2026-12-11
 Două JPEG-uri fără text în `decoflair-home-flori/`: card vertical 870 × 1180 px și banner panoramic 1480 × 590 px. Ambient creat și adaptat cu ImageGen integrat: flori decorative roz pudrat și fildeș, vază ceramică, consolă de stejar, chenare discrete. Prompturile sunt în folder.
 Dimensiuni verificate în HTML-ul public Deco&Flair și Chromium. Cardul de interior este al doilea element în Journal 3, Simple Banners / Bento 9 / Left (modul 798). Dimensiuni declarate 435 × 590 și 870 × 1180 la 2×, randate 434 × 589 la 1888 px și 165 × 224 la 390 px. Grila de sub slider ocupă aproximativ 1480 × 590 vizual pe desktop; varianta panoramică este pentru înlocuirea întregii grile cu un banner. Cardul a fost testat prin înlocuirea locală a imaginii în Chromium. Fișierele sunt pregătite pentru încărcare, fără publicare pe magazin.
