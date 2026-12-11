@@ -1,0 +1,827 @@
+<!-- NMC România · Copiază integral în editorul HTML (sursă) din OpenCart. -->
+<style>
+/* Journal rezervă spațiu pentru coloane chiar și pe unele pagini fără bare laterale. */
+#information-information > .row:not(:has(> #column-left, > #column-right)) > #content:has(#nmc-ext) {
+  flex: 0 0 100%; max-width: 100%; width: 100%;
+}
+#nmc-ext {
+  --nmc-ink: #29292b;
+  --nmc-muted: #595451;
+  --nmc-orange: #ff671f;
+  --nmc-link: #a43809;
+  --nmc-line: #e6ddd6;
+  --nmc-paper: #faf6f2;
+  width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(10px, 2vw, 24px) 28px;
+  color: var(--nmc-ink); background: #fff; font: 400 16px/1.5 Roboto, Arial, sans-serif;
+  text-align: left; overflow-wrap: anywhere; container-type: inline-size;
+}
+#nmc-ext *, #nmc-ext *::before, #nmc-ext *::after { box-sizing: border-box; }
+#nmc-ext [hidden] { display: none !important; }
+#nmc-ext :is(h1,h2,h3,p,legend,figure,dl,dd) { margin: 0; }
+#nmc-ext :is(h1,h2,h3) { color: inherit; font-family: inherit; text-transform: none; line-height: 1.12; }
+#nmc-ext h1 { font-size: clamp(30px, 4.65vw, 56px); font-size: clamp(30px, 5cqi, 56px); font-weight: 700; letter-spacing: -.036em; max-width: 14ch; overflow-wrap: normal; }
+#nmc-ext h2 { font-size: clamp(23px, 2.8vw, 33px); font-weight: 700; letter-spacing: -.026em; }
+#nmc-ext h3 { font-size: 19px; font-weight: 700; }
+#nmc-ext a { color: var(--nmc-link); text-decoration: underline; text-underline-offset: .2em; }
+#nmc-ext a:hover { color: #742404; }
+#nmc-ext :focus-visible { outline: 3px solid #a43809; outline-offset: 3px; }
+#nmc-ext img { display: block; max-width: 100%; }
+#nmc-ext .nce-header, #nmc-ext .nce-header nav, #nmc-ext .nce-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+}
+#nmc-ext .nce-header { justify-content: space-between; padding: 14px 0; }
+#nmc-ext .nce-header a { display: inline-flex; min-height: 44px; align-items: center; }
+#nmc-ext .nce-header nav a { color: var(--nmc-ink); font-size: 14px; font-weight: 700; }
+#nmc-ext .nce-hero { display: grid; grid-template-columns: 1fr 1.05fr; background: var(--nmc-paper); border-radius: 20px; overflow: hidden; }
+#nmc-ext .nce-intro { display: grid; gap: 18px; align-content: center; justify-items: start; padding: clamp(22px, 4.5vw, 64px); }
+#nmc-ext .nce-intro p { max-width: 40ch; color: var(--nmc-muted); }
+#nmc-ext .nce-hero img { width: 100%; height: 100%; min-height: 320px; max-height: 520px; object-fit: cover; object-position: center 43%; }
+#nmc-ext .nce-button {
+  appearance: none; display: inline-flex; justify-content: center; align-items: center;
+  font: 700 15px/1.25 Roboto, Arial, sans-serif; min-height: 46px; padding: 10px 16px;
+  border: 1px solid transparent; border-radius: 8px; background: var(--nmc-orange);
+  color: #20160f; text-decoration: none; cursor: pointer; text-align: center;
+}
+#nmc-ext .nce-button:hover { background: #ef5c14; color: #20160f; }
+#nmc-ext .nce-secondary { border-color: var(--nmc-line); background: #fff; color: var(--nmc-ink); }
+#nmc-ext .nce-secondary:hover { background: var(--nmc-paper); }
+#nmc-ext .nce-button:disabled { opacity: .46; cursor: default; }
+#nmc-ext .nce-text {
+  min-height: 44px; padding: 4px 2px; border: 0; background: transparent; color: var(--nmc-link);
+  font: 700 14px/1.3 Roboto, Arial, sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: .2em;
+}
+#nmc-ext .nce-layout {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start; gap: clamp(14px, 2.4vw, 28px); margin-top: clamp(32px, 5vw, 64px);
+}
+#nmc-ext :is(#nce-calculator,#nce-results) { scroll-margin-top: 110px; }
+#nmc-ext .nce-panel { padding: clamp(14px, 2.1vw, 26px); border: 1px solid var(--nmc-line); border-radius: 16px; }
+#nmc-ext .nce-lead { margin-top: 8px; margin-bottom: 18px; color: var(--nmc-muted); }
+#nmc-ext .nce-card { min-width: 0; margin: 0 0 14px; padding: 14px; background: #fff; border: 1px solid var(--nmc-line); border-radius: 10px; }
+#nmc-ext .nce-card legend { width: auto; padding: 0 6px; border: 0; font: 700 15px/1.35 Roboto, Arial, sans-serif; text-transform: none; }
+#nmc-ext .nce-card legend::after { content: none; }
+#nmc-ext .nce-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#nmc-ext .nce-dimensions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#nmc-ext .nce-wide { grid-column: 1 / -1; }
+#nmc-ext label { display: flex; flex-direction: column; min-width: 0; gap: 4px; font-size: 14px; font-weight: 700; color: var(--nmc-ink); margin: 0; }
+#nmc-ext :is(input, select) {
+  display: block; width: 100%; min-width: 0; height: 46px; padding: 7px 9px;
+  color: var(--nmc-ink); background: #fff; border: 1px solid #b6aaa1; border-radius: 7px;
+  font: 400 16px/1.2 Roboto, Arial, sans-serif; margin: 0; box-shadow: none;
+}
+#nmc-ext input[readonly] { background: var(--nmc-paper); }
+#nmc-ext [aria-invalid="true"] { border-color: #a1281b; border-width: 2px; }
+#nmc-ext .nce-note { color: var(--nmc-muted); font-size: 14px; }
+#nmc-ext .nce-row-end { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 6px; }
+#nmc-ext .nce-row-end a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+#nmc-ext .nce-error { color: #982015; font-size: 14px; margin-top: 8px; }
+#nmc-ext .nce-settings { border-top: 1px solid var(--nmc-line); margin-top: 16px; padding-top: 16px; }
+#nmc-ext .nce-submit { margin-top: 16px; }
+#nmc-ext .nce-summary { margin-top: 15px; min-height: 70px; }
+#nmc-ext .nce-total {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  padding: 12px 14px; background: var(--nmc-paper); border-radius: 9px; margin-bottom: 14px;
+}
+#nmc-ext .nce-total dt { font-size: 13px; color: var(--nmc-muted); }
+#nmc-ext .nce-total dd { font-size: clamp(20px, 2.7vw, 27px); font-weight: 700; line-height: 1.25; }
+#nmc-ext .nce-list { list-style: none; margin: 0 0 18px; padding: 0; }
+#nmc-ext .nce-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 6px 12px; border-bottom: 1px solid var(--nmc-line); padding: 6px 0;
+}
+#nmc-ext .nce-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+#nmc-ext .nce-list small { display: block; color: var(--nmc-muted); font-size: 13px; }
+#nmc-ext .nce-quantity { text-align: right; font-weight: 700; }
+#nmc-ext [data-nce-download-wrap] { margin-top: 14px; }
+#nmc-ext .nce-result-links { margin-top: 10px; }
+#nmc-ext .nce-result-links a { display: inline-flex; align-items: center; min-height: 44px; }
+#nmc-ext details { margin-top: 15px; }
+#nmc-ext summary { display: list-item; min-height: 44px; padding: 9px 0; font-weight: 700; cursor: pointer; }
+#nmc-ext .nce-gallery { margin-top: clamp(36px, 6vw, 72px); }
+#nmc-ext .nce-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+#nmc-ext .nce-gallery a { display: block; overflow: hidden; border: 1px solid var(--nmc-line); border-radius: 14px; color: var(--nmc-ink); }
+#nmc-ext .nce-gallery img { width: 100%; height: clamp(135px, 22vw, 250px); object-fit: cover; object-position: center 44%; }
+#nmc-ext .nce-gallery span { display: block; padding: 12px 14px; font-weight: 700; }
+#nmc-ext .nce-screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 900px) {
+  #nmc-ext .nce-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 630px) {
+  #information-information > .row:not(:has(> #column-left, > #column-right)) > #content:has(#nmc-ext) { padding-inline: 0; }
+  #nmc-ext .nce-header nav { gap: 0 15px; }
+  #nmc-ext .nce-hero { grid-template-columns: minmax(0, 1fr); border-radius: 14px; }
+  #nmc-ext .nce-hero img { min-height: 0; height: clamp(155px, 45vw, 250px); }
+  #nmc-ext .nce-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  #nmc-ext .nce-dimensions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #nmc-ext .nce-fields > label { grid-column: 1 / -1; }
+  #nmc-ext .nce-fields:has([data-label=height]:not([hidden])) > :is([data-label=length],[data-label=height]) { grid-column: auto; }
+}
+</style>
+
+<div id="nmc-ext" lang="ro">
+  <div class="nce-header">
+    <a href="https://www.nmcromania.ro/" aria-label="NMC România, pagina principală">
+      <img src="https://www.nmcromania.ro/image/cache/catalog/logo4-307x189.png" width="72" height="44" alt="NMC România">
+    </a>
+    <nav aria-label="Magazin NMC România">
+      <a href="https://www.nmcromania.ro/profile-decorative-exterior">Profile de exterior</a>
+      <a href="https://www.nmcromania.ro/adezivi-si-accesorii-profile-decorative-si-tapet">Adezivi și accesorii</a>
+      <a href="https://www.nmcromania.ro/consultanta">Consultanță</a>
+    </nav>
+  </div>
+
+  <section class="nce-hero" aria-labelledby="nce-title">
+    <div class="nce-intro">
+      <h1 id="nce-title">Calculează profilele pentru fațada ta</h1>
+      <p>Alege profilele, introdu dimensiunile și află câte bare și ce materiale de montaj îți trebuie.</p>
+      <a class="nce-button" href="#nce-calculator">Începe calculul <span aria-hidden="true">&nbsp;↓</span></a>
+    </div>
+    <img src="https://www.nmcromania.ro/image/cache/catalog/homepage/exterior-600x600h.jpg" width="600" height="600" alt="Casă cu fațadă albă, ancadramente arcuite și cornișe decorative">
+  </section>
+
+  <div class="nce-layout" id="nce-calculator">
+    <section class="nce-panel" aria-labelledby="nce-input-title">
+      <h2 id="nce-input-title">Dimensiunile proiectului</h2>
+      <p class="nce-lead">Măsoară în milimetri (1 m = 1.000 mm). Adaugă un rând pentru fiecare grup de ferestre identice sau pentru fiecare lungime de montat.</p>
+      <p data-nce-fallback>Calculatorul interactiv are nevoie de JavaScript. <a href="https://www.nmcromania.ro/calculator-adezivi">Deschide calculatorul NMC pentru adezivi</a>.</p>
+      <form data-nce-form hidden novalidate>
+        <div data-nce-rows></div>
+        <div class="nce-actions">
+          <button type="button" class="nce-button nce-secondary" data-nce-add>+ Adaugă un profil</button>
+          <button type="button" class="nce-text" data-nce-example>Adaugă un exemplu</button>
+        </div>
+        <div class="nce-settings nce-fields">
+          <label>Rezervă de profil (%)
+            <input name="reserve" type="text" inputmode="decimal" value="10" aria-describedby="nce-reserve-note">
+          </label>
+          <label>Ambalaj pentru chituire
+            <select name="quartz">
+              <option value="bucket">Găleată 1,5 kg</option>
+              <option value="tube">Tub 310 ml</option>
+            </select>
+          </label>
+          <p class="nce-note nce-wide" id="nce-reserve-note">Rezerva acoperă ajustările și pierderile de montaj. O poți modifica între 0 și 50%.</p>
+        </div>
+        <div class="nce-actions nce-submit">
+          <button type="submit" class="nce-button">Calculează necesarul</button>
+        </div>
+        <p data-nce-error class="nce-error" hidden></p>
+      </form>
+    </section>
+
+    <section class="nce-panel" id="nce-results" aria-labelledby="nce-results-title" tabindex="-1">
+      <h2 id="nce-results-title">Lista ta de materiale</h2>
+      <div class="nce-summary" data-nce-summary>
+        <p class="nce-note">Completează dimensiunile ca să vezi lungimea de montat, barele de comandat și consumabilele ADRo.</p>
+      </div>
+      <div class="nce-actions" data-nce-download-wrap hidden>
+        <button type="button" class="nce-button nce-secondary" data-nce-download>Descarcă lista</button>
+      </div>
+      <details>
+        <summary>Cum se calculează?</summary>
+        <p class="nce-note">Barele se rotunjesc în sus pe model. Estimarea refolosește resturile aceluiași model și lasă 3 mm între piesele tăiate din aceeași bară. Tronsoanele mai lungi decât bara sunt împărțite cu îmbinări. Rezerva se aplică lungimii de montat, apoi se păstrează valoarea mai mare dintre necesarul cu rezervă și estimarea de debitare. Verifică tăieturile la unghi, poziția îmbinărilor și piesele care trebuie montate dintr-o singură bucată.</p>
+        <p class="nce-note">Consumurile ADRo urmează calculatorul NMC și folosesc lungimea barelor de comandat, inclusiv rezerva. Pentru profilele de alte lungimi, cantitatea este echivalată cu bare de 2 m. Pentru cartușul Quartz, estimarea folosește echivalentul de 0,31 kg pe tub din calculatorul NMC. Cantitatea efectivă poate varia în funcție de suport, îmbinări și geometria profilului. Pentru colțare în L, lățimea însumează fețele de lipire.</p>
+        <div class="nce-actions nce-result-links">
+          <a href="https://www.nmcromania.ro/calculator-adezivi">Calculatorul NMC pentru adezivi</a>
+          <a href="https://www.nmcromania.ro/consultanta">Cere sfatul unui consultant</a>
+        </div>
+      </details>
+      <p class="nce-screen-reader" data-nce-status role="status" aria-atomic="true"></p>
+    </section>
+  </div>
+
+  <section class="nce-gallery" aria-labelledby="nce-gallery-title">
+    <h2 id="nce-gallery-title">Idei pentru fațada ta</h2>
+    <div class="nce-gallery-grid">
+      <a href="https://www.nmcromania.ro/cornisa-decorativa-exterior">
+        <img src="https://www.nmcromania.ro/image/cache/catalog/category/cornisa5-800x800.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Detaliu de cornișă pe o fațadă">
+        <span>Explorează cornișele de exterior <span aria-hidden="true" style="display:inline;padding:0">→</span></span>
+      </a>
+      <a href="https://www.nmcromania.ro/randare">
+        <img src="https://www.nmcromania.ro/image/cache/catalog/homepage/randare-500x500h.jpg" width="500" height="500" loading="lazy" decoding="async" alt="Randare de exterior cu arcade și coloane decorative">
+        <span>Vezi cum ar arăta fațada ta în 3D <span aria-hidden="true" style="display:inline;padding:0">→</span></span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const root = document.getElementById('nmc-ext');
+  if (!root || root.dataset.ready) return;
+  const store = 'https://www.nmcromania.ro/';
+  const by = (selector, node = root) => node.querySelector(selector);
+  const form = by('[data-nce-form]');
+  const rowsEl = by('[data-nce-rows]');
+  const summary = by('[data-nce-summary]');
+  const downloadWrap = by('[data-nce-download-wrap]');
+  const status = by('[data-nce-status]');
+  const results = by('#nce-results');
+  const reserve = form.elements.reserve;
+  const quartz = form.elements.quartz;
+  const kinds = {
+    frame: ['Ancadrament', 'ancadramente-ferestre'],
+    sill: ['Solbanc', 'solbanc'],
+    cornice: ['Cornișă', 'cornisa-decorativa-exterior'],
+    band: ['Brâu decorativ', 'brau-decorativ-exterior-din-polistiren-pentru-casa'],
+    corner: ['Colțar liniar', 'coltare-polistiren-exterior'],
+    other: ['Alt profil liniar ADRo', 'profile-decorative-exterior']
+  };
+  // Dimensiuni nominale (mm) și fișe publice, din categoriile NMC România.
+  const catalog = [
+    ["band","REMA1",140,30,2000,"brau-decorativ-polistiren-adro-decor-rema1-140x30x2000"],
+    ["band","REMA16",100,30,1250,"brau-decorativ-polistiren-adro-decor-rema16-100x30x1-25"],
+    ["band","REMA16",100,30,2000,"brau-decorativ-polistiren-adro-decor-rema16-100x30x2000"],
+    ["band","REMA20",180,35,2000,"brau-decorativ-polistiren-adro-decor-rema16-180x35x2000"],
+    ["band","REMA21",120,25,2000,"brau-decorativ-polistiren-adro-decor-rema21-120x25x2000"],
+    ["band","REMA22",150,30,2000,"brau-decorativ-polistiren-adro-decor-rema22-150x30x2000"],
+    ["corner","NCL106",500,30,1000,"coltar-exterior-decorativ-polistiren-ncl106-250-250x30x1000"],
+    ["corner","NCL106D",250,30,1000,"coltar-exterior-drept-ncl106d-250x30x1000"],
+    ["corner","NCL107",600,30,1000,"coltar-exterior-decorativ-polistiren-ncl107-1000x30x300"],
+    ["corner","NCL107D",300,30,1000,"coltar-exterior-drept-ncl107d-3000x30x1000"],
+    ["corner","NCL108",700,30,1000,"coltar-exterior-decorativ-polistiren-ncl108-350-350x30x1000"],
+    ["corner","NCL108D",350,30,1000,"coltar-exterior-drept-ncl108d-350x30x1000"],
+    ["corner","NCL109",660,30,1000,"coltar-exterior-decorativ-polistiren-ncl109-330-330x30x1000"],
+    ["corner","NCL111",620,40,800,"coltar-exterior-ncl111-310x40x800"],
+    ["corner","NCL112",600,40,1000,"coltar-exterior-ncl112-300x40x1000"],
+    ["corner","NCL113",500,30,1000,"coltar-exterior-decorativ-polistiren-ncl113-250-250x30x1000"],
+    ["corner","NCL114",600,30,1000,"coltar-exterior-decorativ-polistiren-ncl114-250-250x30x1000"],
+    ["cornice","NC101",170,45,1250,"cornisanc101-1250"],
+    ["cornice","NC101",170,45,2000,"cornisanc101"],
+    ["cornice","NC102",195,40,1250,"cornisa-nc102-125"],
+    ["cornice","NC102",195,40,2000,"cornisa-nc102"],
+    ["cornice","NC103",190,50,1250,"cornisa-nc103-125"],
+    ["cornice","NC103",190,50,2000,"cornisa-nc103"],
+    ["cornice","NC104",220,80,1250,"cornisanc104-125"],
+    ["cornice","NC104",220,80,2000,"cornisa-decorativa-exterior-nc104-220x80x2000"],
+    ["cornice","NC105",320,160,2000,"cornisa-nc105"],
+    ["cornice","NC106",500,290,2000,"cornisa-nc106"],
+    ["cornice","NC107",405,130,2000,"cornisanc107"],
+    ["cornice","NC108",400,203,2000,"cornisanc108"],
+    ["cornice","NC109",135,100,2000,"cornisanc109"],
+    ["cornice","NC110",285,130,2000,"cornisanc110"],
+    ["cornice","NC111",215,160,2000,"cornisanc111"],
+    ["cornice","NC112",150,150,2000,"cornisa-decorativa-exterior-nc112"],
+    ["cornice","NC113",170,110,2000,"cornisa-decorativa-nc113"],
+    ["cornice","NC114",250,170,2000,"cornisa-decorativa-nc114"],
+    ["cornice","NC115",185,85,2000,"cornisa-decorativa-nc115"],
+    ["cornice","NC116",300,200,2000,"cornisa-decorativa-nc116"],
+    ["cornice","NC117",250,240,2000,"cornisa-decorativa-nc117"],
+    ["cornice","NC118",275,150,2000,"cornisa-decorativa-nc118"],
+    ["cornice","NC120",225,150,2000,"cornisa-decorativa-nc120"],
+    ["cornice","NC121",250,200,2000,"cornisa-decorativa-nc121"],
+    ["cornice","NC126",480,290,2000,"cornisa-nc126-480x290x2000"],
+    ["cornice","NC134",215,160,2000,"cornisa-decorativa-nc134"],
+    ["cornice","NC137",280,150,2000,"cornisa-decorativa-nc137"],
+    ["cornice","NC140",225,145,2000,"cornisa-decorativa-nc140"],
+    ["cornice","NC142",515,140,2000,"cornisa-decorativa-nc142"],
+    ["cornice","NC145",200,200,2000,"cornisa-decorativa-nc145"],
+    ["cornice","NC146",290,130,2000,"cornisa-decorativa-nc146"],
+    ["cornice","NC149",290,150,2000,"cornisa-decorativa-nc149"],
+    ["cornice","NC153",250,250,2000,"cornisa-decorativa-nc153"],
+    ["cornice","NC158",200,127,2000,"cornisa-decorativa-nc158"],
+    ["cornice","NC159",220,80,1250,"cornisa-decorativa-nc159-1250"],
+    ["cornice","NC159",220,80,2000,"cornisa-decorativa-nc159"],
+    ["cornice","NC160",190,60,1250,"cornisa-decorativa-nc160-1250"],
+    ["cornice","NC160",190,60,2000,"cornisa-decorativa-nc160"],
+    ["cornice","NC161",236,300,2000,"cornisa-decorativa-nc161"],
+    ["cornice","NC164",180,180,2000,"cornisa-decorativa-nc164"],
+    ["cornice","NC165",275,120,2000,"cornisa-decorativa-nc165"],
+    ["cornice","NC167",300,140,2000,"cornisa-decorativa-nc167"],
+    ["cornice","NC168",150,100,2000,"cornisa-decorativa-nc168"],
+    ["cornice","NC169",270,125,2000,"cornisa-decorativa-nc169"],
+    ["cornice","NC173",200,100,2000,"cornisa-decorativa-exterior-nc173"],
+    ["frame","MA1",140,30,2000,"ancadrament-decorativ-fereastra-ma1-140x30x2000"],
+    ["frame","MA10",180,45,2000,"ancadrament-decorativma10-domostyl"],
+    ["frame","MA11",150,40,2000,"ancadrament-decorativma11-domostyl"],
+    ["frame","MA12",120,30,2000,"ancadrament-decorativma12-domostyl"],
+    ["frame","MA13",140,50,2000,"ancadrament-decorativma13-domostyl"],
+    ["frame","MA14",130,40,2000,"ancadrament-decorativma14-domostyl"],
+    ["frame","MA15",200,35,2000,"ancadrament-decorativma15-domostyl"],
+    ["frame","MA16",100,30,2000,"ancadrament-decorativma16-domostyl"],
+    ["frame","MA20",180,35,2000,"ancadrament-decorativma20-domostyl"],
+    ["frame","MA21",120,25,2000,"ancadrament-decorativma21-domostyl"],
+    ["frame","MA22",150,30,2000,"ancadrament-decorativma22-domostyl"],
+    ["frame","MA3",135,25,2000,"ancadrament-decorativma3-domostyl"],
+    ["frame","MA61",158,15,2000,"ancadrament-decorativma61-domostyl"],
+    ["frame","NA101",60,25,1250,"ancadrament-decorativ-na101-1250"],
+    ["frame","NA101",60,25,2000,"ancadrament-decorativ-na101"],
+    ["frame","NA102",95,30,1250,"ancadrament-decorativ-na102-1250"],
+    ["frame","NA102",95,30,2000,"ancadrament-decorativ-na102"],
+    ["frame","NA103",80,40,1250,"ancadrament-decorativna103-125"],
+    ["frame","NA103",80,40,2000,"ancadrament-decorativna103"],
+    ["frame","NA104",120,30,1250,"ancadrament-decorativna104-1250"],
+    ["frame","NA104",120,30,2000,"ancadrament-decorativna104"],
+    ["frame","NA105",175,40,1250,"ancadrament-decorativ-na105-1250"],
+    ["frame","NA105",175,40,2000,"ancadrament-decorativ-na105"],
+    ["frame","NA106",135,30,1250,"ancadrament-decorativna106-125"],
+    ["frame","NA106",135,30,2000,"ancadrament-decorativna106"],
+    ["frame","NA107",120,40,1250,"ancadrament-decorativna107-125"],
+    ["frame","NA107",120,40,2000,"ancadrament-decorativna107"],
+    ["frame","NA108",120,30,1250,"ancadrament-decorativ-na108-1250"],
+    ["frame","NA108",120,30,2000,"ancadrament-decorativ-na108"],
+    ["frame","NA109",115,40,2000,"ancadrament-decorativ-na109"],
+    ["frame","NA110",90,55,1250,"set-colt-la-90-din-profil-na110-125"],
+    ["frame","NA110",90,55,2000,"ancadrament-decorativna110"],
+    ["frame","NA111",96,20,2000,"ancadrament-decorativna111"],
+    ["frame","NA112",145,30,1250,"ancadrament-decorativna112-125"],
+    ["frame","NA112",145,30,2000,"ancadrament-decorativna112"],
+    ["frame","NA113",110,35,2000,"ancadrament-decorativna113"],
+    ["frame","NA114",110,40,2000,"ancadrament-decorativna114"],
+    ["frame","NA115",70,30,2000,"ancadrament-decorativna115-1"],
+    ["frame","NA116",115,40,1250,"ancadrament-decorativna116-1250"],
+    ["frame","NA116",115,40,2000,"ancadrament-decorativna116"],
+    ["frame","NA117",120,40,1250,"ancadrament-decorativna117-125"],
+    ["frame","NA117",120,40,2000,"ancadrament-decorativna117"],
+    ["frame","NA118",120,40,1250,"ancadrament-decorativna118-125"],
+    ["frame","NA118",120,40,2000,"ancadrament-decorativna118"],
+    ["frame","NA119",130,30,1250,"brau-decorativ-polistiren-adro-decor-rema16-100x30x1250"],
+    ["frame","NA119",130,30,2000,"ancadrament-decorativna119"],
+    ["frame","NA120",100,40,1250,"ancadrament-decorativna120-1250"],
+    ["frame","NA120",100,40,2000,"ancadrament-decorativna120"],
+    ["frame","NA121",150,40,1250,"ancadrament-decorativna121-1250"],
+    ["frame","NA121",150,40,2000,"ancadrament-decorativna121"],
+    ["frame","NA122",100,35,2000,"ancadrament-decorativna122"],
+    ["frame","NA123",120,45,2000,"ancadrament-decorativna123"],
+    ["frame","NA124",150,40,2000,"ancadrament-decorativna124"],
+    ["frame","NA125",120,40,1250,"ancadrament-decorativna125-125"],
+    ["frame","NA125",120,40,2000,"ancadrament-decorativna125"],
+    ["frame","NA126",200,45,1250,"ancadrament-decorativna126-1250"],
+    ["frame","NA126",200,45,2000,"ancadrament-decorativna126"],
+    ["frame","NA127",250,75,2000,"ancadrament-decorativ-na127"],
+    ["frame","NA128",120,30,2000,"ancadrament-decorativna128"],
+    ["frame","NA129",120,40,2000,"ancadrament-decorativ-na129"],
+    ["frame","NA130",140,60,2000,"ancadrament-decorativna130"],
+    ["frame","NA131",150,50,2000,"ancadrament-decorativna131"],
+    ["frame","NA132",145,30,1250,"ancadrament-decorativna132-125"],
+    ["frame","NA132",145,30,2000,"ancadrament-decorativna132"],
+    ["frame","NA134",160,60,2000,"ancadrament-decorativna134"],
+    ["frame","NA135",220,40,2000,"ancadrament-decorativ-fereastra-na135-220x40x2000"],
+    ["frame","NA136",225,40,2000,"ancadrament-decorativ-fereastra-na136-225x40x2000"],
+    ["frame","NA137",120,50,2000,"ancadrament-decorativ-fereastra-na137-120x50x2000"],
+    ["frame","NA140",120,60,2000,"ancadrament-decorativ-fereastra-na140-120x60x2000-1"],
+    ["frame","NA141",100,55,2000,"ancadrament-decorativ-fereastra-na141-100x55x2000"],
+    ["frame","NA142",150,75,2000,"ancadrament-decorativ-fereastra-na142-150x75x2000"],
+    ["frame","NA145",100,30,2000,"ancadrament-decorativ-fereastra-na145-100x30x2000"],
+    ["frame","NA147",80,35,2000,"ancadrament-decorativ-fereastra-na147-80x35x2000"],
+    ["frame","NA149",170,60,2000,"ancadrament-decorativ-fereastra-na149-170x60x2000"],
+    ["frame","NA151",200,50,2000,"ancadrament-decorativna151"],
+    ["frame","NA157",68,20,2000,"ancadrament-decorativna157-1"],
+    ["frame","NA159",100,30,2000,"ancadrament-decorativna159"],
+    ["frame","NA161",150,40,2000,"ancadrament-decorativ-fereastra-na161-150x40x2000"],
+    ["frame","NA165",115,50,2000,"ancadrament-decorativ-fereastra-na165-115x50x2000"],
+    ["frame","NA173",225,140,2000,"ancadrament-decorativ-fereastra-na173-225x140x2000"],
+    ["frame","NA175",80,80,2000,"ancadrament-decorativna175"],
+    ["frame","NA186",120,40,2000,"ancadrament-decorativna186"],
+    ["frame","NA189",110,55,2000,"ancadrament-decorativna189"],
+    ["frame","NA190",100,70,2000,"ancadrament-decorativna190"],
+    ["frame","NA191",70,55,2000,"ancadrament-decorativna191"],
+    ["frame","NA194",120,30,2000,"ancadrament-decorativna194"],
+    ["frame","NA206",50,50,2000,"ancadrament-decorativna206"],
+    ["frame","NA210",120,40,1250,"ancadrament-decorativna210-125"],
+    ["frame","NA210",120,40,2000,"ancadrament-decorativna210"],
+    ["frame","NA211",130,30,1250,"ancadrament-decorativna211-1250"],
+    ["frame","NA211",130,30,2000,"ancadrament-decorativna211"],
+    ["frame","NA212",90,55,1250,"ancadrament-decorativna212-125"],
+    ["frame","NA212",90,55,2000,"ancadrament-decorativna212"],
+    ["frame","NA213",95,30,1250,"ancadrament-decorativna213-1250"],
+    ["frame","NA213",95,30,2000,"ancadrament-decorativna213"],
+    ["frame","NA214",120,40,1250,"ancadrament-decorativna214-1250-1"],
+    ["frame","NA214",120,40,2000,"ancadrament-decorativ-fereastra-na214"],
+    ["frame","NA223",200,25,2000,"ancadrament-decorativna223"],
+    ["frame","NA224",100,32,2000,"ancadrament-decorativna224"],
+    ["frame","NA225",105,54,2000,"ancadrament-decorativna225"],
+    ["frame","NA227",130,55,2000,"ancadrament-decorativna227"],
+    ["frame","NA228",165,60,2000,"ancadrament-decorativna228"],
+    ["frame","NA229",95,40,2000,"ancadrament-decorativ-fereastra-na229"],
+    ["frame","NA230",110,45,2000,"ancadrament-decorativ-fereastra-na230"],
+    ["frame","NA231",80,40,1250,"ancadrament-decorativ-fereastra-na231-1250"],
+    ["frame","NA231",80,40,2000,"ancadrament-decorativ-fereastra-na231"],
+    ["frame","NA232",120,45,1250,"ancadrament-decorativ-fereastra-na232-1250"],
+    ["frame","NA232",120,45,2000,"ancadrament-decorativ-fereastra-na232"],
+    ["frame","NA233",120,45,2000,"ancadrament-decorativ-fereastra-na233-1"],
+    ["frame","NA235",120,70,2000,"ancadrament-decorativ-fereastra-na235-120x70x2000-1"],
+    ["frame","REMA1",140,30,2000,"ancadrament-decorativrema1"],
+    ["frame","REMA10",180,45,2000,"ancadrament-decorativrema10"],
+    ["frame","REMA11",150,40,1250,"ancadrament-decorativrema11-1250"],
+    ["frame","REMA11",150,40,2000,"ancadrament-decorativrema11"],
+    ["frame","REMA12",120,30,2000,"ancadrament-decorativrema12"],
+    ["frame","REMA13",140,50,2000,"ancadrament-decorativrema13"],
+    ["frame","REMA14",130,40,1250,"ancadrament-decorativrema14-1250"],
+    ["frame","REMA14",130,40,2000,"ancadrament-decorativrema14"],
+    ["frame","REMA15",200,35,2000,"ancadrament-decorativrema15"],
+    ["frame","REMA16",100,30,1250,"ancadrament-decorativrema16-125"],
+    ["frame","REMA16",100,30,2000,"ancadrament-decorativrema16"],
+    ["frame","REMA20",180,35,2000,"ancadrament-decorativrema20"],
+    ["frame","REMA21",120,25,2000,"ancadrament-decorativrema21"],
+    ["frame","REMA22",150,30,2000,"ancadrament-decorativrema22"],
+    ["frame","REMA3",135,25,2000,"ancadrament-decorativ-rema3"],
+    ["sill","FA10",125,100,2000,"fa10-domostyl"],
+    ["sill","FA11",140,70,2000,"fa11-domostyl"],
+    ["sill","FA12",90,60,2000,"fa12-domostyl"],
+    ["sill","FA13",140,60,2000,"fa13-domostyl"],
+    ["sill","FA14",80,60,2000,"fa14-domostyl"],
+    ["sill","FA15",75,65,2000,"fa15-domostyl"],
+    ["sill","NA135",220,40,2000,"ancadrament-decorativ-fereastra-na135-220x40x2000"],
+    ["sill","NA136",225,40,2000,"ancadrament-decorativ-fereastra-na136-225x40x2000"],
+    ["sill","NA180",112,80,2000,"ancadrament-decorativna180"],
+    ["sill","NA182",70,40,2000,"ancadrament-decorativna182"],
+    ["sill","NA197",100,80,2000,"ancadrament-decorativna197"],
+    ["sill","NA198",130,100,2000,"ancadrament-decorativna198"],
+    ["sill","NS102",70,55,2000,"pervazsolbanc-ns102"],
+    ["sill","NS103",190,85,2000,"pervazsolbanc-ns103"],
+    ["sill","NS104",110,75,1250,"solbanc-decorativ-fereastra-ns104-110x75x1250"],
+    ["sill","NS104",110,75,2000,"pervazsolbanc-ns104"],
+    ["sill","NS105",145,85,2000,"pervazsolbanc-ns105"],
+    ["sill","NS106",120,75,2000,"pervaz-solbanc-ns106"],
+    ["sill","NS107",140,100,2000,"pervazsolbanc-ns107"],
+    ["sill","NS108",125,100,1250,"pervazsolbanc-ns108-125"],
+    ["sill","NS108",125,100,2000,"pervazsolbanc-ns108"],
+    ["sill","NS109",130,55,1250,"pervazsolbanc-ns109-125"],
+    ["sill","NS109",130,55,2000,"pervazsolbanc-ns109"],
+    ["sill","NS110",120,90,1250,"pervazsolbanc-ns110-1250"],
+    ["sill","NS110",120,90,2000,"pervazsolbanc-ns110"],
+    ["sill","NS111",110,75,1250,"pervazsolbanc-ns111-125"],
+    ["sill","NS111",110,75,2000,"pervazsolbanc-ns111"],
+    ["sill","NS112",135,75,1250,"pervazsolbanc-ns112-1250"],
+    ["sill","NS112",135,75,2000,"pervazsolbanc-ns112"],
+    ["sill","NS114",120,100,2000,"pervazsolbanc-ns114-1"],
+    ["sill","NS116",140,70,2000,"pervazsolbanc-ns116"],
+    ["sill","NS117",150,95,2000,"pervazsolbanc-ns117"],
+    ["sill","NS118",150,80,1250,"pervazsolbanc-ns118-125"],
+    ["sill","NS118",150,80,2000,"pervazsolbanc-ns118"],
+    ["sill","NS119",120,100,2000,"pervazsolbanc-ns119"],
+    ["sill","NS123",145,95,2000,"pervaz-solbanc-ns123"],
+    ["sill","NS124",130,65,2000,"pervaz-solbanc-ns124"],
+    ["sill","NS126",125,140,2000,"pervaz-solbanc-ns126"],
+    ["sill","NS129",200,100,2000,"pervaz-solbanc-ns129"],
+    ["sill","NS131",180,100,2000,"pervaz-solbanc-ns131"],
+    ["sill","NS132",175,130,2000,"pervaz-solbanc-ns132"],
+    ["sill","NS136",150,130,2000,"pervaz-solbanc-ns136"],
+    ["sill","NS137",150,90,2000,"pervaz-solbanc-ns137"],
+    ["sill","NS143",150,75,2000,"pervaz-solbanc-ns143"],
+    ["sill","NS145",215,140,2000,"pervaz-solbanc-ns145"],
+    ["sill","NS148",120,100,2000,"pervaz-solbanc-ns148"],
+    ["sill","NS152",180,150,2000,"pervaz-solbanc-ns152"],
+    ["sill","NS159",200,150,2000,"pervaz-solbanc-ns159"],
+    ["sill","NS160",270,85,2000,"pervaz-solbanc-ns160"],
+    ["sill","NS161",155,80,2000,"pervaz-solbanc-ns161"],
+    ["sill","NS162",110,65,1250,"pervaz-solbanc-ns162-1250"],
+    ["sill","NS162",110,65,2000,"pervaz-solbanc-ns162"],
+    ["sill","NS163",135,80,2000,"pervaz-solbanc-ns163"],
+    ["sill","NS164",90,75,2000,"pervazsolbanc-ns164-1"],
+    ["sill","NS165",110,110,2000,"pervazsolbanc-ns165-1"],
+    ["sill","REFA10",125,100,2000,"pervazsolbanc-refa10"],
+    ["sill","REFA11",140,70,2000,"pervazsolbanc-refa11"],
+    ["sill","REFA12",90,60,1250,"pervazsolbanc-refa12-1250"],
+    ["sill","REFA12",90,60,2000,"pervazsolbanc-refa12"],
+    ["sill","REFA13",140,60,2000,"pervazsolbanc-refa13"],
+    ["sill","REFA14",80,60,2000,"pervazsolbanc-refa14"],
+    ["sill","REFA15",75,65,2000,"pervazsolbanc-refa15"]
+  ].map(([kind, code, width, thickness, bar, slug]) => ({kind, code, width, thickness, bar, slug}));
+  const products = new Map(catalog.map(product => [product.slug, product]));
+  const maxRows = 40;
+  const kerf = 3;
+  const fmt = (n, digits = 2) => n.toLocaleString('ro-RO', {maximumFractionDigits: digits});
+  const mass = n => n > 0 && n < 0.001 ? 'sub 0,001' : fmt(n, 3);
+  const esc = text => String(text).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+  const number = value => {
+    const clean = String(value).trim();
+    return /^\d+(?:[.,]\d+)?$/.test(clean) ? Number(clean.replace(',', '.')) : NaN;
+  };
+  let nextId = 0;
+  let showErrors = false;
+  let exportText = '';
+
+  function field(key, label, placeholder = '', value = '', decimal = false) {
+    return `<label data-label="${key}"><span>${label}</span>
+      <input type="text" data-field="${key}" inputmode="${decimal ? 'decimal' : 'numeric'}"
+        placeholder="${placeholder}" value="${value}" autocomplete="off"></label>`;
+  }
+
+  function adjustRow(row, changeKind) {
+    const kind = by('[data-field=kind]', row).value;
+    const model = by('[data-field=model]', row);
+    if (changeKind) {
+      model.replaceChildren(new Option('Introdu dimensiunile', ''));
+      for (const product of catalog.filter(item => item.kind === kind)) {
+        const {code, bar, slug} = product;
+        model.add(new Option(`${code} · ${bar} mm`, slug));
+      }
+    }
+    const selected = products.get(model.value);
+    const isFrame = kind === 'frame';
+    const isSill = kind === 'sill';
+    by('[data-label=height]', row).hidden = !isFrame;
+    by('[data-label=sides]', row).hidden = !isFrame;
+    by('[data-label=overhang]', row).hidden = !isSill;
+    by('[data-label=code]', row).hidden = !!selected;
+    by('[data-label=length] span', row).textContent = isFrame ? 'Lățime de tăiere (mm)'
+      : isSill ? 'Lățime gol (mm)' : kind === 'corner' ? 'Înălțime muchie (mm)' : 'Lungime tronson (mm)';
+    by('[data-label=quantity] span', row).textContent = isFrame || isSill ? 'Număr de goluri identice'
+      : kind === 'corner' ? 'Număr de muchii identice' : 'Număr de tronsoane identice';
+    by('[data-label=width] span', row).textContent = kind === 'corner' ? 'Lățime de lipire totală (mm)' : 'Lățime profil (mm)';
+    by('[data-nce-measure]', row).textContent = isFrame
+      ? 'Măsoară laturile la lungimea finală de tăiere, inclusiv capetele la 45°.'
+      : isSill ? 'Adaugă depășirea pe fiecare parte. De exemplu, 30 mm adaugă 60 mm la piesă.'
+      : kind === 'corner' ? 'Pentru un colțar în L, adună lățimile celor două fețe de lipire.'
+      : 'Măsoară fiecare segment pe linia pe care vei monta profilul.';
+    for (const key of ['width', 'thickness', 'bar']) {
+      const input = by(`[data-field=${key}]`, row);
+      input.readOnly = !!selected;
+      if (selected) input.value = selected[key];
+      else if (changeKind || input.dataset.model === 'yes') input.value = '';
+      input.dataset.model = selected ? 'yes' : '';
+    }
+    const link = by('[data-nce-context-link]', row);
+    link.href = store + (selected ? selected.slug : kinds[kind][1]);
+    link.textContent = selected ? 'Vezi fișa profilului ↗' : 'Vezi profilele din categorie ↗';
+  }
+
+  function addRow(example = false, focus = true) {
+    if (rowsEl.children.length >= maxRows && !(example && canFillBlank())) return;
+    if (example && canFillBlank()) rowsEl.firstElementChild.remove();
+    const id = ++nextId;
+    const row = document.createElement('fieldset');
+    row.className = 'nce-card';
+    row.innerHTML = `
+      <legend>Profil</legend>
+      <div class="nce-fields">
+        <label>Tip de profil<select data-field="kind">
+          ${Object.entries(kinds).map(([key, [title]]) => `<option value="${key}">${title}</option>`).join('')}
+        </select></label>
+        <label>Model din catalog<select data-field="model"></select></label>
+        <label class="nce-wide" data-label="code">Cod sau nume (opțional)
+          <input type="text" data-field="code" maxlength="50" placeholder="de ex. NA102" autocomplete="off">
+        </label>
+        ${field('quantity', 'Număr de goluri identice', '', '1')}
+        <label data-label="sides">Laturi de încadrat
+          <select data-field="sides">
+            <option value="3">3 laturi · sus și lateral</option>
+            <option value="4">4 laturi · cadru întreg</option>
+          </select>
+        </label>
+        ${field('length', 'Lățime de tăiere (mm)', 'de ex. 1200')}
+        ${field('height', 'Înălțime de tăiere (mm)', 'de ex. 1400')}
+        ${field('overhang', 'Depășire pe fiecare parte (mm)', '', '0')}
+        <p class="nce-note nce-wide" data-nce-measure></p>
+        <div class="nce-dimensions nce-wide">
+          ${field('bar', 'Lungime bară (mm)', 'de ex. 2000')}
+          ${field('width', 'Lățime profil (mm)', 'de ex. 95')}
+          ${field('thickness', 'Grosime profil (mm)', 'de ex. 30')}
+        </div>
+      </div>
+      <p class="nce-error" id="nce-row-error-${id}" data-nce-row-error hidden></p>
+      <div class="nce-row-end">
+        <a data-nce-context-link></a>
+        <button type="button" class="nce-text" data-nce-remove>Șterge profilul</button>
+      </div>`;
+    rowsEl.append(row);
+    adjustRow(row, true);
+    if (example) {
+      by('[data-field=model]', row).value = catalog.find(item =>
+        item.kind === 'frame' && item.code === 'NA102' && item.bar === 2000).slug;
+      adjustRow(row, false);
+      for (const [key, value] of Object.entries({quantity: 2, length: 1200, height: 1400})) {
+        by(`[data-field=${key}]`, row).value = value;
+      }
+    }
+    updateRowLabels();
+    if (focus) by(example ? '[data-field=length]' : '[data-field=kind]', row).focus();
+  }
+
+  function canFillBlank() {
+    return rowsEl.children.length === 1 && !Array.from(rowsEl.firstElementChild.querySelectorAll(
+      '[data-field=code],[data-field=length],[data-field=height],[data-field=bar],[data-field=width],[data-field=thickness],[data-field=model]'
+    )).some(input => input.value.trim()) && by('[data-field=kind]', rowsEl).value === 'frame'
+      && by('[data-field=quantity]', rowsEl).value === '1' && by('[data-field=sides]', rowsEl).value === '3';
+  }
+
+  function updateRowLabels() {
+    Array.from(rowsEl.children).forEach((row, index) => {
+      by('legend', row).textContent = `Profil ${index + 1}`;
+      by('[data-nce-remove]', row).setAttribute('aria-label', `Șterge profilul ${index + 1}`);
+    });
+    by('[data-nce-add]').disabled = rowsEl.children.length >= maxRows;
+    by('[data-nce-example]').disabled = rowsEl.children.length >= maxRows;
+  }
+
+  function readRow(row, index) {
+    const errors = [];
+    function read(key, min, max) {
+      const input = by(`[data-field=${key}]`, row);
+      const value = number(input.value);
+      if (!Number.isInteger(value) || value < min || value > max) {
+        const label = input.previousElementSibling.textContent;
+        errors.push({input, message: `Pentru „${label}”, introdu un număr întreg între ${fmt(min)} și ${fmt(max)}.`});
+      }
+      return value;
+    }
+    const kind = by('[data-field=kind]', row).value;
+    const model = products.get(by('[data-field=model]', row).value);
+    const bar = read('bar', 100, 10000);
+    const width = read('width', 1, 2000);
+    const thickness = read('thickness', 1, 1000);
+    const quantity = read('quantity', 1, 500);
+    const length = read('length', 1, 100000);
+    const code = by('[data-field=code]', row).value.trim();
+    const cuts = [[length, quantity]];
+    if (kind === 'frame') {
+      const sides = Number(by('[data-field=sides]', row).value);
+      cuts[0][1] = (sides - 2) * quantity;
+      cuts.push([read('height', 1, 100000), 2 * quantity]);
+    }
+    if (kind === 'sill') cuts[0][0] += 2 * read('overhang', 0, 2000);
+    const errorEl = by('[data-nce-row-error]', row);
+    for (const input of row.querySelectorAll('[aria-invalid]')) {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+    errorEl.hidden = !showErrors || !errors.length;
+    errorEl.textContent = errors.map(error => error.message).join(' ');
+    if (showErrors) {
+      for (const {input} of errors) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', errorEl.id);
+      }
+    }
+    const key = model ? model.slug : code ? JSON.stringify([kind, code.toUpperCase(), bar, width, thickness]) : `manual-${index}`;
+    return {errors, key, kind, bar, width, thickness, cuts, code: model?.code || code, slug: model?.slug};
+  }
+
+  // Îmbinăm tronsoanele mai lungi din bare întregi și refolosim resturile
+  // prin plasarea celor mai lungi tăieturi în cel mai mic spațiu disponibil.
+  function estimateBars(cuts, bar) {
+    let count = 0;
+    const pieces = new Map();
+    const freeBySize = new Map();
+    const increment = (map, size, amount) => map.set(size, (map.get(size) || 0) + amount);
+    for (const [length, quantity] of cuts) {
+      count += Math.floor(length / bar) * quantity;
+      const remainder = length % bar;
+      if (remainder) increment(pieces, remainder, quantity);
+    }
+    for (const [length, quantity] of Array.from(pieces).sort((a, b) => b[0] - a[0])) {
+      const slot = length + kerf;
+      let remaining = quantity;
+      // Sloturile nou formate pot încăpea din nou pentru aceeași dimensiune.
+      while (remaining > 0) {
+        const fitting = Array.from(freeBySize.keys()).filter(size => size >= slot).sort((a, b) => a - b);
+        if (!fitting.length) {
+          const capacity = Math.floor((bar + kerf) / slot);
+          const full = Math.floor(remaining / capacity);
+          const partial = remaining % capacity;
+          count += full + (partial ? 1 : 0);
+          if (full && bar + kerf - capacity * slot >= kerf + 1) {
+            increment(freeBySize, bar + kerf - capacity * slot, full);
+          }
+          if (partial) increment(freeBySize, bar + kerf - partial * slot, 1);
+          break;
+        }
+        const size = fitting[0];
+        const available = freeBySize.get(size);
+        const used = Math.min(available, remaining);
+        freeBySize.delete(size);
+        if (available > used) freeBySize.set(size, available - used);
+        if (size - slot >= kerf + 1) increment(freeBySize, size - slot, used);
+        remaining -= used;
+      }
+    }
+    return count;
+  }
+
+  const roundUp = value => value > 0 ? Math.max(1, Math.ceil(value - 1e-9)) : 0;
+
+  function getMaterials(groups) {
+    let surface = 0, widthFactor = 0, section = 0;
+    // Calculatorul NMC folosește bare echivalente de 2 m și aceiași coeficienți pentru toate profilele ADRo.
+    for (const group of groups) {
+      const equivalents = group.bars * group.bar / 2000;
+      surface += equivalents * 2 * group.width / 1000;
+      widthFactor += equivalents * group.width / 1000;
+      section += equivalents * group.width * group.thickness / 1000000;
+    }
+    const tube = quartz.value === 'tube';
+    return [
+      ['ADRo Fix', 'Adeziv de lipire', surface * 2, 'kg', 4, 'găl. × 4 kg', 'adeziv-lipire-adro-fix-4-kg'],
+      ['ADRo Prime', 'Amorsă', surface * 0.1, 'l', 1, 'fl. × 1 l', 'amorsa-adro-prime-1l'],
+      ['ADRo Optim', 'Vopsea', surface * 0.45, 'kg', 4, 'găl. × 4 kg', 'vopsea-adro-optim-4-kg'],
+      ['ADRo-Kit A+B', 'Adeziv de îmbinare', section / 2 * 3, 'kg', 3, 'kit × 3 kg', 'adro-kit-a-b'],
+      ['ADRo Quartz', 'Rășină de chituire', widthFactor * 2.5 * 0.1, 'kg', tube ? 0.31 : 1.5,
+        tube ? 'tub × 310 ml' : 'găl. × 1,5 kg', tube ? 'rasina-adro-quartz-tub' : 'rasina-adro-quartz']
+    ].map(([name, role, amount, unit, pack, packText, slug]) =>
+      ({name, role, amount, unit, packs: roundUp(amount / pack), packText, slug}));
+  }
+
+  function render() {
+    const rows = Array.from(rowsEl.children, readRow);
+    const reserveValue = number(reserve.value);
+    const reserveValid = reserveValue >= 0 && reserveValue <= 50;
+    const badRow = rows.find(row => row.errors.length);
+    const invalid = badRow?.errors[0].input || (!reserveValid ? reserve : null);
+    const formError = by('[data-nce-error]');
+    reserve.removeAttribute('aria-invalid');
+    if (showErrors && !reserveValid) reserve.setAttribute('aria-invalid', 'true');
+    formError.hidden = !showErrors || !invalid;
+    formError.textContent = badRow ? 'Verifică dimensiunile marcate.' : 'Introdu o rezervă între 0 și 50%.';
+    downloadWrap.hidden = !!invalid;
+    if (invalid) {
+      exportText = '';
+      summary.innerHTML = '<p class="nce-note">Completează dimensiunile tuturor profilelor ca să vezi lista de materiale.</p>';
+      return invalid;
+    }
+
+    const grouped = new Map();
+    for (const row of rows) {
+      if (!grouped.has(row.key)) grouped.set(row.key, {...row, cuts: []});
+      grouped.get(row.key).cuts.push(...row.cuts);
+    }
+    const groups = Array.from(grouped.values(), group => {
+      const net = group.cuts.reduce((sum, [length, quantity]) => sum + length * quantity, 0);
+      const cutBars = estimateBars(group.cuts, group.bar);
+      const bars = Math.max(cutBars, roundUp(net * (1 + reserveValue / 100) / group.bar));
+      const [kindName, category] = kinds[group.kind];
+      return {...group, net, bars, label: group.code || kindName, href: store + (group.slug || category)};
+    });
+    const length = groups.reduce((sum, group) => sum + group.net, 0);
+    const bars = groups.reduce((sum, group) => sum + group.bars, 0);
+    const materials = getMaterials(groups);
+    const profileLines = groups.map(group => `<li>
+      <div><a href="${esc(group.href)}">${esc(group.label)}</a>
+      <small>${fmt(group.net / 1000, 3)} m de montat · bară de ${fmt(group.bar)} mm</small></div>
+      <div class="nce-quantity">${fmt(group.bars)}<small>${group.bars === 1 ? 'bară' : 'bare'}</small></div></li>`);
+    const materialLines = materials.map(item => `<li>
+      <div><a href="${store + item.slug}">${item.name}</a><small>${item.role} · ${mass(item.amount)} ${item.unit}</small></div>
+      <div class="nce-quantity">${fmt(item.packs)}<small>${item.packText}</small></div></li>`);
+    summary.innerHTML = `
+      <dl class="nce-total">
+        <div><dt>Lungime de montat</dt><dd>${fmt(length / 1000, 3)} m</dd></div>
+        <div><dt>Bare de comandat</dt><dd>${fmt(bars)}</dd></div>
+      </dl>
+      <h3>Profile</h3><ul class="nce-list">${profileLines.join('')}</ul>
+      <h3>Materiale de montaj ADRo</h3><ul class="nce-list">${materialLines.join('')}</ul>
+      <p class="nce-note">Cantități estimative. Ambalajele sunt rotunjite în sus.</p>`;
+    exportText = [
+      'NMC România · Necesar orientativ pentru fațadă', '',
+      `Lungime de montat: ${fmt(length / 1000, 3)} m · Bare de comandat: ${fmt(bars)} · Rezervă: ${fmt(reserveValue)}%`, '',
+      'Profile',
+      ...groups.map(group => `- ${group.label} · ${fmt(group.net / 1000, 3)} m · ${fmt(group.bars)} buc. × ${fmt(group.bar)} mm\n  ${group.href}`),
+      '', 'Materiale de montaj ADRo',
+      ...materials.map(item => `- ${item.name} · ${mass(item.amount)} ${item.unit} · ${item.packs} amb. (${item.packText})\n  ${store + item.slug}`),
+      '', 'Verifică debitarea și detaliile de montaj înainte de comandă.'
+    ].join('\n');
+    return null;
+  }
+
+  by('[data-nce-add]').addEventListener('click', () => { addRow(); render(); });
+  by('[data-nce-example]').addEventListener('click', () => { addRow(true); render(); });
+  rowsEl.addEventListener('click', event => {
+    const remove = event.target.closest('[data-nce-remove]');
+    if (!remove) return;
+    const row = remove.closest('fieldset');
+    const neighbor = row.nextElementSibling || row.previousElementSibling;
+    row.remove();
+    if (!neighbor) addRow(false, false);
+    updateRowLabels();
+    by('[data-field=kind]', neighbor || rowsEl.firstElementChild).focus();
+    render();
+  });
+  form.addEventListener('input', event => {
+    const field = event.target.dataset.field;
+    if (field === 'kind' || field === 'model') adjustRow(event.target.closest('fieldset'), field === 'kind');
+    render();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    showErrors = true;
+    const invalid = render();
+    if (invalid) {
+      status.textContent = 'Verifică datele marcate în formular.';
+      invalid.focus();
+      return;
+    }
+    status.textContent = 'Lista de materiale a fost calculată.';
+    results.focus({preventScroll: true});
+    results.scrollIntoView({block: 'start'});
+  });
+  by('[data-nce-download]').addEventListener('click', () => {
+    if (!exportText) return;
+    const url = URL.createObjectURL(new Blob(['\uFEFF', exportText], {type: 'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'nmc-necesar-fatada.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  addRow(false, false);
+  form.hidden = false;
+  by('[data-nce-fallback]').hidden = true;
+  root.dataset.ready = 'true';
+})();
+</script>

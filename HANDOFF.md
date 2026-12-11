@@ -1,7 +1,13 @@
 # Handoff
 
-Ultima actualizare: 2026-12-10
+Ultima actualizare: 2026-12-11
 Agent: Claude Code
+
+## Configurator profile și adezivi de exterior NMC — Codex, 2026-12-11
+Blocul gata de copiat în editorul de sursă OpenCart este în `nmc-configurator-exterior/configurator.html`. Destinație propusă: `www.nmcromania.ro/configrator`. Scopul este ca vizitatorul să treacă de la măsurători la o listă de comandă. Indicatorul după lansare este rata sesiunilor cu clic către o fișă de produs după calcul, în primele 30 de zile. Pagina nu a fost publicată.
+Fragmentul include sigla, fotografiile și fontul Roboto din magazin. Catalogul conține 249 de selecții de profil liniar din categoriile publice NMC, plus introducere manuală. Calculul separă lungimea de montat de barele de comandat, cu rezervă implicită de 10% editabilă și 3 mm între piesele tăiate din aceeași bară. Formulele materialelor și ambalajele urmează `/calculator-adezivi`; lungimile comerciale sunt echivalate cu bare de 2 m. Rășina Quartz este afișată într-un singur ambalaj, la alegere.
+Verificat cu Chromium la 320 / 390 / 768 / 1024 / 1440 px, folosind stilurile Journal publice. Testate imaginile, variantele de profil, calculele, validarea și descărcarea listei TXT. La instalare folosește un layout pe o coloană, inserează codul integral în modul sursă și verifică păstrarea tagurilor `<style>` și `<script>` după salvare.
+Claude Code a fost consultat la concept și la revizie, dar OAuth expirat a împiedicat primirea feedbackului. Brief de revizie: verifică pe mobil traseul de la două ferestre NA102 de 1200 × 1400 mm, cu 3 laturi, până la lista de 8 m, 6 bare estimate și cinci materiale; indică un pas unde instrucțiunea de măsurare sau legătura spre produs poate fi mai clară.
 
 ## Deco&Flair Hub — variante de siglă și comparație Claude — Codex, 2026-12-10
 Demo-ul are trei antete testabile în aceeași filă la https://decoflairhub-demo.nmcromania-5784.chatgpt.site/identitate/. Implicit, simbolul original auriu și numele Deco&Flair Hub se află pe fundalul ivoriu al meniului, fără caseta separată. Variante: sigla integrală aurie cu antet cărbune și semnătură exclusiv tipografică pe ivoriu. Testate la 320/390/1440 px, inclusiv persistența în filă, căutarea după formă și configuratorul de ferestre. Noul demo are 1.117 pagini cu noindex.
