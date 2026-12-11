@@ -1,6 +1,6 @@
 # Flori decorative pentru homepage-ul Deco&Flair
 
-Imagine creată și adaptată cu ImageGen integrat. JPEG-urile folosesc două încadrări ale aceluiași ambient, cu flori roz pudrat pe o consolă de stejar și chenare discrete în fundal. Textul și legătura rămân configurabile în Journal.
+Imagine creată și adaptată cu ImageGen integrat. JPEG-urile folosesc două încadrări ale aceluiași ambient, cu flori roz pudrat pe o consolă de stejar și chenare discrete în fundal. Textul și legătura rămân configurabile în Journal. Decupajul vertical păstrează zona de deasupra florilor liberă pentru eticheta care se afișează pe mobil.
 
 - Cardul „Profile decorative interior” din `Simple Banners / Bento 9 / Left`, modulul 798, al doilea element. În HTML, imaginea este declarată la 435 × 590 px, cu sursă de 870 × 1180 px la 2×, pe desktop și pe mobil. Fișierul de încărcat este `flori-decorative-card-870x1180.jpg`.
 - Pentru înlocuirea întregii grile de sub slider cu un singur banner, folosește `flori-decorative-banner-1480x590.jpg` pe desktop. Pe mobil se poate folosi fișierul vertical. Dimensiunea panoramică este o propunere bazată pe spațiul ocupat de grilă.
