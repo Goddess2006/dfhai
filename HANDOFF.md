@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — pregatire staging OpenCart / Journal pentru paleta 2027 — Codex, 2026-12-11
+Override-ul `decoflair-audit-culori/staging/paleta-journal-2027.css` este validat in Chromium pe HTML/CSS public salvat pentru homepage 1440/390 px, categorie si fisa la 1440 px. In acelasi folder sunt pasii pentru instalarea pe o clonare izolata si verificarea accesului anonim si X-Robots-Tag. In workspace exista exportul de catalog, dar nu o instalare OpenCart/Journal sau acces la hostingul magazinului. Cerut URL-ul si accesul pentru staging. Nicio setare pe site-ul live schimbata si niciun link public de staging creat.
+
 ## Deco&Flair.ro — vizual comparativ pentru paleta Journal 2027 — Codex, 2026-12-11
 Doua planse JPEG in `decoflair-audit-culori/vizualuri/`: desktop 1512 × 990 si mobil 820 × 918. Macheta comparativa are aceeasi compozitie si aceleasi imagini pe ambele parti. Stanga foloseste valorile din auditul Journal; dreapta foloseste fildes #FAF7F2, roz pudra #EEE3E0 si cacao #58403C. Sigla pastreaza forma si este simulata in cacao pe fundalul deschis. Verificat exportul in Chromium si prin decodare JPEG. Scop: validarea directiei vizuale inaintea implementarii. Nicio setare pe site-ul live schimbata. Consultare Claude Code incercata la concept si revizie, cu OAuth expirat.
 

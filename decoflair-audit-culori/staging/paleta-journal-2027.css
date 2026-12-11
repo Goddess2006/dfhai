@@ -1,0 +1,161 @@
+/* For the isolated Deco&Flair Journal 3.2.5 staging storefront. */
+html.oc3.skin-1 {
+  --df-ivory: #faf7f2;
+  --df-white: #fff;
+  --df-nude: #f2ebe5;
+  --df-powder: #eee3e0;
+  --df-cocoa: #58403c;
+  --df-cocoa-hover: #45322e;
+  --df-text: #3a2f2c;
+  --df-muted: #6b5a54;
+  --df-link: #75504c;
+  --df-divider: #e5d9d2;
+  --df-control: #92766a;
+  --df-focus: #8c605c;
+  --df-sale: #783f43;
+  --df-sale-bg: #f4e3e1;
+  --df-stock: #365647;
+  --df-stock-bg: #e8efe9;
+  --df-order: #7b623d;
+  --df-order-bg: #f3ebdd;
+}
+
+html.oc3.skin-1 body {
+  background-color: var(--df-ivory);
+  color: var(--df-text);
+}
+
+html.oc3.skin-1 :is(.module-header_desktop_classic-1040, .module-header_mobile_2-679, .bottom-menu-266) {
+  background-color: var(--df-ivory) !important;
+  color: var(--df-text);
+}
+
+html.oc3.skin-1 :is(.module-header_desktop_classic-1040, .module-header_mobile_2-679) :is(.top-bar, .mobile-top-bar) {
+  background-color: var(--df-nude) !important;
+}
+
+html.oc3.skin-1 :is(.desktop-main-menu-wrapper, .module-header_mobile_2-679 .mobile-bar) {
+  background-color: var(--df-ivory) !important;
+  border-color: var(--df-divider) !important;
+}
+
+html.oc3.skin-1 :is(.module-header_desktop_classic-1040, .module-header_mobile_2-679, .bottom-menu-266, .mobile-main-menu-container, .desktop-mobile-main-menu-container)
+  :is(a, .menu-item, .menu-trigger, .cart-heading, .header-cart, .mobile-trigger, .mobile-menu-trigger, .mobile-search-trigger,
+     .mobile-cart-trigger, .menu-item-icon, .icon, i)::before,
+html.oc3.skin-1 :is(.module-header_desktop_classic-1040, .module-header_mobile_2-679, .bottom-menu-266, .mobile-main-menu-container, .desktop-mobile-main-menu-container)
+  :is(a, .menu-item, .menu-trigger, .cart-heading, .header-cart, .mobile-trigger, .mobile-menu-trigger, .mobile-search-trigger,
+     .mobile-cart-trigger, .menu-item-icon, .icon, i) {
+  color: var(--df-text) !important;
+}
+
+html.oc3.skin-1 :is(.desktop-main-menu-wrapper, .bottom-menu-266) :is(a:hover, a[aria-current="page"]) {
+  background-color: var(--df-powder) !important;
+  color: var(--df-cocoa) !important;
+}
+
+html.oc3.skin-1 :is(.mobile-main-menu-container, .desktop-mobile-main-menu-container) .mobile-wrapper {
+  background-color: var(--df-white);
+}
+
+html.oc3.skin-1 :is(.desktop-logo-wrapper, .mobile-logo-wrapper) img {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(1077%) hue-rotate(323deg) brightness(94%) contrast(89%);
+}
+
+html.oc3.skin-1 :is(.search-input, .search-button) {
+  background-color: var(--df-white) !important;
+  color: var(--df-cocoa) !important;
+  border-color: var(--df-control) !important;
+}
+
+html.oc3.skin-1 .search-input {
+  border: 1px solid var(--df-control) !important;
+}
+
+html.oc3.skin-1 .search-input::placeholder {
+  color: var(--df-muted) !important;
+}
+
+html.oc3.skin-1 .module-header_notice-926 {
+  background-color: var(--df-powder) !important;
+  color: var(--df-text);
+}
+
+html.oc3.skin-1 :is(.page-title, .breadcrumbs, .breadcrumb) {
+  background-color: var(--df-ivory) !important;
+  color: var(--df-text) !important;
+}
+
+html.oc3.skin-1 .breadcrumb a {
+  color: var(--df-muted) !important;
+}
+
+html.oc3.skin-1 .module-filter-36 {
+  background-color: var(--df-nude);
+}
+
+html.oc3.skin-1 .product-thumb {
+  background-color: var(--df-white);
+}
+
+html.oc3.skin-1 :is(.product-price, .product-thumb .price, .product-thumb .name a) {
+  color: var(--df-text) !important;
+}
+
+html.oc3.skin-1 .price-old {
+  color: var(--df-muted) !important;
+}
+
+html.oc3.skin-1 .price-new {
+  color: var(--df-sale) !important;
+}
+
+html.oc3.skin-1 :is(.btn-cart, #button-cart, #button-confirm, .btn-checkout):not([disabled]):not(.disabled) {
+  background-color: var(--df-cocoa) !important;
+  color: var(--df-white) !important;
+  border-color: var(--df-cocoa) !important;
+}
+
+html.oc3.skin-1 :is(.btn-cart, #button-cart, #button-confirm, .btn-checkout):not([disabled]):not(.disabled):hover {
+  background-color: var(--df-cocoa-hover) !important;
+  border-color: var(--df-cocoa-hover) !important;
+}
+
+html.oc3.skin-1 :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--df-focus) !important;
+  outline-offset: 3px;
+}
+
+html.oc3.skin-1 .product-label-29 strong {
+  background-color: var(--df-powder) !important;
+  color: var(--df-cocoa) !important;
+}
+
+html.oc3.skin-1 .product-label-28 strong {
+  background-color: var(--df-sale-bg) !important;
+  color: var(--df-sale) !important;
+}
+
+html.oc3.skin-1 .product-label-30 strong {
+  background-color: var(--df-order-bg) !important;
+  color: var(--df-order) !important;
+}
+
+html.oc3.skin-1 .product-stock.in-stock {
+  color: var(--df-stock) !important;
+}
+
+html.oc3.skin-1 footer > div {
+  background-color: var(--df-nude) !important;
+}
+
+html.oc3.skin-1 footer :is(.module-newsletter-720, .module-newsletter-720 .module-body) {
+  background-color: var(--df-powder);
+}
+
+html.oc3.skin-1 footer :is(h2, h3, h4, .title, p, label, .module-title) {
+  color: var(--df-text) !important;
+}
+
+html.oc3.skin-1 :is(footer, .module-header_notice-926) a:not(.btn) {
+  color: var(--df-link) !important;
+}
