@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — vizual comparativ pentru paleta Journal 2027 — Codex, 2026-12-11
+Doua planse JPEG in `decoflair-audit-culori/vizualuri/`: desktop 1512 × 990 si mobil 820 × 918. Macheta comparativa are aceeasi compozitie si aceleasi imagini pe ambele parti. Stanga foloseste valorile din auditul Journal; dreapta foloseste fildes #FAF7F2, roz pudra #EEE3E0 si cacao #58403C. Sigla pastreaza forma si este simulata in cacao pe fundalul deschis. Verificat exportul in Chromium si prin decodare JPEG. Scop: validarea directiei vizuale inaintea implementarii. Nicio setare pe site-ul live schimbata. Consultare Claude Code incercata la concept si revizie, cu OAuth expirat.
+
 ## Portret vertical cu cadru larg și fundal crem — Codex, 2026-12-11
 Portretul furnizat în chat a fost recadrat cu ImageGen. Exportul livrat în chat este JPEG 1122 × 1402 px, cu persoana încadrată până la coapse și cu spațiu crem foarte deschis deasupra și în lateral. Sursa și portretul final nu sunt versionate. Consultare Claude Code încercată la concept și revizie pe brief textual, cu OAuth expirat. Criteriul vizual verificat: silueta ocupă aproximativ 42% din lățimea imaginii și spațiul rămâne aerisit.
 
