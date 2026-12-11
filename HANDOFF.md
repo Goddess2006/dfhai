@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — variantă minimalistă pentru cardul de exterior — Codex, 2026-12-11
+Fișierul `decoflair-home-exterior/profile-exterior-minimalist-870x1180.jpg` este un JPEG progresiv fără text. Fațadă modernă cu acoperiș plat, tencuială fildeș, tâmplărie antracit, ancadrament rectiliniu și solbanc subțire. Imagine ilustrativă generată separat cu ImageGen integrat, prompt în `decoflair-home-exterior/PROMPT.md`. Verificată prin înlocuire locală în Chromium în cardul „Ancadramente” (Journal 3, Simple Banners / Bento 9 / Left, 798, primul element), la 1888 și 390 px.
+Destinația cardului: https://decoflair.ro/ancadramente-ferestre. Indicator: rata de clic spre categorie în primele 14 zile, față de același slot. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. Punct de revizie: lizibilitatea profilului rectiliniu și a solbancului sub eticheta mobilă.
+
 ## Deco&Flair.ro — card vertical pentru profile decorative de exterior — Codex, 2026-12-11
 Fișierul `decoflair-home-exterior/profile-exterior-modern-clasic-870x1180.jpg` este un JPEG progresiv fără text. Fațadă crem clasic minimalistă, cu tâmplărie antracit, ancadramente, solbancuri și cornișă în lumină laterală. Imagine nouă, ilustrativă, creată cu ImageGen integrat. Promptul este în `decoflair-home-exterior/PROMPT.md`. Montaj verificat prin înlocuire locală în Chromium pentru cardul „Ancadramente” (Journal 3, Simple Banners / Bento 9 / Left, 798, primul element), la 1888 și 390 px.
 Destinația cardului: https://decoflair.ro/ancadramente-ferestre. Indicator: rata de clic spre categorie în primele 14 zile, față de imaginea anterioară din același slot. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. Punct de revizie: contrastul reliefului și lizibilitatea ancadramentului, solbancului și cornișei lângă eticheta mobilă.
