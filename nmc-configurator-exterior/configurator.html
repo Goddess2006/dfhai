@@ -166,13 +166,13 @@
   <div class="nce-layout" id="nce-calculator">
     <section class="nce-panel" aria-labelledby="nce-input-title">
       <h2 id="nce-input-title">Dimensiunile proiectului</h2>
-      <p class="nce-lead">Caută profilul după cod sau alege un model din catalog. Dimensiunile profilului se completează automat. Introdu separat măsurătorile proiectului, în milimetri.</p>
+      <p class="nce-lead">Caută un produs de exterior după cod sau alege categoria și modelul. Completează lungimea în milimetri, suprafața în metri pătrați sau numărul de bucăți.</p>
       <a class="nce-examples-link" href="#nce-gallery">Vezi cele trei exemple de montaj</a>
       <p data-nce-fallback>Calculatorul interactiv are nevoie de JavaScript. <a href="https://www.nmcromania.ro/calculator-adezivi">Deschide calculatorul NMC pentru adezivi</a>.</p>
       <form data-nce-form hidden novalidate>
         <div data-nce-rows></div>
         <div class="nce-actions">
-          <button type="button" class="nce-button nce-secondary" data-nce-add>+ Adaugă un profil</button>
+          <button type="button" class="nce-button nce-secondary" data-nce-add>+ Adaugă un produs</button>
           <button type="button" class="nce-text" data-nce-example>Adaugă un exemplu</button>
         </div>
         <div class="nce-settings nce-fields">
@@ -191,7 +191,7 @@
     <section class="nce-panel" id="nce-results" aria-labelledby="nce-results-title" tabindex="-1">
       <h2 id="nce-results-title">Lista ta de materiale</h2>
       <div class="nce-summary" data-nce-summary>
-        <p class="nce-note">Completează dimensiunile ca să vezi lungimea de montat, barele de comandat și consumabilele ADRo.</p>
+        <p class="nce-note">Alege un produs și completează datele proiectului pentru a vedea necesarul de comandat.</p>
       </div>
       <div class="nce-actions" data-nce-download-wrap hidden>
         <button type="button" class="nce-button nce-secondary" data-nce-download>Descarcă lista</button>
@@ -199,7 +199,8 @@
       <details>
         <summary>Cum se calculează?</summary>
         <p class="nce-note">Barele se rotunjesc în sus pe model. Estimarea refolosește resturile aceluiași model și lasă 3 mm între piesele tăiate din aceeași bară. Tronsoanele mai lungi decât bara sunt împărțite cu îmbinări. Rezerva se aplică lungimii de montat, apoi se păstrează valoarea mai mare dintre necesarul cu rezervă și estimarea de debitare. Verifică tăieturile la unghi, poziția îmbinărilor și piesele care trebuie montate dintr-o singură bucată.</p>
-        <p class="nce-note">Materialele ADRo se estimează folosind coeficienții NMC și lungimea efectiv montată. Rezerva de bare și resturile de debitare sunt excluse din această estimare. Cantitatea efectivă poate varia în funcție de suport, îmbinări și geometria profilului. Pentru colțare în L, lățimea însumează fețele de lipire.</p>
+        <p class="nce-note">Pentru plăci, necesarul este estimat din suprafața netă și dimensiunea unei plăci. La produsele vândute la bucată, introdu cantitatea direct. Pentru îmbinările plăcilor și montajul pieselor speciale, consultă fișa produsului.</p>
+        <p class="nce-note">Materialele ADRo se estimează folosind coeficienții NMC și lungimea sau suprafața efectiv montată. Rezerva de bare și resturile de debitare sunt excluse din această estimare. Cantitatea efectivă poate varia în funcție de suport, îmbinări și geometria profilului. Pentru colțare în L, lățimea însumează fețele de lipire.</p>
         <div class="nce-actions nce-result-links">
           <a href="https://www.nmcromania.ro/calculator-adezivi">Calculatorul NMC pentru adezivi</a>
           <a href="https://www.nmcromania.ro/consultanta">Cere sfatul unui consultant</a>
@@ -302,265 +303,523 @@
   const results = by('#nce-results');
   const reserve = form.elements.reserve;
   const kinds = {
-    frame: ['Ancadrament', 'ancadramente-ferestre'],
-    sill: ['Solbanc', 'solbanc'],
-    cornice: ['Cornișă', 'cornisa-decorativa-exterior'],
-    band: ['Brâu decorativ', 'brau-decorativ-exterior-din-polistiren-pentru-casa'],
-    corner: ['Colțar liniar', 'coltare-polistiren-exterior'],
-    other: ['Alt profil liniar ADRo', 'profile-decorative-exterior']
+    frame: ['Ancadramente', 'ancadramente-ferestre', 'line'],
+    arcade: ['Arcade decorative', 'arcade-decorative-din-polistiren', 'unit'],
+    sill: ['Solbancuri', 'solbanc', 'line'],
+    cornice: ['Cornișe decorative', 'cornisa-decorativa-exterior', 'line'],
+    band: ['Brâuri decorative', 'brau-decorativ-exterior-din-polistiren-pentru-casa', 'line'],
+    pediment: ['Frontoane', 'frontoane-decorative-din-polistiren', 'unit'],
+    capital: ['Capiteluri și baze', 'capiteluri-din-polistiren', 'unit'],
+    corner: ['Colțare decorative', 'coltare-polistiren-exterior', 'line'],
+    keystone: ['Chei de boltă și console', 'chei-de-bolta-polistiren', 'unit'],
+    panel: ['Termosistem decorativ', 'termosistem-decorativ-placi-decorative-exterior', 'area'],
+    fence: ['Capace de gard și stâlpi', 'capace-gard-polistiren', 'line'],
+    column: ['Coloane și pilaștri', 'coloane-decorative-exterior', 'unit'],
+    ornament: ['Ornamente 3D de exterior', 'ornamente-polistiren-3d', 'unit'],
+    accessory: ['Consumabile și scule de montaj', 'consumabile-profiluri-decorative', 'supply'],
+    other: ['Alt profil liniar ADRo', 'profile-decorative-exterior', 'line']
   };
-  // Dimensiuni nominale (mm) și fișe publice, din categoriile NMC România.
+  // Dimensiuni nominale (mm), variante și fișe din categoriile publice NMC România.
   const catalog = [
-    ["band","REMA1",140,30,2000,"brau-decorativ-polistiren-adro-decor-rema1-140x30x2000"],
-    ["band","REMA16",100,30,1250,"brau-decorativ-polistiren-adro-decor-rema16-100x30x1-25"],
-    ["band","REMA16",100,30,2000,"brau-decorativ-polistiren-adro-decor-rema16-100x30x2000"],
-    ["band","REMA20",180,35,2000,"brau-decorativ-polistiren-adro-decor-rema16-180x35x2000"],
-    ["band","REMA21",120,25,2000,"brau-decorativ-polistiren-adro-decor-rema21-120x25x2000"],
-    ["band","REMA22",150,30,2000,"brau-decorativ-polistiren-adro-decor-rema22-150x30x2000"],
-    ["corner","NCL106",500,30,1000,"coltar-exterior-decorativ-polistiren-ncl106-250-250x30x1000"],
-    ["corner","NCL106D",250,30,1000,"coltar-exterior-drept-ncl106d-250x30x1000"],
-    ["corner","NCL107",600,30,1000,"coltar-exterior-decorativ-polistiren-ncl107-1000x30x300"],
-    ["corner","NCL107D",300,30,1000,"coltar-exterior-drept-ncl107d-3000x30x1000"],
-    ["corner","NCL108",700,30,1000,"coltar-exterior-decorativ-polistiren-ncl108-350-350x30x1000"],
-    ["corner","NCL108D",350,30,1000,"coltar-exterior-drept-ncl108d-350x30x1000"],
-    ["corner","NCL109",660,30,1000,"coltar-exterior-decorativ-polistiren-ncl109-330-330x30x1000"],
-    ["corner","NCL111",620,40,800,"coltar-exterior-ncl111-310x40x800"],
-    ["corner","NCL112",600,40,1000,"coltar-exterior-ncl112-300x40x1000"],
-    ["corner","NCL113",500,30,1000,"coltar-exterior-decorativ-polistiren-ncl113-250-250x30x1000"],
-    ["corner","NCL114",600,30,1000,"coltar-exterior-decorativ-polistiren-ncl114-250-250x30x1000"],
-    ["cornice","NC101",170,45,1250,"cornisanc101-1250"],
-    ["cornice","NC101",170,45,2000,"cornisanc101"],
-    ["cornice","NC102",195,40,1250,"cornisa-nc102-125"],
-    ["cornice","NC102",195,40,2000,"cornisa-nc102"],
-    ["cornice","NC103",190,50,1250,"cornisa-nc103-125"],
-    ["cornice","NC103",190,50,2000,"cornisa-nc103"],
-    ["cornice","NC104",220,80,1250,"cornisanc104-125"],
-    ["cornice","NC104",220,80,2000,"cornisa-decorativa-exterior-nc104-220x80x2000"],
-    ["cornice","NC105",320,160,2000,"cornisa-nc105"],
-    ["cornice","NC106",500,290,2000,"cornisa-nc106"],
-    ["cornice","NC107",405,130,2000,"cornisanc107"],
-    ["cornice","NC108",400,203,2000,"cornisanc108"],
-    ["cornice","NC109",135,100,2000,"cornisanc109"],
-    ["cornice","NC110",285,130,2000,"cornisanc110"],
-    ["cornice","NC111",215,160,2000,"cornisanc111"],
-    ["cornice","NC112",150,150,2000,"cornisa-decorativa-exterior-nc112"],
-    ["cornice","NC113",170,110,2000,"cornisa-decorativa-nc113"],
-    ["cornice","NC114",250,170,2000,"cornisa-decorativa-nc114"],
-    ["cornice","NC115",185,85,2000,"cornisa-decorativa-nc115"],
-    ["cornice","NC116",300,200,2000,"cornisa-decorativa-nc116"],
-    ["cornice","NC117",250,240,2000,"cornisa-decorativa-nc117"],
-    ["cornice","NC118",275,150,2000,"cornisa-decorativa-nc118"],
-    ["cornice","NC120",225,150,2000,"cornisa-decorativa-nc120"],
-    ["cornice","NC121",250,200,2000,"cornisa-decorativa-nc121"],
-    ["cornice","NC126",480,290,2000,"cornisa-nc126-480x290x2000"],
-    ["cornice","NC134",215,160,2000,"cornisa-decorativa-nc134"],
-    ["cornice","NC137",280,150,2000,"cornisa-decorativa-nc137"],
-    ["cornice","NC140",225,145,2000,"cornisa-decorativa-nc140"],
-    ["cornice","NC142",515,140,2000,"cornisa-decorativa-nc142"],
-    ["cornice","NC145",200,200,2000,"cornisa-decorativa-nc145"],
-    ["cornice","NC146",290,130,2000,"cornisa-decorativa-nc146"],
-    ["cornice","NC149",290,150,2000,"cornisa-decorativa-nc149"],
-    ["cornice","NC153",250,250,2000,"cornisa-decorativa-nc153"],
-    ["cornice","NC158",200,127,2000,"cornisa-decorativa-nc158"],
-    ["cornice","NC159",220,80,1250,"cornisa-decorativa-nc159-1250"],
-    ["cornice","NC159",220,80,2000,"cornisa-decorativa-nc159"],
-    ["cornice","NC160",190,60,1250,"cornisa-decorativa-nc160-1250"],
-    ["cornice","NC160",190,60,2000,"cornisa-decorativa-nc160"],
-    ["cornice","NC161",236,300,2000,"cornisa-decorativa-nc161"],
-    ["cornice","NC164",180,180,2000,"cornisa-decorativa-nc164"],
-    ["cornice","NC165",275,120,2000,"cornisa-decorativa-nc165"],
-    ["cornice","NC167",300,140,2000,"cornisa-decorativa-nc167"],
-    ["cornice","NC168",150,100,2000,"cornisa-decorativa-nc168"],
-    ["cornice","NC169",270,125,2000,"cornisa-decorativa-nc169"],
-    ["cornice","NC173",200,100,2000,"cornisa-decorativa-exterior-nc173"],
-    ["frame","MA1",140,30,2000,"ancadrament-decorativ-fereastra-ma1-140x30x2000"],
-    ["frame","MA10",180,45,2000,"ancadrament-decorativma10-domostyl"],
-    ["frame","MA11",150,40,2000,"ancadrament-decorativma11-domostyl"],
-    ["frame","MA12",120,30,2000,"ancadrament-decorativma12-domostyl"],
-    ["frame","MA13",140,50,2000,"ancadrament-decorativma13-domostyl"],
-    ["frame","MA14",130,40,2000,"ancadrament-decorativma14-domostyl"],
-    ["frame","MA15",200,35,2000,"ancadrament-decorativma15-domostyl"],
-    ["frame","MA16",100,30,2000,"ancadrament-decorativma16-domostyl"],
-    ["frame","MA20",180,35,2000,"ancadrament-decorativma20-domostyl"],
-    ["frame","MA21",120,25,2000,"ancadrament-decorativma21-domostyl"],
-    ["frame","MA22",150,30,2000,"ancadrament-decorativma22-domostyl"],
-    ["frame","MA3",135,25,2000,"ancadrament-decorativma3-domostyl"],
-    ["frame","MA61",158,15,2000,"ancadrament-decorativma61-domostyl"],
-    ["frame","NA101",60,25,1250,"ancadrament-decorativ-na101-1250"],
-    ["frame","NA101",60,25,2000,"ancadrament-decorativ-na101"],
-    ["frame","NA102",95,30,1250,"ancadrament-decorativ-na102-1250"],
-    ["frame","NA102",95,30,2000,"ancadrament-decorativ-na102"],
-    ["frame","NA103",80,40,1250,"ancadrament-decorativna103-125"],
-    ["frame","NA103",80,40,2000,"ancadrament-decorativna103"],
-    ["frame","NA104",120,30,1250,"ancadrament-decorativna104-1250"],
-    ["frame","NA104",120,30,2000,"ancadrament-decorativna104"],
-    ["frame","NA105",175,40,1250,"ancadrament-decorativ-na105-1250"],
-    ["frame","NA105",175,40,2000,"ancadrament-decorativ-na105"],
-    ["frame","NA106",135,30,1250,"ancadrament-decorativna106-125"],
-    ["frame","NA106",135,30,2000,"ancadrament-decorativna106"],
-    ["frame","NA107",120,40,1250,"ancadrament-decorativna107-125"],
-    ["frame","NA107",120,40,2000,"ancadrament-decorativna107"],
-    ["frame","NA108",120,30,1250,"ancadrament-decorativ-na108-1250"],
-    ["frame","NA108",120,30,2000,"ancadrament-decorativ-na108"],
-    ["frame","NA109",115,40,2000,"ancadrament-decorativ-na109"],
-    ["frame","NA110",90,55,1250,"set-colt-la-90-din-profil-na110-125"],
-    ["frame","NA110",90,55,2000,"ancadrament-decorativna110"],
-    ["frame","NA111",96,20,2000,"ancadrament-decorativna111"],
-    ["frame","NA112",145,30,1250,"ancadrament-decorativna112-125"],
-    ["frame","NA112",145,30,2000,"ancadrament-decorativna112"],
-    ["frame","NA113",110,35,2000,"ancadrament-decorativna113"],
-    ["frame","NA114",110,40,2000,"ancadrament-decorativna114"],
-    ["frame","NA115",70,30,2000,"ancadrament-decorativna115-1"],
-    ["frame","NA116",115,40,1250,"ancadrament-decorativna116-1250"],
-    ["frame","NA116",115,40,2000,"ancadrament-decorativna116"],
-    ["frame","NA117",120,40,1250,"ancadrament-decorativna117-125"],
-    ["frame","NA117",120,40,2000,"ancadrament-decorativna117"],
-    ["frame","NA118",120,40,1250,"ancadrament-decorativna118-125"],
-    ["frame","NA118",120,40,2000,"ancadrament-decorativna118"],
-    ["frame","NA119",130,30,1250,"brau-decorativ-polistiren-adro-decor-rema16-100x30x1250"],
-    ["frame","NA119",130,30,2000,"ancadrament-decorativna119"],
-    ["frame","NA120",100,40,1250,"ancadrament-decorativna120-1250"],
-    ["frame","NA120",100,40,2000,"ancadrament-decorativna120"],
-    ["frame","NA121",150,40,1250,"ancadrament-decorativna121-1250"],
-    ["frame","NA121",150,40,2000,"ancadrament-decorativna121"],
-    ["frame","NA122",100,35,2000,"ancadrament-decorativna122"],
-    ["frame","NA123",120,45,2000,"ancadrament-decorativna123"],
-    ["frame","NA124",150,40,2000,"ancadrament-decorativna124"],
-    ["frame","NA125",120,40,1250,"ancadrament-decorativna125-125"],
-    ["frame","NA125",120,40,2000,"ancadrament-decorativna125"],
-    ["frame","NA126",200,45,1250,"ancadrament-decorativna126-1250"],
-    ["frame","NA126",200,45,2000,"ancadrament-decorativna126"],
-    ["frame","NA127",250,75,2000,"ancadrament-decorativ-na127"],
-    ["frame","NA128",120,30,2000,"ancadrament-decorativna128"],
-    ["frame","NA129",120,40,2000,"ancadrament-decorativ-na129"],
-    ["frame","NA130",140,60,2000,"ancadrament-decorativna130"],
-    ["frame","NA131",150,50,2000,"ancadrament-decorativna131"],
-    ["frame","NA132",145,30,1250,"ancadrament-decorativna132-125"],
-    ["frame","NA132",145,30,2000,"ancadrament-decorativna132"],
-    ["frame","NA134",160,60,2000,"ancadrament-decorativna134"],
-    ["frame","NA135",220,40,2000,"ancadrament-decorativ-fereastra-na135-220x40x2000"],
-    ["frame","NA136",225,40,2000,"ancadrament-decorativ-fereastra-na136-225x40x2000"],
-    ["frame","NA137",120,50,2000,"ancadrament-decorativ-fereastra-na137-120x50x2000"],
-    ["frame","NA140",120,60,2000,"ancadrament-decorativ-fereastra-na140-120x60x2000-1"],
-    ["frame","NA141",100,55,2000,"ancadrament-decorativ-fereastra-na141-100x55x2000"],
-    ["frame","NA142",150,75,2000,"ancadrament-decorativ-fereastra-na142-150x75x2000"],
-    ["frame","NA145",100,30,2000,"ancadrament-decorativ-fereastra-na145-100x30x2000"],
-    ["frame","NA147",80,35,2000,"ancadrament-decorativ-fereastra-na147-80x35x2000"],
-    ["frame","NA149",170,60,2000,"ancadrament-decorativ-fereastra-na149-170x60x2000"],
-    ["frame","NA151",200,50,2000,"ancadrament-decorativna151"],
-    ["frame","NA157",68,20,2000,"ancadrament-decorativna157-1"],
-    ["frame","NA159",100,30,2000,"ancadrament-decorativna159"],
-    ["frame","NA161",150,40,2000,"ancadrament-decorativ-fereastra-na161-150x40x2000"],
-    ["frame","NA165",115,50,2000,"ancadrament-decorativ-fereastra-na165-115x50x2000"],
-    ["frame","NA173",225,140,2000,"ancadrament-decorativ-fereastra-na173-225x140x2000"],
-    ["frame","NA175",80,80,2000,"ancadrament-decorativna175"],
-    ["frame","NA186",120,40,2000,"ancadrament-decorativna186"],
-    ["frame","NA189",110,55,2000,"ancadrament-decorativna189"],
-    ["frame","NA190",100,70,2000,"ancadrament-decorativna190"],
-    ["frame","NA191",70,55,2000,"ancadrament-decorativna191"],
-    ["frame","NA194",120,30,2000,"ancadrament-decorativna194"],
-    ["frame","NA206",50,50,2000,"ancadrament-decorativna206"],
-    ["frame","NA210",120,40,1250,"ancadrament-decorativna210-125"],
-    ["frame","NA210",120,40,2000,"ancadrament-decorativna210"],
-    ["frame","NA211",130,30,1250,"ancadrament-decorativna211-1250"],
-    ["frame","NA211",130,30,2000,"ancadrament-decorativna211"],
-    ["frame","NA212",90,55,1250,"ancadrament-decorativna212-125"],
-    ["frame","NA212",90,55,2000,"ancadrament-decorativna212"],
-    ["frame","NA213",95,30,1250,"ancadrament-decorativna213-1250"],
-    ["frame","NA213",95,30,2000,"ancadrament-decorativna213"],
-    ["frame","NA214",120,40,1250,"ancadrament-decorativna214-1250-1"],
-    ["frame","NA214",120,40,2000,"ancadrament-decorativ-fereastra-na214"],
-    ["frame","NA223",200,25,2000,"ancadrament-decorativna223"],
-    ["frame","NA224",100,32,2000,"ancadrament-decorativna224"],
-    ["frame","NA225",105,54,2000,"ancadrament-decorativna225"],
-    ["frame","NA227",130,55,2000,"ancadrament-decorativna227"],
-    ["frame","NA228",165,60,2000,"ancadrament-decorativna228"],
-    ["frame","NA229",95,40,2000,"ancadrament-decorativ-fereastra-na229"],
-    ["frame","NA230",110,45,2000,"ancadrament-decorativ-fereastra-na230"],
-    ["frame","NA231",80,40,1250,"ancadrament-decorativ-fereastra-na231-1250"],
-    ["frame","NA231",80,40,2000,"ancadrament-decorativ-fereastra-na231"],
-    ["frame","NA232",120,45,1250,"ancadrament-decorativ-fereastra-na232-1250"],
-    ["frame","NA232",120,45,2000,"ancadrament-decorativ-fereastra-na232"],
-    ["frame","NA233",120,45,2000,"ancadrament-decorativ-fereastra-na233-1"],
-    ["frame","NA235",120,70,2000,"ancadrament-decorativ-fereastra-na235-120x70x2000-1"],
-    ["frame","REMA1",140,30,2000,"ancadrament-decorativrema1"],
-    ["frame","REMA10",180,45,2000,"ancadrament-decorativrema10"],
-    ["frame","REMA11",150,40,1250,"ancadrament-decorativrema11-1250"],
-    ["frame","REMA11",150,40,2000,"ancadrament-decorativrema11"],
-    ["frame","REMA12",120,30,2000,"ancadrament-decorativrema12"],
-    ["frame","REMA13",140,50,2000,"ancadrament-decorativrema13"],
-    ["frame","REMA14",130,40,1250,"ancadrament-decorativrema14-1250"],
-    ["frame","REMA14",130,40,2000,"ancadrament-decorativrema14"],
-    ["frame","REMA15",200,35,2000,"ancadrament-decorativrema15"],
-    ["frame","REMA16",100,30,1250,"ancadrament-decorativrema16-125"],
-    ["frame","REMA16",100,30,2000,"ancadrament-decorativrema16"],
-    ["frame","REMA20",180,35,2000,"ancadrament-decorativrema20"],
-    ["frame","REMA21",120,25,2000,"ancadrament-decorativrema21"],
-    ["frame","REMA22",150,30,2000,"ancadrament-decorativrema22"],
-    ["frame","REMA3",135,25,2000,"ancadrament-decorativ-rema3"],
-    ["sill","FA10",125,100,2000,"fa10-domostyl"],
-    ["sill","FA11",140,70,2000,"fa11-domostyl"],
-    ["sill","FA12",90,60,2000,"fa12-domostyl"],
-    ["sill","FA13",140,60,2000,"fa13-domostyl"],
-    ["sill","FA14",80,60,2000,"fa14-domostyl"],
-    ["sill","FA15",75,65,2000,"fa15-domostyl"],
-    ["sill","NA135",220,40,2000,"ancadrament-decorativ-fereastra-na135-220x40x2000"],
-    ["sill","NA136",225,40,2000,"ancadrament-decorativ-fereastra-na136-225x40x2000"],
-    ["sill","NA180",112,80,2000,"ancadrament-decorativna180"],
-    ["sill","NA182",70,40,2000,"ancadrament-decorativna182"],
-    ["sill","NA197",100,80,2000,"ancadrament-decorativna197"],
-    ["sill","NA198",130,100,2000,"ancadrament-decorativna198"],
-    ["sill","NS102",70,55,2000,"pervazsolbanc-ns102"],
-    ["sill","NS103",190,85,2000,"pervazsolbanc-ns103"],
-    ["sill","NS104",110,75,1250,"solbanc-decorativ-fereastra-ns104-110x75x1250"],
-    ["sill","NS104",110,75,2000,"pervazsolbanc-ns104"],
-    ["sill","NS105",145,85,2000,"pervazsolbanc-ns105"],
-    ["sill","NS106",120,75,2000,"pervaz-solbanc-ns106"],
-    ["sill","NS107",140,100,2000,"pervazsolbanc-ns107"],
-    ["sill","NS108",125,100,1250,"pervazsolbanc-ns108-125"],
-    ["sill","NS108",125,100,2000,"pervazsolbanc-ns108"],
-    ["sill","NS109",130,55,1250,"pervazsolbanc-ns109-125"],
-    ["sill","NS109",130,55,2000,"pervazsolbanc-ns109"],
-    ["sill","NS110",120,90,1250,"pervazsolbanc-ns110-1250"],
-    ["sill","NS110",120,90,2000,"pervazsolbanc-ns110"],
-    ["sill","NS111",110,75,1250,"pervazsolbanc-ns111-125"],
-    ["sill","NS111",110,75,2000,"pervazsolbanc-ns111"],
-    ["sill","NS112",135,75,1250,"pervazsolbanc-ns112-1250"],
-    ["sill","NS112",135,75,2000,"pervazsolbanc-ns112"],
-    ["sill","NS114",120,100,2000,"pervazsolbanc-ns114-1"],
-    ["sill","NS116",140,70,2000,"pervazsolbanc-ns116"],
-    ["sill","NS117",150,95,2000,"pervazsolbanc-ns117"],
-    ["sill","NS118",150,80,1250,"pervazsolbanc-ns118-125"],
-    ["sill","NS118",150,80,2000,"pervazsolbanc-ns118"],
-    ["sill","NS119",120,100,2000,"pervazsolbanc-ns119"],
-    ["sill","NS123",145,95,2000,"pervaz-solbanc-ns123"],
-    ["sill","NS124",130,65,2000,"pervaz-solbanc-ns124"],
-    ["sill","NS126",125,140,2000,"pervaz-solbanc-ns126"],
-    ["sill","NS129",200,100,2000,"pervaz-solbanc-ns129"],
-    ["sill","NS131",180,100,2000,"pervaz-solbanc-ns131"],
-    ["sill","NS132",175,130,2000,"pervaz-solbanc-ns132"],
-    ["sill","NS136",150,130,2000,"pervaz-solbanc-ns136"],
-    ["sill","NS137",150,90,2000,"pervaz-solbanc-ns137"],
-    ["sill","NS143",150,75,2000,"pervaz-solbanc-ns143"],
-    ["sill","NS145",215,140,2000,"pervaz-solbanc-ns145"],
-    ["sill","NS148",120,100,2000,"pervaz-solbanc-ns148"],
-    ["sill","NS152",180,150,2000,"pervaz-solbanc-ns152"],
-    ["sill","NS159",200,150,2000,"pervaz-solbanc-ns159"],
-    ["sill","NS160",270,85,2000,"pervaz-solbanc-ns160"],
-    ["sill","NS161",155,80,2000,"pervaz-solbanc-ns161"],
-    ["sill","NS162",110,65,1250,"pervaz-solbanc-ns162-1250"],
-    ["sill","NS162",110,65,2000,"pervaz-solbanc-ns162"],
-    ["sill","NS163",135,80,2000,"pervaz-solbanc-ns163"],
-    ["sill","NS164",90,75,2000,"pervazsolbanc-ns164-1"],
-    ["sill","NS165",110,110,2000,"pervazsolbanc-ns165-1"],
-    ["sill","REFA10",125,100,2000,"pervazsolbanc-refa10"],
-    ["sill","REFA11",140,70,2000,"pervazsolbanc-refa11"],
-    ["sill","REFA12",90,60,1250,"pervazsolbanc-refa12-1250"],
-    ["sill","REFA12",90,60,2000,"pervazsolbanc-refa12"],
-    ["sill","REFA13",140,60,2000,"pervazsolbanc-refa13"],
-    ["sill","REFA14",80,60,2000,"pervazsolbanc-refa14"],
-    ["sill","REFA15",75,65,2000,"pervazsolbanc-refa15"]
-  ].map(([kind, code, width, thickness, bar, slug]) => ({kind, code, width, thickness, bar, slug}));
+    ["accessory","AD MITRE BOX",0,0,0,"cutie-taiere-ad-mitre-box","supply","cutie de tăiere","",true],
+    ["accessory","ADRo Fix",0,0,0,"adeziv-lipire-adro-fix-15-kg","supply","1,5 kg","Adro-Fix1.5",true],
+    ["accessory","ADRo Fix",0,0,0,"adeziv-lipire-adro-fix-4-kg","supply","4 kg","Adro-Fix4",true],
+    ["accessory","ADRo Optim",0,0,0,"vopsea-adro-optim-15-kg","supply","15 kg","ADRo-Optim15",true],
+    ["accessory","ADRo Optim",0,0,0,"vopsea-adro-optim-4-kg","supply","4 kg","Adro-Optim4",true],
+    ["accessory","ADRo Prime",0,0,0,"amorsa-adro-prime-1l","supply","1 l","Adro-Prime1",true],
+    ["accessory","ADRo Prime",0,0,0,"amorsa-adro-prime-4l","supply","4 l","Adro-Prime4",true],
+    ["accessory","ADRo Quartz",0,0,0,"rasina-adro-quartz","supply","1,5 kg","Adro-Quartz1.5",true],
+    ["accessory","ADRo-Kit A+B",0,0,0,"adro-kit-a-b","supply","3 kg","",true],
+    ["accessory","ADRo-Kit A+B",0,0,0,"adro-kit-a-b-1","supply","6 kg","",true],
+    ["accessory","Fierăstrău DUR și PU",0,0,0,"fierastrau-hdps-si-pu-55cm","supply","55 cm","FIERASTRAU 55CM",true],
+    ["arcade","NA102",0,0,0,"arcada-decorativa-na102","unit","arcadă · la comandă","",true],
+    ["arcade","NA104",0,0,0,"arcada-decorativa-na104","unit","arcadă · la comandă","",true],
+    ["arcade","NA118",0,0,0,"arcada-decorativa-na118","unit","arcadă · la comandă","",true],
+    ["arcade","NA121",0,0,0,"arcada-decorativa-na121","unit","arcadă · la comandă","",true],
+    ["arcade","NA214",0,0,0,"arcada-decorativa-na214","unit","arcadă · la comandă","",true],
+    ["arcade","NC106",0,0,0,"fronton-decorativ-nc106","unit","fronton · la comandă","NA106",true],
+    ["band","REMA1",140,30,2000,"brau-decorativ-polistiren-adro-decor-rema1-140x30x2000","line","140 × 30 × 2000 mm","",true],
+    ["band","REMA16",100,30,1250,"brau-decorativ-polistiren-adro-decor-rema16-100x30x1-25","line","100 × 30 × 1250 mm","REMA16 1.25",true],
+    ["band","REMA16",100,30,2000,"brau-decorativ-polistiren-adro-decor-rema16-100x30x2000","line","100 × 30 × 2000 mm","",true],
+    ["band","REMA20",180,35,2000,"brau-decorativ-polistiren-adro-decor-rema16-180x35x2000","line","180 × 35 × 2000 mm","",true],
+    ["band","REMA21",120,25,2000,"brau-decorativ-polistiren-adro-decor-rema21-120x25x2000","line","120 × 25 × 2000 mm","",true],
+    ["band","REMA22",150,30,2000,"brau-decorativ-polistiren-adro-decor-rema22-150x30x2000","line","150 × 30 × 2000 mm","",true],
+    ["capital","DHCI2",0,0,0,"capitel-semicoloana-decorativadhci2-ionic-domostyl","unit","140 × 110 × 285 mm","3007142",false],
+    ["capital","DHCT2",0,0,0,"capitel-semicoloana-decorativadhct2-tuscan-domostyl","unit","200 × 100 × 260 mm","",false],
+    ["capital","NB101",0,0,0,"baza-capitel-coloane-decorative","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB101",0,0,0,"baza-capitel-nb101-%C3%B825-470x-250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB101",0,0,0,"baza-capitel-nb101-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB101",0,0,0,"baza-capitel-nb101-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB102",0,0,0,"baza-capitel-nb102-%C3%B820-420x250x420","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB102",0,0,0,"baza-capitel-nb102-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB102",0,0,0,"baza-capitel-nb102-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB102",0,0,0,"baza-capitel-nb102-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB103",0,0,0,"baza-capitel-nb103-%C3%B820-420x250x420","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB103",0,0,0,"baza-capitel-nb103-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB103",0,0,0,"baza-capitel-nb103-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB103",0,0,0,"baza-capitel-nb103-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB104",0,0,0,"baza-capitel-nb104-%C3%B820-420x250x420","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB104",0,0,0,"baza-capitel-nb104-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB104",0,0,0,"baza-capitel-nb104-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB104",0,0,0,"baza-capitel-nb104-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB105",0,0,0,"baza-capitel-coloane-decorative-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB105",0,0,0,"baza-capitel-nb105-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB105",0,0,0,"baza-capitel-nb105-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB105",0,0,0,"baza-capitel-nb105-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB106",0,0,0,"baza-capitel-nb106-%C3%B820-420x250x420","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB106",0,0,0,"baza-capitel-nb106-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB106",0,0,0,"baza-capitel-nb106-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB106",0,0,0,"baza-capitel-nb106-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB111",0,0,0,"baza-capitel-nb111-%C3%B820-420x250x420","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB111",0,0,0,"baza-capitel-nb111-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB111",0,0,0,"baza-capitel-nb111-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB111",0,0,0,"baza-capitel-nb111-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NB112",0,0,0,"baza-capitel-nb112-%C3%B820-420x250x420","unit","Ø20 · 420 × 250 × 420 mm","",true],
+    ["capital","NB112",0,0,0,"baza-capitel-nb112-%C3%B825-470x250x470","unit","Ø25 · 470 × 250 × 470 mm","",true],
+    ["capital","NB112",0,0,0,"baza-capitel-nb112-%C3%B830-520x250x520","unit","Ø30 · 520 × 250 × 520 mm","",true],
+    ["capital","NB112",0,0,0,"baza-capitel-nb112-%C3%B835-570x250x570","unit","Ø35 · 570 × 250 × 570 mm","",true],
+    ["capital","NFC113",0,0,0,"capiteliu-coloana-decorativa-nfc113-300x270x300","unit","300 × 270 × 300 mm","",true],
+    ["capital","NFC114",0,0,0,"capiteliu-coloana-decorativa-nfc114-370x320x380","unit","370 × 320 × 380 mm","",true],
+    ["capital","NPC1HYBRID",0,0,0,"capiteliu-coloana-decorativa-npc1hybrid","unit","405 × 120 × 225 mm","",true],
+    ["capital","NPC2",0,0,0,"capiteliu-coloana-decorativa-npc2","unit","225 × 100 × 330 mm","",true],
+    ["capital","NPC3",0,0,0,"capiteliu-coloana-decorativa-adro-decor-npc3-400x235x150","unit","400 × 235 × 150 mm","",true],
+    ["capital","NPC4",0,0,0,"capiteliu-coloana-decorativa-adro-decor-npc4-400x280x60","unit","400 × 280 × 60 mm","",true],
+    ["column","DHBT1",0,0,0,"baza-semicoloana-decorativadhbt1-tuscan-domostyl","unit","vezi dimensiunile în fișă","3007139",false],
+    ["column","DHBT2",0,0,0,"baza-semicoloana-decorativadhbt2-tuscan-domostyl","unit","vezi dimensiunile în fișă","",false],
+    ["column","NCO1",0,0,0,"coloana-decorativa-adro-decor-nco1","unit","200 × 100 × 2000 mm","",true],
+    ["column","NCO2",0,0,0,"coloana-decorativa-adro-decor-nco2","unit","300 × 150 × 2000 mm","",true],
+    ["column","NCO3",0,0,0,"coloana-decorativa-adro-decor-nco3","unit","330 × 210 × 2000 mm","",true],
+    ["column","NCO4",0,0,0,"coloana-decorativa-adro-decor-nco4","unit","400 × 200 × 2000 mm","",true],
+    ["column","NCO5",0,0,0,"coloana-decorativa-adro-decor-nco5","unit","500 × 250 × 2000 mm","",true],
+    ["column","NCO6",0,0,0,"coloana-decorativa-adro-decor-nco6","unit","303 × 151 × 2000 mm","",true],
+    ["column","NCO7",0,0,0,"coloana-decorativa-adro-decor-nco7","unit","250 × 125 × 2000 mm","",true],
+    ["column","NFC101",0,0,0,"coloana-decorativanfc101","unit","vezi dimensiunile în fișă","NFC101.",true],
+    ["column","NFC101",0,0,0,"coloana-decorativa-nfc101-%C3%B8200%C3%972500-mm","unit","Ø200 × 2500 mm","",true],
+    ["column","NFC101",0,0,0,"coloana-decorativa-nfc101-%C3%B8250%C3%972500-mm","unit","Ø250 × 2500 mm","",true],
+    ["column","NFC101",0,0,0,"coloana-decorativa-nfc101-%C3%B8300%C3%972500-mm","unit","Ø300 × 2500 mm","",true],
+    ["column","NFC101",0,0,0,"coloana-decorativa-nfc101-%C3%B8350%C3%972500-mm","unit","Ø350 × 2500 mm","",true],
+    ["column","NFC102",0,0,0,"coloana-decorativanfc102","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC102",0,0,0,"coloana-decorativa-nfc102-%C3%B8200%C3%972500-mm","unit","Ø200 × 2500 mm","",true],
+    ["column","NFC102",0,0,0,"coloana-decorativa-nfc102-%C3%B8250%C3%972500-mm","unit","Ø250 × 2500 mm","",true],
+    ["column","NFC102",0,0,0,"coloana-decorativa-nfc102-%C3%B8300%C3%972500-mm","unit","Ø300 × 2500 mm","",true],
+    ["column","NFC102",0,0,0,"coloana-decorativa-nfc102-%C3%B8350%C3%972500-mm","unit","Ø350 × 2500 mm","",true],
+    ["column","NFC103",0,0,0,"coloana-decorativanfc103","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC103",0,0,0,"coloana-decorativa-nfc103-%C3%B8200%C3%972500-mm","unit","Ø200 × 2500 mm","",true],
+    ["column","NFC103",0,0,0,"coloana-decorativa-nfc103-%C3%B8250%C3%972500-mm","unit","Ø250 × 2500 mm","",true],
+    ["column","NFC103",0,0,0,"coloana-decorativa-nfc103-%C3%B8300%C3%972500-mm","unit","Ø300 × 2500 mm","",true],
+    ["column","NFC103",0,0,0,"coloana-decorativa-nfc103-%C3%B8350%C3%972500-mm","unit","Ø350 × 2500 mm","",true],
+    ["column","NFC104",0,0,0,"coloana-decorativa-nfc104-200%C3%972500-mm","unit","200 × 2500 mm","",true],
+    ["column","NFC104",0,0,0,"coloana-decorativa-nfc104-250%C3%972500-mm","unit","250 × 2500 mm","",true],
+    ["column","NFC104",0,0,0,"coloana-decorativa-nfc104-300%C3%972500-mm","unit","300 × 2500 mm","",true],
+    ["column","NFC104",0,0,0,"coloana-decorativa-nfc104-350%C3%972500-mm","unit","350 × 2500 mm","",true],
+    ["column","NFC104",0,0,0,"coloana-decorativanfc104","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC105",0,0,0,"coloana-decorativa-nfc105-200%C3%972500-mm","unit","200 × 2500 mm","",true],
+    ["column","NFC105",0,0,0,"coloana-decorativa-nfc105-250%C3%972500-mm","unit","250 × 2500 mm","",true],
+    ["column","NFC105",0,0,0,"coloana-decorativa-nfc105-300%C3%972500-mm","unit","300 × 2500 mm","",true],
+    ["column","NFC105",0,0,0,"coloana-decorativa-nfc105-350%C3%972500-mm","unit","350 × 2500 mm","",true],
+    ["column","NFC105",0,0,0,"coloana-decorativanfc105","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC106",0,0,0,"coloana-decorativa-nfc106-200%C3%972500-mm","unit","200 × 2500 mm","",true],
+    ["column","NFC106",0,0,0,"coloana-decorativa-nfc106-250%C3%972500-mm","unit","250 × 2500 mm","",true],
+    ["column","NFC106",0,0,0,"coloana-decorativa-nfc106-300%C3%972500-mm","unit","300 × 2500 mm","",true],
+    ["column","NFC106",0,0,0,"coloana-decorativa-nfc106-350%C3%972500-mm","unit","350 × 2500 mm","",true],
+    ["column","NFC106",0,0,0,"coloana-decorativanfc106","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC109",0,0,0,"coloana-decorativa-nfc109","unit","la comandă","",true],
+    ["column","NFC110",0,0,0,"coloana-decorativa-nfc110","unit","la comandă","",true],
+    ["column","NFC111",0,0,0,"coloana-decorativa-nfc111","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC111",0,0,0,"coloana-decorativa-nfc111-%C3%B8200%C3%972500-mm","unit","Ø200 × 2500 mm","",true],
+    ["column","NFC111",0,0,0,"coloana-decorativa-nfc111-%C3%B8250%C3%972500-mm","unit","Ø250 × 2500 mm","",true],
+    ["column","NFC111",0,0,0,"coloana-decorativa-nfc111-%C3%B8300%C3%972500-mm","unit","Ø300 × 2500 mm","",true],
+    ["column","NFC111",0,0,0,"coloana-decorativa-nfc111-%C3%B8350%C3%972500-mm","unit","Ø350 × 2500 mm","",true],
+    ["column","NFC112",0,0,0,"coloana-decorativa-nfc112","unit","vezi dimensiunile în fișă","",true],
+    ["column","NFC112",0,0,0,"coloana-decorativa-nfc112-%C3%B8200%C3%972500-mm","unit","Ø200 × 2500 mm","",true],
+    ["column","NFC112",0,0,0,"coloana-decorativa-nfc112-%C3%B8250%C3%972500-mm","unit","Ø250 × 2500 mm","",true],
+    ["column","NFC112",0,0,0,"coloana-decorativa-nfc112-%C3%B8300%C3%972500-mm","unit","Ø300 × 2500 mm","",true],
+    ["column","NFC112",0,0,0,"coloana-decorativa-nfc112-%C3%B8350%C3%972500-mm","unit","Ø350 × 2500 mm","",true],
+    ["column","NP1",0,0,0,"pilastru-coloana-decorativa-adro-decor-np1","unit","475 × 45 × 2000 mm","",true],
+    ["column","NP10",0,0,0,"pilastru-coloana-decorativa-adro-decor-np10","unit","375 × 47 × 2000 mm","",true],
+    ["column","NP11",0,0,0,"pilastru-coloana-decorativa-adro-decor-np11","unit","320 × 39 × 2000 mm","",true],
+    ["column","NP12",0,0,0,"pilastru-coloana-decorativa-adro-decor-np12","unit","375 × 40 × 2000 mm","",true],
+    ["column","NP17",0,0,0,"pilastru-coloana-decorativa-adro-decor-np17","unit","160 × 45 × 2000 mm","",true],
+    ["column","NP18",0,0,0,"pilastru-coloana-decorativa-adro-decor-np18","unit","175 × 35 × 2000 mm","",true],
+    ["column","NP26",0,0,0,"pilastru-coloana-decorativa-adro-decor-np26","unit","250 × 20 × 2000 mm","",true],
+    ["column","NP28",0,0,0,"pilastru-coloana-decorativa-adro-decor-np28","unit","370 × 31 × 2000 mm","",true],
+    ["column","NP29",0,0,0,"pilastru-coloana-decorativa-adro-decor-np29","unit","172 × 31 × 2000 mm","",true],
+    ["column","NP3",0,0,0,"pilastru-coloana-decorativa-adro-decor-np3","unit","560 × 110 × 2000 mm","",true],
+    ["column","NP34",0,0,0,"pilastru-coloana-decorativa-adro-decor-np34","unit","440 × 35 × 2000 mm","",true],
+    ["column","NP35",0,0,0,"pilastru-coloana-decorativa-adro-decor-np35","unit","460 × 35 × 2000 mm","",true],
+    ["column","NP36",0,0,0,"pilastru-coloana-decorativa-adro-decor-np36","unit","650 × 150 × 2000 mm","",true],
+    ["column","NP38",0,0,0,"pilastru-coloana-decorativa-adro-decor-np38","unit","146 × 26 × 2000 mm","",true],
+    ["column","NP39",0,0,0,"pilastru-coloana-decorativa-adro-decor-np39","unit","500 × 250 × 2000 mm","",true],
+    ["column","NP40",0,0,0,"pilastru-coloana-decorativa-adro-decor-np40","unit","240 × 30 × 2000 mm","",true],
+    ["column","NP41",0,0,0,"pilastru-coloana-decorativa-adro-decor-np41","unit","240 × 30 × 2000 mm","",true],
+    ["column","NP42",0,0,0,"pilastru-coloana-decorativa-adro-decor-np42","unit","415 × 40 × 2000 mm","",true],
+    ["column","NP5",0,0,0,"pilastru-coloana-decorativa-adro-decor-np5","unit","300 × 25 × 2000 mm","",true],
+    ["column","NP7",0,0,0,"pilastru-coloana-decorativa-adro-decor-np7","unit","375 × 40 × 2000 mm","",true],
+    ["column","NP8",0,0,0,"pilastru-coloana-decorativa-adro-decor-np8","unit","320 × 47 × 2000 mm","",true],
+    ["column","NPB1",0,0,0,"baza-coloana-decorativa-npb1","unit","550 × 85 × 360 mm","",true],
+    ["column","NPB2",0,0,0,"coloana-decorativanpb2","unit","745 × 55 × 190 mm","",true],
+    ["column","NPP1",0,0,0,"pilastru-coloana-decorativanpp1","unit","250 × 30 × 2000 mm","",true],
+    ["column","NPP2",0,0,0,"pilastru-coloana-decorativanpp2","unit","170 × 30 × 2000 mm","",true],
+    ["corner","NCL101",200,30,300,"coltarncl101","unit","200 × 30 × 300 mm","",true],
+    ["corner","NCL102",200,30,200,"coltar-ncl102","unit","200 × 30 × 200 mm","",true],
+    ["corner","NCL103",250,40,250,"coltar-ncl103","unit","250 × 40 × 250 mm","",true],
+    ["corner","NCL106",500,30,1000,"coltar-exterior-decorativ-polistiren-ncl106-250-250x30x1000","line","250 / 250 × 30 × 1000 mm","",true],
+    ["corner","NCL106D",250,30,1000,"coltar-exterior-drept-ncl106d-250x30x1000","line","250 × 30 × 1000 mm","",true],
+    ["corner","NCL107",600,30,1000,"coltar-exterior-decorativ-polistiren-ncl107-1000x30x300","line","300 / 300 × 30 × 1000 mm","",true],
+    ["corner","NCL107D",300,30,1000,"coltar-exterior-drept-ncl107d-3000x30x1000","line","300 × 30 × 1000 mm","",true],
+    ["corner","NCL108",700,30,1000,"coltar-exterior-decorativ-polistiren-ncl108-350-350x30x1000","line","350 / 350 × 30 × 1000 mm","",true],
+    ["corner","NCL108D",350,30,1000,"coltar-exterior-drept-ncl108d-350x30x1000","line","350 × 30 × 1000 mm","",true],
+    ["corner","NCL109",660,30,1000,"coltar-exterior-decorativ-polistiren-ncl109-330-330x30x1000","line","330 / 330 × 30 × 1000 mm","NCL109-1",true],
+    ["corner","NCL110",600,30,200,"coltar-exterior-ncl110-350x30x200","unit","250 / 350 × 30 × 200 mm","",true],
+    ["corner","NCL111",620,40,800,"coltar-exterior-ncl111-310x40x800","line","310 / 310 × 40 × 800 mm","",true],
+    ["corner","NCL112",600,40,1000,"coltar-exterior-ncl112-300x40x1000","line","300 / 300 × 40 × 1000 mm","",true],
+    ["corner","NCL113",500,30,1000,"coltar-exterior-decorativ-polistiren-ncl113-250-250x30x1000","line","250 / 250 × 30 × 1000 mm","",true],
+    ["corner","NCL114",600,30,1000,"coltar-exterior-decorativ-polistiren-ncl114-250-250x30x1000","line","300 / 300 × 30 × 1000 mm","",true],
+    ["cornice","NC101",170,45,1250,"cornisanc101-1250","line","170 × 45 × 1250 mm","NC101 1.25",true],
+    ["cornice","NC101",170,45,2000,"cornisanc101","line","170 × 45 × 2000 mm","",true],
+    ["cornice","NC102",195,40,1250,"cornisa-nc102-125","line","195 × 40 × 1250 mm","NC102 1.25",true],
+    ["cornice","NC102",195,40,2000,"cornisa-nc102","line","195 × 40 × 2000 mm","",true],
+    ["cornice","NC103",190,50,1250,"cornisa-nc103-125","line","190 × 50 × 1250 mm","NC103 1.25",true],
+    ["cornice","NC103",190,50,2000,"cornisa-nc103","line","190 × 50 × 2000 mm","",true],
+    ["cornice","NC104",220,80,1250,"cornisanc104-125","line","220 × 80 × 1250 mm","NC104 1.25",true],
+    ["cornice","NC104",220,80,2000,"cornisa-decorativa-exterior-nc104-220x80x2000","line","220 × 80 × 2000 mm","",true],
+    ["cornice","NC105",320,160,2000,"cornisa-nc105","line","320 × 160 × 2000 mm","",true],
+    ["cornice","NC106",500,290,2000,"cornisa-nc106","line","500 × 290 × 2000 mm","",true],
+    ["cornice","NC107",405,130,2000,"cornisanc107","line","405 × 130 × 2000 mm","",true],
+    ["cornice","NC108",400,203,2000,"cornisanc108","line","400 × 203 × 2000 mm","",true],
+    ["cornice","NC109",135,100,2000,"cornisanc109","line","135 × 100 × 2000 mm","",true],
+    ["cornice","NC110",285,130,2000,"cornisanc110","line","285 × 130 × 2000 mm","",true],
+    ["cornice","NC111",215,160,2000,"cornisanc111","line","215 × 160 × 2000 mm","",true],
+    ["cornice","NC112",150,150,2000,"cornisa-decorativa-exterior-nc112","line","150 × 150 × 2000 mm","",true],
+    ["cornice","NC113",170,110,2000,"cornisa-decorativa-nc113","line","170 × 110 × 2000 mm","",true],
+    ["cornice","NC114",250,170,2000,"cornisa-decorativa-nc114","line","250 × 170 × 2000 mm","",true],
+    ["cornice","NC115",185,85,2000,"cornisa-decorativa-nc115","line","185 × 85 × 2000 mm","NC159",true],
+    ["cornice","NC116",300,200,2000,"cornisa-decorativa-nc116","line","300 × 200 × 2000 mm","",true],
+    ["cornice","NC117",250,240,2000,"cornisa-decorativa-nc117","line","250 × 240 × 2000 mm","",true],
+    ["cornice","NC118",275,150,2000,"cornisa-decorativa-nc118","line","275 × 150 × 2000 mm","",true],
+    ["cornice","NC120",225,150,2000,"cornisa-decorativa-nc120","line","225 × 150 × 2000 mm","",true],
+    ["cornice","NC121",250,200,2000,"cornisa-decorativa-nc121","line","250 × 200 × 2000 mm","",true],
+    ["cornice","NC126",480,290,2000,"cornisa-nc126-480x290x2000","line","480 × 290 × 2000 mm","",true],
+    ["cornice","NC134",215,160,2000,"cornisa-decorativa-nc134","line","215 × 160 × 2000 mm","",true],
+    ["cornice","NC137",280,150,2000,"cornisa-decorativa-nc137","line","280 × 150 × 2000 mm","",true],
+    ["cornice","NC140",225,145,2000,"cornisa-decorativa-nc140","line","225 × 145 × 2000 mm","",true],
+    ["cornice","NC142",515,140,2000,"cornisa-decorativa-nc142","line","515 × 140 × 2000 mm","",true],
+    ["cornice","NC145",200,200,2000,"cornisa-decorativa-nc145","line","200 × 200 × 2000 mm","",true],
+    ["cornice","NC146",290,130,2000,"cornisa-decorativa-nc146","line","290 × 130 × 2000 mm","",true],
+    ["cornice","NC149",290,150,2000,"cornisa-decorativa-nc149","line","290 × 150 × 2000 mm","",true],
+    ["cornice","NC153",250,250,2000,"cornisa-decorativa-nc153","line","250 × 250 × 2000 mm","",true],
+    ["cornice","NC158",200,127,2000,"cornisa-decorativa-nc158","line","200 × 127 × 2000 mm","",true],
+    ["cornice","NC159",220,80,1250,"cornisa-decorativa-nc159-1250","line","220 × 80 × 1250 mm","NC159 1.25",true],
+    ["cornice","NC159",220,80,2000,"cornisa-decorativa-nc159","line","220 × 80 × 2000 mm","",true],
+    ["cornice","NC160",190,60,1250,"cornisa-decorativa-nc160-1250","line","190 × 60 × 1250 mm","NC160 1.25",true],
+    ["cornice","NC160",190,60,2000,"cornisa-decorativa-nc160","line","190 × 60 × 2000 mm","",true],
+    ["cornice","NC161",236,300,2000,"cornisa-decorativa-nc161","line","236 × 300 × 2000 mm","",true],
+    ["cornice","NC164",180,180,2000,"cornisa-decorativa-nc164","line","180 × 180 × 2000 mm","",true],
+    ["cornice","NC165",275,120,2000,"cornisa-decorativa-nc165","line","275 × 120 × 2000 mm","",true],
+    ["cornice","NC167",300,140,2000,"cornisa-decorativa-nc167","line","300 × 140 × 2000 mm","",true],
+    ["cornice","NC168",150,100,2000,"cornisa-decorativa-nc168","line","150 × 100 × 2000 mm","",true],
+    ["cornice","NC169",270,125,2000,"cornisa-decorativa-nc169","line","270 × 125 × 2000 mm","",true],
+    ["cornice","NC173",200,100,2000,"cornisa-decorativa-exterior-nc173","line","200 × 100 × 2000 mm","",true],
+    ["fence","ST101",0,0,0,"capac-stalp-gard-st-101","unit","300 × 300 × 60 mm","",true],
+    ["fence","ST102",0,0,0,"capac-stalp-gard-st-102","unit","300 × 300 × 70 mm","",true],
+    ["fence","ST103",0,0,0,"capac-stalp-gard-st-103","unit","330 × 330 × 93 mm","",true],
+    ["fence","ST104",330,73,2000,"capac-gard-st104","line","330 × 73 × 2000 mm","",true],
+    ["fence","ST105",290,65,2000,"capac-gard-st105","line","290 × 65 × 2000 mm","",true],
+    ["fence","ST106",430,60,2000,"capac-stalp-gard-adro-decor-st106","line","430 × 60 × 2000 mm","",true],
+    ["fence","ST107",244,60,2000,"capac-stalp-gard-adro-decor-st107","line","244 × 60 × 2000 mm","",true],
+    ["fence","ST108",320,82,2000,"capac-stalp-gard-adro-decor-st108","line","320 × 82 × 2000 mm","",true],
+    ["frame","GA1",0,0,0,"arcada-decorativa-ga1-domostyl","unit","arcadă · 125 × 100 × 183 mm","",false],
+    ["frame","GA3",0,0,0,"arcada-decorativa-ga3-domostyl","unit","arcadă","",false],
+    ["frame","MA1",140,30,2000,"ancadrament-decorativ-fereastra-ma1-140x30x2000","line","140 × 30 × 2000 mm","",true],
+    ["frame","MA1",140,30,2000,"ancadrament-decorativma1-light-domostyl","line","Light · 140 × 30 × 2000 mm","MA1Light",false],
+    ["frame","MA10",180,45,2000,"ancadrament-decorativma10-domostyl","line","180 × 45 × 2000 mm","",false],
+    ["frame","MA11",150,40,2000,"ancadrament-decorativma11-domostyl","line","150 × 40 × 2000 mm","",false],
+    ["frame","MA11",150,40,2000,"ancadrament-decorativma11-light-domostyl","line","Light · 150 × 40 × 2000 mm","MA11Light",false],
+    ["frame","MA12",120,30,2000,"ancadrament-decorativma12-domostyl","line","120 × 30 × 2000 mm","",false],
+    ["frame","MA13",140,50,2000,"ancadrament-decorativma13-domostyl","line","140 × 50 × 2000 mm","",false],
+    ["frame","MA14",130,40,2000,"ancadrament-decorativma14-domostyl","line","130 × 40 × 2000 mm","",false],
+    ["frame","MA15",200,35,2000,"ancadrament-decorativma15-domostyl","line","200 × 35 × 2000 mm","",false],
+    ["frame","MA16",100,30,2000,"ancadrament-decorativma16-domostyl","line","100 × 30 × 2000 mm","",false],
+    ["frame","MA20",180,35,2000,"ancadrament-decorativma20-domostyl","line","180 × 35 × 2000 mm","",false],
+    ["frame","MA20",180,35,2000,"ancadrament-decorativ-domostyl-ma20-light","line","Light · 180 × 35 × 2000 mm","DUMOMA201",false],
+    ["frame","MA21",120,25,2000,"ancadrament-decorativma21-domostyl","line","120 × 25 × 2000 mm","",false],
+    ["frame","MA22",150,30,2000,"ancadrament-decorativma22-domostyl","line","150 × 30 × 2000 mm","",false],
+    ["frame","MA3",135,25,2000,"ancadrament-decorativma3-domostyl","line","135 × 25 × 2000 mm","",false],
+    ["frame","MA61",158,15,2000,"ancadrament-decorativma61-domostyl","line","158 × 15 × 2000 mm","",false],
+    ["frame","NA",70,20,2000,"ancadrament-decorativna-domostyl","line","70 × 20 × 2000 mm","",false],
+    ["frame","NA101",60,25,1250,"ancadrament-decorativ-na101-1250","line","60 × 25 × 1250 mm","NA101 1.25",true],
+    ["frame","NA101",60,25,2000,"ancadrament-decorativ-na101","line","60 × 25 × 2000 mm","",true],
+    ["frame","NA102",0,0,0,"set-colt-la-90-din-profil-na102","unit","set colțuri · 175 × 175 × 30 mm","NA102C90",true],
+    ["frame","NA102",95,30,1250,"ancadrament-decorativ-na102-1250","line","95 × 30 × 1250 mm","NA102 1.25",true],
+    ["frame","NA102",95,30,2000,"ancadrament-decorativ-na102","line","95 × 30 × 2000 mm","",true],
+    ["frame","NA103",0,0,0,"set-colt-la-90-din-profil-na103","unit","set colțuri · 160 × 160 × 40 mm","NA103C90",true],
+    ["frame","NA103",80,40,1250,"ancadrament-decorativna103-125","line","80 × 40 × 1250 mm","NA103 1.25",true],
+    ["frame","NA103",80,40,2000,"ancadrament-decorativna103","line","80 × 40 × 2000 mm","",true],
+    ["frame","NA104",120,30,1250,"ancadrament-decorativna104-1250","line","120 × 30 × 1250 mm","NA104 1.25",true],
+    ["frame","NA104",120,30,2000,"ancadrament-decorativna104","line","120 × 30 × 2000 mm","",true],
+    ["frame","NA105",175,40,1250,"ancadrament-decorativ-na105-1250","line","175 × 40 × 1250 mm","NA105 1.25",true],
+    ["frame","NA105",175,40,2000,"ancadrament-decorativ-na105","line","175 × 40 × 2000 mm","",true],
+    ["frame","NA106",0,0,0,"set-colt-la-90-din-profil-na106","unit","set colțuri · 215 × 215 × 30 mm","NA106C90",true],
+    ["frame","NA106",135,30,1250,"ancadrament-decorativna106-125","line","135 × 30 × 1250 mm","",true],
+    ["frame","NA106",135,30,2000,"ancadrament-decorativna106","line","135 × 30 × 2000 mm","",true],
+    ["frame","NA107",0,0,0,"set-colt-la-90-din-profil-na107","unit","set colțuri · 200 × 200 × 40 mm","NA107C90",true],
+    ["frame","NA107",120,40,1250,"ancadrament-decorativna107-125","line","120 × 40 × 1250 mm","NA107 1.25",true],
+    ["frame","NA107",120,40,2000,"ancadrament-decorativna107","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA108",120,30,1250,"ancadrament-decorativ-na108-1250","line","120 × 30 × 1250 mm","NA108 1.25",true],
+    ["frame","NA108",120,30,2000,"ancadrament-decorativ-na108","line","120 × 30 × 2000 mm","",true],
+    ["frame","NA109",115,40,2000,"ancadrament-decorativ-na109","line","115 × 40 × 2000 mm","",true],
+    ["frame","NA110",0,0,0,"set-colt-la-90-din-profil-na110","unit","set colțuri · 170 × 170 × 55 mm","NA110C90",true],
+    ["frame","NA110",90,55,1250,"set-colt-la-90-din-profil-na110-125","line","90 × 55 × 1250 mm","NA110 1.25",true],
+    ["frame","NA110",90,55,2000,"ancadrament-decorativna110","line","90 × 55 × 2000 mm","",true],
+    ["frame","NA111",96,20,2000,"ancadrament-decorativna111","line","96 × 20 × 2000 mm","",true],
+    ["frame","NA112",145,30,1250,"ancadrament-decorativna112-125","line","145 × 30 × 1250 mm","NA112 1.25",true],
+    ["frame","NA112",145,30,2000,"ancadrament-decorativna112","line","145 × 30 × 2000 mm","",true],
+    ["frame","NA113",110,35,2000,"ancadrament-decorativna113","line","110 × 35 × 2000 mm","",true],
+    ["frame","NA114",110,40,2000,"ancadrament-decorativna114","line","110 × 40 × 2000 mm","",true],
+    ["frame","NA115",70,30,2000,"ancadrament-decorativna115-1","line","70 × 30 × 2000 mm","",true],
+    ["frame","NA116",115,40,1250,"ancadrament-decorativna116-1250","line","115 × 40 × 1250 mm","NA116 1.25",true],
+    ["frame","NA116",115,40,2000,"ancadrament-decorativna116","line","115 × 40 × 2000 mm","",true],
+    ["frame","NA117",120,40,1250,"ancadrament-decorativna117-125","line","120 × 40 × 1250 mm","NA117 1.25",true],
+    ["frame","NA117",120,40,2000,"ancadrament-decorativna117","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA118",0,0,0,"set-colt-la-90-din-profil-na118","unit","set colțuri · 200 × 40 × 200 mm","NA118C90",true],
+    ["frame","NA118",120,40,1250,"ancadrament-decorativna118-125","line","120 × 40 × 1250 mm","NA118 1.25",true],
+    ["frame","NA118",120,40,2000,"ancadrament-decorativna118","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA119",130,30,1250,"brau-decorativ-polistiren-adro-decor-rema16-100x30x1250","line","130 × 30 × 1250 mm","NA119 1.25",true],
+    ["frame","NA119",130,30,2000,"ancadrament-decorativna119","line","130 × 30 × 2000 mm","",true],
+    ["frame","NA120",100,40,1250,"ancadrament-decorativna120-1250","line","100 × 40 × 1250 mm","NA120 1.25",true],
+    ["frame","NA120",100,40,2000,"ancadrament-decorativna120","line","100 × 40 × 2000 mm","",true],
+    ["frame","NA121",150,40,1250,"ancadrament-decorativna121-1250","line","150 × 40 × 1250 mm","NA121 1.25",true],
+    ["frame","NA121",150,40,2000,"ancadrament-decorativna121","line","150 × 40 × 2000 mm","",true],
+    ["frame","NA122",100,35,2000,"ancadrament-decorativna122","line","100 × 35 × 2000 mm","",true],
+    ["frame","NA123",120,45,2000,"ancadrament-decorativna123","line","120 × 45 × 2000 mm","",true],
+    ["frame","NA124",150,40,2000,"ancadrament-decorativna124","line","150 × 40 × 2000 mm","",true],
+    ["frame","NA125",120,40,1250,"ancadrament-decorativna125-125","line","120 × 40 × 1250 mm","NA125 1.25",true],
+    ["frame","NA125",120,40,2000,"ancadrament-decorativna125","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA126",200,45,1250,"ancadrament-decorativna126-1250","line","200 × 45 × 1250 mm","NA126 1.25",true],
+    ["frame","NA126",200,45,2000,"ancadrament-decorativna126","line","200 × 45 × 2000 mm","",true],
+    ["frame","NA127",250,75,2000,"ancadrament-decorativ-na127","line","250 × 75 × 2000 mm","",true],
+    ["frame","NA128",120,30,2000,"ancadrament-decorativna128","line","120 × 30 × 2000 mm","",true],
+    ["frame","NA129",120,40,2000,"ancadrament-decorativ-na129","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA130",140,60,2000,"ancadrament-decorativna130","line","140 × 60 × 2000 mm","",true],
+    ["frame","NA131",150,50,2000,"ancadrament-decorativna131","line","150 × 50 × 2000 mm","",true],
+    ["frame","NA132",145,30,1250,"ancadrament-decorativna132-125","line","145 × 30 × 1250 mm","NA132 1.25",true],
+    ["frame","NA132",145,30,2000,"ancadrament-decorativna132","line","145 × 30 × 2000 mm","",true],
+    ["frame","NA134",160,60,2000,"ancadrament-decorativna134","line","160 × 60 × 2000 mm","",true],
+    ["frame","NA135",220,40,2000,"ancadrament-decorativ-fereastra-na135-220x40x2000","line","220 × 40 × 2000 mm","",true],
+    ["frame","NA136",225,40,2000,"ancadrament-decorativ-fereastra-na136-225x40x2000","line","225 × 40 × 2000 mm","",true],
+    ["frame","NA137",120,50,2000,"ancadrament-decorativ-fereastra-na137-120x50x2000","line","120 × 50 × 2000 mm","",true],
+    ["frame","NA140",120,60,2000,"ancadrament-decorativ-fereastra-na140-120x60x2000-1","line","120 × 60 × 2000 mm","",true],
+    ["frame","NA141",100,55,2000,"ancadrament-decorativ-fereastra-na141-100x55x2000","line","100 × 55 × 2000 mm","",true],
+    ["frame","NA142",150,75,2000,"ancadrament-decorativ-fereastra-na142-150x75x2000","line","150 × 75 × 2000 mm","",true],
+    ["frame","NA145",100,30,2000,"ancadrament-decorativ-fereastra-na145-100x30x2000","line","100 × 30 × 2000 mm","",true],
+    ["frame","NA147",80,35,2000,"ancadrament-decorativ-fereastra-na147-80x35x2000","line","80 × 35 × 2000 mm","",true],
+    ["frame","NA149",170,60,2000,"ancadrament-decorativ-fereastra-na149-170x60x2000","line","170 × 60 × 2000 mm","",true],
+    ["frame","NA151",200,50,2000,"ancadrament-decorativna151","line","200 × 50 × 2000 mm","",true],
+    ["frame","NA157",68,20,2000,"ancadrament-decorativna157-1","line","68 × 20 × 2000 mm","",true],
+    ["frame","NA159",100,30,2000,"ancadrament-decorativna159","line","100 × 30 × 2000 mm","",true],
+    ["frame","NA161",150,40,2000,"ancadrament-decorativ-fereastra-na161-150x40x2000","line","150 × 40 × 2000 mm","",true],
+    ["frame","NA165",115,50,2000,"ancadrament-decorativ-fereastra-na165-115x50x2000","line","115 × 50 × 2000 mm","",true],
+    ["frame","NA173",225,140,2000,"ancadrament-decorativ-fereastra-na173-225x140x2000","line","225 × 140 × 2000 mm","",true],
+    ["frame","NA175",80,80,2000,"ancadrament-decorativna175","line","80 × 80 × 2000 mm","",true],
+    ["frame","NA186",120,40,2000,"ancadrament-decorativna186","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA189",110,55,2000,"ancadrament-decorativna189","line","110 × 55 × 2000 mm","",true],
+    ["frame","NA190",100,70,2000,"ancadrament-decorativna190","line","100 × 70 × 2000 mm","",true],
+    ["frame","NA191",70,55,2000,"ancadrament-decorativna191","line","70 × 55 × 2000 mm","",true],
+    ["frame","NA194",120,30,2000,"ancadrament-decorativna194","line","120 × 30 × 2000 mm","",true],
+    ["frame","NA206",50,50,2000,"ancadrament-decorativna206","line","50 × 50 × 2000 mm","",true],
+    ["frame","NA210",120,40,1250,"ancadrament-decorativna210-125","line","120 × 40 × 1250 mm","NA210 1.25",true],
+    ["frame","NA210",120,40,2000,"ancadrament-decorativna210","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA211",130,30,1250,"ancadrament-decorativna211-1250","line","130 × 30 × 1250 mm","NA211 1.25",true],
+    ["frame","NA211",130,30,2000,"ancadrament-decorativna211","line","130 × 30 × 2000 mm","",true],
+    ["frame","NA212",90,55,1250,"ancadrament-decorativna212-125","line","90 × 55 × 1250 mm","NA212 1.25",true],
+    ["frame","NA212",90,55,2000,"ancadrament-decorativna212","line","90 × 55 × 2000 mm","",true],
+    ["frame","NA213",95,30,1250,"ancadrament-decorativna213-1250","line","95 × 30 × 1250 mm","NA213 1.25",true],
+    ["frame","NA213",95,30,2000,"ancadrament-decorativna213","line","95 × 30 × 2000 mm","",true],
+    ["frame","NA214",120,40,1250,"ancadrament-decorativna214-1250-1","line","120 × 40 × 1250 mm","NA214 1.25",true],
+    ["frame","NA214",120,40,2000,"ancadrament-decorativ-fereastra-na214","line","120 × 40 × 2000 mm","",true],
+    ["frame","NA223",200,25,2000,"ancadrament-decorativna223","line","200 × 25 × 2000 mm","",true],
+    ["frame","NA224",100,32,2000,"ancadrament-decorativna224","line","100 × 32 × 2000 mm","",true],
+    ["frame","NA225",105,54,2000,"ancadrament-decorativna225","line","105 × 54 × 2000 mm","",true],
+    ["frame","NA227",130,55,2000,"ancadrament-decorativna227","line","130 × 55 × 2000 mm","",true],
+    ["frame","NA228",165,60,2000,"ancadrament-decorativna228","line","165 × 60 × 2000 mm","",true],
+    ["frame","NA229",95,40,2000,"ancadrament-decorativ-fereastra-na229","line","95 × 40 × 2000 mm","",true],
+    ["frame","NA230",110,45,2000,"ancadrament-decorativ-fereastra-na230","line","110 × 45 × 2000 mm","",true],
+    ["frame","NA231",80,40,1250,"ancadrament-decorativ-fereastra-na231-1250","line","80 × 40 × 1250 mm","NA231 1.25",true],
+    ["frame","NA231",80,40,2000,"ancadrament-decorativ-fereastra-na231","line","80 × 40 × 2000 mm","",true],
+    ["frame","NA232",120,45,1250,"ancadrament-decorativ-fereastra-na232-1250","line","120 × 45 × 1250 mm","NA232 1.25",true],
+    ["frame","NA232",120,45,2000,"ancadrament-decorativ-fereastra-na232","line","120 × 45 × 2000 mm","",true],
+    ["frame","NA233",120,45,2000,"ancadrament-decorativ-fereastra-na233-1","line","120 × 45 × 2000 mm","",true],
+    ["frame","NA235",120,70,2000,"ancadrament-decorativ-fereastra-na235-120x70x2000-1","line","120 × 70 × 2000 mm","",true],
+    ["frame","REMA1",140,30,2000,"ancadrament-decorativrema1","line","140 × 30 × 2000 mm","",true],
+    ["frame","REMA10",180,45,2000,"ancadrament-decorativrema10","line","180 × 45 × 2000 mm","",true],
+    ["frame","REMA11",150,40,1250,"ancadrament-decorativrema11-1250","line","150 × 40 × 1250 mm","REMA11 1.25",true],
+    ["frame","REMA11",150,40,2000,"ancadrament-decorativrema11","line","150 × 40 × 2000 mm","",true],
+    ["frame","REMA12",120,30,2000,"ancadrament-decorativrema12","line","120 × 30 × 2000 mm","",true],
+    ["frame","REMA13",140,50,2000,"ancadrament-decorativrema13","line","140 × 50 × 2000 mm","",true],
+    ["frame","REMA14",130,40,1250,"ancadrament-decorativrema14-1250","line","130 × 40 × 1250 mm","REMA14 1.25",true],
+    ["frame","REMA14",130,40,2000,"ancadrament-decorativrema14","line","130 × 40 × 2000 mm","",true],
+    ["frame","REMA15",200,35,2000,"ancadrament-decorativrema15","line","200 × 35 × 2000 mm","",true],
+    ["frame","REMA16",100,30,1250,"ancadrament-decorativrema16-125","line","100 × 30 × 1250 mm","REMA16 1.25",true],
+    ["frame","REMA16",100,30,2000,"ancadrament-decorativrema16","line","100 × 30 × 2000 mm","",true],
+    ["frame","REMA20",180,35,2000,"ancadrament-decorativrema20","line","180 × 35 × 2000 mm","",true],
+    ["frame","REMA21",120,25,2000,"ancadrament-decorativrema21","line","120 × 25 × 2000 mm","",true],
+    ["frame","REMA22",150,30,2000,"ancadrament-decorativrema22","line","150 × 30 × 2000 mm","",true],
+    ["frame","REMA3",135,25,2000,"ancadrament-decorativ-rema3","line","135 × 25 × 2000 mm","",true],
+    ["keystone","BA10",0,0,0,"cheie-de-boltaba10-light-domostyl","unit","Light · 375 × 45 × 250 mm","BA10Light",false],
+    ["keystone","BA11",0,0,0,"cheie-de-boltaba11-light-domostyl","unit","Light · 250 × 45 × 250 mm","BA11Light",false],
+    ["keystone","CA10",0,0,0,"cheie-de-boltaca10-light-domostyl","unit","Light · 180 × 80 × 220 mm","CA10Light",false],
+    ["keystone","CA11",0,0,0,"cheie-de-boltaca11-light-domostyl","unit","Light · 180 × 70 × 200 mm","CA11Light",false],
+    ["keystone","NCB101",0,0,0,"consola-ncb101-170x40x170","unit","170 × 40 × 170 mm","",true],
+    ["keystone","NCB102",0,0,0,"cheie-de-boltancb102","unit","200 × 100 × 170 mm","",true],
+    ["keystone","NCB103",0,0,0,"cheie-de-boltancb103","unit","160 × 50 × 160 mm","",true],
+    ["keystone","NCB104",0,0,0,"cheie-de-boltancb104","unit","200 × 100 × 170 mm","",true],
+    ["keystone","NCB109",0,0,0,"cheie-de-bolta-fereastra-ncb109-250x170x100","unit","250 × 170 × 100 mm","",true],
+    ["keystone","NCB110",0,0,0,"cheie-de-bolta-fereastra-ncb110-250x170x100","unit","250 × 170 × 100 mm","",true],
+    ["keystone","NCB111",0,0,0,"cheie-de-bolta-fereastra-ncb111-205x80x255","unit","205 × 80 × 255 mm","",true],
+    ["keystone","NCB112",0,0,0,"cheie-de-bolta-fereastra-ncb112-200x100x170","unit","200 × 100 × 170 mm","",true],
+    ["keystone","NCB113",0,0,0,"cheie-de-bolta-fereastra-ncb113-200x100x170","unit","200 × 100 × 170 mm","",true],
+    ["keystone","NCB114",0,0,0,"cheie-de-bolta-ferastra-ncb114-200x85x170","unit","200 × 85 × 170 mm","",true],
+    ["keystone","NCB115",0,0,0,"cheie-de-bolta-fereastra-ncb115-215x100x170","unit","215 × 100 × 170 mm","",true],
+    ["keystone","NCB116",0,0,0,"cheie-de-boltancb116-1","unit","120 × 120 × 90 mm","",true],
+    ["keystone","NCC103",0,0,0,"consola-fereastra-ncc103","unit","200 × 85 × 170 mm","",true],
+    ["keystone","NCC104",0,0,0,"consola-fereastra-ncc104","unit","225 × 80 × 220 mm","",true],
+    ["keystone","NCC105",0,0,0,"consola-fereastra-ncc105","unit","200 × 55 × 170 mm","",true],
+    ["keystone","NCC106",0,0,0,"consola-fereastra-ncc106-300x163x70","unit","300 × 70 × 163 mm","",true],
+    ["keystone","NCC107",0,0,0,"consola-fereastra-ncc106-280x200x80","unit","280 × 200 × 80 mm","",true],
+    ["keystone","NCC108",0,0,0,"consola-fereastra-ncc108-250x200x80","unit","250 × 200 × 80 mm","",true],
+    ["keystone","SA1",0,0,0,"cheie-de-boltasa1-domostyl","unit","290 × 240 × 70 mm","",false],
+    ["keystone","SA2",0,0,0,"cheie-de-boltasa2-domostyl","unit","300 × 200 × 50 mm","",false],
+    ["ornament","A101",0,0,0,"accent-3d-lis-a101-270x160x30","unit","270 × 160 × 30 mm","",true],
+    ["ornament","A102",0,0,0,"accent-3d-a102-245x195x30","unit","245 × 30 × 195 mm","A 102",true],
+    ["ornament","A103",0,0,0,"accent-3d-a103-220x190x30","unit","220 × 30 × 190 mm","A 103",true],
+    ["ornament","A104",0,0,0,"accent-3dcentru-200x170x30","unit","200 × 30 × 170 mm","A 104",true],
+    ["ornament","A106",0,0,0,"accent-3d-a106-600x450x55","unit","600 × 55 × 450 mm","",true],
+    ["ornament","A107",0,0,0,"accent-3d-a107-270x550x50","unit","270 × 550 × 50 mm","A 107",true],
+    ["ornament","A108",0,0,0,"accent-3d-a108-500x240x50","unit","500 × 240 × 50 mm","A 108",true],
+    ["ornament","A110",0,0,0,"accent-3d-a110-400x250x35","unit","400 × 250 × 35 mm","A 110",true],
+    ["ornament","A111",0,0,0,"accent-3d-a111-900x900x70","unit","900 × 900 × 70 mm","A 111",true],
+    ["ornament","A112",0,0,0,"accent-3d-a112-660x1010x110-1","unit","660 × 1010 × 110 mm · ref. 84683","A 112",true],
+    ["ornament","A112",0,0,0,"accent-3d-a112-660x1010x110","unit","660 × 1010 × 110 mm · ref. 82921","A 112",true],
+    ["ornament","A113",0,0,0,"accent-3d-a113-1850x891x65","unit","1850 × 891 × 65 mm","A 113",true],
+    ["ornament","A114",0,0,0,"accent-3d-a114-500x630x65","unit","500 × 630 × 65 mm","A 114",true],
+    ["ornament","A115",0,0,0,"accent-3d-a115-446x700x65","unit","446 × 700 × 65 mm","A 115",true],
+    ["ornament","A116",0,0,0,"accent-3d-a116-500x500x46","unit","500 × 500 × 46 mm","A 116",true],
+    ["ornament","A117",0,0,0,"accent-3d-a117-450x412x65","unit","450 × 412 × 65 mm","A 117",true],
+    ["ornament","A118",0,0,0,"accent-3d-a118-400x450x36","unit","400 × 450 × 36 mm","A 118",true],
+    ["ornament","A119",0,0,0,"accent-3d-a119-600x550x400","unit","600 × 550 × 40 mm","A 119",true],
+    ["ornament","A120",0,0,0,"accent-3d-a120-600x600x60","unit","600 × 600 × 60 mm","A 120",true],
+    ["ornament","A121",0,0,0,"accent-3d-a121-790x600x65","unit","790 × 600 × 65 mm","A 121",true],
+    ["ornament","A142",0,0,0,"accent-3d-a142-1000x60x500-1","unit","1000 × 60 × 500 mm","",true],
+    ["ornament","A143",0,0,0,"accent-3d-a143-1000x55x400","unit","1000 × 55 × 400 mm","",true],
+    ["ornament","A144",0,0,0,"accent-3d-a144-1000x70x400","unit","1000 × 70 × 400 mm","",true],
+    ["ornament","A145",0,0,0,"accent-3d-a145-350x50x300","unit","350 × 50 × 300 mm","",true],
+    ["ornament","RZ101",0,0,0,"rozeta-de-exterior-rz101-500x40","unit","500 × 40 mm","",true],
+    ["ornament","RZ102",0,0,0,"rozeta-de-exterior-rz102-460x55","unit","460 × 55 mm","",true],
+    ["ornament","RZ103",0,0,0,"rozeta-de-exterior-rz103-485x70","unit","485 × 70 mm","",true],
+    ["ornament","RZ104",0,0,0,"rozeta-de-exterior-rz104-600x600","unit","600 × 600 mm","",true],
+    ["panel","FUGA PANEL 1",500,40,2000,"termosistem-decorativ-fuga-panel-1-de-4-cm-500x40x2000","area","500 × 40 × 2000 mm","Fuga panel 1- 4 cm",true],
+    ["panel","FUGA PANEL 2",500,40,1250,"termosistem-decorativ-fuga-panel-2-500x40x2000-1250","area","500 × 40 × 1250 mm","Fuga panel 2 - 4cm - 1.25",true],
+    ["panel","FUGA PANEL 2",500,40,2000,"termosistem-decorativ-fuga-panel-2-500x40x2000","area","500 × 40 × 2000 mm","Fuga panel 2 - 4cm",true],
+    ["panel","FUGA10",500,100,2000,"termosistem-decorativ-fuga10-500x100x2000","area","500 × 100 × 2000 mm","FUGA10- 10cm",true],
+    ["panel","FUGA5",500,50,2000,"termosistem-decorativ-fuga5-500x50x2000","area","500 × 50 × 2000 mm","Fuga5 - 5cm",true],
+    ["panel","NKCT1775",400,100,2000,"termosistem-decorativnkct1775","area","400 × 100 × 2000 mm","",true],
+    ["panel","NP13",350,40,2000,"termosistem-decorativ-polistiren-adro-decor-np13-350x40x2000","area","350 × 40 × 2000 mm","",true],
+    ["panel","NP14",530,30,2000,"termosistem-np14-530x30x2000","area","530 × 30 × 2000 mm","",true],
+    ["panel","NP15",530,78,2000,"termosistem-np15-530x78x2000","area","530 × 78 × 2000 mm","",true],
+    ["panel","NP16",400,40,2000,"termosistem-np16-400x40x2000","area","400 × 40 × 2000 mm","",true],
+    ["panel","NP19",550,100,2000,"termosistem-np19-550x100x2000","area","550 × 100 × 2000 mm","",true],
+    ["panel","NP2",475,95,2000,"termosistem-np2-475x95x2000","area","475 × 95 × 2000 mm","",true],
+    ["panel","NP20",500,40,2000,"termosistem-decorativ-polistiren-adro-decor-np20-500x40x2000","area","500 × 40 × 2000 mm","",true],
+    ["panel","NP21",415,45,2000,"termosistem-np21-415x45x2000","area","415 × 45 × 2000 mm","",true],
+    ["panel","NP22",530,125,2000,"termosistem-np22-530x125x2000","area","530 × 125 × 2000 mm","",true],
+    ["panel","NP23",490,100,2000,"termosistem-np23-490x100x2000","area","490 × 100 × 2000 mm","",true],
+    ["panel","NP24",558,60,2000,"termosistem-np24-558x60x2000","area","558 × 60 × 2000 mm","",true],
+    ["panel","NP25",372,60,2000,"termosistem-np25-372x60x2000","area","372 × 60 × 2000 mm","",true],
+    ["panel","NP27",540,45,2000,"termosistem-decorativ-polistiren-adro-decor-np27-540x45x2000","area","540 × 45 × 2000 mm","",true],
+    ["panel","NP30",500,40,2000,"termosistem-np30-500x40x2000","area","500 × 40 × 2000 mm","",true],
+    ["panel","NP31",500,40,2000,"termosistem-np31-500x40x2000","area","500 × 40 × 2000 mm","",true],
+    ["panel","NP32",365,30,2000,"termosistem-np32-365x30x2000","area","365 × 30 × 2000 mm","",true],
+    ["panel","NP33",400,60,2000,"termosistem-np33-400x60x2000","area","400 × 60 × 2000 mm","",true],
+    ["panel","NP37",500,50,2000,"termosistem-decorativ-polistiren-adro-decor-np37-500x50x2000","area","500 × 50 × 2000 mm","",true],
+    ["panel","NP4",460,50,2000,"termosistem-decorativ-polistiren-adro-decor-np4-460x50x2000","area","460 × 50 × 2000 mm","",true],
+    ["panel","NP6",640,100,2000,"termosistem-decorativ-polistiren-adro-decor-np6-640x100x2000","area","640 × 100 × 2000 mm","",true],
+    ["panel","NP9",425,85,2000,"termosistem-np9-425x85x2000","area","425 × 85 × 2000 mm","",true],
+    ["panel","SIDDING PANEL 1",500,40,1250,"termosistem-decorativ-sidding-panel-1-500x40x2000-1250","area","500 × 40 × 1250 mm","Sidding Panel 1 - 4cm - 1.25",true],
+    ["panel","SIDDING PANEL 1",500,40,2000,"termosistem-decorativ-sidding-panel-1-500x40x2000","area","500 × 40 × 2000 mm","Sidding Panel 1 - 4cm",true],
+    ["panel","SIDDING PANEL 2",500,40,2000,"termosistem-decorativ-sidding-panel-2-500x40x2000","area","500 × 40 × 2000 mm","Sidding panel 2 - 4cm",true],
+    ["panel","SIDDING PANEL 3",500,40,2000,"termosistem-decorativ-sidding-panel-3-500x40x2000","area","500 × 40 × 2000 mm","Sidding Panel 3 - 4cm",true],
+    ["pediment","NC103",0,0,0,"fronton-decorativ-nc103","unit","fronton · la comandă","",true],
+    ["pediment","NC104",0,0,0,"fronton-decorativ-nc104","unit","fronton · la comandă","",true],
+    ["pediment","NC158",0,0,0,"fronton-decorativ-nc158","unit","fronton · la comandă","",true],
+    ["sill","FA10",125,100,2000,"fa10-domostyl","line","125 × 100 × 2000 mm","",false],
+    ["sill","FA10",125,100,2000,"fa10-light-domostyl","line","Light · 125 × 100 × 2000 mm","DUMOFA101",false],
+    ["sill","FA11",140,70,2000,"fa11-domostyl","line","140 × 70 × 2000 mm","",false],
+    ["sill","FA11",140,70,2000,"fa11-light-domostyl","line","Light · 140 × 70 × 2000 mm","FA11Light",false],
+    ["sill","FA12",90,60,2000,"fa12-domostyl","line","90 × 60 × 2000 mm","",false],
+    ["sill","FA12",90,60,2000,"fa12-light-domostyl","line","Light · 90 × 60 × 2000 mm","FA12Light",false],
+    ["sill","FA13",140,60,2000,"fa13-domostyl","line","140 × 60 × 2000 mm","",false],
+    ["sill","FA14",80,60,2000,"fa14-domostyl","line","80 × 60 × 2000 mm","",false],
+    ["sill","FA15",75,65,2000,"fa15-domostyl","line","75 × 65 × 2000 mm","",false],
+    ["sill","NA135",220,40,2000,"ancadrament-decorativ-fereastra-na135-220x40x2000","line","220 × 40 × 2000 mm","",true],
+    ["sill","NA136",225,40,2000,"ancadrament-decorativ-fereastra-na136-225x40x2000","line","225 × 40 × 2000 mm","",true],
+    ["sill","NA180",112,80,2000,"ancadrament-decorativna180","line","112 × 80 × 2000 mm","",true],
+    ["sill","NA182",70,40,2000,"ancadrament-decorativna182","line","70 × 40 × 2000 mm","",true],
+    ["sill","NA197",100,80,2000,"ancadrament-decorativna197","line","100 × 80 × 2000 mm","",true],
+    ["sill","NA198",130,100,2000,"ancadrament-decorativna198","line","130 × 100 × 2000 mm","",true],
+    ["sill","NS102",70,55,2000,"pervazsolbanc-ns102","line","70 × 55 × 2000 mm","",true],
+    ["sill","NS103",190,85,2000,"pervazsolbanc-ns103","line","190 × 85 × 2000 mm","",true],
+    ["sill","NS104",110,75,1250,"solbanc-decorativ-fereastra-ns104-110x75x1250","line","110 × 75 × 1250 mm","NS104 1.25",true],
+    ["sill","NS104",110,75,2000,"pervazsolbanc-ns104","line","110 × 75 × 2000 mm","",true],
+    ["sill","NS105",145,85,2000,"pervazsolbanc-ns105","line","145 × 85 × 2000 mm","",true],
+    ["sill","NS106",120,75,2000,"pervaz-solbanc-ns106","line","120 × 75 × 2000 mm","",true],
+    ["sill","NS107",140,100,2000,"pervazsolbanc-ns107","line","140 × 100 × 2000 mm","",true],
+    ["sill","NS108",125,100,1250,"pervazsolbanc-ns108-125","line","125 × 100 × 1250 mm","NS108 1.25",true],
+    ["sill","NS108",125,100,2000,"pervazsolbanc-ns108","line","125 × 100 × 2000 mm","",true],
+    ["sill","NS109",0,0,0,"set-capete-st-dr-solbanc-din-profil-ns109","unit","set capete · 200 × 130 × 55 mm","NS109CFC",true],
+    ["sill","NS109",130,55,1250,"pervazsolbanc-ns109-125","line","130 × 55 × 1250 mm","NS109 1.25",true],
+    ["sill","NS109",130,55,2000,"pervazsolbanc-ns109","line","130 × 55 × 2000 mm","",true],
+    ["sill","NS110",120,90,1250,"pervazsolbanc-ns110-1250","line","120 × 90 × 1250 mm","NS110 1.25",true],
+    ["sill","NS110",120,90,2000,"pervazsolbanc-ns110","line","120 × 90 × 2000 mm","",true],
+    ["sill","NS111",0,0,0,"set-capete-st-dr-solbanc-din-profil-ns111","unit","set capete · 200 × 110 × 75 mm","NS111CFC",true],
+    ["sill","NS111",110,75,1250,"pervazsolbanc-ns111-125","line","110 × 75 × 1250 mm","NS111 1.25",true],
+    ["sill","NS111",110,75,2000,"pervazsolbanc-ns111","line","110 × 75 × 2000 mm","",true],
+    ["sill","NS112",135,75,1250,"pervazsolbanc-ns112-1250","line","135 × 75 × 1250 mm","NS112 1.25",true],
+    ["sill","NS112",135,75,2000,"pervazsolbanc-ns112","line","135 × 75 × 2000 mm","",true],
+    ["sill","NS114",120,100,2000,"pervazsolbanc-ns114-1","line","120 × 100 × 2000 mm","",true],
+    ["sill","NS116",140,70,2000,"pervazsolbanc-ns116","line","140 × 70 × 2000 mm","",true],
+    ["sill","NS117",150,95,2000,"pervazsolbanc-ns117","line","150 × 95 × 2000 mm","",true],
+    ["sill","NS118",150,80,1250,"pervazsolbanc-ns118-125","line","150 × 80 × 1250 mm","NS118 1.25",true],
+    ["sill","NS118",150,80,2000,"pervazsolbanc-ns118","line","150 × 80 × 2000 mm","",true],
+    ["sill","NS119",120,100,2000,"pervazsolbanc-ns119","line","120 × 100 × 2000 mm","NS119.",true],
+    ["sill","NS123",145,95,2000,"pervaz-solbanc-ns123","line","145 × 95 × 2000 mm","",true],
+    ["sill","NS124",130,65,2000,"pervaz-solbanc-ns124","line","130 × 65 × 2000 mm","",true],
+    ["sill","NS126",125,140,2000,"pervaz-solbanc-ns126","line","125 × 140 × 2000 mm","",true],
+    ["sill","NS129",200,100,2000,"pervaz-solbanc-ns129","line","200 × 100 × 2000 mm","",true],
+    ["sill","NS131",180,100,2000,"pervaz-solbanc-ns131","line","180 × 100 × 2000 mm","",true],
+    ["sill","NS132",175,130,2000,"pervaz-solbanc-ns132","line","175 × 130 × 2000 mm","",true],
+    ["sill","NS136",150,130,2000,"pervaz-solbanc-ns136","line","150 × 130 × 2000 mm","",true],
+    ["sill","NS137",150,90,2000,"pervaz-solbanc-ns137","line","150 × 90 × 2000 mm","",true],
+    ["sill","NS143",150,75,2000,"pervaz-solbanc-ns143","line","150 × 75 × 2000 mm","",true],
+    ["sill","NS145",215,140,2000,"pervaz-solbanc-ns145","line","215 × 140 × 2000 mm","",true],
+    ["sill","NS148",120,100,2000,"pervaz-solbanc-ns148","line","120 × 100 × 2000 mm","",true],
+    ["sill","NS152",180,150,2000,"pervaz-solbanc-ns152","line","180 × 150 × 2000 mm","",true],
+    ["sill","NS159",200,150,2000,"pervaz-solbanc-ns159","line","200 × 150 × 2000 mm","",true],
+    ["sill","NS160",270,85,2000,"pervaz-solbanc-ns160","line","270 × 85 × 2000 mm","",true],
+    ["sill","NS161",155,80,2000,"pervaz-solbanc-ns161","line","155 × 80 × 2000 mm","",true],
+    ["sill","NS162",110,65,1250,"pervaz-solbanc-ns162-1250","line","110 × 65 × 1250 mm","NS162 1.25",true],
+    ["sill","NS162",110,65,2000,"pervaz-solbanc-ns162","line","110 × 65 × 2000 mm","",true],
+    ["sill","NS163",135,80,2000,"pervaz-solbanc-ns163","line","135 × 80 × 2000 mm","",true],
+    ["sill","NS164",90,75,2000,"pervazsolbanc-ns164-1","line","90 × 75 × 2000 mm","",true],
+    ["sill","NS165",110,110,2000,"pervazsolbanc-ns165-1","line","110 × 110 × 2000 mm","",true],
+    ["sill","REFA10",125,100,2000,"pervazsolbanc-refa10","line","125 × 100 × 2000 mm","",true],
+    ["sill","REFA11",140,70,2000,"pervazsolbanc-refa11","line","140 × 70 × 2000 mm","",true],
+    ["sill","REFA12",90,60,1250,"pervazsolbanc-refa12-1250","line","90 × 60 × 1250 mm","REFA12 1.25",true],
+    ["sill","REFA12",90,60,2000,"pervazsolbanc-refa12","line","90 × 60 × 2000 mm","",true],
+    ["sill","REFA13",140,60,2000,"pervazsolbanc-refa13","line","140 × 60 × 2000 mm","",true],
+    ["sill","REFA14",80,60,2000,"pervazsolbanc-refa14","line","80 × 60 × 2000 mm","",true],
+    ["sill","REFA15",75,65,2000,"pervazsolbanc-refa15","line","75 × 65 × 2000 mm","",true]
+  ].map(([kind, code, width, thickness, bar, slug, mode, detail, alias, adro]) =>
+    ({kind, code, width, thickness, bar, slug, mode, detail, alias, adro}));
   const products = new Map(catalog.map(product => [product.slug, product]));
   const maxRows = 40;
   const kerf = 3;
@@ -589,48 +848,79 @@
     const search = by('[data-field=lookup]', row);
     const previous = model.value;
     if (!useSearch) search.value = '';
-    const query = search.value.trim().toUpperCase();
+    const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/\s/g, '').toUpperCase();
+    const query = normalize(search.value);
     const matches = new Map();
     for (const item of catalog) {
-      if (query ? !item.code.toUpperCase().includes(query) : item.kind !== kind) continue;
+      if (query ? ![item.code, item.alias].some(code => normalize(code).includes(query))
+        : kind && item.kind !== kind) continue;
       if (!matches.has(item.slug) || item.kind === kind) matches.set(item.slug, item);
     }
-    model.replaceChildren(new Option('Alege modelul sau introdu dimensiunile', ''));
-    for (const {code, bar, slug} of matches.values()) {
-      model.add(new Option(`${code} · ${bar} mm`, slug));
+    model.replaceChildren(new Option(kind ? 'Alege modelul sau introdu datele manual' : 'Alege un produs din catalog', ''));
+    const options = Array.from(matches.values(), item => {
+      const {code, detail, bar, mode} = item;
+      const variant = mode === 'line' && !detail.startsWith('Light') ? `${bar} mm` : detail;
+      return {item, label: `${code} · ${variant}`};
+    });
+    const labelCounts = new Map();
+    for (const {label} of options) labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+    for (const {item, label} of options) {
+      const text = labelCounts.get(label) > 1 ? `${label} · ${kinds[item.kind][0]}` : label;
+      model.add(new Option(text, item.slug));
     }
-    const exact = query ? Array.from(matches.values()).filter(item => item.code.toUpperCase() === query) : [];
+    const exact = query ? Array.from(matches.values()).filter(item =>
+      [item.code, item.alias].some(code => normalize(code) === query)) : [];
     model.value = exact.length === 1 ? exact[0].slug : useSearch && matches.has(previous) ? previous : '';
     const hint = by('[data-nce-lookup-hint]', row);
     hint.hidden = !query;
     if (!query) hint.textContent = '';
     else if (!matches.size) hint.textContent = 'Codul nu apare în catalog. Poți introduce dimensiunile manual.';
-    else if (exact.length > 1) hint.textContent = 'Alege lungimea de bară pentru acest cod.';
-    else if (model.value) hint.textContent = 'Dimensiunile modelului selectat sunt completate mai jos.';
+    else if (exact.length > 1) hint.textContent = 'Alege varianta dorită pentru acest cod.';
+    else if (model.value) hint.textContent = 'Datele modelului selectat apar mai jos.';
     else hint.textContent = 'Alege modelul din lista filtrată după cod.';
+  }
+
+  function rowProduct(row) {
+    const kind = by('[data-field=kind]', row).value;
+    const slug = by('[data-field=model]', row).value;
+    return catalog.find(item => item.kind === kind && item.slug === slug) || products.get(slug);
   }
 
   function adjustRow(row, changeKind = false) {
     const kindField = by('[data-field=kind]', row);
-    const slug = by('[data-field=model]', row).value;
-    const selected = catalog.find(item => item.kind === kindField.value && item.slug === slug) || products.get(slug);
+    const selected = rowProduct(row);
     if (selected) kindField.value = selected.kind;
     const kind = kindField.value;
-    const isFrame = kind === 'frame';
-    const isSill = kind === 'sill';
+    const mode = selected?.mode || kinds[kind]?.[2];
+    const isLinear = mode === 'line';
+    const isPanel = mode === 'area';
+    const byPiece = mode === 'unit' || mode === 'supply';
+    const isFrame = isLinear && kind === 'frame';
+    const isSill = isLinear && kind === 'sill';
     const verticalOnly = isFrame && by('[data-field=sides]', row).value === '2';
-    by('[data-label=length]', row).hidden = verticalOnly;
+    by('[data-nce-dimensions]', row).hidden = !isLinear && !isPanel;
+    by('[data-label=length]', row).hidden = !isLinear || verticalOnly;
     by('[data-label=height]', row).hidden = !isFrame;
     by('[data-label=sides]', row).hidden = !isFrame;
     by('[data-label=overhang]', row).hidden = !isSill;
-    by('[data-label=code]', row).hidden = !!selected;
+    by('[data-label=area]', row).hidden = !isPanel;
+    by('[data-label=quantity]', row).hidden = !mode || isPanel;
+    by('[data-label=code]', row).hidden = !!selected || !mode;
     by('[data-label=length] span', row).textContent = isFrame ? 'Lățime de tăiere (mm)'
       : isSill ? 'Lățime gol (mm)' : kind === 'corner' ? 'Înălțime muchie (mm)' : 'Lungime tronson (mm)';
-    by('[data-label=quantity] span', row).textContent = isFrame || isSill ? 'Număr de goluri identice'
+    by('[data-label=quantity] span', row).textContent = byPiece ? 'Număr de unități de comandat'
+      : isFrame || isSill ? 'Număr de goluri identice'
       : kind === 'corner' ? 'Număr de muchii identice' : 'Număr de tronsoane identice';
-    by('[data-label=width] span', row).textContent = kind === 'corner' ? 'Lățime de lipire totală (mm)' : 'Lățime profil (mm)';
-    by('[data-nce-measure]', row).textContent = verticalOnly
-      ? 'Măsoară lungimea finală a celor două laterale. Adaugă solbancul și cornișa separat.'
+    by('[data-label=width] span', row).textContent = isPanel ? 'Lățime placă (mm)'
+      : kind === 'corner' ? 'Lățime de lipire totală (mm)' : 'Lățime profil (mm)';
+    by('[data-label=bar] span', row).textContent = isPanel ? 'Lungime placă (mm)' : 'Lungime bară (mm)';
+    by('[data-label=thickness] span', row).textContent = isPanel ? 'Grosime placă (mm)' : 'Grosime profil (mm)';
+    const measure = by('[data-nce-measure]', row);
+    measure.hidden = !mode;
+    measure.textContent = isPanel
+      ? 'Introdu suprafața de acoperit după ce scazi ferestrele, ușile și celelalte goluri.'
+      : byPiece ? (selected ? `${selected.code} · ${selected.detail}` : 'Introdu numărul de unități de comandat.')
+      : verticalOnly ? 'Măsoară lungimea finală a celor două laterale. Adaugă solbancul și cornișa separat.'
       : isFrame ? 'Măsoară laturile la lungimea finală de tăiere, inclusiv capetele la 45°.'
       : isSill ? 'Adaugă depășirea pe fiecare parte. De exemplu, 30 mm adaugă 60 mm la piesă.'
       : kind === 'corner' ? 'Pentru un colțar în L, adună lățimile celor două fețe de lipire.'
@@ -638,13 +928,13 @@
     for (const key of ['width', 'thickness', 'bar']) {
       const input = by(`[data-field=${key}]`, row);
       input.readOnly = !!selected;
-      if (selected) input.value = selected[key];
+      if (selected) input.value = selected[key] || '';
       else if (changeKind || input.dataset.model === 'yes') input.value = '';
       input.dataset.model = selected ? 'yes' : '';
     }
     const link = by('[data-nce-context-link]', row);
-    link.href = store + (selected ? selected.slug : kinds[kind][1]);
-    link.textContent = selected ? `Vezi fișa ${selected.code} · ${selected.bar} mm` : 'Vezi profilele din categorie';
+    link.href = store + (selected?.slug || kinds[kind]?.[1] || 'profile-decorative-exterior');
+    link.textContent = selected ? `Vezi fișa ${selected.code}${isLinear ? ` · ${selected.bar} mm` : ''}` : 'Vezi categoria în magazin';
   }
 
   function addRow(example = false, focus = true) {
@@ -654,21 +944,23 @@
     const row = document.createElement('fieldset');
     row.className = 'nce-card';
     row.innerHTML = `
-      <legend>Profil</legend>
+      <legend>Produs</legend>
       <div class="nce-fields">
-        <label>Tip de profil<select data-field="kind">
+        <label>Categorie<select data-field="kind">
+          <option value="">Toate categoriile de exterior</option>
           ${Object.entries(kinds).map(([key, [title]]) => `<option value="${key}">${title}</option>`).join('')}
         </select></label>
         <label>Caută după cod
           <input type="search" data-field="lookup" maxlength="24" placeholder="de ex. NA102"
             autocomplete="off" spellcheck="false" aria-describedby="nce-lookup-hint-${id}">
         </label>
-        <label class="nce-wide">Model și lungime din catalog<select data-field="model" aria-describedby="nce-lookup-hint-${id}"></select></label>
+        <label class="nce-wide">Model și variantă din catalog<select data-field="model" aria-describedby="nce-lookup-hint-${id}"></select></label>
         <p class="nce-note nce-wide" id="nce-lookup-hint-${id}" data-nce-lookup-hint role="status" hidden></p>
         <label class="nce-wide" data-label="code">Cod sau nume pentru calcul manual (opțional)
           <input type="text" data-field="code" maxlength="50" placeholder="de ex. NA102" autocomplete="off">
         </label>
         ${field('quantity', 'Număr de goluri identice', '', '1')}
+        ${field('area', 'Suprafața netă (m²)', 'de ex. 12,5', '', true)}
         <label data-label="sides">Laturi de încadrat
           <select data-field="sides">
             <option value="3">3 laturi · sus și lateral</option>
@@ -680,7 +972,7 @@
         ${field('height', 'Înălțime de tăiere (mm)', 'de ex. 1400')}
         ${field('overhang', 'Depășire pe fiecare parte (mm)', '', '0')}
         <p class="nce-note nce-wide" data-nce-measure></p>
-        <div class="nce-dimensions nce-wide">
+        <div class="nce-dimensions nce-wide" data-nce-dimensions>
           ${field('bar', 'Lungime bară (mm)', 'de ex. 2000')}
           ${field('width', 'Lățime profil (mm)', 'de ex. 95')}
           ${field('thickness', 'Grosime profil (mm)', 'de ex. 30')}
@@ -689,12 +981,14 @@
       <p class="nce-error" id="nce-row-error-${id}" data-nce-row-error hidden></p>
       <div class="nce-row-end">
         <a data-nce-context-link></a>
-        <button type="button" class="nce-text" data-nce-remove>Șterge profilul</button>
+        <button type="button" class="nce-text" data-nce-remove>Șterge produsul</button>
       </div>`;
     rowsEl.append(row);
     listModels(row);
     adjustRow(row, true);
     if (example) {
+      by('[data-field=kind]', row).value = 'frame';
+      listModels(row);
       by('[data-field=model]', row).value = catalog.find(item =>
         item.kind === 'frame' && item.code === 'NA102' && item.bar === 2000).slug;
       adjustRow(row, false);
@@ -709,14 +1003,14 @@
   function canFillBlank() {
     return rowsEl.children.length === 1 && !Array.from(rowsEl.firstElementChild.querySelectorAll(
       '[data-field=lookup],[data-field=code],[data-field=length],[data-field=height],[data-field=bar],[data-field=width],[data-field=thickness],[data-field=model]'
-    )).some(input => input.value.trim()) && by('[data-field=kind]', rowsEl).value === 'frame'
+    )).some(input => input.value.trim()) && ['', 'frame'].includes(by('[data-field=kind]', rowsEl).value)
       && by('[data-field=quantity]', rowsEl).value === '1' && by('[data-field=sides]', rowsEl).value === '3';
   }
 
   function updateRowLabels() {
     Array.from(rowsEl.children).forEach((row, index) => {
-      by('legend', row).textContent = `Profil ${index + 1}`;
-      by('[data-nce-remove]', row).setAttribute('aria-label', `Șterge profilul ${index + 1}`);
+      by('legend', row).textContent = `Produs ${index + 1}`;
+      by('[data-nce-remove]', row).setAttribute('aria-label', `Șterge produsul ${index + 1}`);
     });
     by('[data-nce-add]').disabled = rowsEl.children.length >= maxRows;
     by('[data-nce-example]').disabled = rowsEl.children.length >= maxRows;
@@ -724,31 +1018,39 @@
 
   function readRow(row, index) {
     const errors = [];
-    function read(key, min, max) {
+    function read(key, min, max, integer = true) {
       const input = by(`[data-field=${key}]`, row);
       const value = number(input.value);
-      if (!Number.isInteger(value) || value < min || value > max) {
+      if (!Number.isFinite(value) || (integer && !Number.isInteger(value)) || value < min || value > max) {
         const label = input.previousElementSibling.textContent;
-        errors.push({input, message: `Pentru „${label}”, introdu un număr întreg între ${fmt(min)} și ${fmt(max)}.`});
+        const type = integer ? 'un număr întreg' : 'o valoare';
+        errors.push({input, message: `Pentru „${label}”, introdu ${type} între ${fmt(min, 3)} și ${fmt(max)}.`});
       }
       return value;
     }
-    const kind = by('[data-field=kind]', row).value;
-    const model = products.get(by('[data-field=model]', row).value);
-    const bar = read('bar', 100, 10000);
-    const width = read('width', 1, 2000);
-    const thickness = read('thickness', 1, 1000);
-    const quantity = read('quantity', 1, 500);
+    const kindInput = by('[data-field=kind]', row);
+    const kind = kindInput.value;
+    const model = rowProduct(row);
+    const mode = model?.mode || kinds[kind]?.[2];
+    const measured = mode === 'line' || mode === 'area';
+    if (!mode) errors.push({input: kindInput, message: 'Alege un produs sau o categorie.'});
+    const bar = measured ? read('bar', 100, 10000) : 0;
+    const width = measured ? read('width', 1, 2000) : 0;
+    const thickness = mode === 'line' ? read('thickness', 1, 1000) : 0;
+    const quantity = mode && mode !== 'area' ? read('quantity', 1, 500) : 0;
+    const area = mode === 'area' ? read('area', 0.001, 100000, false) : 0;
     const code = by('[data-field=code]', row).value.trim();
     const cuts = [];
-    if (kind === 'frame') {
-      const sides = Number(by('[data-field=sides]', row).value);
-      if (sides > 2) cuts.push([read('length', 1, 100000), (sides - 2) * quantity]);
-      cuts.push([read('height', 1, 100000), 2 * quantity]);
-    } else {
-      const length = read('length', 1, 100000);
-      const overhang = kind === 'sill' ? 2 * read('overhang', 0, 2000) : 0;
-      cuts.push([length + overhang, quantity]);
+    if (mode === 'line') {
+      if (kind === 'frame') {
+        const sides = Number(by('[data-field=sides]', row).value);
+        if (sides > 2) cuts.push([read('length', 1, 100000), (sides - 2) * quantity]);
+        cuts.push([read('height', 1, 100000), 2 * quantity]);
+      } else {
+        const length = read('length', 1, 100000);
+        const overhang = kind === 'sill' ? 2 * read('overhang', 0, 2000) : 0;
+        cuts.push([length + overhang, quantity]);
+      }
     }
     const errorEl = by('[data-nce-row-error]', row);
     for (const input of row.querySelectorAll('[aria-invalid]')) {
@@ -764,7 +1066,8 @@
       }
     }
     const key = model ? model.slug : code ? JSON.stringify([kind, code.toUpperCase(), bar, width, thickness]) : `manual-${index}`;
-    return {errors, key, kind, bar, width, thickness, cuts, code: model?.code || code, slug: model?.slug};
+    return {errors, key, kind, mode, bar, width, thickness, quantity, area, cuts, code: model?.code || code,
+      slug: model?.slug, detail: model?.detail, adro: model?.adro ?? true};
   }
 
   // Îmbinăm tronsoanele mai lungi din bare întregi și refolosim resturile
@@ -814,6 +1117,8 @@
     let surface = 0, widthFactor = 0, section = 0;
     // Păstrăm coeficienții NMC și folosim numai lungimea efectiv montată.
     for (const group of groups) {
+      if (!group.adro) continue;
+      surface += group.area;
       const equivalents = group.net / 2000;
       surface += equivalents * 2 * group.width / 1000;
       widthFactor += equivalents * group.width / 1000;
@@ -830,7 +1135,7 @@
       ['ADRo-Kit A+B', 'Adeziv de îmbinare', section / 2 * 3, 'kg', 3, 'kit × 3 kg', 'adro-kit-a-b'],
       ['ADRo Quartz', 'Rășină de chituire', widthFactor * 2.5 * 0.1, 'kg', 1.5, 'găl. × 1,5 kg', 'rasina-adro-quartz']
     ].map(([name, role, amount, unit, pack, packText, slug]) =>
-      ({name, role, amount, unit, packs: roundUp(amount / pack), packText, slug}));
+      ({name, role, amount, unit, packs: roundUp(amount / pack), packText, slug})).filter(item => item.packs);
   }
 
   function render() {
@@ -847,48 +1152,76 @@
     downloadWrap.hidden = !!invalid;
     if (invalid) {
       exportText = '';
-      summary.innerHTML = '<p class="nce-note">Completează dimensiunile tuturor profilelor ca să vezi lista de materiale.</p>';
+      summary.innerHTML = '<p class="nce-note">Completează datele tuturor produselor ca să vezi lista de materiale.</p>';
       return invalid;
     }
 
     const grouped = new Map();
     for (const row of rows) {
-      if (!grouped.has(row.key)) grouped.set(row.key, {...row, cuts: []});
-      grouped.get(row.key).cuts.push(...row.cuts);
+      if (!grouped.has(row.key)) grouped.set(row.key, {...row, cuts: [], quantity: 0, area: 0});
+      const group = grouped.get(row.key);
+      group.cuts.push(...row.cuts);
+      group.quantity += row.quantity;
+      group.area += row.area;
     }
+    const reserveFactor = 1 + reserveValue / 100;
     const groups = Array.from(grouped.values(), group => {
-      const net = group.cuts.reduce((sum, [length, quantity]) => sum + length * quantity, 0);
-      const cutBars = estimateBars(group.cuts, group.bar);
-      const bars = Math.max(cutBars, roundUp(net * (1 + reserveValue / 100) / group.bar));
+      const {mode, cuts, bar, width, area, quantity} = group;
+      const net = cuts.reduce((sum, [length, count]) => sum + length * count, 0);
       const [kindName, category] = kinds[group.kind];
-      return {...group, net, bars, label: group.code || kindName, href: store + (group.slug || category)};
+      const count = mode === 'line'
+        ? Math.max(estimateBars(cuts, bar), roundUp(net * reserveFactor / bar))
+        : mode === 'area' ? roundUp(area * reserveFactor / (bar * width / 1000000))
+        : quantity;
+      const pack = mode === 'line' ? (count === 1 ? 'bară' : 'bare')
+        : mode === 'area' ? (count === 1 ? 'placă' : 'plăci')
+        : mode === 'supply' ? 'unit.' : 'buc.';
+      const note = mode === 'line' ? `${fmt(net / 1000, 3)} m de montat · bară de ${fmt(bar)} mm`
+        : mode === 'area' ? `${fmt(area, 3)} m² de acoperit · placă de ${fmt(width)} × ${fmt(bar)} mm`
+        : group.detail || kindName;
+      return {...group, net, count, pack, note, label: group.code || kindName, href: store + (group.slug || category)};
     });
     const length = groups.reduce((sum, group) => sum + group.net, 0);
-    const bars = groups.reduce((sum, group) => sum + group.bars, 0);
+    const area = groups.reduce((sum, group) => sum + group.area, 0);
+    const countOf = mode => groups.reduce((sum, group) => sum + (group.mode === mode ? group.count : 0), 0);
+    const bars = countOf('line');
+    const panels = countOf('area');
+    const pieces = countOf('unit') + countOf('supply');
+    const totals = [
+      ['Lungime de montat', length && `${fmt(length / 1000, 3)} m`],
+      ['Bare de comandat', bars && fmt(bars)],
+      ['Suprafață de acoperit', area && `${fmt(area, 3)} m²`],
+      ['Plăci de comandat', panels && fmt(panels)],
+      ['Alte unități de comandat', pieces && fmt(pieces)]
+    ].filter(([, value]) => value);
     const materials = getMaterials(groups);
+    const needsProductInstructions = groups.some(group => group.mode === 'unit' || !group.adro || group.mode === 'area');
+    const instructions = needsProductInstructions
+      ? 'Verifică fișa produsului pentru montajul pieselor speciale, îmbinarea plăcilor și materialele altor game.' : '';
     const profileLines = groups.map(group => `<li>
-      <div><a href="${esc(group.href)}">${esc(group.label)}</a>
-      <small>${fmt(group.net / 1000, 3)} m de montat · bară de ${fmt(group.bar)} mm</small></div>
-      <div class="nce-quantity">${fmt(group.bars)}<small>${group.bars === 1 ? 'bară' : 'bare'}</small></div></li>`);
+      <div><a href="${esc(group.href)}">${esc(group.label)}</a><small>${esc(group.note)}</small></div>
+      <div class="nce-quantity">${fmt(group.count)}<small>${group.pack}</small></div></li>`);
     const materialLines = materials.map(item => `<li>
       <div><a href="${store + item.slug}">${item.name}</a><small>${item.role} · ${mass(item.amount)} ${item.unit}</small></div>
       <div class="nce-quantity">${fmt(item.packs)}<small>${item.packText}</small></div></li>`);
     summary.innerHTML = `
       <dl class="nce-total">
-        <div><dt>Lungime de montat</dt><dd>${fmt(length / 1000, 3)} m</dd></div>
-        <div><dt>Bare de comandat</dt><dd>${fmt(bars)}</dd></div>
+        ${totals.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
       </dl>
-      <h3>Profile</h3><ul class="nce-list">${profileLines.join('')}</ul>
-      <h3>Materiale de montaj ADRo</h3><ul class="nce-list">${materialLines.join('')}</ul>
-      <p class="nce-note">Consum estimat pentru lungimea montată. Ambalajele sunt rotunjite în sus.</p>`;
+      <h3>Produse</h3><ul class="nce-list">${profileLines.join('')}</ul>
+      ${materials.length ? `<h3>Materiale de montaj ADRo</h3><ul class="nce-list">${materialLines.join('')}</ul>
+      <p class="nce-note">Consum estimat pentru lungimea sau suprafața montată. Ambalajele sunt rotunjite în sus.</p>` : ''}
+      ${instructions ? `<p class="nce-note">${instructions}</p>` : ''}`;
     exportText = [
       'NMC România · Necesar orientativ pentru fațadă', '',
-      `Lungime de montat: ${fmt(length / 1000, 3)} m · Bare de comandat: ${fmt(bars)} · Rezervă: ${fmt(reserveValue)}%`, '',
-      'Profile',
-      ...groups.map(group => `- ${group.label} · ${fmt(group.net / 1000, 3)} m · ${fmt(group.bars)} buc. × ${fmt(group.bar)} mm\n  ${group.href}`),
-      '', 'Materiale de montaj ADRo',
-      ...materials.map(item => `- ${item.name} · ${mass(item.amount)} ${item.unit} · ${item.packs} amb. (${item.packText})\n  ${store + item.slug}`),
-      '', 'Verifică debitarea și detaliile de montaj înainte de comandă.'
+      ...totals.map(([label, value]) => `${label}: ${value}`), `Rezervă: ${fmt(reserveValue)}%`, '',
+      'Produse',
+      ...groups.map(group => group.mode === 'line'
+        ? `- ${group.label} · ${fmt(group.net / 1000, 3)} m · ${fmt(group.count)} buc. × ${fmt(group.bar)} mm\n  ${group.href}`
+        : `- ${group.label} · ${fmt(group.count)} ${group.pack} · ${group.note}\n  ${group.href}`),
+      ...(materials.length ? ['', 'Materiale de montaj ADRo',
+        ...materials.map(item => `- ${item.name} · ${mass(item.amount)} ${item.unit} · ${item.packs} amb. (${item.packText})\n  ${store + item.slug}`)] : []),
+      '', instructions || 'Verifică debitarea și detaliile de montaj înainte de comandă.'
     ].join('\n');
     return null;
   }
@@ -914,7 +1247,7 @@
       adjustRow(row, field === 'kind');
       if (field === 'model' && by('[data-field=lookup]', row).value.trim()) {
         by('[data-nce-lookup-hint]', row).textContent = event.target.value
-          ? 'Dimensiunile modelului selectat sunt completate mai jos.'
+          ? 'Datele modelului selectat apar mai jos.'
           : 'Poți alege alt model sau introduce dimensiunile manual.';
       }
     }
