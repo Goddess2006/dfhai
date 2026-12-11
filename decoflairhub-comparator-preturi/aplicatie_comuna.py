@@ -72,4 +72,5 @@ for src, off in ((EXT, 0), (INT, OFF)):
         assert not dup, list(dup)[:5]
         chei |= set(o)
         shutil.copy(p, OUT / 'img' / f'p{n}.json')
+shutil.copy(Path(__file__).parent / 'aplicatie-comuna' / 'index.html', OUT / 'index.html')
 print('items', len(items), 'ext', len(e['items']), 'int', len(i['items']), 'ded', len(ded), 'imagini', len(chei))
