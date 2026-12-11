@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — card de homepage cu accent pe profilele de perete — Codex, 2026-12-11
+Fișierul revizuit este `decoflair-home-flori/profile-perete-card-870x1180.jpg`, JPEG progresiv fără text. Imagine nouă cu ImageGen: chenare fildeș și brâu pe tencuială nude roz pudrat, contururi și mitre lizibile în lumină laterală. Accent floral discret la baza cadrului. Promptul este în `decoflair-home-flori/PROMPTURI.md`. Încadrare verificată în cardul Journal 3 (Simple Banners / Bento 9 / Left, 798, elementul 2) prin înlocuire locală în Chromium la 1888 și 390 px.
+Destinația cardului: https://decoflair.ro/profile-decorative-interior. Indicator: rata de clic spre categorie în primele 14 zile, față de același slot. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. Punct de revizie: lizibilitatea reliefului și a mitrelor sub eticheta Journal pe telefon.
+
 ## Deco&Flair.ro — ambient de vila pentru riflaje acustice 3D — Codex, 2026-12-11
 In `decoflair-slider-riflaje-ambient/` sunt patru JPEG-uri: desktop 1480 × 800 si mobil 900 × 1200, fiecare cu si fara text. Doua cadre generate ale aceluiasi living dintr-o vila moderna din Romania, cu mobilier in stil IKEA/JYSK, tonuri nude si un accent de roz pudra stins. Lamelele au ca reper [fotografia de produs in stejar deschis](https://decoflair.ro/riflaj-acustic-panou-3d-stejar-deschis). Ambientul este ilustrativ. Pe slide: „Riflaje acustice 3D” si „Vezi gama”.
 Destinatie: https://decoflair.ro/riflaje-acustice-3d. Exporturile JPEG sunt verificate prin decodare si inspectie vizuala, inclusiv la 390 px. Indicator propus: rata de clic spre categorie in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: contrastul lamelelor, incadrarea pe telefon si lizibilitatea titlului.
