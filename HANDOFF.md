@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — slider exterior, constructie moderna — Codex, 2026-12-11
+La cererea utilizatorului, perechea revizuita renunta la arhitectura clasica. In `decoflair-slider-exterior-modern/` sunt patru JPEG-uri: desktop 1480 × 800 si mobil 900 × 1200, fiecare cu text scurt sau fara text. Cladire noua cu volume drepte, tamplarie inchisa si ancadramente albe rectilinii, acelasi proiect in ambele formate. Singurele texte sunt „Profile de exterior” si „Vezi gama”, fara diacritice. Control vizual pe desktop si la 390 px, cu ancadramente si solbancuri vizibile. Destinatie: https://decoflair.ro/profile-decorative-exterior. Fisiere pregatite pentru incarcare.
+Indicator: rata de click spre categorie in primele 14 zile, in acelasi slot. Consultarea Claude Code a fost incercata la concept si revizie, cu sesiunea OAuth expirata. Brief de revizie: confirma ca bara orizontala de sus si cele doua rame se disting la 390 px si ca panoul cu titlu ramane discret.
+
 ## Configurator NMC — test public și exemple de montaj — Codex, 2026-12-11
 Link pentru colegi, fără autentificare: https://nmc-configurator-exterior-test.nmcromania-5784.chatgpt.site. Site-ul de previzualizare are noindex. Verificat cu cerere HTTP 200 fără cookie și comparat fragmentul servit cu cel verificat în Chromium la 320 / 390 / 768 / 1024 / 1440 px, atât ca pagină autonomă, cât și cu stilurile Journal.
 În `nmc-configurator-exterior/configurator.html`, Quartz la tub a fost scos din interfață, calcul și export. Consumurile folosesc găleata ADRo Quartz de 1,5 kg. Ancadramentul poate calcula și numai cele două laterale, cu solbancul, cornișa și întoarcerile adăugate separat. Cele trei exemple sunt create cu ImageGen integrat, în format WebP 720 × 720, și încorporate în HTML pentru copierea în OpenCart. Fișierele și prompturile sunt în `nmc-configurator-exterior/imagini/`.
