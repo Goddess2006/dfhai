@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — slider foto pentru riflaje acustice 3D — Codex, 2026-12-11
+In `decoflair-slider-riflaje-foto/` sunt doua JPEG-uri, desktop 1480 × 800 si mobil 900 × 1200. Panou nude cu roz pudra stins #EEE3E0, copy „Riflaje acustice 3D” / „Vezi gama”. Prim-plan din [galeria produsului in stejar deschis](https://decoflair.ro/riflaj-acustic-panou-3d-stejar-deschis), original `image/catalog/produse/panouri%203D/riflaje%203d/IMG-20250225-WA0013.jpg`. Fara generare. Decupaj separat pe mobil, cu fibra, fantele si suportul vizibile la 390 px.
+Destinatie: https://decoflair.ro/riflaje-acustice-3d. Fisiere verificate prin decodare JPEG si inspectie vizuala. Indicator propus: rata de clic spre categorie in acelasi slot in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: contrastul intre lamelele deschise si rosturi la 390 px.
+
 ## Deco&Flair.ro — slider foto pentru tapet — Codex, 2026-12-11
 In `decoflair-slider-tapet-foto/` sunt doua JPEG-uri, desktop 1480 × 800 si mobil 900 × 1200, pentru slotul Tapet din sliderul Journal 3. Panou nude cu roz pudra stins #EEE3E0, copy „Tapet decorativ” / „Vezi gama”. Cadraj separat pe mobil, cu modelul ton pe ton vizibil deasupra tabliei si la 390 px. Sursa: fotografie Lisa Anna [Pexels 19878512](https://www.pexels.com/photo/neural-colour-bedroom-with-cushions-on-a-bed-19878512/), [licenta Pexels](https://www.pexels.com/license/). Folosita ca inspiratie pentru categorie, fara asociere cu un SKU. Fara imagine generata.
 Destinatie: https://decoflair.ro/tapet-premium-design-interior. Fisiere verificate prin decodare JPEG si inspectie vizuala. Indicator propus: rata de clic spre categorie in acelasi slot in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Punct de revizie: lizibilitatea modelului si a CTA-ului la 390 px.
