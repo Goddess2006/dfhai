@@ -1,7 +1,11 @@
 # Handoff
 
 Ultima actualizare: 2026-12-11
-Agent: Claude Code
+Agent: Codex
+
+## Deco&Flair.ro — slider ivoriu pentru profile de exterior — Codex, 2026-12-11
+În `decoflair-slider-exterior-ivoriu/`: JPEG desktop 1480 × 800 și mobil 900 × 1200, dimensiuni verificate în sliderul Journal 3 al homepage-ului live, inclusiv din răspunsul mobil. Fațadă crem în lumină naturală, cadru larg pe desktop, detaliu al aceleiași ferestre pe mobil. Versiunile finale au titlul „Profile decorative de exterior” și „Vezi colecția”, randate tipografic, plus câte o fotografie fără text pentru folosire cu suprapunere din site. Verificate vizual la rezoluția desktop și la 390 px pe mobil. Destinație: https://decoflair.ro/profile-decorative-exterior. Fișiere pregătite pentru încărcare.
+Indicator după publicare: rata de click a slide-ului către categorie în primele 14 zile, comparată cu slide-ul anterior în același slot. Ipoteză: un cadru mai clar și un CTA scurt cresc rata de click. Conceptul și revizia au fost trimise către Claude Code, dar sesiunea OAuth expirată a împiedicat primirea feedbackului. Pentru revizie: compară lizibilitatea la 390 px și proporția dintre fotografie și panoul de titlu, cu ancadramentul și solbancul întregi.
 
 ## Configurator profile și adezivi de exterior NMC — Codex, 2026-12-11
 Blocul gata de copiat în editorul de sursă OpenCart este în `nmc-configurator-exterior/configurator.html`. Destinație propusă: `www.nmcromania.ro/configrator`. Scopul este ca vizitatorul să treacă de la măsurători la o listă de comandă. Indicatorul după lansare este rata sesiunilor cu clic către o fișă de produs după calcul, în primele 30 de zile. Pagina nu a fost publicată.
