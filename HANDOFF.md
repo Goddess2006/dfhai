@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Deco&Flair.ro — variantă de card cu profiluri și living — Codex, 2026-12-11
+Alternativa verticală este `decoflair-home-flori/profile-perete-living-870x1180.jpg`, JPEG progresiv fără text. ImageGen a extins cadrul variantei cu chenare fildeș și brâu, lăsând vizibile în partea inferioară o canapea crem, podeaua de stejar și marginea măsuței. Promptul este în `decoflair-home-flori/PROMPTURI.md`. Încadrare verificată în cardul Journal 3 (Simple Banners / Bento 9 / Left, 798, elementul 2) prin înlocuire locală în Chromium, la 1888 și 390 px.
+Destinația cardului: https://decoflair.ro/profile-decorative-interior. Indicator: rata de clic spre categorie în primele 14 zile, față de același slot. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. Punct de revizie: raportul dintre porțiunea de mobilier și chenarele care trebuie să rămână distincte sub eticheta mobilă.
+
 ## Deco&Flair.ro — card de homepage cu accent pe profilele de perete — Codex, 2026-12-11
 Fișierul revizuit este `decoflair-home-flori/profile-perete-card-870x1180.jpg`, JPEG progresiv fără text. Imagine nouă cu ImageGen: chenare fildeș și brâu pe tencuială nude roz pudrat, contururi și mitre lizibile în lumină laterală. Accent floral discret la baza cadrului. Promptul este în `decoflair-home-flori/PROMPTURI.md`. Încadrare verificată în cardul Journal 3 (Simple Banners / Bento 9 / Left, 798, elementul 2) prin înlocuire locală în Chromium la 1888 și 390 px.
 Destinația cardului: https://decoflair.ro/profile-decorative-interior. Indicator: rata de clic spre categorie în primele 14 zile, față de același slot. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. Punct de revizie: lizibilitatea reliefului și a mitrelor sub eticheta Journal pe telefon.
