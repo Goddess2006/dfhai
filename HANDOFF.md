@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Configurator NMC — copertele articolelor de blog — Codex, 2026-12-11
+Cele trei carduri de blog („Cum calculezi necesarul de profile”, „Cum alegi profilele de exterior”, „Montajul profilelor, pas cu pas”) afișează copertele originale ale articolelor publice, preluate din og:image și încorporate în HTML ca WebP 600 × 315. Coperta și titlul deschid articolul prin același link. Verificat pe mobil și desktop. Destinație de test: https://nmc-configurator-exterior-test.nmcromania-5784.chatgpt.site, fără cont. Indicator: clickuri spre articole din secțiunea de blog. Consultarea Claude Code despre poziția copertelor a întâmpinat OAuth expirat.
+
 ## Configurator NMC — consumuri pe montaj și idei de fațadă — Codex, 2026-12-11
 HTML de copiat în OpenCart: `nmc-configurator-exterior/configurator.html`. Rezerva implicită pentru bare este 5%, editabilă. Consumul materialelor păstrează coeficienții din calculatorul ADRo și folosește lungimea efectiv montată. Pentru exemplul NA102 cu 8 m montați și șase bare de 2 m, ADRo Fix scade de la 2,28 kg la 1,52 kg. Dacă necesarul de ADRo Fix încape într-o găleată de 1,5 kg, rezultatul trimite la acel produs; altfel se folosește ambalajul de 4 kg. ADRo Quartz rămâne la găleată de 1,5 kg.
 Patru imagini noi făcute cu ImageGen și încorporate în HTML pentru cornișe, colțare, termosistem decorativ și ancadramente. Surse WebP la 640 × 640 și prompturi în `nmc-configurator-exterior/imagini/`. Sub categorii sunt trei articole NMC despre măsurare, alegere și montaj. Toate destinațiile sunt pagini publice NMC verificate.
