@@ -3,6 +3,12 @@
 Ultima actualizare: 2026-12-11
 Agent: Codex
 
+## Configurator NMC — consumuri pe montaj și idei de fațadă — Codex, 2026-12-11
+HTML de copiat în OpenCart: `nmc-configurator-exterior/configurator.html`. Rezerva implicită pentru bare este 5%, editabilă. Consumul materialelor păstrează coeficienții din calculatorul ADRo și folosește lungimea efectiv montată. Pentru exemplul NA102 cu 8 m montați și șase bare de 2 m, ADRo Fix scade de la 2,28 kg la 1,52 kg. Dacă necesarul de ADRo Fix încape într-o găleată de 1,5 kg, rezultatul trimite la acel produs; altfel se folosește ambalajul de 4 kg. ADRo Quartz rămâne la găleată de 1,5 kg.
+Patru imagini noi făcute cu ImageGen și încorporate în HTML pentru cornișe, colțare, termosistem decorativ și ancadramente. Surse WebP la 640 × 640 și prompturi în `nmc-configurator-exterior/imagini/`. Sub categorii sunt trei articole NMC despre măsurare, alegere și montaj. Toate destinațiile sunt pagini publice NMC verificate.
+Test la 320 / 390 / 768 / 1024 / 1440 px, atât autonom, cât și cu Journal. Verificate cantitățile, independența consumului față de rezerva de profil, variantele de ambalaj, imaginile și exportul. Previzualizare publică la https://nmc-configurator-exterior-test.nmcromania-5784.chatgpt.site, cu noindex.
+Consultarea Claude Code la concept și revizie a fost încercată, cu OAuth expirat la ambele etape. Brief de revizie: verifică pe telefon dacă fiecare imagine evidențiază categoria ei și dacă legendele duc către destinația anticipată. Indicator după lansare: rata de clic de pe carduri spre categoriile NMC în primele 30 de zile.
+
 ## Deco&Flair.ro — slider exterior, constructie moderna — Codex, 2026-12-11
 La cererea utilizatorului, perechea revizuita renunta la arhitectura clasica. In `decoflair-slider-exterior-modern/` sunt patru JPEG-uri: desktop 1480 × 800 si mobil 900 × 1200, fiecare cu text scurt sau fara text. Cladire noua cu volume drepte, tamplarie inchisa si ancadramente albe rectilinii, acelasi proiect in ambele formate. Singurele texte sunt „Profile de exterior” si „Vezi gama”, fara diacritice. Control vizual pe desktop si la 390 px, cu ancadramente si solbancuri vizibile. Destinatie: https://decoflair.ro/profile-decorative-exterior. Fisiere pregatite pentru incarcare.
 Indicator: rata de click spre categorie in primele 14 zile, in acelasi slot. Consultarea Claude Code a fost incercata la concept si revizie, cu sesiunea OAuth expirata. Brief de revizie: confirma ca bara orizontala de sus si cele doua rame se disting la 390 px si ca panoul cu titlu ramane discret.
