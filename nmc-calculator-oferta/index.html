@@ -141,6 +141,12 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .fld input,.fld textarea{font:14px var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
 textarea{resize:vertical;min-height:40px}
 /* căutare produse */
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.gtabs button{font:500 13px var(--f-body);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.gtabs button b{font-weight:500;font-size:11px;color:var(--muted);opacity:.8}
+.gtabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.gtabs button[aria-selected="true"] b{color:var(--paper)}
+.gtabs .lbl{align-self:center;font-size:12px;color:var(--muted);margin-right:2px}
 .picker{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .picker .s{flex:1 1 320px;min-width:0;position:relative}
 .picker input,.picker select{font:14px var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
@@ -218,7 +224,7 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
   @page{size:A4;margin:11mm 10mm}
   :root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#555;--line:#ccc;--soft:#fff;--accent-soft:#fff;color-scheme:light}
   body{padding:0;font-size:11.5px}
-  .toolbar,.notice,.picker,.addfree,.x,.noprint,.toast{display:none!important}
+  .toolbar,.notice,.picker,.gtabs,.addfree,.x,.noprint,.toast{display:none!important}
   .sheet{box-shadow:none;padding:0;gap:16px}
   .wrap{max-width:none}
   .ship label:not(:has(input:checked)){display:none}
@@ -369,6 +375,7 @@ td.val{font:500 13.5px var(--f-num);white-space:nowrap}
 
     <section aria-labelledby="hProd">
       <h2 id="hProd">Produse</h2>
+      <div class="gtabs noprint" id="gtabs" role="tablist" aria-label="Foaie de produse"></div>
       <div class="picker noprint">
         <div class="s">
           <input id="q" placeholder="Caută după cod sau denumire (ex. NA102, Z11, plintă, tapet)…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res">
@@ -1177,13 +1184,38 @@ function fillForm(){
 /* căutare */
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
 Object.values(BRANDS).forEach(b=>b.catalog.forEach(p=>{p._c=norm(p.c).replace(/[\s.]/g,""); p._t=norm(p.c+" "+p.n+" "+p.k)}));
-function fillCats(){ const sel=$("cat"); sel.length=1; [...new Set(B.catalog.map(p=>p.k))].sort((a,b)=>a.localeCompare(b,"ro")).forEach(k=>{const o=document.createElement("option");o.value=o.textContent=k;sel.append(o)}) }
+// foi de produse pe categorii: fiecare produs intră într-o grupă după categoria lui (sau, fără categorie, după denumire)
+const GRUPE=[["","Toate"],["int","Interior"],["ext","Exterior"],["tap","Tapet"],["acc","Adezivi și accesorii"],["alt","Altele"]];
+const RX_TAP=/tapet/, RX_ACC=/adeziv|accesori|consumabil|fierastrau|cutie taiere|spaclu|lipici|chit\b/,
+  RX_EXT=/exterior|ancadrament|solbanc|chei de bolta|cheie de bolta|coloan|capitel|termosistem|capace? gard|coltar.*exterior|fatad|pilastru|baza coloana/,
+  RX_INT=/interior|arstyl|wallstyl|nomastyl|plint|scaf|rozet|baghet|chenar|flexibil|led|panou|riflaj|ornament|kit|cornis|brau|profil|accent 3d|grinda/;
+function grupa(p){
+  if(p._g!==undefined) return p._g;
+  const k=norm(p.k||""), n=norm((p.n||"")+" "+(p.m||""));
+  let g;
+  if(/domostyl/.test(n)) g="int";
+  else if(RX_TAP.test(k)) g="tap"; else if(RX_ACC.test(k)) g="acc"; else if(RX_EXT.test(k)) g="ext"; else if(RX_INT.test(k)) g="int";
+  else if(RX_TAP.test(n)) g="tap"; else if(RX_ACC.test(n)) g="acc"; else if(RX_EXT.test(n)) g="ext"; else if(RX_INT.test(n)) g="int";
+  else g="alt";
+  return p._g=g;
+}
+function curG(){ return store.get("grupa_"+B.id)||"" }
+function drawG(){
+  const cnt={}; B.catalog.forEach(p=>{const g=grupa(p); cnt[g]=(cnt[g]||0)+1});
+  let g=curG(); if(g&&!cnt[g]){ g=""; store.set("grupa_"+B.id,"") }
+  $("gtabs").innerHTML='<span class="lbl">Foaie de produse:</span>'+GRUPE.filter(([id])=>!id||cnt[id]).map(([id,t])=>
+    `<button type="button" role="tab" data-g="${id}" aria-selected="${id===g}">${t}<b>${id?cnt[id]:B.catalog.length}</b></button>`).join("");
+  $("gtabs").hidden=!B.catalog.length;
+}
+$("gtabs").addEventListener("click",e=>{ const b=e.target.closest("button[data-g]"); if(!b)return;
+  store.set("grupa_"+B.id,b.dataset.g); $("cat").value=""; fillCats(); if(b.dataset.g){ search(); $("q").focus() } else { search() } });
+function fillCats(){ drawG(); const g=curG(); const sel=$("cat"); sel.length=1; [...new Set(B.catalog.filter(p=>!g||grupa(p)===g).map(p=>p.k).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ro")).forEach(k=>{const o=document.createElement("option");o.value=o.textContent=k;sel.append(o)}) }
 let hits=[], sel=0;
 function search(){
-  const q=norm($("q").value.trim()), k=$("cat").value, qc=q.replace(/[\s.]/g,"");
-  if(!q && !k){$("res").hidden=true;$("q").setAttribute("aria-expanded","false");return}
+  const q=norm($("q").value.trim()), k=$("cat").value, qc=q.replace(/[\s.]/g,""), g=curG();
+  if(!q && !k && !g){$("res").hidden=true;$("q").setAttribute("aria-expanded","false");return}
   const words=q.split(" ").filter(Boolean);
-  hits=B.catalog.filter(p=>(!k||p.k===k)&&words.every(w=>p._t.includes(w)||p._c.includes(w.replace(/[.]/g,""))))
+  hits=B.catalog.filter(p=>(!g||grupa(p)===g)&&(!k||p.k===k)&&words.every(w=>p._t.includes(w)||p._c.includes(w.replace(/[.]/g,""))))
     .map(p=>({p,s:(p._c===qc?0:p._c.startsWith(qc)?1:2)+(p.k==="Mostre tapet"?.5:0)})).sort((a,b)=>a.s-b.s||a.p.c.localeCompare(b.p.c,"ro",{numeric:true})).slice(0,60).map(x=>x.p);
   sel=0; drawHits();
 }
@@ -1319,7 +1351,12 @@ function fileBase(){
   const c=(S.client.c_nume||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
   return "Oferta-"+(S.nr||B.prefix).replace(/[^\w-]+/g,"-")+(c?"-"+c:"");
 }
-function download(blob,name){
+// în vizualizatorul de artefacte Claude descărcarea trece prin capabilitatea „downloads” (fără ea, linkul nu face nimic);
+// deschis ca fișier local, rămâne descărcarea obișnuită
+const DL = (window.claude && typeof window.claude.use==="function") ? window.claude.use("downloads").catch(()=>null) : null;
+async function download(blob,name){
+  if(DL){ const d=await DL;
+    if(d){ try{ await d.save({filename:name,data:blob}); }catch(e){ if(e&&e.code!=="declined"&&typeof toast==="function") toast("Fișierul nu s-a putut salva aici ("+(e.code||"eroare")+")."); } return; } }
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }

@@ -16,6 +16,12 @@ Trei foi (taburi sus): **NMC România** (catalog nmcromania.ro, 561 produse, nr.
 
 Biblioteci incluse local (data/lib): jsPDF 2.5.1, jspdf-autotable 3.8.2, Roboto (subset cu diacritice). Word-ul e generat de `export.js` (zip propriu, fără bibliotecă).
 
+## Foi de produse pe categorii
+În fiecare foaie de ofertă (NMC România, NMC Parteneri, Deco&Flair), deasupra căutării, rândul **„Foaie de produse”**: Toate · Interior · Exterior · Tapet · Adezivi și accesorii · Altele (cu numărul de produse; apar doar grupele care au produse). Foaia aleasă filtrează căutarea și lista de categorii și arată direct produsele ei; se reține pe fiecare foaie de ofertă. Oferta rămâne una singură, deci poate amesteca produse din mai multe foi. Grupa vine din categoria produsului (Domostyl = interior), iar la articolele fără categorie (listele de parteneri) din denumire.
+
+## Online (artefact Claude)
+https://claude.ai/artifact/ERLTVwG2yUGLKrZiHG5Pg7 — același fișier, privat (îl partajezi din meniul Share). Acolo PDF / Word / backup se descarcă prin capabilitatea `downloads` (confirmare la fiecare fișier). Conectarea la folderul bazei de gestiune (NMC Parteneri) merge doar din fișierul local, în Chrome/Edge.
+
 ## Monede în foaia NMC Parteneri
 Fiecare articol își păstrează moneda din gestiune (preturi.dbf: CODVAL=1 → EUR cu prețul PRETVAL; altfel RON cu PRETVANZ). Oferta pornește în EUR. Articolele EUR au preț fix în EUR, cele RON preț fix în RON; conversia folosește cursul completat în „Curs BRD vânzare” (cursul BRD de vânzare EUR din ziua ofertei; ultimul curs folosit se reține). Pe fiecare rând apare eticheta EUR/RON; pe ofertă apare cursul de referință.
 

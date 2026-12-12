@@ -3,6 +3,12 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Calculator ofertă: foi de produse pe categorii + link online — Claude Code, 2026-12-12
+- Cerere: link la calculator și „sheet”-uri separate pe categoria de produs (interior, exterior etc.).
+- `template.html`: rândul „Foaie de produse” (Toate / Interior / Exterior / Tapet / Adezivi și accesorii / Altele) în fiecare foaie de ofertă; filtrează căutarea + categoriile, reținut per foaie. Grupa: din categoria produsului, apoi din denumire (`grupa()`).
+- `export.js`: `download()` folosește capabilitatea `downloads` când rulează ca artefact Claude.
+- Artefact (privat): https://claude.ai/artifact/ERLTVwG2yUGLKrZiHG5Pg7 (slug 6caca4cf-327d-45d7-b11d-13e51f5159c4). Conține lista EUR de parteneri; de partajat doar intern.
+
 ## Poze de produs de pe noel-marquet.net în calculator și în propunerile de listare — Claude Code, 2026-12-12
 - Cerere: toate pozele de produs din calculatorul de ofertă și din propunerile de listare decoflairhub înlocuite cu cele de pe noel-marquet.net, potrivite după cod sau EAN.
 - `noel-marquet/` (nou): `nm.py` (scrape 320 produse, potrivire EAN → cod), `imagini_selectie.py`, `desene.cjs`, `potriviri.csv`, README cu acoperirea.
