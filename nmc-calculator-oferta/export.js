@@ -36,7 +36,12 @@ function fileBase(){
   const c=(S.client.c_nume||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
   return "Oferta-"+(S.nr||B.prefix).replace(/[^\w-]+/g,"-")+(c?"-"+c:"");
 }
-function download(blob,name){
+// în vizualizatorul de artefacte Claude descărcarea trece prin capabilitatea „downloads” (fără ea, linkul nu face nimic);
+// deschis ca fișier local, rămâne descărcarea obișnuită
+const DL = (window.claude && typeof window.claude.use==="function") ? window.claude.use("downloads").catch(()=>null) : null;
+async function download(blob,name){
+  if(DL){ const d=await DL;
+    if(d){ try{ await d.save({filename:name,data:blob}); }catch(e){ if(e&&e.code!=="declined"&&typeof toast==="function") toast("Fișierul nu s-a putut salva aici ("+(e.code||"eroare")+")."); } return; } }
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
