@@ -1,0 +1,57 @@
+"""Aplicația comună de listare într-un singur fișier HTML, de trimis pe WhatsApp sau e-mail.
+
+Conține tot: poze, listare da/nu, clase, prețuri, comparatorul cu Dedeman, descrierile SEO și exporturile.
+Merge fără internet și fără cont; alegerile se salvează în browserul fiecăruia.
+Utilizare: python3 aplicatie_completa.py <dir_aplicatie_comuna> [alegeri.json] [iesire.html]
+  alegeri.json: alegerile de pornire {cod: {l: listat, p: preț, c: clasă, n: cod nou}} (colecția `alegeri` din aplicația publicată)
+"""
+import base64, gzip, io, json, sys
+from pathlib import Path
+from PIL import Image
+
+APP = Path(sys.argv[1])
+ALEG = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] else {}
+OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).parent / 'decoflairhub-listare-completa.html'
+MAX, Q = 420, 68
+
+
+def mic(url):
+    """poze mai ușoare pentru telefon: max 420 px, JPEG q68"""
+    head, b = url.split(',', 1)
+    im = Image.open(io.BytesIO(base64.b64decode(b))).convert('RGB')
+    im.thumbnail((MAX, MAX))
+    o = io.BytesIO()
+    im.save(o, 'JPEG', quality=Q, optimize=True, progressive=True)
+    nou = 'data:image/jpeg;base64,' + base64.b64encode(o.getvalue()).decode()
+    return nou if len(nou) < len(url) else url
+
+
+def bloc(nume, text, gz=False):
+    if gz:
+        text = base64.b64encode(gzip.compress(text.encode(), 9)).decode()
+    return '<script type="text/plain" id="f:%s"%s>%s</script>\n' % (nume, ' data-gz="1"' if gz else '', text.replace('</', '<\\/'))
+
+
+blocuri = [bloc('data.json', (APP / 'data.json').read_text(), True), bloc('seo.json', (APP / 'seo.json').read_text(), True)]
+for p in sorted((APP / 'img').glob('p*.json'), key=lambda p: int(p.stem[1:])):
+    o = json.load(open(p))
+    blocuri.append(bloc('img/' + p.name, json.dumps({k: mic(v) for k, v in o.items()}, separators=(',', ':'))))
+
+alegeri = {k: {x: v[x] for x in ('l', 'p', 'c', 'n', 'o') if x in v} for k, v in ALEG.items()}
+shim = """<script>
+window.__ALEGERI=%s;
+// fișierele aplicației sunt în pagină: fetch('data.json') etc. le citește de aici
+(()=>{const f0=window.fetch?window.fetch.bind(window):null;
+window.fetch=async(u,o)=>{const el=document.getElementById('f:'+String(u).replace(/^\\.\\//,''));
+  if(!el)return f0?f0(u,o):Promise.reject(new Error('lipsă '+u));
+  let t=el.textContent.replace(/<\\\\\\//g,'</');
+  if(el.dataset.gz){const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+  return new Response(t,{headers:{'content-type':'application/json'}})}})();
+</script>
+""" % json.dumps(alegeri, separators=(',', ':'))
+html = (Path(__file__).parent / 'aplicatie-comuna' / 'index.html').read_text()
+html = html.replace('<title>decoflairhub — listare și prețuri</title>', '<title>decoflairhub — listare, prețuri și descrieri SEO</title>')
+i = html.index('<script>\n{')
+html = html[:i] + ''.join(blocuri) + shim + html[i:]
+OUT.write_text(html)
+print(OUT, round(len(html) / 1e6, 1), 'MB;', len(blocuri) - 2, 'pachete de poze;', len(alegeri), 'alegeri')
