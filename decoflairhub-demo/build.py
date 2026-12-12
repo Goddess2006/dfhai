@@ -189,10 +189,35 @@ def cards(items, base):
     )
 
 
-def category_card(key):
-    title, description, image, alt = CATEGORIES[key]
-    return (f'<a class="cat" href="{key}/index.html">{ambient("", image, alt)}'
-            f'<h3>{title}<span class="arrow" aria-hidden="true">↗</span></h3><p>{description}</p></a>')
+def home_application_sections():
+    shortcuts = (("Exterior", "exterior"), ("Tapet", "tapet"), ("Riflaje", "riflaje"))
+    applications = (
+        ("Tavan", "Cornise si rozete care definesc conturul tavanului.", "tavan",
+         "interior/cornisa-decorativa-interior/", "Vezi cornisele"),
+        ("Perete", "Chenare care dau ritm unui perete simplu.", "perete",
+         "interior/chenare-decorative-perete/", "Vezi chenarele"),
+        ("Pardoseala", "Plinte care leaga finisajul peretelui de pardoseala.", "pardoseala",
+         "interior/plinta-polimer-decorativa/", "Vezi plintele"),
+        ("Lumina", "Profile pentru benzi LED si iluminat indirect.", "lumina",
+         "interior/profil-banda-led/", "Vezi profilele LED"),
+    )
+    quick_links = "".join(
+        f'<a href="{slug}/index.html"><img src="assets/amenajare/{slug}.webp" width="640" height="252" '
+        f'alt="" loading="lazy" decoding="async"><span>{title}</span></a>'
+        for title, slug in shortcuts
+    )
+    tiles = "".join(
+        f'<article class="application-card"><img src="assets/amenajare/{image}.webp" width="560" height="470" '
+        f'alt="" loading="lazy" decoding="async"><h3>{title}</h3><p>{description}</p>'
+        f'<a class="button secondary" href="{anchor(path)}">{label}</a></article>'
+        for title, description, image, path, label in applications
+    )
+    return f'''<nav class="wrap collection-shortcuts" aria-label="Colectii Deco&amp;Flair">{quick_links}</nav>
+        <section class="section application-section" id="colectii" aria-labelledby="aplicatii-titlu">
+          <div class="wrap"><h2 id="aplicatii-titlu">Alege dupa zona</h2>
+            <div class="application-grid">{tiles}</div>
+          </div>
+        </section>'''
 
 
 def premium_services(site, base):
@@ -211,7 +236,6 @@ def premium_services(site, base):
 
 def home(items, site):
     img = ambient("", "living-chenare", "Living modern cu chenare fine, canapea din in și pardoseală de stejar", hero=True)
-    collections = "".join(category_card(key) for key in CATEGORIES)
     featured = cards([items[i] for i in [3, 0, 4, 1]], "")
     emit("", "Profile decorative pentru interior și exterior",
          "Descoperă profile decorative pentru interior și exterior: chenare, plinte, ancadramente, cornișe și riflaje.",
@@ -223,8 +247,7 @@ def home(items, site):
             <a class="button secondary" href="exterior/index.html">Vezi exteriorul <span aria-hidden="true">→</span></a></div></div>
           <picture>{img}</picture>
         </section>
-        <section class="wrap section" id="colectii"><div class="sectionhead"><h2>Alege zona proiectului</h2></div>
-          <div class="grid">{collections}</div></section>
+        {home_application_sections()}
         <section class="wrap service-strip"><div><h2>Alege după proiect</h2>
           <p>Compară formele profilelor sau estimează câte bare îți trebuie.</p></div>
           <div class="inline"><a class="button secondary" href="cauta-dupa-forma/index.html">Caută după formă</a>
@@ -233,11 +256,17 @@ def home(items, site):
         <section class="wrap section"><div class="sectionhead"><h2>Profile pentru proiectul tău</h2>
           <a class="textlink" href="catalog/index.html">Vezi catalogul →</a></div>
           <div class="grid products">{featured}</div></section>
-        <section class="wrap section editorial">
-          {ambient("", "fatada-ghid", "Fațadă crem cu ferestre înalte și ancadramente simple", square=True)}
-          <div><span class="kicker">Ghid de amenajare</span><h2>O linie comună, din casă până la fațadă.</h2>
-          <p>Pornește de la proporțiile ferestrelor, apoi alege cât de discret vrei să fie profilul.</p>
-          <a class="button secondary" href="inspiratie/interior-si-fatada/index.html">Citește ghidul →</a></div>
+        <section class="wrap section home-ambient" id="ambient" aria-labelledby="ambient-titlu">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/amenajare/ambient-mobil.webp" width="768" height="600">
+            <img src="assets/amenajare/ambient-larg.webp" width="1440" height="720" loading="lazy" decoding="async"
+              alt="Living luminos cu chenare, textile deschise si lumina indirecta la tavan">
+          </picture>
+          <div class="home-ambient-copy">
+            <h2 id="ambient-titlu">Detaliile schimba spatiul</h2>
+            <p>Alege profile care leaga proportiile camerelor de liniile fatadei.</p>
+            <a class="button secondary" href="inspiratie/interior-si-fatada/index.html">Citeste ghidul de amenajare</a>
+          </div>
         </section>
         <div class="wrap section">{premium_services(site, "")}</div>''',
          [{"@type": "WebSite", "name": BRAND, "url": url("")}])

@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Deco&Flair Hub — homepage cu aplicatii si ambient editorial — Codex, 2026-12-12
+Pe demo, homepage-ul are acces rapid la Exterior, Tapet si Riflaje; Alege dupa zona cu Tavan, Perete, Pardoseala si Lumina, pe roz mineral #EEE3E0; si un ghid editorial pe un ambient luminos, cu panou suprapus partial pe desktop si asezat sub imagine pe mobil. Cele noua WebP din `decoflairhub-demo/assets/amenajare/` reutilizeaza biblioteca de interioare Deco&Flair (04/02/05/07), ambientul de fatada din `decoflair-home-exterior/`, tapetul si livingul cu LED din `decoflair-idei-2027/assets/` si imaginea de riflaje din `decoflair-slider-riflaje-ambient/`. Publicat pe demo Sites versiunea 4 la https://decoflairhub-demo.nmcromania-5784.chatgpt.site/#colectii, panoul la /#ambient. Verificat cu Chromium anonim, HTTP 200 si noindex, la 320/390/768/1440 px, inclusiv cele opt destinatii interne. Consultare Claude Code incercata la concept si revizie, cu OAuth expirat. Indicator propus: rata de clic spre categoriile din noua grila pe dispozitive mobile. Nicio schimbare pe decoflair.ro.
+
 ## Calculator ofertă: foi de produse pe categorii + link online — Claude Code, 2026-12-12
 - Cerere: link la calculator și „sheet”-uri separate pe categoria de produs (interior, exterior etc.).
 - `template.html`: rândul „Foaie de produse” (Toate / Interior / Exterior / Tapet / Adezivi și accesorii / Altele) în fiecare foaie de ofertă; filtrează căutarea + categoriile, reținut per foaie. Grupa: din categoria produsului, apoi din denumire (`grupa()`).
