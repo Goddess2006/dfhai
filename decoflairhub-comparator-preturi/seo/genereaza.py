@@ -20,12 +20,15 @@ EXPORT = os.path.join(ROOT, 'decoflair-export-migrare', 'produse', 'produse-comp
 NM = os.path.join(ROOT, 'noel-marquet')
 LISTARE = os.path.join(ROOT, 'decoflairhub-comparator-preturi', 'propunere-listare', 'listare-decoflairhub.csv')
 KW = json.load(open(os.path.join(D, 'cuvinte-cheie.json')))
+CUL = json.load(open(os.path.join(D, 'culori-tapet.json'))) if os.path.exists(os.path.join(D, 'culori-tapet.json')) else {}  # culori_tapet.py
 VANZATOR = 'Deco&Flair Hub'
 SEL_EXT = os.path.join(ROOT, 'decoflairhub-selectie-exterior', 'selectie', 'selectie-exterior.csv')
 SEL_NUME = {'Ancadramente': 'Ancadrament decorativ fereastra %s', 'Cornișe': 'Cornisa decorativa exterior %s',
             'Solbancuri': 'Solbanc decorativ fereastra %s', 'Capace gard': 'Capac stalp gard %s', 'Chei de boltă': 'Cheie de bolta fereastra %s',
             'Capiteluri pilastru': 'Capiteliu pilastru %s', 'Console / decor': 'Consola fereastra %s', 'Colțare / bosaje': 'Coltar exterior %s',
-            'Ornamente 3D': 'Accent 3D %s', 'Ornamente': 'Accent 3D %s', 'Coloane': 'Coloana decorativa %s'}
+            'Ornamente 3D': 'Accent 3D %s', 'Ornamente': 'Accent 3D %s', 'Coloane': 'Coloana decorativa %s',
+            'Coloane / ornamente': 'Coloana decorativa exterior %s', 'Panouri / plăci': 'Panou decorativ fatada %s',
+            'XPS 1,2 m (linie DIY)': '%s'}
 
 
 # ---------------------------------------------------------------- utilitare
@@ -110,6 +113,8 @@ BRAND = {
                      fapt='gama este gândită pentru fațade: ușoară, rezistentă la umiditate și la variațiile vremii, vopsibilă'),
     'ADRo': dict(prod='ADRo', tara='', mat='polistiren expandat (EPS) acoperit cu rășină și nisip cuarțos', matS='EPS cu rășină și cuarț',
                  fapt='stratul de rășină cu nisip cuarțos îl face rezistent la umiditate, UV și cicluri de îngheț-dezgheț'),
+    'XPS': dict(prod='', tara='', mat='polistiren extrudat (XPS), cu celule închise', matS='polistiren extrudat',
+                fapt='polistirenul extrudat absoarbe foarte puțină apă, este rigid și se taie ușor; elementul se vopsește după montaj, în culoarea fațadei'),
     'Dynamic': dict(prod='Dynamic', tara='', mat='polistiren', matS='polistiren', fapt='materialul este ușor, se taie și se montează simplu'),
 }
 TAPET = {
@@ -151,6 +156,7 @@ FAM = {
     'cheie': ('Cheie de boltă fereastră', 'Cheie de boltă', 'f', 'ext', 'ornament_ext', 'chei-de-bolta'),
     'consola': ('Consolă decorativă fereastră', 'Consolă fereastră', 'f', 'ext', 'ornament_ext', 'chei-de-bolta'),
     'arcada': ('Arcadă decorativă fereastră', 'Arcadă fereastră', 'f', 'ext', 'ancadrament', 'ancadramente-exterior'),
+    'panou_ext': ('Panou decorativ fațadă exterior', 'Panou fațadă', 'm', 'ext', 'ornament_ext', 'profile-decorative-exterior'),
     'coloana': ('Coloană decorativă exterior', 'Coloană decorativă', 'f', 'ext', 'ornament_ext', 'coloane-decorative'),
     'capitel': ('Capitel decorativ', 'Capitel decorativ', 'm', 'ext', 'ornament_ext', 'capiteluri'),
     'baza': ('Bază coloană decorativă', 'Bază coloană', 'f', 'ext', 'ornament_ext', 'coloane-decorative'),
@@ -163,7 +169,7 @@ FAM = {
     'scula': ('', '', 'f', 'acc', 'scule', 'adezivi-si-accesorii'),
 }
 LINIARE = ('cornisa', 'cornisa_led', 'plinta', 'plinta_led', 'brau', 'profil', 'profil_led', 'bagheta', 'ancadrament', 'solbanc',
-           'cornisa_ext', 'brau_ext', 'termosistem', 'coltar_ext', 'gard_coama', 'barna')
+           'cornisa_ext', 'brau_ext', 'termosistem', 'coltar_ext', 'gard_coama', 'barna', 'panou_ext')
 AFIS = {'Tip Panel ROBERTO CAVALLI': 'Roberto Cavalli panou', 'Dolce&Gabbana TCW': 'Dolce & Gabbana'}
 
 
@@ -172,7 +178,7 @@ def proza(f):
     for a_, b_ in ((' fereastră exterior', ' pentru fereastră, la exterior'), (' fațadă exterior', ' pentru fațadă'), (' tavan', ' pentru tavan'),
                    (' perete', ' pentru perete'), (' fațadă', ' pentru fațadă'), ('bandă led', 'bandă LED')):
         t = t.replace(a_, b_)
-    return t
+    return t.replace('pentru pentru', 'pentru')
 
 
 # ce se cumpără împreună (familii complementare, în ordinea relevanței)
@@ -187,6 +193,7 @@ COMPL = {
     'ancadrament': ['solbanc', 'cheie', 'brau_ext', 'cornisa_ext'], 'solbanc': ['ancadrament', 'consola', 'cheie'],
     'cornisa_ext': ['brau_ext', 'ancadrament', 'termosistem', 'coltar_ext'], 'brau_ext': ['cornisa_ext', 'ancadrament', 'solbanc'],
     'termosistem': ['coltar_ext', 'brau_ext', 'cornisa_ext'], 'coltar_ext': ['termosistem', 'brau_ext', 'cornisa_ext'],
+    'panou_ext': ['brau_ext', 'cornisa_ext', 'ancadrament', 'coltar_ext'],
     'cheie': ['ancadrament', 'arcada', 'solbanc'], 'consola': ['solbanc', 'ancadrament'], 'arcada': ['cheie', 'ancadrament'],
     'coloana': ['capitel', 'baza', 'pilastru'], 'capitel': ['coloana', 'pilastru', 'baza'], 'baza': ['coloana', 'capitel'],
     'pilastru': ['capitel', 'baza', 'cornisa_ext'], 'gard': ['gard_coama', 'gard'], 'gard_coama': ['gard'],
@@ -203,7 +210,7 @@ def familie(n, k, c):
     if re.match(r'(cutie|fierastrau)', s): return 'scula'
     if s.startswith('set coltar'): return 'set_coltar'
     if 'riflaj' in s: return 'riflaj'
-    if s.startswith('panou'): return 'panou'
+    if s.startswith('panou'): return 'panou_ext' if 'fatada' in s else 'panou'
     if s.startswith('accent'): return 'accent'
     if s.startswith('rozeta'): return 'rozeta'
     if s.startswith('capac'): return 'gard_coama' if re.search(r'x\s*2000|capac de gard', s) else 'gard'
@@ -235,6 +242,8 @@ def brand_din(n, c, exp, nmp, fam):
     if fam in ('tapet', 'mostra'):
         return None
     s = low(n)
+    if ' xps ' in s or 'extrudat' in s:
+        return 'XPS'
     if 'light' in s and re.match(r'(DUMO|MA|BA|CA|FA)', c):
         return 'ADRo'  # variantele Light: EPS cu rășină, sistem ADRo (fișa decoflair.ro)
     if nmp:
@@ -344,17 +353,43 @@ def items():
             seen[x['l']] = seen[key] = 1
             out.append(dict(x, src=src))
     # coduri din selecția de exterior care încă nu au pagină pe decoflair.ro: fișă de bază, fără dimensiuni
-    coduri = {y['c'] for y in out}
+    nc = lambda z: re.sub(r'[^A-Z0-9]', '', z.upper())
+    coduri = {nc(y['c']) for y in out}
     if os.path.exists(SEL_EXT):
         for r in csv.DictReader(open(SEL_EXT, encoding='utf-8-sig')):
             c, fam = r['cod'].strip(), r['familie']
-            if c in coduri or r['pe_decoflair_ro'] != 'NU' or fam not in SEL_NUME:
+            if nc(c) in coduri or fam not in SEL_NUME:
                 continue
-            m = re.match(r'(\d+)\s*x\s*(\d+)\s*mm\s*L\s*=\s*(\d+)', r['dimensiuni_matrita'] or '')
-            n = SEL_NUME[fam] % c + (' %sX%sX%s' % m.groups() if m else '')
-            coduri.add(c)
+            if r['pe_decoflair_ro'] != 'NU':
+                if not r['nume_site']:
+                    continue
+                n = r['nume_site']
+                coduri.add(nc(c))
+                out.append(dict(c=c, n=n, k=fam, l=slug(n), src='sel', inc=False))
+                continue
+            if fam.startswith('XPS'):
+                n, m = xps_nume(c, r['dedeman_produs'])
+            else:
+                m = re.match(r'(\d+)\s*x\s*(\d+)\s*mm\s*L\s*=\s*(\d+)', r['dimensiuni_matrita'] or '')
+                n = SEL_NUME[fam] % c + (' %sX%sX%s' % m.groups() if m else '')
+            coduri.add(nc(c))
             out.append(dict(c=c, n=n, k=fam, l=slug(n), src='sel', inc=not m))
     return out
+
+
+def xps_nume(c, ded):
+    """linia XPS de 1,2 m: numele și dimensiunile din listarea Dedeman (mm); fără listare rămâne de completat"""
+    tip = 'Ancadrament decorativ fereastra'
+    if ded:
+        lo = low(ded)
+        tip = 'Solbanc decorativ fereastra' if lo.startswith('solbanc') else 'Cornisa decorativa exterior' if lo.startswith('cornisa') else tip
+        m = re.search(r'(\d+)\s*x\s*(\d+)\s*x\s*(\d+)\s*(mm|cm)', lo)
+        if m:
+            v = [int(z) * (10 if m.group(4) == 'cm' else 1) for z in m.groups()[:3]]
+            Lg = max(v)
+            v.remove(Lg)
+            return '%s XPS %s %sX%sX%s' % (tip, c, v[0], v[1], Lg), True
+    return '%s XPS %s, lungime 1200 mm' % (tip, c), False
 
 
 def construieste():
@@ -405,6 +440,11 @@ def sistem(x, L):
                 ('îmbinare', g('ADRo-Kit A+B', '3kg'), 'ADRo-Kit A+B pentru îmbinări'),
                 ('chituire', g('Adro-Quartz1.5'), 'rășină de chituire ADRo-Quartz'),
                 ('amorsă', g('Adro-Prime4'), 'amorsă ADRo-Prime'),
+                ('vopsea', g('Adro-Optim4'), 'vopsea de fațadă ADRo-Optim')]
+    if b == 'XPS':
+        return [('lipire', g('Adro-Fix4'), 'adeziv de lipire pentru fațadă ADRo-Fix'),
+                ('chituire', g('Adro-Quartz1.5'), 'rășină de chituire ADRo-Quartz, pentru rosturi'),
+                ('amorsă', g('Adro-Prime4'), 'amorsă ADRo-Prime, înainte de vopsire'),
                 ('vopsea', g('Adro-Optim4'), 'vopsea de fațadă ADRo-Optim')]
     if b == 'Domostyl':
         return [('lipire', None, 'adezivul hibrid recomandat de producător (Domostyl Hybrid)'),
@@ -493,7 +533,18 @@ def adj(gen, m, f):
     return f if gen == 'f' else m
 
 
+def cul_tapet(x):
+    k = CUL.get(x['c']) or CUL.get(re.sub(r'^M(OSTRA)?[-_ ]?', '', x['c'])) or CUL.get(re.sub(r'\D', '', x['c']))
+    return k
+
+
 def culoare(x):
+    if x['fam'] in ('tapet', 'mostra'):
+        k = cul_tapet(x)
+        if not k or not k['c']:
+            return ''
+        c = k['c'][:2]
+        return ' și '.join(c) if len(c) == 2 and c[0].split()[0] != c[1].split()[0] else c[0]
     if x['brand'] == 'ADRo':
         return 'gri nisipiu'
     s = low(x['n'])
@@ -539,7 +590,8 @@ def titluri(x):
             h1 = 'Mostră tapet %s %s, 50 x 50 cm' % (col, C)
             t = 'Mostră tapet %s %s | Deco&Flair' % (col, C)
         else:
-            h1 = 'Tapet %s %s, %s lavabil%s' % (col, C, mat, (', ' + ('rolă ' if 'fasi' not in rl else '') + rl) if rl else '')
+            cu = culoare(x)
+            h1 = 'Tapet %s %s, %s%s lavabil%s' % (col, C, (cu + ', ') if cu else '', mat, (', ' + ('rolă ' if 'fasi' not in rl else '') + rl) if rl else '')
             t = 'Tapet %s %s, %s lavabil | Deco&Flair' % (col, C, mat.split(' / ')[0])
         meta = 'Tapet %s %s din %s, super-lavabil%s. Comercializat de %s, cu adezivul potrivit și calcul de role.' % (
             col, C, mat, (', ' + rl) if rl else '', VANZATOR)
@@ -611,39 +663,56 @@ def cantitati(x):
         rep = (x['exp'] or {}).get('atr: Repetare model', '')
         if w and l:
             r = float(re.sub(r'[^\d.]', '', rep.replace(',', '.')) or 0) / 100 if rep else 0
-            fasii_rola = int(l // (2.7 + r)) or 1
-            fasii = math.ceil(4.0 / w)
+            pl, ph, unde = V(x, 'sc', [(4.0, 2.7, 'un perete de accent'), (3.2, 2.6, 'peretele din spatele patului'), (3.6, 2.8, 'peretele de TV'),
+                                       (2.6, 2.5, 'un hol'), (5.0, 2.75, 'peretele principal al livingului'), (3.0, 3.0, 'un perete înalt de recepție')])
+            fasii_rola = int(l // (ph + r)) or 1
+            fasii = math.ceil(pl / w)
             role = math.ceil(fasii / fasii_rola)
-            return ('<p>Rola are %s m lățime și %s m lungime%s. Pentru un perete de accent de 4 m lățime și 2,7 m înălțime ai nevoie de %d fâșii; '
-                    'dintr-o rolă ies %d fâșii%s, deci comanzi <strong>%d %s</strong>. Pentru o cameră întreagă, înmulțește cu numărul de pereți și scade ușile '
-                    'și ferestrele mari. Cere-ne calculul exact: îl facem gratuit pe dimensiunile tale.</p>') % (
-                nr(w), nr(l), (', cu raport de model de %s' % rep) if rep else '', fasii, fasii_rola,
-                ' (am inclus raportul de model)' if r else '', role, 'role' if role > 1 else 'rolă')
+            t = V(x, 'ct', ['<p>Rola are {w} m lățime și {l} m lungime{rp}. Pentru {unde} de {pl} m lățime și {ph} m înălțime ai nevoie de {fa} fâșii; dintr-o rolă ies {fr} fâșii{ri}, deci comanzi <strong>{ro}</strong>.</p>',
+                            '<p>Exemplu de calcul pentru {unde} ({pl} x {ph} m): la {w} m lățime de rolă îți trebuie {fa} fâșii. O rolă de {l} m dă {fr} fâșii{ri}, așa că necesarul este de <strong>{ro}</strong>.</p>',
+                            '<p>Împarte lățimea peretelui la {w} m (lățimea rolei) și afli câte fâșii îți trebuie; împarte lungimea rolei, {l} m, la înălțimea peretelui{rp2} și afli câte fâșii ies dintr-o rolă. Pentru {unde} de {pl} x {ph} m: {fa} fâșii, {fr} pe rolă, adică <strong>{ro}</strong>.</p>'])
+            t = t.format(w=nr(w), l=nr(l), rp=(', cu raport de model de %s' % rep) if rep else '', rp2=(' plus raportul de model (%s)' % rep) if rep else '',
+                         unde=unde, pl=nr(pl), ph=nr(ph), fa=fasii, fr=fasii_rola, ri=' (am inclus raportul de model)' if r else '',
+                         ro='%d %s' % (role, 'role' if role > 1 else 'rolă'))
+            return t + V(x, 'cu', ['<p>Pentru o cameră întreagă, adună pereții și scade ușile și ferestrele mari. Calculul exact ți-l facem gratuit.</p>',
+                                   '<p>Ne trimiți dimensiunile și îți calculăm gratuit rolele pentru toată camera.</p>',
+                                   '<p>Comandă toate rolele odată, din același lot de fabricație, ca nuanța să fie identică.</p>'])
         return ('<p>Panoul se livrează în fâșii numerotate care formează împreună decorul (%s). Măsoară peretele și alege varianta care îl acoperă, '
                 'cu 5–10 cm rezervă pe fiecare latură pentru ajustare.</p>') % esc(s)
     if f == 'mostra':
         return '<p>Mostra are 50 x 50 cm: suficient ca să vezi culoarea la lumina zilei și seara, lângă mobilier și pardoseală.</p>'
     if f in ('cornisa', 'cornisa_led', 'plinta', 'plinta_led', 'brau', 'profil', 'profil_led', 'bagheta', 'cornisa_ext', 'brau_ext') and Lm:
         if x['zona'] == 'ext':
-            per = 2 * (10 + 8)
+            la, lu = V(x, 'sc', [(10, 8), (12, 9), (9, 7), (14, 10), (11, 8), (8, 6)])
+            per = 2 * (la + lu)
             buc = math.ceil(per * 1.1 / Lm)
-            return ('<p>Exemplu: pentru o casă cu amprenta de 10 x 8 m, perimetrul fațadei este %d m. Cu bare de %s m și 10%% rezervă pentru tăieturi și colțuri, '
-                    'ai nevoie de <strong>%d bucăți</strong> %s. Formula: perimetrul (m) × 1,1 ÷ %s.</p>') % (per, nr(Lm), buc, C, nr(Lm))
-        per = 18
+            return V(x, 'ct', ['<p>Exemplu: pentru o casă cu amprenta de {la} x {lu} m, perimetrul fațadei este {per} m. Cu bare de {Lm} m și 10% rezervă pentru tăieturi și colțuri, ai nevoie de <strong>{buc} bucăți</strong> {C}.</p>',
+                               '<p>O casă de {la} x {lu} m are {per} m de fațadă pe contur. Adaugă 10% pentru colțuri și împarte la {Lm} m: îți trebuie <strong>{buc} bucăți</strong> {C}.</p>',
+                               '<p>Formula pentru fațadă: perimetrul × 1,1 ÷ {Lm} m. La o casă de {la} x {lu} m (perimetru {per} m) rezultă <strong>{buc} bare</strong> {C}.</p>']).format(
+                la=la, lu=lu, per=per, Lm=nr(Lm), buc=buc, C=C)
+        la, lu, cam = V(x, 'sc', [(3, 3.5, 'un dormitor'), (3.5, 4.2, 'un birou'), (4, 5, 'un living mic'), (4.5, 6, 'o sufragerie'), (3, 4, 'o cameră de copii'), (5, 6.5, 'un living mare'), (2, 4, 'un hol')])
+        per = 2 * (la + lu)
         buc = math.ceil(per * 1.1 / Lm)
-        return ('<p>Exemplu: o cameră de 4 x 5 m are perimetrul de 18 m. Cu bare de %s m și 10%% rezervă pentru tăieturile la 45° din colțuri, '
-                'ai nevoie de <strong>%d bucăți</strong> %s. Formula: perimetrul camerei (m) × 1,1 ÷ %s. Scade lățimea ușilor doar dacă profilul '
-                'se oprește la ele (plintele, de exemplu).</p>') % (nr(Lm), buc, C, nr(Lm))
+        t = V(x, 'ct', ['<p>Exemplu: {cam} de {la} x {lu} m are perimetrul de {per} m. Cu bare de {Lm} m și 10% rezervă pentru tăieturile la 45° din colțuri, ai nevoie de <strong>{buc} bucăți</strong> {C}. Formula: perimetrul (m) × 1,1 ÷ {Lm}.</p>',
+                        '<p>Să luăm {cam} de {la} x {lu} m: perimetrul este {per} m. Adaugi 10% pentru colțuri și tăieturi și împarți la lungimea barei ({Lm} m): rezultă <strong>{buc} bucăți</strong> {C}.</p>',
+                        '<p>Calculul e simplu: perimetrul camerei × 1,1 ÷ {Lm} m. Pentru {cam} de {la} x {lu} m (perimetru {per} m) ies <strong>{buc} bare</strong> {C}.</p>',
+                        '<p>Pentru {cam} de {la} x {lu} m comanzi <strong>{buc} bucăți</strong> {C}: {per} m de perimetru, plus 10% rezervă, împărțit la {Lm} m cât are o bară.</p>'])
+        t = t.format(cam=cam, la=nr(la), lu=nr(lu), per=nr(per), Lm=nr(Lm), buc=buc, C=C)
+        if f.startswith('plinta'):
+            t += V(x, 'cu', ['<p>La plinte scade lățimea ușilor din perimetru.</p>', '<p>Plinta se oprește la uși, așa că scazi lățimea lor din perimetru.</p>'])
+        return t
     if f == 'ancadrament' and Lm:
-        per = 2 * 1.4 + 1.2 + 4 * (d.get('H') or 100) / 1000
+        fl, fi = V(x, 'sc', [(1.2, 1.4), (1.0, 1.2), (1.5, 1.5), (0.9, 1.2), (1.8, 1.5), (0.6, 0.6)])
+        per = 2 * fi + fl + 4 * (d.get('H') or 100) / 1000
         buc = math.ceil(per * 1.1 / Lm)
-        return ('<p>Exemplu: pentru o fereastră de 1,2 x 1,4 m ancadrată pe trei laturi (sus și pe ambele părți), lungimea necesară, cu tăieturile la 45°, '
-                'este de aproximativ %s m. Cu bare de %s m înseamnă <strong>%d %s</strong> pe fereastră. Dacă ancadrezi și partea de jos, '
-                'adaugă încă o lățime de fereastră sau folosește un solbanc.</p>') % (nr(round(per, 1)), nr(Lm), buc, 'bucăți' if buc > 1 else 'bucată')
+        return V(x, 'ct', ['<p>Exemplu: pentru o fereastră de {fl} x {fi} m ancadrată pe trei laturi (sus și pe ambele părți), lungimea necesară, cu tăieturile la 45°, este de aproximativ {per} m. Cu bare de {Lm} m înseamnă <strong>{buc} {u}</strong> pe fereastră. Dacă ancadrezi și partea de jos, adaugă încă o lățime de fereastră sau folosește un solbanc.</p>',
+                           '<p>La o fereastră de {fl} x {fi} m, ancadramentul pe sus și pe laturi măsoară cam {per} m, cu tot cu colțurile la 45°. Din bare de {Lm} m ies <strong>{buc} {u}</strong> pe fereastră; partea de jos o rezolvi cu un solbanc.</p>',
+                           '<p>Socotește pe fereastră: două înălțimi + o lățime + colțurile. Pentru {fl} x {fi} m rezultă circa {per} m, adică <strong>{buc} {u}</strong> de {Lm} m. Înmulțește cu numărul de ferestre de același fel.</p>']).format(
+            fl=nr(fl), fi=nr(fi), per=nr(round(per, 1)), Lm=nr(Lm), buc=buc, u='bucăți' if buc > 1 else 'bucată')
     if f == 'solbanc' and Lm:
-        return ('<p>Lungimea unui solbanc = lățimea golului de fereastră + câte 5–10 cm de fiecare parte, ca să depășească ancadramentul. '
-                'O bară de %s m acoperă o fereastră de până la aproximativ %s m; la ferestre mai mari se îmbină două bare cu adezivul de îmbinare.</p>') % (
-            nr(Lm), nr(round(Lm - 0.2, 2)))
+        return V(x, 'ct', ['<p>Lungimea unui solbanc = lățimea golului de fereastră + câte 5–10 cm de fiecare parte, ca să depășească ancadramentul. O bară de {Lm} m acoperă o fereastră de până la aproximativ {F} m; la ferestre mai mari se îmbină două bare.</p>',
+                           '<p>Un solbanc se comandă pe fereastră: lățimea golului plus 10–20 cm în total. Cu {Lm} m pe bară, {C} acoperă ferestre de până la circa {F} m dintr-o singură bucată.</p>',
+                           '<p>Pentru fiecare fereastră îți trebuie o bucată, dacă golul are cel mult {F} m; peste această lățime îmbini două bare de {Lm} m.</p>']).format(Lm=nr(Lm), F=nr(round(Lm - 0.2, 2)), C=C)
     if f == 'termosistem' and d.get('H') and Lm:
         mp = d['H'] / 1000 * Lm
         return ('<p>Un panou acoperă %s m² (%s x %s m). Pentru 30 m² de fațadă ai nevoie de aproximativ <strong>%d panouri</strong>, '
@@ -661,7 +730,9 @@ def cantitati(x):
         return ('<p>Numără stâlpii gardului: îți trebuie câte un capac pe stâlp. Verifică latura stâlpului: capacul trebuie să o depășească cu 2–4 cm '
                 'pe fiecare parte, ca apa să picure în afara zidăriei.</p>') if f == 'gard' else (
             '<p>Pentru coama zidului de gard: lungimea gardului ÷ %s m, plus o bucată de rezervă pentru tăieturi.</p>' % nr(Lm or 2))
-    return '<p>Se comandă la bucată. Spune-ne câte ferestre, coloane sau puncte decorative ai în proiect și îți calculăm setul complet, cu adezivi.</p>'
+    return V(x, 'ct', ['<p>Se comandă la bucată. Spune-ne câte ferestre, coloane sau puncte decorative ai în proiect și îți calculăm setul complet, cu adezivi.</p>',
+                       '<p>Numărul de bucăți depinde de compoziție: o bucată pe element decorativ. Trimite-ne o schiță sau o fotografie și îți propunem necesarul.</p>',
+                       '<p>Se vinde la bucată. Pentru un proiect cu mai multe elemente, îți facem lista completă, cu adezivii și materialele de finisare.</p>'])
 
 
 PROBLEME = {
@@ -764,144 +835,8 @@ def stil_text(x):
     return s
 
 
-def descriere(x, L, rel, sis, sc):
-    i, f, b = x['i'], x['fam'], x['brand']
-    C = '⟦%d⟧' % i
-    BR = BRAND.get(b or '', {})
-    h1 = x['_h1']
-    kw = [k for k, _ in KW.get(FAM[f][4], [])]
-    out = []
-    # 1. deschidere
-    if f in ('tapet', 'mostra'):
-        col = x['col'] or ''
-        T = TAPET.get(col, {})
-        e = x['exp'] or {}
-        mat = (e.get('atr: Material / Suport') or 'vinil').lower()
-        out.append('<p><strong>%s</strong> face parte din colecția %s: %s. Este un tapet din %s, super-lavabil (se curăță cu perie moale, apă '
-                   'și detergent delicat), potrivit pentru living, dormitor, hol sau spații comerciale.</p>' % (esc(h1), esc(col), esc(T.get('fapt', '')), esc(mat)))
-        prod = T.get('prod')
-        out.append('<h2>Pe scurt</h2><p>%s este un tapet din colecția %s%s. Îl comercializează în România %s, care îl livrează împreună cu adezivul potrivit '
-                   'și te ajută cu calculul rolelor. %s nu este producătorul tapetului.</p>' % (
-                       C, esc(col), (' (%s)' % esc(prod)) if prod else '', VANZATOR, VANZATOR))
-    elif x['acc']:
-        out.append('<p><strong>%s</strong> face parte din sistemele de montaj pe care le recomandăm pentru profilele decorative din oferta %s. '
-                   'Folosește produsul potrivit materialului: adezivii pentru poliuretan și polimer dur nu sunt aceiași cu cei pentru polistiren sau pentru fațadă.</p>' % (esc(h1), VANZATOR))
-        out.append('<h2>Pe scurt</h2><p>%s este comercializat de %s ca parte a sistemului de montaj pentru profile decorative. '
-                   'Mai jos găsești produsele cu care se folosește.</p>' % (C, VANZATOR))
-    else:
-        tip = FAM[f][0].lower()
-        prod = BR.get('prod')
-        tara = BR.get('tara')
-        orig = ''
-        if prod and prod != b:
-            orig = ' a producătorului %s%s' % (prod, (' (%s)' % tara) if tara else '')
-        elif b == 'ADRo':
-            orig = ', sistemul de fațadă care include adezivii, rășina de chituire, amorsa și vopseaua'
-        out.append('<p><strong>%s</strong> %s Este %s %s din gama %s%s; %s.</p>' % (
-            esc(h1), alege(x['c'] + 'h', [
-                'rezolvă o problemă concretă și, în același timp, schimbă atmosfera spațiului.',
-                'este genul de detaliu care face diferența dintre „gata” și „bine finisat”.',
-                'aduce un plus de arhitectură fără lucrări grele și fără mizerie.']),
-            'o' if FAM[f][2] == 'f' else 'un', proza(f), b or '—', orig, BR.get('fapt', 'detaliile tehnice sunt în tabelul de mai jos')))
-        dims = fdim(x['dim'])
-        L_ = x['dim'].get('L')
-        out.append('<h2>Pe scurt</h2><p>%s este %s %s%s%s. Materialul: %s. Se montează prin lipire, cu %s. '
-                   'Produsul este comercializat în România de %s; %s nu este producătorul, ci îl selectează, îl recomandă și îl livrează '
-                   'împreună cu adezivii și sculele necesare.</p>' % (
-                       C, 'o' if FAM[f][2] == 'f' else 'un', proza(f), (', ' + dims) if dims else '',
-                       (', lungime %s mm' % nr(L_)) if L_ and f not in ('coloana',) else '',
-                       BR.get('mat', 'conform fișei tehnice'), sis[0][2] if sis else 'adezivul recomandat de producător', VANZATOR, VANZATOR))
-    va = variante(x, L)
-    if va and not x['acc']:
-        out.append('<p>Același model este disponibil și ca %s.</p>' % ', '.join(a(y, esc(y['_h1'].split(', ', 1)[-1])) for y in va[:4]))
-    # 2. probleme rezolvate
-    pr = PROBLEME.get(f)
-    av = x['av']
-    if pr:
-        pr = list(pr)
-        if av.get('ascunde') and f in ('cornisa', 'cornisa_led'):
-            pr.append('în spatele profilului există un spațiu gândit de producător pentru cabluri, fisuri și treceri imperfecte')
-        if av.get('baie') or (av.get('umid') and x['zona'] == 'int'):
-            pr.append('rezistă la umiditate, deci merge și în baie sau bucătărie')
-        if av.get('apa'):
-            pr.append('forma înclinată conduce apa de ploaie departe de fațadă')
-        out.append('<h2>Ce problemă rezolvă</h2><ul>%s</ul>' % ''.join('<li>%s</li>' % esc(p[0].upper() + p[1:]) for p in pr))
-    # 3. atmosferă
-    st = stil_text(x)
-    amb = alege(x['c'] + 'a', AMBIENT.get(x['zona'], AMBIENT['int']))
-    if st:
-        amb += ' ' + '%s aduce %s.' % (C, '; '.join(st[:3]))
-    if x['zona'] == 'int' and not x['acc'] and f not in ('tapet', 'mostra'):
-        amb += ' ' + alege(x['c'] + 'v', [
-            'Vopsit în aceeași culoare cu tavanul, profilul se topește în arhitectură; vopsit în contrast, devine un accent.',
-            'Lasă-l alb pentru un aer luminos sau vopsește-l în tonul peretelui pentru un efect monocrom, foarte actual.',
-            'Combinat cu o plintă și un brâu din aceeași gamă, dă camerei unitate, ca într-un proiect de designer.'])
-    if x['zona'] == 'ext':
-        amb += ' ' + alege(x['c'] + 'v', [
-            'Culoarea naturală gri-nisipiu se poate păstra sau se poate vopsi în tonul fațadei.' if b == 'ADRo' else 'Se vopsește în culoarea fațadei sau în contrast, pentru a sublinia conturul.',
-            'Un contur mai închis decât fațada dă casei aer clasic; în același ton, efectul este discret și modern.'])
-    out.append('<h2>Atmosfera pe care o creează</h2><p>%s</p>' % amb)
-    # 4. specificații (grupate ca pe eMAG)
-    out.append(specificatii(x['_atr']))
-    # 5. cantități
-    if not x['acc']:
-        out.append('<h2>Câte bucăți îți trebuie</h2>' + cantitati(x))
-    # 6. montaj
-    if sis or sc:
-        pas = []
-        if f in ('tapet',):
-            pas = ['Pregătește peretele: curat, uscat, neted; pe suporturi absorbante aplică o amorsă.',
-                   'Taie fâșiile la înălțimea peretelui plus 5 cm, ținând cont de raportul de model.',
-                   'Aplică %s după instrucțiunile de pe ambalaj.' % lk(sis[0]),
-                   'Așază fâșiile cap la cap, presează cu o spatulă de tapet și îndepărtează aerul de la centru spre margini.',
-                   'Taie surplusul de sus și de jos cu un cutter bine ascuțit.']
-        else:
-            pas.append('Verifică suportul: curat, uscat, fără praf sau vopsea care se desprinde%s.' % (
-                '; la exterior, lucrează la temperaturi între 5 și 25 °C și umiditate sub 60%, condițiile indicate pentru ADRo-Fix' if b == 'ADRo' else ''))
-            if sc:
-                pas.append('Măsoară și taie profilul cu %s; la colțuri taie la 45°.' % ' și '.join(a(s) for s in sc))
-            for rol, p, t in sis:
-                if rol == 'lipire':
-                    pas.append('Lipește cu %s%s.' % (lk((rol, p, t)), ', pe toate suprafețele de contact' + (' (perete și tavan, în trei puncte de contact)' if av.get('trei') else '') if f.startswith('cornisa') else ''))
-                elif rol == 'îmbinare':
-                    pas.append('Îmbină barele între ele cu %s, ca rostul să nu se deschidă în timp.' % lk((rol, p, t)))
-                elif rol == 'chituire':
-                    pas.append('Chituiește rosturile și colțurile cu %s și netezește.' % lk((rol, p, t)))
-                elif rol == 'amorsă':
-                    pas.append('Dacă e nevoie, aplică %s.' % lk((rol, p, t)))
-                elif rol == 'vopsea':
-                    pas.append('Vopsește cu %s.' % lk((rol, p, t)))
-                elif rol == 'alternativă':
-                    pas.append('Alternativ, poți lipi cu %s.' % lk((rol, p, t)))
-            if b in ('Arstyl', 'Wallstyl', 'Nomastyl'):
-                pas.append('După uscarea adezivului, vopsește cu o vopsea pe bază de apă; profilul vine preamorsat.')
-        out.append('<h2>Montaj pas cu pas</h2><ol>%s</ol>' % ''.join('<li>%s</li>' % p for p in pas))
-    # 7. se potrivește cu
-    if rel:
-        li = []
-        for y, why in rel:
-            if why == 'aceeași familie':
-                r = 'aceeași gamă, dimensiune apropiată' if y['brand'] == x['brand'] else 'aceeași colecție'
-            else:
-                r = FAM[why][0].lower() if FAM[why][0] else why
-            li.append('<li>%s – %s</li>' % (a(y), r))
-        out.append('<h2>Profile care se potrivesc</h2><ul>%s</ul>' % ''.join(li))
-    ns = ['<li>%s – %s</li>' % (a(p), rol) for rol, p, t in sis if p] + ['<li>%s – sculă de tăiere</li>' % a(s_) for s_ in sc]
-    if ns:
-        out.append('<h2>Adezivi și scule necesare</h2><ul>%s</ul>' % ''.join(ns))
-    if x['acc']:
-        prof = adezive_pentru(x, L)
-        if prof:
-            out.append('<h2>Cu ce produse se folosește</h2><ul>%s</ul>' % ''.join('<li>%s</li>' % a(y) for y in prof))
-    # 8. de ce de la noi
-    out.append('<h2>De ce de la %s</h2><p>%s comercializează %s ca parte a unui sistem complet: profilul, adezivul de lipire, adezivul de îmbinare, '
-               'sculele de tăiere și, unde e cazul, amorsa și vopseaua. Îți calculăm cantitățile pe planul tău și îți spunem ce se potrivește, '
-               'ca să nu cumperi de două ori.</p>' % (VANZATOR, VANZATOR, C if not (b and BR.get('prod') and BR['prod'] != b) else '%s (%s, %s)' % (C, b, BR['prod'])))
-    # 9. FAQ
-    faq = intrebari(x, sis)
-    out.append('<h2>Întrebări frecvente</h2>' + ''.join('<h3>%s</h3><p>%s</p>' % (q, r) for q, r in faq))
-    return ''.join(out), faq, kw
-
+def _descriere_veche():
+    pass
 
 LOC = {'cornisa': 'îmbinarea perete–tavan', 'cornisa_led': 'îmbinarea perete–tavan', 'plinta': 'baza peretelui', 'plinta_led': 'baza peretelui',
        'brau': 'perete, pe orizontală', 'profil': 'perete', 'profil_led': 'perete sau tavan', 'bagheta': 'perete (chenare, casete)',
@@ -989,6 +924,14 @@ def atribute(x, sis, sc):
     if not tap and not x['acc'] and f != 'riflaj':
         g(MAT, 'Vopsibil', 'Da, cu vopsea pe bază de apă' if b != 'ADRo' else 'Da, cu vopsea de fațadă (de ex. ADRo-Optim) sau se lasă în culoarea naturală')
     if tap:
+        k = cul_tapet(x)
+        if k:
+            g(G, 'Nuanțe dominante', ', '.join(k['c']))
+            g(G, 'Ton', {'cald': 'cald', 'rece': 'rece', 'neutru': 'neutru'}[k['ton']])
+            g(G, 'Contrast motiv', k['contrast'])
+            g(G, 'Luminozitate', k['lum'])
+            if k['dungi']:
+                g(G, 'Model', 'cu dungi verticale')
         g(MAT, 'Greutate', e.get('atr: Greutate'))
         g(MAT, 'Lavabilitate', e.get('atr: Lavabilitate'))
         if 'cavalli' in low(x['col'] or ''):
@@ -1059,7 +1002,9 @@ def atribute(x, sis, sc):
     ean = e.get('ean') or (x['nmp'] or {}).get('ean')
     g(VAN, 'EAN / GTIN-13', ean)
     g(VAN, 'Stare', 'nou')
-    g(VAN, 'Comercializat de', VANZATOR + ' (distribuitor, nu producător)')
+    g(VAN, 'Comercializat de', VANZATOR + ' (distribuitor)')
+    ord_ = [G, DIM, MAT, PROP, MON, PAC, VAN]
+    A.sort(key=lambda t: ord_.index(t[0]) if t[0] in ord_ else 99)
     return A
 
 
@@ -1082,41 +1027,538 @@ def lk(t):
     return a(p, esc(txt)) if p else esc(txt)
 
 
+def _intrebari_veche():
+    pass
+
+# ---------------------------------------------------------------- variație de text (fiecare produs primește altă combinație de formulări)
+def V(x, slot, opts):
+    """o formulare din listă, stabilă pentru produs și diferită între produse"""
+    return alege(x['c'] + '|' + x['n'] + '|' + slot, opts)
+
+
+def amesteca(x, slot, lst):
+    return sorted(lst, key=lambda z: hashlib.md5((x['c'] + '|' + x['n'] + '|' + slot + '|' + str(z)).encode()).hexdigest())
+
+
+def un(f):
+    return 'o' if FAM[f][2] == 'f' else 'un'
+
+
+FORMA = [(r'central curve|gentle curve|soft curve|curved', 'o curbă care lasă o umbră fină'), (r'flut', 'caneluri fine'),
+         (r'stepped|steps', 'trepte succesive care prind lumina'), (r'bead|pearl', 'un șir de perle în relief'),
+         (r'acanth|leaf|leaves|foliage', 'motive vegetale cu frunze'), (r'egg', 'motivul clasic ou-și-săgeată'), (r'dentil', 'denticuli clasici'),
+         (r'clean line|straight line|sleek', 'linii drepte, curate'), (r'rounded|round', 'forme rotunjite'), (r'concave', 'un profil concav'),
+         (r'convex', 'un profil convex'), (r'groove', 'o canelură care desenează o linie de umbră'), (r'geometric', 'un desen geometric'),
+         (r'smooth', 'o suprafață netedă'), (r'shadow', 'un joc discret de umbre'), (r'line detail|lines', 'detalii liniare'),
+         (r'wave|ondul', 'o linie ondulată'), (r'rope|twist', 'un motiv răsucit, ca o funie'), (r'cove|coving', 'o formă de gât (cove) clasică')]
+
+
+def forme(x):
+    t = low((x['nmp'] or {}).get('descriere_en', ''))
+    out = []
+    for rx, ro in FORMA:
+        if re.search(rx, t) and ro not in out:
+            out.append(ro)
+    return out[:3]
+
+
+HOOK = {
+    'int': ['rezolvă o problemă concretă și, în același timp, schimbă atmosfera camerei.',
+            'este genul de detaliu care face diferența dintre „gata” și „bine finisat”.',
+            'aduce un plus de arhitectură fără lucrări grele și fără mizerie.',
+            'transformă un perete obișnuit într-unul care pare proiectat.',
+            'se montează într-o zi și se vede în fiecare zi.',
+            'adaugă relief și umbră acolo unde camera pare plată.',
+            'dă finisajului acea linie curată pe care o observi abia când lipsește.'],
+    'ext': ['dă fațadei relief și umbră fără greutatea pietrei.',
+            'este detaliul care face o casă să pară construită, nu doar tencuită.',
+            'se lipește direct pe fațadă și schimbă felul în care casa se vede de la stradă.',
+            'aduce aer arhitectural unei fațade simple, fără schelă grea și fără cofraje.',
+            'completează termoizolația cu un element care ține la vreme.',
+            'marchează golurile și liniile casei, așa cum o făceau zidarii de odinioară, dar într-o zi de lucru.'],
+}
+ZONA_LOC = {
+    'int': ['living', 'dormitor', 'hol', 'birou', 'sufragerie', 'camera copiilor', 'recepție', 'restaurant', 'hotel', 'showroom'],
+    'ext': ['case noi', 'renovări de fațadă', 'vile', 'blocuri reabilitate termic', 'pensiuni', 'clădiri de birouri', 'case de vacanță'],
+}
+DISTRIB = [
+    '{V} este distribuitor {b} și îl livrează împreună cu adezivii și sculele necesare.',
+    'Îl găsești la {V}, distribuitor {b}, alături de adezivul și sculele potrivite.',
+    'Distribuitorul {V} îți pune la dispoziție produsul împreună cu sistemul complet de montaj.',
+    'Comandă-l de la {V}, distribuitor {b}: primești și recomandarea de adeziv, și calculul de cantități.',
+    '{V} îl are în ofertă ca distribuitor {b}, împreună cu tot ce îți trebuie pentru montaj.',
+]
+
+
+def distrib(x, slot='ds'):
+    b = x['brand']
+    bb = b if b and b not in ('XPS',) else 'de profile decorative'
+    return V(x, slot, DISTRIB).format(V=VANZATOR, b=bb)
+
+
+EXTRA_PROB = {
+    'cornisa': ['face trecerea dintre culoarea peretelui și albul tavanului fără linie tremurată de pensulă',
+                'pune în valoare o lustră sau un tavan înalt',
+                'dă camerei un contur finit, ca într-un apartament renovat de designer'],
+    'plinta': ['face curățenia mai ușoară, fără praf adunat în colțul pardoselii',
+               'înlocuiește plinta subțire de MDF cu un detaliu cu prezență',
+               'se poate vopsi în culoarea peretelui pentru un aspect continuu'],
+    'brau': ['marchează înălțimea unei lambriuri fără lemn', 'pune în valoare un perete de accent'],
+    'profil': ['încheie elegant marginea unui panou, a unui tapet sau a unei plăci', 'ajută la alinierea vizuală a ușilor și ferestrelor'],
+    'bagheta': ['transformă un perete gol într-un fundal pentru tablouri', 'se potrivește și pe uși plane, pentru un aspect clasic'],
+    'ancadrament': ['corectează vizual ferestrele mici sau așezate inegal', 'dă unei case noi aerul unei clădiri clasice',
+                   'protejează muchia golului de fereastră de lovituri și de apă'],
+    'solbanc': ['ascunde marginea tablei de pervaz, dacă există', 'dă greutate vizuală bazei ferestrei'],
+    'cornisa_ext': ['umbrește ușor partea de sus a fațadei, care altfel pare neterminată', 'dă proporție caselor cu streașină scurtă'],
+    'brau_ext': ['ascunde trecerea dintre două tipuri de finisaj', 'marchează nivelul planșeului pe fațadă'],
+    'coloana': ['marchează intrarea principală', 'dă proporție unei terase sau unui foișor'],
+    'panou_ext': ['adaugă relief pe suprafețe mari de fațadă, fără lucrări de zidărie', 'creează zone de accent între ferestre sau pe soclu',
+                  'se lipește direct pe termoizolație'],
+    'termosistem': ['protejează soclul de lovituri și de stropi'],
+    'panou': ['face dintr-un perete de TV sau de la capul patului un punct de atracție'],
+}
+PROBLEME['panou_ext'] = ['dă relief unei fațade plate', 'marchează zone de accent pe fațadă', 'aspect de fațadă lucrată, fără greutatea pietrei']
+LOC.setdefault('panou_ext', 'suprafețele de fațadă, soclu, zonele dintre ferestre')
+
+AMBIENT_X = {
+    'int': ['O cameră cu profile are profunzime: lumina dimineții desenează alte umbre decât lumina de seară, iar pereții nu mai par simple suprafețe vopsite.',
+            'Detaliile de relief fac legătura dintre stilul mobilierului și arhitectura camerei; fără ele, chiar și piesele scumpe par așezate pe un fundal neterminat.',
+            'Un perete cu profile seamănă cu un costum croit pe măsură: nu atrage atenția prin el însuși, dar totul arată mai bine.'],
+    'ext': ['Seara, când lumina vine din lateral, umbrele profilelor dau fațadei volum și o fac să pară mai solidă decât este.',
+            'O casă cu detalii de fațadă se recunoaște de la colțul străzii; contururile bine proporționate îi dau o identitate clară.',
+            'Profilele de fațadă leagă ferestrele, ușile și streașina într-un desen coerent, ca într-un proiect de arhitectură.'],
+}
+for z_, l_ in AMBIENT_X.items():
+    AMBIENT[z_] = AMBIENT[z_] + l_
+
+
+def h_prop(x):
+    """o frază despre proporții, calculată din dimensiunile produsului"""
+    d, f = x['dim'], x['fam']
+    H, A, Lg = d.get('H') or 0, d.get('A') or 0, d.get('L') or 0
+    C = '⟦%d⟧' % x['i']
+    out = []
+    if f in ('cornisa', 'cornisa_led') and H:
+        if H < 60:
+            cam = '2,4–2,6 m'
+        elif H < 100:
+            cam = '2,5–2,8 m'
+        elif H < 140:
+            cam = '2,7–3,1 m'
+        else:
+            cam = '2,8 m sau mai mult'
+        out.append(V(x, 'p1', ['Cu %s mm pe verticală%s, %s se potrivește camerelor cu înălțimea de %s.',
+                                'La %s mm înălțime%s, %s este proporționat pentru camere de %s.',
+                                'Regula practică: cu cât tavanul e mai înalt, cu atât cornișa poate fi mai mare; la %s mm%s, %s se simte bine în camere de %s.'])
+                   % (nr(H), (' și %s mm pe tavan' % nr(A)) if A else '', C, cam))
+        if A:
+            out.append(V(x, 'p2', ['Acoperă o bandă de %s mm pe perete și %s mm pe tavan, deci ascunde fisurile din colț aflate în această zonă.',
+                                    'Fisurile de la îmbinarea perete–tavan dispar dacă rămân în banda de %s x %s mm acoperită de profil.'])
+                       % (nr(H), nr(A)))
+    elif f in ('plinta', 'plinta_led') and H:
+        if H <= 60:
+            t = 'discretă, potrivită interioarelor minimaliste și ușilor cu toc subțire'
+        elif H <= 100:
+            t = 'de înălțime standard, care merge în aproape orice cameră'
+        else:
+            t = 'înaltă, cu aer clasic, potrivită camerelor de peste 2,7 m și ușilor cu ancadrament lat'
+        out.append(V(x, 'p1', ['La %s mm, %s este o plintă %s.', 'Înălțimea de %s mm face din %s o plintă %s.']) % (nr(H), C, t))
+        if A:
+            out.append(V(x, 'p2', ['Grosimea de %s mm %s.', 'Cu %s mm grosime, %s.']) % (
+                nr(A), 'acoperă comod rostul de dilatație obișnuit al parchetului' if A >= 12 else 'o face potrivită pardoselilor cu rost mic, cum sunt gresia sau vinilul lipit'))
+    elif f in ('ancadrament', 'arcada') and H:
+        fe = H * 9 / 1000
+        out.append(V(x, 'p1', ['Un ancadrament arată proporționat când lățimea lui este cam o zecime din lățimea ferestrei: la {H} mm, {C} se potrivește ferestrelor de până la aproximativ {F} m.',
+                                'Pentru proporții echilibrate, {H} mm de ancadrament merg bine pe ferestre de circa {F} m lățime; {C} nu „sufocă” fereastra.',
+                                'Lat de {H} mm, {C} este potrivit pentru ferestre de până la circa {F} m; la ferestre mai mari se aleg profile mai late.'])
+                   .format(H=nr(H), C=C, F=nr(round(fe, 1))))
+        if A:
+            out.append(V(x, 'p2', ['Iese %s mm din planul fațadei, suficient ca să lase o umbră vizibilă.',
+                                    'Adâncimea de %s mm dă relief fără să încarce fațada.']) % nr(A))
+    elif f == 'solbanc' and (H or A):
+        dep = max(H, A)
+        out.append(V(x, 'p1', ['Solbancul trebuie să depășească fațada finită cu 30–40 mm, ca apa să picure în afara peretelui; cu %s mm, %s se potrivește termoizolațiilor de până la circa %s mm.',
+                                'Cu o adâncime de %s mm, %s acoperă termoizolații de până la aproximativ %s mm și lasă apa să cadă în afara fațadei.'])
+                   % (nr(dep), C, nr(max(dep - 40, 30))))
+    elif f in ('cornisa_ext', 'brau_ext') and H:
+        out.append(V(x, 'p1', ['La %s mm înălțime, %s %s.', 'Cu %s mm pe verticală, %s %s.']) % (
+            nr(H), C, 'se citește bine pe case cu parter și etaj' if H >= 150 else 'este potrivit caselor pe un nivel sau ca linie secundară pe fațade mari'))
+    elif H and A:
+        out.append(V(x, 'p1', ['Secțiunea de %s x %s mm %s.', 'Cu %s x %s mm, %s.']) % (
+            nr(H), nr(A), 'dă un relief vizibil de la distanță' if max(H, A) >= 120 else 'creează un relief fin, care se vede de aproape'))
+    if Lg >= 900 and f in LINIARE:
+        out.append(V(x, 'p3', ['Barele au %s m, deci mai puține îmbinări pe pereții lungi.', 'Lungimea de %s m înseamnă transport ușor și îmbinări puține.',
+                                'O bară de %s m se manevrează ușor de o singură persoană.']) % nr(Lg / 1000))
+    fo = forme(x)
+    if fo:
+        out.append(V(x, 'p4', ['Forma are %s.', 'În detaliu, profilul are %s.', 'Designul se bazează pe %s.']) % ', '.join(fo))
+    return out
+
+
+def vecini(x, L):
+    """modele apropiate din aceeași familie și gamă, cu altă înălțime"""
+    H = h_(x)
+    if not H:
+        return []
+    pool = [y for y in L if y['fam'] == x['fam'] and y['brand'] == x['brand'] and baza(y) != baza(x) and h_(y) and h_(y) != H and not y.get('inc')]
+    mic = sorted([y for y in pool if h_(y) < H], key=lambda y: (H - h_(y), y['c']))[:1]
+    mare = sorted([y for y in pool if h_(y) > H], key=lambda y: (h_(y) - H, y['c']))[:1]
+    return mic + mare
+
+
+def alegere(x, L):
+    C = '⟦%d⟧' % x['i']
+    p = h_prop(x)
+    vc = vecini(x, L)
+    for y in vc:
+        if h_(y) < h_(x):
+            p.append(V(x, 'vm', ['Dacă vrei o linie mai discretă, %s are %s mm.', 'Pentru un efect mai fin, compară cu %s (%s mm).', 'Varianta mai mică din aceeași gamă: %s, %s mm.'])
+                     % (a(y, '⟦%d⟧' % y['i']), nr(h_(y))))
+        else:
+            p.append(V(x, 'vM', ['Pentru mai multă prezență, %s are %s mm.', 'Dacă spațiul cere un profil mai generos, uită-te la %s (%s mm).', 'Un pas mai mare în aceeași gamă: %s, %s mm.'])
+                     % (a(y, '⟦%d⟧' % y['i']), nr(h_(y))))
+    if not p:
+        return ''
+    head = V(x, 'ha', ['Cum alegi dimensiunea', 'Este potrivit pentru spațiul tău?', 'Proporții și alegerea modelului', 'Dimensiunea potrivită'])
+    return '<h2>%s</h2><p>%s</p>' % (head, ' '.join(p))
+
+
+H_PROB = ['Ce problemă rezolvă', 'Ce rezolvă %s', 'La ce te ajută', 'Problemele pe care le rezolvă']
+H_ATM = {'int': ['Atmosfera pe care o creează', 'Cum arată în cameră', 'Efectul în cameră', 'Stil și atmosferă'],
+         'ext': ['Atmosfera pe care o creează', 'Cum arată pe fațadă', 'Efectul pe fațadă', 'Stil și atmosferă']}
+H_CANT = ['Câte bucăți îți trebuie', 'Calculul cantității', 'Cât să comanzi', 'Cum calculezi necesarul']
+H_MONT = ['Montaj pas cu pas', 'Cum se montează', 'Instrucțiuni de montaj', 'Montajul, pe scurt']
+H_REL = ['Profile care se potrivesc', 'Se combină bine cu', 'Completează-l cu', 'Din același proiect']
+H_AD = ['Adezivi și scule necesare', 'Ce îți mai trebuie pentru montaj', 'Sistemul de montaj', 'Adezivi și unelte recomandate']
+H_FAQ = ['Întrebări frecvente', 'Întrebări și răspunsuri', 'Ce ne întreabă clienții', 'Întrebări despre %s']
+H_PS = ['Pe scurt', 'Pe scurt despre %s', 'Datele esențiale', 'Ce trebuie să știi despre %s']
+DE_CE_TAP = [
+    '{V} îți livrează {C} împreună cu adezivul potrivit pentru vinil greu și îți calculează rolele pe dimensiunile camerei, cu raportul de model inclus.',
+    'La {V} primești {C}, adezivul recomandat și calculul de role. Dacă nu ești sigur de nuanță, începe cu o mostră.',
+    'Ca distribuitor, {V} îți oferă {C} din același lot de fabricație pentru toată camera, plus adezivul și sfaturi de montaj.',
+    '{V} te ajută să alegi: îți trimitem detalii despre {C}, îți calculăm rolele și îți recomandăm profilele care încadrează tapetul.',
+]
+H_DE_CE = ['De ce de la %s' % VANZATOR, 'Cumpără de la %s' % VANZATOR, 'Ce primești de la %s' % VANZATOR, 'Sistem complet, de la %s' % VANZATOR]
+DE_CE = [
+    '{V} comercializează {C} ca parte a unui sistem complet: profilul, adezivul de lipire, adezivul de îmbinare, sculele de tăiere și, unde e cazul, amorsa și vopseaua. Îți calculăm cantitățile pe planul tău, ca să nu cumperi de două ori.',
+    'La {V} primești {C} împreună cu recomandarea exactă de adeziv și de scule. Ne trimiți dimensiunile camerei sau ale fațadei și îți spunem câte bucăți îți trebuie.',
+    'Ca distribuitor, {V} îți oferă {C} și restul sistemului de montaj din aceeași comandă: nu mai cauți separat adezivul potrivit materialului.',
+    'Cu {C} de la {V} ai și consiliere: verificăm compatibilitatea cu suportul tău, îți propunem profile din aceeași gamă și calculăm necesarul cu rezervă pentru tăieturi.',
+]
+
+
+def H(x, slot, lst):
+    h = V(x, slot, lst)
+    return h % ('⟦%d⟧' % x['i']) if '%s' in h else h
+
+
+def montaj(x, sis, sc):
+    f, b, av = x['fam'], x['brand'], x['av']
+    pas = []
+    if f == 'tapet':
+        pas = [V(x, 'm1', ['Pregătește peretele: curat, uscat, neted; pe suporturi absorbante aplică o amorsă.',
+                           'Peretele trebuie să fie uscat, plan și fără praf; pe glet proaspăt sau absorbant pune întâi o amorsă.',
+                           'Începe cu suportul: repară fisurile, șlefuiește și amorsează dacă peretele absoarbe mult.']),
+               V(x, 'm2', ['Taie fâșiile la înălțimea peretelui plus 5 cm, ținând cont de raportul de model.',
+                           'Măsoară înălțimea, adaugă 5 cm pentru ajustare și taie fâșiile potrivind raportul de model.',
+                           'Pregătește fâșiile: înălțimea peretelui + 5 cm, cu motivul aliniat de la o fâșie la alta.']),
+               V(x, 'm3', ['Aplică %s după instrucțiunile de pe ambalaj.', 'Întinde %s uniform, conform indicațiilor producătorului.',
+                           'Folosește %s, preparat și aplicat ca pe ambalaj.']) % lk(sis[0]),
+               V(x, 'm4', ['Așază fâșiile cap la cap, presează cu o spatulă de tapet și elimină aerul de la centru spre margini.',
+                           'Lipește fâșiile cap la cap, fără suprapunere, și netezește cu spatula de la mijloc spre margini.',
+                           'Pune fâșiile una lângă alta, cap la cap, și scoate bulele de aer cu spatula de tapet.']),
+               V(x, 'm5', ['Taie surplusul de sus și de jos cu un cutter bine ascuțit.', 'La final, taie excesul la plafon și la plintă cu un cutter cu lamă nouă.',
+                           'Ajustează marginile la tavan și la plintă cu un cutter ascuțit și o riglă metalică.'])]
+        return pas
+    pas.append(V(x, 'm1', ['Verifică suportul: curat, uscat, fără praf sau vopsea care se desprinde%s.',
+                           'Pregătește suprafața: trebuie să fie uscată, curată și stabilă%s.',
+                           'Înainte de lipire, curăță praful și îndepărtează vopseaua care se exfoliază%s.']) % (
+        V(x, 'm1c', ['; la exterior, lucrează la temperaturi între 5 și 25 °C și umiditate sub 60%, condițiile indicate pentru ADRo-Fix',
+                    '; ADRo-Fix se aplică la 5–25 °C, pe vreme uscată (umiditate sub 60%)',
+                    '; alege o zi fără ploaie, cu 5–25 °C, cum cere ADRo-Fix']) if b in ('ADRo', 'XPS') else ''))
+    if sc:
+        pas.append(V(x, 'm2', ['Măsoară și taie profilul cu %s; la colțuri taie la 45°.', 'Taie la lungime cu %s, iar colțurile la 45°.',
+                               'Marchează lungimile și taie cu %s; îmbinările de colț se fac la 45°.']) % ' și '.join(a(s) for s in sc))
+    for rol, p, t in sis:
+        if rol == 'lipire':
+            pas.append(V(x, 'ml', ['Lipește cu %s%s.', 'Aplică %s%s și presează profilul pe poziție.', 'Fixează profilul cu %s%s.']) % (
+                lk((rol, p, t)), (', pe toate suprafețele de contact' + (' (perete și tavan, în trei puncte de contact)' if av.get('trei') else '')) if f.startswith('cornisa') else ''))
+        elif rol == 'îmbinare':
+            pas.append(V(x, 'mi', ['Îmbină barele între ele cu %s, ca rostul să nu se deschidă în timp.', 'Pune %s pe capetele barelor, ca îmbinarea să rămână închisă.',
+                                   'La capete, lipește barele între ele cu %s.']) % lk((rol, p, t)))
+        elif rol == 'chituire':
+            pas.append(V(x, 'mc', ['Chituiește rosturile și colțurile cu %s și netezește.', 'Umple rosturile cu %s și netezește cu o spaclă umedă.',
+                                   'Finisează îmbinările cu %s.']) % lk((rol, p, t)))
+        elif rol == 'amorsă':
+            pas.append(V(x, 'ma', ['Dacă e nevoie, aplică %s.', 'Unde suportul o cere, folosește %s.', 'Pe suporturi absorbante, aplică %s.']) % lk((rol, p, t)))
+        elif rol == 'vopsea':
+            pas.append(V(x, 'mv', ['Vopsește cu %s.', 'Finisează cu %s, în culoarea dorită.', 'La final, aplică %s.']) % lk((rol, p, t)))
+        elif rol == 'alternativă':
+            pas.append('Alternativ, poți lipi cu %s.' % lk((rol, p, t)))
+    if b in ('Arstyl', 'Wallstyl', 'Nomastyl'):
+        pas.append(V(x, 'mp', ['După uscarea adezivului, vopsește cu o vopsea pe bază de apă; profilul vine preamorsat.',
+                               'Profilul este preamorsat: după ce adezivul s-a uscat, îl vopsești direct cu vopsea pe bază de apă.',
+                               'Lasă adezivul să se usuce, apoi aplică două straturi subțiri de vopsea lavabilă pe bază de apă.']))
+    return pas
+
+
+FAPT_X = {
+    'ADRo': ['miezul din polistiren expandat este protejat de un strat de rășină cu nisip cuarțos, care ține la ploaie, soare și îngheț',
+             'suprafața minerală, din rășină și cuarț, lasă profilul să reziste afară ani la rând, fără să se umfle sau să crape',
+             'e ușor ca polistirenul, dar are la exterior o crustă dură de rășină și nisip cuarțos'],
+    'Arstyl': ['poliuretanul dens păstrează muchii clare și nu se lovește ușor; profilul se livrează amorsat',
+               'are densitatea și finețea detaliilor unui profil turnat, dar cântărește mult mai puțin; vine amorsat din fabrică'],
+    'Wallstyl': ['polimerul dur HDPS nu se teme de lovituri sau de umezeală; suprafața vine amorsată',
+                 'materialul HDPS e rigid, rezistent la apă și la șocuri, iar fața profilului e deja amorsată'],
+    'Nomastyl': ['polistirenul este foarte ușor, nu absoarbe umezeala și se taie cu un cutter sau un fierăstrău fin',
+                 'profilul cântărește foarte puțin, deci se lipește ușor chiar și pe tavan, fără fixări suplimentare'],
+}
+
+
+def culoare_tapet(x):
+    k = cul_tapet(x)
+    c = k['c']
+    cs = ' și '.join(c) if len(c) < 3 else '%s, %s și %s' % tuple(c[:3])
+    p = [V(x, 'k1', ['În fotografia produsului predomină nuanțele de %s.', 'Paleta tapetului: %s.', 'Tonurile dominante sunt %s.', 'Culorile care se văd cel mai mult: %s.']) % cs]
+    p.append(V(x, 'k2', {
+        'cald': ['Tonul general este cald, potrivit camerelor orientate spre nord sau cu lumină puțină, unde aduce căldură.',
+                 'Nuanța caldă face camera mai primitoare, mai ales seara, la lumină artificială.',
+                 'Fiind un ton cald, merge bine cu lemnul, cu textilele crem și cu lumina galbenă.'],
+        'rece': ['Tonul general este rece, potrivit camerelor însorite, orientate spre sud, unde temperează lumina.',
+                 'Nuanța rece dă camerei un aer proaspăt și liniștit.',
+                 'Un ton rece se potrivește cu metalul, sticla și mobilierul alb sau gri.'],
+        'neutru': ['Tonul neutru se potrivește cu aproape orice mobilier, din lemn deschis sau închis.',
+                   'Fiind neutru, nu intră în conflict cu culorile mobilierului sau ale textilelor.',
+                   'Neutralitatea tonului îl face ușor de combinat cu orice paletă.']}[k['ton']]))
+    p.append(V(x, 'k3', {
+        'discret': ['Motivul este discret: de la câțiva metri peretele se citește aproape uniform, iar de aproape apare textura.',
+                    'Contrastul redus îl face potrivit pentru toți pereții unei camere, nu doar pentru un perete de accent.',
+                    'Desenul are contrast mic, deci creează fundal, nu spectacol.'],
+        'moderat': ['Motivul are contrast moderat: se vede clar, dar nu domină camera.',
+                    'Desenul se citește bine de la distanță, fără să obosească privirea.',
+                    'Contrastul mediu îl face potrivit atât pentru un perete de accent, cât și pentru o cameră întreagă de dimensiuni mari.'],
+        'puternic': ['Contrastul este puternic, deci tapetul funcționează cel mai bine pe un singur perete de accent.',
+                     'Motivul este expresiv și atrage privirea; restul camerei merită păstrat mai simplu.',
+                     'Cu un contrast atât de puternic, tapetul devine piesa principală a camerei.']}[k['contrast']]))
+    p.append(V(x, 'k4', {
+        'luminos': ['Fiind luminos, mărește vizual spațiile mici.', 'Tapetul luminos reflectă bine lumina și face holurile și camerele mici să pară mai mari.'],
+        'mediu': ['Luminozitatea medie îl face ușor de așezat lângă mobilier deschis sau închis.', 'Nu este nici foarte deschis, nici foarte închis, deci se adaptează multor camere.'],
+        'închis': ['Fiind închis la culoare, dă intimitate și se potrivește camerelor mari sau dormitoarelor.', 'Tonul închis creează o atmosferă intimă, de seară; funcționează cel mai bine cu lumină caldă.']}[k['lum']]))
+    if k['dungi']:
+        p.append(V(x, 'k5', ['Dungile verticale fac tavanul să pară mai înalt.', 'Liniile verticale alungesc vizual peretele.']))
+    p.append(V(x, 'k6', ['Încadrat cu o baghetă sau cu o cornișă albă, tapetul capătă aspect de panou clasic.',
+                         'O plintă și o cornișă albe dau tapetului un cadru curat.',
+                         'Lângă profile decorative vopsite în nuanța dominantă, efectul devine unitar.']))
+    return '<h2>%s</h2><p>%s</p>' % (V(x, 'hk', ['Culoare și motiv', 'Cum arată tapetul', 'Nuanțe și efect în cameră', 'Culori și stil']), ' '.join(p))
+
+
+def descriere(x, L, rel, sis, sc):
+    i, f, b = x['i'], x['fam'], x['brand']
+    C = '⟦%d⟧' % i
+    BR = BRAND.get(b or '', {})
+    h1 = x['_h1']
+    kw = [k for k, _ in KW.get(FAM[f][4], [])]
+    out = []
+    # 1. deschidere
+    if f in ('tapet', 'mostra'):
+        col = x['col'] or ''
+        T = TAPET.get(col, {})
+        e = x['exp'] or {}
+        mat = (e.get('atr: Material / Suport') or 'vinil').lower()
+        gr = e.get('atr: Greutate', '')
+        cam = ', '.join(amesteca(x, 'cam', ['living', 'dormitor', 'hol', 'birou', 'sufragerie', 'restaurant', 'hotel', 'showroom', 'cabinet'])[:4])
+        out.append('<p><strong>%s</strong> %s</p>' % (esc(h1), V(x, 'to', [
+            'face parte din colecția %s: %s. Este un tapet din %s, super-lavabil, potrivit pentru %s.',
+            'vine din colecția %s, unde %s. Materialul este %s, iar întreținerea e simplă; îl vezi bine în %s.',
+            'este un model din colecția %s (%s), realizat din %s și recomandat pentru %s.',
+            'aduce pe perete stilul colecției %s: %s. Suportul este %s, iar locurile potrivite sunt %s.']) % (esc(col), esc(T.get('fapt', '')), esc(mat), cam)))
+        prod = T.get('prod')
+        txt = [V(x, 'tp1', ['%s este un tapet din colecția %s%s.', 'Colecția: %s%s; codul produsului: %s.'])]
+        txt = txt[0] % ((C, esc(col), (' (%s)' % esc(prod)) if prod else '') if txt[0].startswith('%s este') else (esc(col), (' (%s)' % esc(prod)) if prod else '', C))
+        if gr:
+            txt += ' ' + V(x, 'tp2', ['Are %s, deci se comportă ca un tapet consistent, care ascunde micile denivelări.', 'Greutatea de %s îl face stabil la montaj.']) % esc(gr)
+        txt += ' ' + V(x, 'tp3', ['Îl comercializează în România %s, distribuitor, care îl livrează împreună cu adezivul potrivit și te ajută cu calculul rolelor.',
+                                  '%s, distribuitor al colecției, îți calculează rolele și îți recomandă adezivul.',
+                                  'Comandă-l de la %s, distribuitor: primești și adezivul, și calculul de role.']).replace('%s', VANZATOR, 1)
+        out.append('<h2>%s</h2><p>%s</p>' % (H(x, 'hps', H_PS), txt))
+    elif x['acc']:
+        out.append('<p><strong>%s</strong> %s</p>' % (esc(h1), V(x, 'ao', [
+            'face parte din sistemele de montaj pe care le recomandăm pentru profilele decorative din oferta %s. Folosește produsul potrivit materialului: adezivii pentru poliuretan și polimer dur nu sunt aceiași cu cei pentru polistiren sau pentru fațadă.' % VANZATOR,
+            'este unul dintre produsele de montaj din oferta %s. Alegerea adezivului depinde de materialul profilului și de suport, așa că mai jos găsești lista produselor compatibile.' % VANZATOR,
+            'completează sistemul de profile decorative din oferta %s; montajul ține doar dacă adezivul se potrivește materialului profilului.' % VANZATOR])))
+        out.append('<h2>%s</h2><p>%s</p>' % (H(x, 'hps', H_PS), V(x, 'ap', [
+            '%s este comercializat de %s, distribuitor, ca parte a sistemului de montaj pentru profile decorative.',
+            '%s îl găsești la %s, distribuitor de profile decorative, împreună cu produsele cu care se folosește.']) % (C, VANZATOR)))
+    else:
+        prod, tara = BR.get('prod'), BR.get('tara')
+        orig = ''
+        if prod and prod != b:
+            orig = ' a producătorului %s%s' % (prod, (' (%s)' % tara) if tara else '')
+        elif b == 'ADRo':
+            orig = ', sistemul de fațadă care include adezivii, rășina de chituire, amorsa și vopseaua'
+        fapt = BR.get('fapt', 'detaliile tehnice sunt în tabelul de mai jos')
+        if b in FAPT_X:
+            fapt = V(x, 'fapt', [fapt] + FAPT_X[b])
+        gam = ('gama %s%s' % (b, orig)) if b and b != 'XPS' else 'linia XPS (polistiren extrudat)' if b == 'XPS' else 'oferta noastră'
+        idn = V(x, 'id', ['Este %s %s din %s; %s.', 'Face parte din %s și este %s %s: %s.', 'Vorbim despre %s %s din %s; %s.'])
+        if idn.startswith('Face'):
+            idn = idn % (gam, un(f), proza(f), fapt)
+        else:
+            idn = idn % (un(f), proza(f), gam, fapt)
+        out.append('<p><strong>%s</strong> %s %s</p>' % (esc(h1), V(x, 'h', HOOK.get(x['zona'], HOOK['int'])), idn))
+        dims = fdim(x['dim'])
+        L_ = x['dim'].get('L')
+        s1 = V(x, 'ps1', ['%s este %s %s%s%s.', '%s: %s %s%s%s.', '%s – %s %s%s%s.']) % (
+            C, un(f), proza(f), (', ' + dims) if dims else '', (', lungime %s mm' % nr(L_)) if L_ and f not in ('coloana',) else '')
+        s2 = V(x, 'ps2', ['Materialul: %s.', 'Este realizat din %s.', 'Material: %s.']) % BR.get('mat', 'conform fișei tehnice')
+        s3 = V(x, 'ps3', ['Se montează prin lipire, cu %s.', 'Se lipește cu %s.', 'Pentru montaj folosești %s.']) % (sis[0][2] if sis else 'adezivul recomandat de producător')
+        loc = ', '.join(amesteca(x, 'loc', ZONA_LOC.get(x['zona'], ZONA_LOC['int']))[:3])
+        s4 = V(x, 'ps4', ['Îl vezi des în: %s.', 'Proiecte tipice: %s.', 'Se folosește frecvent în %s.']) % loc
+        out.append('<h2>%s</h2><p>%s</p>' % (H(x, 'hps', H_PS), ' '.join([s1] + amesteca(x, 'ord', [s2, s3, s4]) + [distrib(x)])))
+    if f in ('tapet', 'mostra') and cul_tapet(x):
+        out.append(culoare_tapet(x))
+    va = variante(x, L)
+    if va and not x['acc']:
+        out.append('<p>%s %s.</p>' % (V(x, 'va', ['Același model este disponibil și ca', 'Îl găsești și în varianta', 'Există și ca']),
+                                       ', '.join(a(y, esc(y['_h1'].split(', ', 1)[-1])) for y in va[:4])))
+    # 2. probleme rezolvate
+    pr = PROBLEME.get(f)
+    av = x['av']
+    if pr:
+        pr = list(pr) + EXTRA_PROB.get(f, [])
+        if av.get('ascunde') and f in ('cornisa', 'cornisa_led'):
+            pr.append('în spatele profilului există un spațiu gândit de producător pentru cabluri, fisuri și treceri imperfecte')
+        if av.get('baie') or (av.get('umid') and x['zona'] == 'int'):
+            pr.append('rezistă la umiditate, deci merge și în baie sau bucătărie')
+        if av.get('apa'):
+            pr.append('forma înclinată conduce apa de ploaie departe de fațadă')
+        k = min(len(pr), 3 + int(hashlib.md5((x['c'] + x['n'] + 'k').encode()).hexdigest(), 16) % 2)
+        pr = amesteca(x, 'pr', pr)[:k]
+        out.append('<h2>%s</h2><ul>%s</ul>' % (H(x, 'hpr', H_PROB), ''.join('<li>%s</li>' % esc(p[0].upper() + p[1:]) for p in pr)))
+    # 3. alegerea dimensiunii (calculată din dimensiuni + modele vecine)
+    if not x['acc'] and f not in ('tapet', 'mostra'):
+        out.append(alegere(x, L))
+    # 4. atmosferă
+    st = stil_text(x)
+    amb = V(x, 'a', AMBIENT.get(x['zona'], AMBIENT['int']))
+    if st:
+        amb += ' ' + V(x, 'st', ['%s aduce %s.', 'Ce aduce %s: %s.', 'Stilul lui %s: %s.']) % (C, '; '.join(amesteca(x, 'stl', st)[:3]))
+    if x['zona'] == 'int' and not x['acc'] and f not in ('tapet', 'mostra'):
+        amb += ' ' + V(x, 'v', [
+            'Vopsit în aceeași culoare cu tavanul, profilul se topește în arhitectură; vopsit în contrast, devine un accent.',
+            'Lasă-l alb pentru un aer luminos sau vopsește-l în tonul peretelui pentru un efect monocrom, foarte actual.',
+            'Combinat cu o plintă și un brâu din aceeași gamă, dă camerei unitate, ca într-un proiect de designer.',
+            'În tonuri închise (verde, bleumarin, antracit) profilul devine parte din culoarea peretelui și accentuează doar umbra.',
+            'Pe un perete cu tapet, încadrează motivul și îi dă un capăt clar.'])
+    if x['zona'] == 'ext':
+        amb += ' ' + V(x, 'v', [
+            'Culoarea naturală gri-nisipiu se poate păstra sau se poate vopsi în tonul fațadei.' if b == 'ADRo' else 'Se vopsește în culoarea fațadei sau în contrast, pentru a sublinia conturul.',
+            'Un contur mai închis decât fațada dă casei aer clasic; în același ton, efectul este discret și modern.',
+            'Alb pe fațadă colorată sau ton pe ton: ambele variante funcționează, în funcție de stilul casei.',
+            'Pe fațadele moderne, profilele simple vopsite ton pe ton creează doar linii de umbră, fără ornament în plus.'])
+    out.append('<h2>%s</h2><p>%s</p>' % (V(x, 'hat', H_ATM.get(x['zona'], H_ATM['int'])), amb))
+    # 5. specificații (grupate ca pe eMAG)
+    out.append(specificatii(x['_atr']))
+    # 6. cantități
+    if not x['acc']:
+        out.append('<h2>%s</h2>' % V(x, 'hc', H_CANT) + cantitati(x))
+    # 7. montaj
+    if sis or sc:
+        out.append('<h2>%s</h2><ol>%s</ol>' % (V(x, 'hm', H_MONT), ''.join('<li>%s</li>' % p for p in montaj(x, sis, sc))))
+    # 8. se potrivește cu
+    if rel:
+        li = []
+        for y, why in rel:
+            if why == 'aceeași familie' and f in ('tapet', 'mostra'):
+                r = V(y, 'r' + x['c'], ['aceeași colecție, altă nuanță', 'din aceeași colecție', 'alt model din colecția %s' % (x['col'] or '')])
+            elif why == 'aceeași familie':
+                r = V(y, 'r' + x['c'], ['aceeași gamă, dimensiune apropiată', 'din aceeași gamă, alt profil', 'alternativă din aceeași gamă']) if y['brand'] == x['brand'] else 'aceeași colecție'
+            else:
+                r = FAM[why][0].lower() if FAM[why][0] else why
+            li.append('<li>%s – %s</li>' % (a(y), r))
+        li = [li[0]] + amesteca(x, 'rel', li[1:]) if li else li
+        out.append('<h2>%s</h2><ul>%s</ul>' % (V(x, 'hr', H_REL if f not in ('tapet', 'mostra') else ['Se potrivește cu', 'Din aceeași colecție și profile asortate', 'Completează-l cu', 'Alte modele și finisaje']), ''.join(li)))
+    ns = ['<li>%s – %s</li>' % (a(p), rol) for rol, p, t in sis if p] + ['<li>%s – sculă de tăiere</li>' % a(s_) for s_ in sc]
+    if ns:
+        out.append('<h2>%s</h2><ul>%s</ul>' % (V(x, 'had', H_AD), ''.join(ns)))
+    if x['acc']:
+        prof = adezive_pentru(x, L)
+        if prof:
+            out.append('<h2>Cu ce produse se folosește</h2><ul>%s</ul>' % ''.join('<li>%s</li>' % a(y) for y in prof))
+    # 9. de ce de la noi
+    Cx = C if not (b and BR.get('prod') and BR['prod'] != b) else '%s (%s, %s)' % (C, b, BR['prod'])
+    out.append('<h2>%s</h2><p>%s</p>' % (V(x, 'hd', H_DE_CE), V(x, 'dc', DE_CE if f not in ('tapet', 'mostra') else DE_CE_TAP).format(V=VANZATOR, C=Cx)))
+    # 10. FAQ
+    faq = intrebari(x, sis)
+    out.append('<h2>%s</h2>' % H(x, 'hf', H_FAQ) + ''.join('<h3>%s</h3><p>%s</p>' % (q, r) for q, r in faq))
+    return ''.join(out), faq, kw
+
+
 def intrebari(x, sis):
     f, b, C = x['fam'], x['brand'], '⟦%d⟧' % x['i']
     BR = BRAND.get(b or '', {})
     q = []
+    Q = lambda slot, lst: V(x, slot, lst) % C
     if f in ('tapet', 'mostra'):
-        q.append(('Cu ce adeziv se lipește tapetul %s?' % C, 'Recomandăm adezivul pentru tapet vinil greu Wallfix Super Heavy, disponibil în ambalaje de 2,5, 5 și 10 kg.'))
-        q.append(('Se poate spăla tapetul %s?' % C, 'Da, este super-lavabil: se curăță cu o perie moale, apă și detergent delicat.'))
-        q.append(('Cine produce tapetul %s?' % C, 'Tapetul face parte din colecția %s%s. %s îl comercializează în România; nu este o marcă proprie.' % (
-            esc(x['col'] or ''), (' – ' + TAPET.get(x['col'] or '', {}).get('prod')) if TAPET.get(x['col'] or '', {}).get('prod') else '', VANZATOR)))
+        q.append((Q('q1', ['Cu ce adeziv se lipește tapetul %s?', 'Ce adeziv folosesc pentru %s?', 'Cu ce se montează tapetul %s?']),
+                  V(x, 'a1', ['Recomandăm adezivul pentru tapet vinil greu Wallfix Super Heavy, disponibil în ambalaje de 2,5, 5 și 10 kg.',
+                              'Wallfix Super Heavy, adezivul pentru tapet vinil greu; îl găsești în ambalaje de 2,5, 5 și 10 kg.'])))
+        q.append((Q('q2', ['Se poate spăla tapetul %s?', 'Cum se curăță %s?', 'Este lavabil tapetul %s?']),
+                  V(x, 'a2', ['Da, este super-lavabil: se curăță cu o perie moale, apă și detergent delicat.',
+                              'Se curăță ușor, cu apă, o perie moale și un detergent delicat; este super-lavabil.'])))
+        q.append((Q('q3', ['Cine produce tapetul %s?', 'Din ce colecție face parte %s?', 'Ce colecție este %s?']),
+                  'Tapetul face parte din colecția %s%s. %s este distribuitor și îl comercializează în România.' % (
+                      esc(x['col'] or ''), (' – ' + TAPET.get(x['col'] or '', {}).get('prod')) if TAPET.get(x['col'] or '', {}).get('prod') else '', VANZATOR)))
         if f == 'tapet':
-            q.append(('Câte role de %s îmi trebuie?' % C, 'Depinde de perimetrul camerei, înălțime și raportul de model. Ne trimiți dimensiunile și îți facem calculul gratuit.'))
-        return q
+            q.append((Q('q4', ['Câte role de %s îmi trebuie?', 'Cum calculez câte role de %s comand?']),
+                      V(x, 'a4', ['Depinde de perimetrul camerei, înălțime și raportul de model. Ne trimiți dimensiunile și îți facem calculul gratuit.',
+                                  'Măsoară lățimea pereților și înălțimea; noi adăugăm raportul de model și îți spunem numărul exact de role.'])))
+        return amesteca(x, 'qo', q[:2]) + q[2:]
     if x['acc']:
-        q.append(('Pentru ce profile se folosește %s?' % C, 'Vezi lista „Cu ce produse se folosește” de mai sus; dacă ai dubii, scrie-ne codul profilului și îți confirmăm compatibilitatea.'))
-        q.append(('Cine vinde %s?' % C, '%s comercializează produsul împreună cu profilele decorative compatibile.' % VANZATOR))
+        q.append((Q('q1', ['Pentru ce profile se folosește %s?', 'Cu ce profile este compatibil %s?']),
+                  'Vezi lista „Cu ce produse se folosește” de mai sus; dacă ai dubii, scrie-ne codul profilului și îți confirmăm compatibilitatea.'))
+        q.append((Q('q2', ['Cine vinde %s?', 'De unde cumpăr %s?']), '%s, distribuitor, comercializează produsul împreună cu profilele decorative compatibile.' % VANZATOR))
         return q
     lip = sis[0][2] if sis else 'adezivul recomandat de producător'
-    q.append(('Cu ce adeziv se montează %s?' % C, 'Se lipește cu %s%s.' % (lip, '; îmbinările dintre bare se fac cu ' + sis[1][2] if len(sis) > 1 and sis[1][0] == 'îmbinare' else '')))
+    q.append((Q('q1', ['Cu ce adeziv se montează %s?', 'Ce adeziv folosesc pentru %s?', 'Cum se lipește %s?']),
+              V(x, 'a1', ['Se lipește cu %s%s.', 'Adezivul recomandat este %s%s.', 'Folosește %s%s.']) % (lip, V(x, 'a1b', ['; îmbinările dintre bare se fac cu ', '; capetele barelor se lipesc cu ', ', iar pentru îmbinări ']) + sis[1][2] if len(sis) > 1 and sis[1][0] == 'îmbinare' else '')))
+    d = x['dim']
+    if d.get('H'):
+        q.append((Q('qd', ['Ce dimensiuni are %s?', 'Cât de mare este %s?', 'Care sunt dimensiunile lui %s?']),
+                  '%s%s%s.' % ('Înălțime %s mm' % nr(d['H']), (', lățime/adâncime %s mm' % nr(d['A'])) if d.get('A') else '',
+                               (', lungime %s mm' % nr(d['L'])) if d.get('L') else '')))
     if x['zona'] == 'int':
-        q.append(('Se poate vopsi %s?' % C, 'Da. Profilul vine preamorsat din fabrică; se vopsește cu vopsea pe bază de apă, după uscarea adezivului.'
+        q.append((Q('q2', ['Se poate vopsi %s?', 'Pot vopsi %s în altă culoare?', 'Cum se vopsește %s?']),
+                  'Da. Profilul vine preamorsat din fabrică; se vopsește cu vopsea pe bază de apă, după uscarea adezivului.'
                   if b in ('Arstyl', 'Wallstyl', 'Nomastyl') else 'Da, cu vopsea pe bază de apă.'))
         if x['av'].get('umid') or b in ('Arstyl', 'Wallstyl'):
-            q.append(('Pot monta %s în baie sau bucătărie?' % C, 'Da. Producătorul îl declară rezistent la umiditate, deci se poate folosi și în spații umede.'))
+            q.append((Q('q3', ['Pot monta %s în baie sau bucătărie?', 'Rezistă %s la umiditate?']),
+                      'Da. Producătorul îl declară rezistent la umiditate, deci se poate folosi și în spații umede.'))
     else:
         if b == 'ADRo':
-            q.append(('Rezistă %s la ploaie și îngheț?' % C, 'Da. Polistirenul expandat este acoperit cu rășină și nisip cuarțos, rezistent la umiditate, UV și cicluri de îngheț-dezgheț.'))
-            q.append(('Pot lipi %s direct pe polistirenul termoizolației?' % C, 'Da, se lipește cu ADRo-Fix pe tencuială, beton, BCA, cărămidă sau termoizolație finisată; pentru elemente mari se poate adăuga fixare mecanică.'))
+            q.append((Q('q3', ['Rezistă %s la ploaie și îngheț?', 'Cum se comportă %s la intemperii?', 'Este %s potrivit pentru exterior?']),
+                      V(x, 'a3', ['Da. Polistirenul expandat este acoperit cu rășină și nisip cuarțos, rezistent la umiditate, UV și cicluri de îngheț-dezgheț.',
+                                  'Da. Stratul exterior de rășină cu cuarț protejează miezul de EPS de apă, de razele UV și de îngheț.',
+                                  'Da, este gândit pentru fațadă: crusta de rășină și nisip cuarțos ține la ploaie, soare și ger.'])))
+            q.append((Q('q4', ['Pot lipi %s direct pe polistirenul termoizolației?', 'Pe ce suport se lipește %s?']),
+                      V(x, 'a4', ['Se lipește cu ADRo-Fix pe tencuială, beton, BCA, cărămidă sau termoizolație finisată; pentru elemente mari se poate adăuga fixare mecanică.',
+                                  'Pe orice suport mineral stabil: tencuială, beton, BCA, cărămidă sau sistem termoizolant finisat. Adezivul este ADRo-Fix; elementele grele primesc și dibluri.',
+                                  'ADRo-Fix prinde pe tencuială, beton, BCA, cărămidă și pe termoizolația cu masă de șpaclu; la piesele mari se adaugă fixare mecanică.'])))
+        elif b == 'XPS':
+            q.append((Q('q3', ['Trebuie vopsit %s?', 'Se poate lăsa %s nevopsit?']),
+                      'Da, polistirenul extrudat se protejează cu vopsea de fațadă după montaj; pe suporturi absorbante aplică întâi o amorsă.'))
+            q.append((Q('q4', ['De ce are %s doar 1,2 m?', 'Ce lungime are o bară %s?']),
+                      'Linia XPS are bare de 1,2 m, ușor de transportat cu mașina și de montat fără ajutor.'))
         elif b == 'Domostyl':
-            q.append(('Rezistă %s la exterior?' % C, 'Da. Gama Domostyl este concepută de Noël & Marquet pentru fațade: rezistă la umiditate și la variațiile vremii și se vopsește în culoarea fațadei.'))
-    if x['dim'].get('L') and f not in ('coloana',):
-        q.append(('Ce lungime are o bară %s?' % C, '%s mm. La comandă adaugă 10%% rezervă pentru tăieturi.' % nr(x['dim']['L'])))
-    q.append(('Cine produce %s și cine îl vinde?' % C, '%s%s. În România îl comercializează %s, care oferă și adezivii, sculele și consilierea pentru montaj.' % (
+            q.append((Q('q3', ['Rezistă %s la exterior?', 'Este %s potrivit pentru fațadă?']),
+                      'Da. Gama Domostyl este concepută de Noël & Marquet pentru fațade: rezistă la umiditate și la variațiile vremii și se vopsește în culoarea fațadei.'))
+    if d.get('L') and f not in ('coloana',) and b != 'XPS':
+        q.append((Q('qL', ['Ce lungime are o bară %s?', 'Cât de lungă este o bucată de %s?']), V(x, 'aL', ['%s mm. La comandă adaugă 10%% rezervă pentru tăieturi.', 'O bucată are %s mm; calculează cu 10%% în plus pentru colțuri.', '%s mm pe bară. Rezerva recomandată la comandă: 10%%.']) % nr(d['L'])))
+    q.append((Q('qp', ['Cine produce %s și cine îl vinde?', 'Cine este producătorul lui %s?', 'De unde provine %s?']), V(x, 'ap', ['%s%s. În România îl comercializează %s, distribuitor, care oferă și adezivii, sculele și consilierea pentru montaj.',
+                '%s%s. Îl vinde %s, ca distribuitor, împreună cu sistemul de montaj.', '%s%s. Distribuitorul de la care îl poți cumpăra este %s.']) % (
         ('Este produs de %s%s, gama %s' % (BR['prod'], (' (%s)' % BR['tara']) if BR.get('tara') else '', b)) if BR.get('prod') and BR['prod'] != b else
-        ('Face parte din gama %s' % b if b else 'Producătorul este indicat pe fișa tehnică'), '', VANZATOR)))
-    return q
+        ('Face parte din gama %s' % b if b and b != 'XPS' else 'Face parte din linia de profile din polistiren extrudat' if b == 'XPS' else 'Producătorul este indicat pe fișa tehnică'), '', VANZATOR)))
+    return [q[0]] + amesteca(x, 'qo', q[1:-1]) + [q[-1]]
 
 
 def ldx(x):
