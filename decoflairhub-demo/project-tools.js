@@ -138,11 +138,19 @@
     let draftURL = "";
     let file;
     let pdfLibrary;
-    for (const [name, list] of [["base", "baze"], ["capital", "capiteluri"]]) {
-      addOption(fields[name], "", "Fără");
-      addOption(fields[name], "consultant", "Aleg împreună cu un consultant");
-      for (const model of data[list]) addOption(fields[name], model.id, `${model.code} · ${model.label}`);
+    function addAccessoryGroup(select, models, label) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const model of models) group.append(new Option(`${model.code || model.id} · ${model.label}`, model.id));
+      select.append(group);
     }
+    for (const select of [fields.base, fields.capital]) {
+      addOption(select, "", "Fără");
+      addOption(select, "consultant", "Aleg împreună cu un consultant");
+    }
+    addAccessoryGroup(fields.base, data.baze, "Modele de bază");
+    addAccessoryGroup(fields.base, data.capiteluri, "Coduri de capitel pentru bază · de confirmat");
+    addAccessoryGroup(fields.capital, data.capiteluri, "Coduri de capitel");
 
     function updatePreview() {
       const model = data[fields.kind.value].find(row => row.id === fields.model.value);
@@ -248,7 +256,7 @@
         y += wrapped.length * 5 + 2;
       }
       doc.text(isColumn ? "X: dimensiunea stâlpului. Y: înălțimea zonei acoperite." :
-        "X: lățimea la bază. Y: distanța de la bază la vârful arcadei.", 20, y + 6);
+        "X: lățimea la bază. Y: înălțimea arcadei, maximum X ÷ 2.", 20, y + 6);
       doc.text(`Contact ofertare: ${contact}`, 20, 280);
       return doc.output("blob");
     }
@@ -273,6 +281,11 @@
       if (!model) return;
       invalidate();
       const isColumn = fields.kind.value === "coloane";
+      if (!isColumn && fields.y.valueAsNumber > fields.x.valueAsNumber / 2) {
+        status.textContent = "Pentru o arcadă, Y trebuie să fie cel mult jumătate din X.";
+        fields.y.focus();
+        return;
+      }
       const lines = [
         `Produs: ${isColumn ? "Coloană / stâlp decorativ" : "Arcadă"}`,
         `Model: ${model.label} | Cod: ${model.code}`,

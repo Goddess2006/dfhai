@@ -69,13 +69,6 @@ def numeric(value):
     return float(clean) if re.fullmatch(r"\d+(?:\.\d+)?", clean) and float(clean) > 0 else None
 
 
-def custom_callout():
-    return ('''<section class="wrap section bespoke-highlight" id="la-comanda" aria-labelledby="titlu-la-comanda">
-      <h2 id="titlu-la-comanda">Arcade și coloane la comandă</h2>
-      <p>Alege modelul, introdu cotele și pregătește o cerere de ofertă PDF.</p>'''
-            + quotation_view("") + "</section>")
-
-
 def materials_view(base):
     return f'''<nav class="inline tools-jumps" aria-label="Tipul de proiect">
       <a class="button secondary" href="#exterior-adezivi">Exterior ADRo</a>
@@ -125,7 +118,9 @@ def quotation_view(base):
         <fieldset data-column hidden disabled><legend>Detalii coloană</legend><div class="project-fields">
           <label>Ce ai măsurat la X?<select name="measure"><option>Diametru</option><option>Circumferință</option></select></label>
           <label>Finisaj<select name="finish"><option>Lis</option><option>Canelat</option></select></label>
-          <label>Bază<select name="base"></select></label><label>Capitel<select name="capital"></select></label>
+          <label>Bază (cod model)<select name="base"></select></label>
+          <label>Capitel (cod model)<select name="capital"></select></label>
+          <small class="tool-wide">Poți selecta și un cod de capitel pentru bază. Verificăm compatibilitatea la ofertare.</small>
         </div></fieldset>
         <div class="project-fields quote-contact">
           <label>Nume<input name="customer" autocomplete="name" maxlength="100" required></label>
@@ -146,9 +141,15 @@ def quotation_view(base):
       </form>
       <aside class="config-note">
         <h2>Cum măsori</h2>
-        <div data-arch-guide><div class="size-diagram arc" aria-hidden="true"><i></i><b>X</b><em>Y</em></div>
-          <p><strong>X</strong> este lățimea maximă la bază. <strong>Y</strong> este înălțimea de la bază până la vârf.</p>
-          <p>Poți solicita o arcadă dintr-un ancadrament, solbanc sau cornișă. Pentru profile și arcade mari, confirmăm fezabilitatea după cote.</p></div>
+        <div data-arch-guide>
+          <svg class="arch-diagram" viewBox="0 0 300 180" role="img" aria-label="Semicerc. X este diametrul la bază, Y este înălțimea până la vârf.">
+            <path d="M40 130 A110 110 0 0 1 260 130Z" fill="#f3e8e4" stroke="#58403c" stroke-width="2"/>
+            <g stroke="#58403c"><path d="M150 20V130" stroke-dasharray="4 3"/><path d="M40 140v18m220-18v18M40 149h220"/></g>
+            <g fill="#352a25" font-size="15" font-weight="600"><text x="159" y="79">Y</text><text x="145" y="170">X</text></g>
+          </svg>
+          <p><strong>X</strong> este lățimea măsurată între capete, la bază. <strong>Y</strong> este înălțimea de la bază până la vârf.</p>
+          <p>Pentru o jumătate de cerc, Y = X ÷ 2. Pentru un arc mai puțin înalt, introdu Y măsurat. Înălțimile peste jumătate din X depășesc semicercul.</p>
+          <p>Poți solicita o arcadă dintr-un ancadrament, solbanc sau cornișă. Confirmăm fezabilitatea după cote și după modelul profilului.</p></div>
         <div data-column-guide hidden><div class="size-diagram column" aria-hidden="true"><i></i><b>X</b><em>Y</em></div>
           <p><strong>X</strong> este diametrul sau circumferința stâlpului. <strong>Y</strong> este înălțimea zonei de acoperit.</p>
           <p>Verifică spațiul disponibil pentru bază și capitel. Indică adâncimea și forma suportului la observații dacă diferă de un stâlp rotund.</p></div>
