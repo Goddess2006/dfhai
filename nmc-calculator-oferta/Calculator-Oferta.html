@@ -1193,8 +1193,7 @@ function grupa(p){
   if(p._g!==undefined) return p._g;
   const k=norm(p.k||""), n=norm((p.n||"")+" "+(p.m||""));
   let g;
-  if(/domostyl/.test(n)) g="int";
-  else if(RX_TAP.test(k)) g="tap"; else if(RX_ACC.test(k)) g="acc"; else if(RX_EXT.test(k)) g="ext"; else if(RX_INT.test(k)) g="int";
+  if(RX_TAP.test(k)) g="tap"; else if(RX_ACC.test(k)) g="acc"; else if(RX_EXT.test(k)) g="ext"; else if(RX_INT.test(k)) g="int";
   else if(RX_TAP.test(n)) g="tap"; else if(RX_ACC.test(n)) g="acc"; else if(RX_EXT.test(n)) g="ext"; else if(RX_INT.test(n)) g="int";
   else g="alt";
   return p._g=g;

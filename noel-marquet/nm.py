@@ -73,6 +73,26 @@ def parse(u):
             'desen': SITE + sv.group(1) if sv else ''}
 
 
+def text_en(p):
+    """descrierea de design (engleză) și tipul produsului, de pe pagina /en/ — folosite la descrierile SEO"""
+    h = get(p['url'].replace('/fr/catalog/', '/en/catalog/')) or ''
+    t = [html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x))).strip()
+         for x in re.findall(r'<div class="[^"]*(?:rte|description|product-detail__text)[^"]*">(.*?)</div>', h, re.S)]
+    t = [x for x in t if len(x) > 80]
+    tip = re.search(r'<h1[^>]*>\s*<strong>.*?</strong>\s*<div>(.*?)</div>', h, re.S)
+    sec = {}
+    for k in ('Advantage', 'Application'):
+        m = re.search(r'id="collapse' + k + r'"[^>]*>(.*?)</div>\s*</div>', h, re.S)
+        if m:
+            if k == 'Advantage':  # o listă: un avantaj pe rând
+                sec[k] = [html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', li))).strip()
+                          for li in re.findall(r'<li[^>]*>(.*?)</li>', m.group(1), re.S)] or \
+                         [x.strip() for x in html.unescape(re.sub(r'<[^>]+>', '\n', m.group(1))).split('\n') if x.strip()]
+            else:
+                sec[k] = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1)))).strip()
+    return (t[0] if t else ''), (html.unescape(tip.group(1)).strip() if tip else ''), sec.get('Advantage', []), sec.get('Application', '')
+
+
 def scrape():
     idx = get(SITE + '/sitemap-catalog.xml')
     urls = set()
@@ -80,6 +100,8 @@ def scrape():
         urls |= {u for u in re.findall(r'<loc>([^<]+)</loc>', get(sm)) if '/fr/catalog/' in u}
     with ThreadPoolExecutor(4) as ex:
         res = [r for r in ex.map(parse, sorted(urls)) if r]
+        for p, (d, t, a, ap) in zip(res, ex.map(text_en, res)):
+            p['descriere_en'], p['tip_en'], p['avantaje_en'], p['aplicare_en'] = d, t, a, ap
     json.dump(res, open(PROD, 'w'), ensure_ascii=False, indent=1)
     print(len(res), 'produse ->', PROD)
 
@@ -153,6 +175,16 @@ def desen_png(u, px=1200):
     return png
 
 
+def completeaza_en():
+    """doar textele în engleză, peste produse-noel-marquet.json existent"""
+    P = json.load(open(PROD))
+    with ThreadPoolExecutor(4) as ex:
+        for p, (d, t, a, ap) in zip(P, ex.map(text_en, P)):
+            p['descriere_en'], p['tip_en'], p['avantaje_en'], p['aplicare_en'] = d, t, a, ap
+    json.dump(P, open(PROD, 'w'), ensure_ascii=False, indent=1)
+    print(sum(1 for p in P if p['avantaje_en']), 'cu avantaje din', len(P))
+
+
 def raport():
     rows = []
     for f, sursa in (('nmc-calculator-oferta/data/catalog-decoflair.json', 'decoflair.ro'), ('nmc-calculator-oferta/data/catalog.json', 'nmcromania.ro')):
@@ -172,4 +204,4 @@ def raport():
 
 
 if __name__ == '__main__':
-    {'scrape': scrape, 'potriviri': raport}[sys.argv[1]]()
+    {'scrape': scrape, 'potriviri': raport, 'en': completeaza_en}[sys.argv[1]]()

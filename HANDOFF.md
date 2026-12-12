@@ -3,6 +3,22 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Descrieri SEO/GEO/AIO în aplicația comună de listare — Claude Code, 2026-12-12
+- Cerere: descrieri de produs optimizate SEO, GEO și AIO, cu titlu SEO cu dimensiuni, meta descriere, slug sugerat, legături interne și recomandări de profile, adezivi și scule. Formulare cu Codex. Bifă pentru prefixul DF și export la alegere. Link de trimis colegilor. Utilizatorul a precizat că este vorba de aplicația de listare (decoflairhub), nu de calculatorul de ofertă.
+- `decoflairhub-comparator-preturi/seo/`:
+  - `genereaza.py` produce 1196 de fișe (median ~710 cuvinte) și scrie `seo.json`, `descrieri-seo.csv` și `exemple.md`.
+  - Cuvintele-cheie sunt din Semrush (`cuvinte-cheie.json`).
+  - Faptele vin din fișele noel-marquet.net (am adăugat `avantaje_en` și `aplicare_en` în `noel-marquet/produse-noel-marquet.json`, cu `nm.py en`) și din atributele decoflair.ro.
+  - Brandurile sunt prezentate ca ale producătorilor. Deco&Flair Hub apare ca vânzător.
+- `aplicatie_comuna.py` leagă variantele de fișe și scrie `seo.json`. `aplicatie-comuna/index.html` are vizualizarea „Descrieri SEO”:
+  - copiere pe câmpuri, previzualizare, HTML și JSON-LD;
+  - bifa pentru codurile cu prefix;
+  - adresa magazinului;
+  - export CSV, JSON sau HTML, cu domeniul și coloanele alese.
+- Codex: brief-ul de revizie este în `seo/REVIZIE-CODEX.md`. Consultarea rămâne neconfirmată, pentru că de aici nu pot apela Codex. Observațiile intră în `genereaza.py`.
+- Calculatorul de ofertă: Domostyl a trecut la „Exterior” în foile de produse.
+- Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
+
 ## Deco&Flair Hub — exterior mai vizibil si configuratoare revizuite — Codex, 2026-12-12
 Homepage cu interior/exterior in acelasi hero, fiecare cu link. Categoria exterior are imagine noua de ansamblu din `decoflair-home-exterior/` si intrare catre configuratorul de ferestre. Cele trei configuratoare au imagini din biblioteca de interior (05 si 08) si materialul `nmc-configurator-exterior/imagini/ancadramente-ferestre.webp`. Referinte catalog cu bara 2 m: FD2, WL1, NA147. Rezerva liniara implicita 0%, taiere reglabila 3 mm implicit; o bara in plus se adauga numai daca stocul liniar calculat nu acopera rezerva. Pentru chenare si ferestre se optimizeaza exact cele doua lungimi, tinand cont de pierderea dintre piese si fara adaos fictiv la o piesa intreaga. Pentru plinte perimetrul da minimul liniar; tronsoanele introduse manual permit o estimare de debitare. Plinte FD2 cu Z11, chenare WL1 cu IL18, ancadrament NA147 cu NS110. Recomandari ADEFIX/ADEFIX PLUS in functie de suport pentru WALLSTYL si ADRO-FIX/ADRo-Kit A+B pentru lipire/imbinare la exterior, conform documentatiei NOËL & MARQUET si catalogului Deco&Flair. Teste Chromium la 320/390/1440 px, calcule verificate si prin comparare exhaustiva pe cazuri mici, destinatiile produselor testate. Publicat ca versiunea 5 pe https://decoflairhub-demo.nmcromania-5784.chatgpt.site, fara cont, cu noindex. Revizia Claude Code a fost incercata la concept si executie, cu OAuth expirat. Indicator propus: accesarea fisei de profil sau adeziv dupa calcul. Site-ul live decoflair.ro nu a fost modificat.
 
