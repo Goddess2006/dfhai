@@ -12,7 +12,9 @@ from selection import CHAPTERS
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "noel-marquet"))
-from media import gallery, section
+from media import gallery
+sys.path.insert(0, str(ROOT.parent / "decoflairhub-demo"))
+from ambients import interior_picture
 
 OUT = ROOT / "livrare"
 EXPORT = ROOT.parent / "decoflair-export-migrare/produse/produse-complet.csv"
@@ -28,7 +30,7 @@ SERVICES = (
     ("Produse personalizate", "Pentru piese atipice, trimite desenul și cotele. Confirmăm ce se poate executa înainte de ofertare.", "produse-personalizate", "03-produse-personalizate.jpg"),
     ("Randări 3D", "Verifici proporțiile și relația dintre profile, culori și suprafețe înainte de montaj.", "randare-3d", "04-randari-3d.jpg"),
 )
-OFFICIAL_AMBIENTS = {"plinte": "plinte", "tavan": "tavan", "chenare": "caroiaj", "lumina": "lumina", "panouri": "panouri"}
+INTERIOR_AMBIENTS = {"plinte": "plinte", "tavan": "tavan", "chenare": "caroiaj", "lumina": "lumina", "panouri": "panouri"}
 
 AMBIENTS = {
     "plinte": ("Plintă albă cu detaliu vizibil la pardoseală", "Ambient ilustrativ"),
@@ -50,12 +52,13 @@ AMBIENTS = {
 def asset(name):
     path = ROOT / "assets" / name
     key = path.stem
-    if isinstance(name, str) and name == f"{key}.jpg" and key in OFFICIAL_AMBIENTS:
-        path = section(OFFICIAL_AMBIENTS[key])[0].file
+    if isinstance(name, str) and name == f"{key}.jpg" and key in INTERIOR_AMBIENTS:
+        relative, *_ = interior_picture(INTERIOR_AMBIENTS[key])
+        path = ROOT.parent / "decoflairhub-demo" / relative
     if name == "sectiune-fd2.jpg":
         photos, _, _ = gallery(PRODUCTS["75780"])
         path = next(photo.file for photo in photos if photo.role == "sectiune")
-    content_type = "image/png" if path.suffix == ".png" else "image/jpeg"
+    content_type = {".png": "image/png", ".webp": "image/webp"}.get(path.suffix, "image/jpeg")
     return f'data:{content_type};base64,' + b64encode(path.read_bytes()).decode()
 
 
@@ -66,8 +69,8 @@ def image(name, alt, classes="", eager=False):
 
 def ambient(key):
     alt, credit = AMBIENTS[key]
-    if key in OFFICIAL_AMBIENTS:
-        alt, credit = section(OFFICIAL_AMBIENTS[key])[1], "NOËL & MARQUET"
+    if key in INTERIOR_AMBIENTS:
+        alt, credit = interior_picture(INTERIOR_AMBIENTS[key])[1], "Ambient ilustrativ Deco&Flair"
     mode = "interior" if key in {"chenare", "lumina", "plinte", "tavan"} else key
     return (f'<figure class="ambient ambient-{mode}">{image(key + ".jpg", alt)}'
             f'<figcaption>{escape(credit)}</figcaption></figure>')

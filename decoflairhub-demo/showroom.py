@@ -2,7 +2,8 @@
 from html import escape
 from urllib.parse import quote
 
-from media import SECTIONS, section
+from ambients import interior_picture
+from media import SECTIONS
 
 THERMO = "exterior/termosistem-decorativ-placi-decorative-exterior/"
 CORNICE = "exterior/cornisa-decorativa-exterior/"
@@ -30,11 +31,11 @@ GUIDES = (
 
 def picture(base, key, alt=""):
     if key in SECTIONS:
-        photo, description = section(key)
-        path, alt = photo.public, description
+        path, description, width, height = interior_picture(key)
+        alt = alt or description
     else:
-        path = f"assets/showroom/{key}.webp"
-    return (f'<img class="editorial-image" src="{base}{path}" width="960" height="640" '
+        path, width, height = f"assets/showroom/{key}.webp", 960, 640
+    return (f'<img class="editorial-image" src="{base}{path}" width="{width}" height="{height}" '
             f'alt="{escape(alt)}" loading="lazy" decoding="async">')
 
 
@@ -175,7 +176,7 @@ def wall_section(base="", category=False):
         entries = (
             ("Două registre", "Dă ritm unui living înalt cu un brâu continuu și chenare mai scurte la bază.", "caroiaj", "produse/brau-decorativwl2-wallstyl/", "Vezi modelul WL2"),
             ("Trei panouri înalte", "Repetă același contur pe un perete lung și păstrează rosturi egale.", "chenare-hol", "produse/brau-decorativwl1-wallstyl/", "Vezi modelul WL1"),
-            ("Un perete de accent", "Combină chenarele cu un registru inferior într-o nuanță mai închisă.", "chenare-dormitor", "produse/brau-decorativwl3-wallstyl/", "Vezi modelul WL3"),
+            ("Un perete de accent", "Vopsește profilul în tonul peretelui și lasă umbra să contureze chenarul.", "chenare-dormitor", "produse/brau-decorativwl3-wallstyl/", "Vezi modelul WL3"),
         )
         return f'''<section class="section" id="modele-caroiate"><h2>Modele de caroiaje pentru pereți</h2>
           <p>Idei de compoziție cu brâuri din portofoliul nostru. Ambianțele ilustrează tipul de montaj.</p>

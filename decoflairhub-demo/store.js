@@ -3,11 +3,17 @@
   const base = document.body.dataset.base;
   const cartKey = "decoflairhub-demo-cart-v1";
   const money = new Intl.NumberFormat("ro-RO", { style: "currency", currency: "RON" });
+  const stockLimit = id => {
+    const stock = items.get(id)?.stock;
+    return stock?.state === "available" ? Math.min(999, stock.quantity ?? 999) : 0;
+  };
   let cart = {};
   try {
     const saved = JSON.parse(localStorage.getItem(cartKey));
-    cart = Object.fromEntries(Object.entries(saved ?? {}).filter(([id, quantity]) =>
-      items.has(id) && Number.isInteger(quantity) && quantity > 0 && quantity <= 999));
+    for (const [id, quantity] of Object.entries(saved ?? {})) {
+      const limit = stockLimit(id);
+      if (limit && Number.isInteger(quantity) && quantity > 0) cart[id] = Math.min(quantity, limit);
+    }
   } catch {
     // The preview still works in memory when the browser restricts storage.
   }
@@ -34,8 +40,9 @@
     if (!items.has(id) || !Number.isInteger(quantity) || quantity < 1 || quantity > 999) return;
     const status = document.querySelector("[data-add-status]");
     const next = (cart[id] ?? 0) + quantity;
-    if (next > 999) {
-      status.textContent = "Limita în demo este de 999 de bucăți per produs.";
+    const limit = stockLimit(id);
+    if (next > limit) {
+      status.textContent = `Poți adăuga în total cel mult ${limit} ${limit === 1 ? "unitate" : "unități"} din acest produs.`;
       return;
     }
     cart[id] = next;
@@ -120,6 +127,7 @@
           controls.innerHTML = '<label>Cantitate<input type="number" step="1" min="1" max="999" required></label><button type="button">Elimină</button>';
           const input = controls.querySelector("input");
           input.setAttribute("aria-label", `Cantitate pentru ${product.name}`);
+          input.max = stockLimit(id);
           input.value = quantity;
           input.addEventListener("change", () => {
             if (!input.validity.valid) {

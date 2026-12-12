@@ -470,3 +470,30 @@ html[data-access-motion] *, html[data-access-motion] *::before, html[data-access
   .materials-page .tools-jumps { margin-bottom: 20px; }
   .materials-page .tools-jumps .button { width: 100%; }
 }
+
+.stock-details { margin: .25rem 0 1rem; }
+.stock-state {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  padding: .3rem .6rem;
+  border-radius: .45rem;
+  color: #594540;
+  background: #f0e5df;
+  font-size: .86rem;
+  font-weight: 650;
+}
+.stock-state::before {
+  content: "";
+  flex: none;
+  width: .43rem;
+  height: .43rem;
+  border-radius: 50%;
+  background: currentColor;
+  align-self: center;
+}
+.stock-available { color: #395948; background: #e8eee7; }
+.stock-unavailable { color: #752f39; background: #f5e4e6; }
+.stock-note { margin: .33rem 0 .55rem; color: var(--muted); font-size: .85rem; }
+.card-copy .stock-state { margin: .48rem 0 0; }
+html[data-access-contrast] .stock-state { color: #000; background: #fff; outline: 1px solid; }

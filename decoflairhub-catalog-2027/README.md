@@ -9,7 +9,7 @@ Selecția editorială are 49 de repere din 12 capitole. Nu presupune un clasamen
 ## Surse
 
 - Reperele și atributele afișate sunt selectate după ID din `decoflair-export-migrare/produse/produse-complet.csv`. Pentru reperele de interior cu corespondent după cod sau EAN, fotografia vine din fișa oficială NOËL & MARQUET. Pentru celelalte repere se folosește imaginea disponibilă din exportul Deco&Flair.
-- Paginile de plinte, tavan, chenare, iluminat și panouri folosesc ambianțe NOËL & MARQUET. Pagina Experiență folosește cadrul 27 din [portofoliul public Deco&Flair](https://decoflair.ro/portofoliu). Paginile de servicii preiau cele patru decupaje din panorama Deco&Flair Hub. Celelalte imagini ilustrative sunt din biblioteca comună sau din proiecte Deco&Flair anterioare.
+- Paginile de plinte, tavan, chenare, iluminat și panouri folosesc selecția de ambianțe contemporane ilustrative din demo, definită în `decoflairhub-demo/ambients.py`. Pagina Experiență folosește cadrul 27 din [portofoliul public Deco&Flair](https://decoflair.ro/portofoliu). Paginile de servicii preiau cele patru decupaje din panorama Deco&Flair Hub. Celelalte imagini ilustrative sunt din biblioteca comună sau din proiecte Deco&Flair anterioare.
 - Desenele de secțiune FD2 și NA147 provin din folderele de selecție interior și exterior. Textul despre servicii și experiență se bazează pe [prezentarea publică a echipei](https://decoflair.ro/despre-noi).
 - Coperta din `assets/coperta.jpg` a fost generată pentru acest catalog cu ImageGen integrat.
 

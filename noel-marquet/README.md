@@ -30,4 +30,4 @@ catalogul oficial și este inclusă în `media/`.
 În demo sunt acoperite 210 din 267 de fișe din ramura Interior. 196 coincid și pe cod și pe EAN.
 La 14 este confirmat codul. Același model poate avea fotografie de produs, secțiune și exemple de montaj.
 Cele 57 fără corespondent își păstrează imaginea disponibilă. Imaginile de secțiune comercială (ambianțe
-de categorie) au o listă explicită în `SECTIONS`. Modulul este folosit și la generarea catalogului 2027.
+de categorie) pot rămâne ca alternative în `SECTIONS`, iar cadrele decorative contemporane se aleg din `decoflairhub-demo/ambients.py`. Modulul este folosit și la generarea catalogului 2027.
