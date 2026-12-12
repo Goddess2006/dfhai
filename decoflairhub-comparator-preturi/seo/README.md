@@ -26,3 +26,10 @@ Fără fișă: 23 de coduri de exterior fără pagină pe site și cu familie ne
 
 `descrieri-seo-deco-flair-hub.html` este un singur fișier HTML (~400 KB) cu toate descrierile produselor din listare, comprimate în pagină. Se deschide în orice browser de telefon sau calculator, fără internet, cont sau server. Are aceleași funcții ca vizualizarea din aplicație: căutare, filtru exterior/interior, „doar produsele listate”, bifă și câmp pentru prefix, copiere pe câmpuri și export CSV/JSON/HTML. Link publicat: https://claude.ai/artifact/97F8qzv9cgVKXjfKEFq7Q6.
 Refacere: `python3 pagina_partajare.py <iesirea aplicatie_comuna.py> [alegeri.json]`. `alegeri.json` conține ce e listat și prețurile alese în aplicație (colecția `alegeri` din baza aplicației comune). Șablonul este `pagina-partajare.html`.
+
+## Atribute (model eMAG) și URL-uri — 2026-12-12
+
+- Fiecare produs are o secțiune „Specificații” cu tabele pe grupe, ca pe eMAG: Caracteristici generale, Dimensiuni, Material și finisaj, Proprietăți, Montaj și întreținere, Conținut pachet, Producător și vânzător. Sunt 37 de atribute pe produs (mediana), între 13 și 44.
+- Atributele intră și în JSON-LD (`additionalProperty` / `PropertyValue`, cu grupa în `propertyID`). JSON-LD mai primește `color`, `material`, `countryOfOrigin`, `pattern`, `height`/`depth`/`width` în mm (`QuantitativeValue`, `MMT`), `itemCondition` NewCondition, `category` și `isRelatedTo` (6 produse înrudite).
+- Exportul are două coloane noi: `atribute` („Nume: valoare; …”) și `atribute_json`.
+- URL-uri: am păstrat „x” între dimensiuni. Este corect: literă mică ASCII, cum folosesc eMAG și Dedeman, iar Google tratează „-” ca separator. Nu folosim caracterul „×” (s-ar codifica %C3%97). Slug-ul se termină acum în „-mm”, de exemplu `cornisa-tavan-arstyl-z11-148x69-mm`. Toate slug-urile sunt validate cu `[a-z0-9-]` și au cel mult 84 de caractere.

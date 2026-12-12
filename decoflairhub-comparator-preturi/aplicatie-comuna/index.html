@@ -455,8 +455,8 @@ $('#dl').addEventListener('click',async()=>{
 // ---------- descrieri SEO (seo/genereaza.py): ⟦i⟧ = codul produsului i, ⟪i⟫ = codul în slug, {B} = adresa magazinului
 let SEO=null,seoP=null,VC=null,sCur='',sRows=[];
 const sv=Object.assign({df:true,base:'https://decoflair.ro/',only:true,cols:null},st.seo||{});
-const SCOLS=[['cod','Cod'],['cod_producator','Cod producător'],['brand','Brand / colecție'],['gama','Gama'],['nume_h1','Nume produs (H1)'],['titlu_seo','Titlu SEO'],['meta_descriere','Meta descriere'],['slug','Slug'],['url','URL sugerat'],['cuvinte_cheie','Cuvinte-cheie'],['descriere_html','Descriere HTML'],['descriere_text','Descriere text simplu'],['faq','Întrebări frecvente'],['json_ld','JSON-LD'],['profile_recomandate','Profile recomandate'],['adezivi_scule','Adezivi și scule'],['link_uri_interne','Legături interne (URL)'],['nr_cuvinte','Nr. cuvinte'],['pret','Preț'],['ean','EAN']];
-const SDEF=['cod','cod_producator','brand','nume_h1','titlu_seo','meta_descriere','slug','url','cuvinte_cheie','descriere_html','faq','json_ld','profile_recomandate','adezivi_scule'];
+const SCOLS=[['cod','Cod'],['cod_producator','Cod producător'],['brand','Brand / colecție'],['gama','Gama'],['nume_h1','Nume produs (H1)'],['titlu_seo','Titlu SEO'],['meta_descriere','Meta descriere'],['slug','Slug'],['url','URL sugerat'],['cuvinte_cheie','Cuvinte-cheie'],['atribute','Atribute (Nume: valoare; …)'],['atribute_json','Atribute JSON'],['descriere_html','Descriere HTML'],['descriere_text','Descriere text simplu'],['faq','Întrebări frecvente'],['json_ld','JSON-LD'],['profile_recomandate','Profile recomandate'],['adezivi_scule','Adezivi și scule'],['link_uri_interne','Legături interne (URL)'],['nr_cuvinte','Nr. cuvinte'],['pret','Preț'],['ean','EAN']];
+const SDEF=['cod','cod_producator','brand','nume_h1','titlu_seo','meta_descriere','slug','url','cuvinte_cheie','atribute','descriere_html','faq','json_ld','profile_recomandate','adezivi_scule'];
 const PRODUCATOR={Arstyl:'Noël & Marquet',Wallstyl:'Noël & Marquet',Nomastyl:'Noël & Marquet',Domostyl:'Noël & Marquet'};
 const ZN={int:'Profile decorative interior',ext:'Profile decorative exterior',tap:'Tapet',acc:'Adezivi și accesorii'};
 const snorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -472,6 +472,10 @@ function sld(row,df){const r=SEO[row.si],v=row.v,url=sv.base+sres(r.s,df);
   const p={'@context':'https://schema.org','@type':'Product',name:sres(r.h1,df),sku:scode(r.i,df),mpn:r.c,description:sres(r.m,df),url};
   if(r.b)p.brand={'@type':'Brand',name:r.b};if(v&&v.ean)p.gtin13=v.ean;if(PRODUCATOR[r.b])p.manufacturer={'@type':'Organization',name:PRODUCATOR[r.b]};
   p.offers={'@type':'Offer',priceCurrency:'RON',seller:{'@type':'Organization',name:'Deco&Flair Hub'}};if(row.pret)p.offers.price=Number(row.pret).toFixed(2);if(v&&/in stoc/i.test(v.stoc||''))p.offers.availability='https://schema.org/InStock';
+  if(r.ldx){const X=r.ldx;['color','material','countryOfOrigin','pattern'].forEach(k=>{if(X[k])p[k]=X[k]});[['height','height'],['depth','depth'],['width','width']].forEach(([k,n])=>{if(X[k])p[n]={'@type':'QuantitativeValue',value:X[k],unitCode:'MMT'}})}
+  p.itemCondition='https://schema.org/NewCondition';p.offers.itemCondition='https://schema.org/NewCondition';if(row.it&&row.it.fam)p.category=row.it&&row.it.fam;
+  if(r.atr&&r.atr.length)p.additionalProperty=r.atr.map(([g,n,v])=>({'@type':'PropertyValue',name:n,value:strip(sres(v,df)),propertyID:g}));
+  if(r.rel&&r.rel.length)p.isRelatedTo=r.rel.filter(i=>SEO[i]).slice(0,6).map(i=>({'@type':'Product',name:sres(SEO[i].h1,df),url:sv.base+sres(SEO[i].s,df)}));
   const out=[p];
   if(r.faq.length)out.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:r.faq.map(([q,a])=>({'@type':'Question',name:strip(sres(q,df)),acceptedAnswer:{'@type':'Answer',text:strip(sres(a,df))}}))});
   out.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Acasă',item:sv.base},{'@type':'ListItem',position:2,name:ZN[r.z]||ZN.int,item:sv.base+r.hub},{'@type':'ListItem',position:3,name:sres(r.h1,df),item:url}]});
@@ -519,7 +523,7 @@ function seoExport(){if(!SEO)return;saveSv();const fmt=$('#sfmt').value,sc=$('#s
   const val=(row,c)=>{const r=SEO[row.si];switch(c){
     case 'cod':return scode(r.i,df);case 'cod_producator':return r.c;case 'brand':return r.b;case 'gama':return row.it.fam;
     case 'nume_h1':return sres(r.h1,df);case 'titlu_seo':return sres(r.t,df);case 'meta_descriere':return sres(r.m,df);case 'slug':return sres(r.s,df);case 'url':return sv.base+sres(r.s,df);
-    case 'cuvinte_cheie':return r.kw.join(', ');case 'descriere_html':return sres(r.d,df);case 'descriere_text':return strip(sres(r.d,df));
+    case 'cuvinte_cheie':return r.kw.join(', ');case 'atribute':return (r.atr||[]).map(([g,n,v])=>n+': '+strip(sres(v,df))).join('; ');case 'atribute_json':return JSON.stringify(Object.fromEntries((r.atr||[]).map(([g,n,v])=>[n,strip(sres(v,df))])));case 'descriere_html':return sres(r.d,df);case 'descriere_text':return strip(sres(r.d,df));
     case 'faq':return r.faq.map(([q,a])=>strip(sres(q,df))+' – '+strip(sres(a,df))).join(' | ');case 'json_ld':return fmt==='json'?sld(row,df):JSON.stringify(sld(row,df));
     case 'profile_recomandate':return r.rel.filter(i=>SEO[i]).map(i=>scode(i,df)).join(', ');case 'adezivi_scule':return[...r.ad,...r.sc].filter(i=>SEO[i]).map(i=>scode(i,df)).join(', ');
     case 'link_uri_interne':return[...r.rel,...r.ad,...r.sc].filter(i=>SEO[i]).map(i=>sv.base+sres(SEO[i].s,df)).join(' ');
