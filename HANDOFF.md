@@ -1,7 +1,10 @@
 # Handoff
 
-Ultima actualizare: 2026-12-11
+Ultima actualizare: 2026-12-12
 Agent: Codex
+
+## Deco&Flair.ro — imagini pentru cele patru servicii — Codex, 2026-12-12
+Patru JPEG-uri 900 × 1350 px, 2:3, fara text, in `decoflair-servicii-2027/`: consultanta cu mostra de profil, parteneriat de arhitectura in jurul unei machete, executie personalizata cu imbinare la 45 de grade si randare 3D de vila pe laptop. Scene ilustrative create cu ImageGen integrat si verificate impreuna pe o plansa de contact. Directie editoriala cu lumina naturala, fildes, piatra si roz pudra stins, inspirata de biblioteca de interioare. Prompturile, destinatiile si plansa sunt in folder. Consultare Claude Code incercata la concept si revizie, cu OAuth expirat. Punct de revizie: distinctia dintre consultanta si parteneriat la latime de mobil. Indicator: rata de clic de pe card spre pagina fiecarui serviciu in primele 14 zile. Livrate ca fisiere pentru incarcare.
 
 ## Deco&Flair.ro — card de exterior cu fațada în ansamblu — Codex, 2026-12-11
 Fișierul `decoflair-home-exterior/profile-exterior-ansamblu-870x1180.jpg` este un JPEG progresiv fără text. Varianta cu cadru mai larg a fost creată cu ImageGen pornind de la imaginea minimalistă. Arată fațada din trei sferturi, cu intrarea, două ferestre frontale, o fereastră laterală și pavaj. Ancadramentele și solbancurile frontale rămân întregi și iluminate lateral. Promptul este în `decoflair-home-exterior/PROMPT.md`. Verificată prin înlocuire locală în Chromium în cardul „Ancadramente” (Journal 3, Simple Banners / Bento 9 / Left, 798, primul element), la 1888 și 390 px.
