@@ -593,7 +593,7 @@ def titluri(x):
     meta = '%s %s %s%s%s. %s. Comercializat de %s, cu adezivii potriviți.' % (scurt, b, C, fab, dl, ben, VANZATOR)
     if len(meta) + lenC > 158:
         meta = '%s %s %s%s. %s. Vândut de %s.' % (scurt, b, C, dl, ben, VANZATOR)
-    sl = '%s-%s-⟪%d⟫-%s' % (slug(scurt), slug(b), x['i'], slug(dms.replace(' mm', ''))) if dms else '%s-%s-⟪%d⟫' % (slug(scurt), slug(b), x['i'])
+    sl = '%s-%s-⟪%d⟫-%s-mm' % (slug(scurt), slug(b), x['i'], slug(dms.replace(' mm', ''))) if dms else '%s-%s-⟪%d⟫' % (slug(scurt), slug(b), x['i'])
     return h1, t, re.sub(r'\s+', ' ', meta).replace(' ,', ','), re.sub(r'-+', '-', sl).strip('-')
 
 
@@ -841,34 +841,8 @@ def descriere(x, L, rel, sis, sc):
             'Culoarea naturală gri-nisipiu se poate păstra sau se poate vopsi în tonul fațadei.' if b == 'ADRo' else 'Se vopsește în culoarea fațadei sau în contrast, pentru a sublinia conturul.',
             'Un contur mai închis decât fațada dă casei aer clasic; în același ton, efectul este discret și modern.'])
     out.append('<h2>Atmosfera pe care o creează</h2><p>%s</p>' % amb)
-    # 4. tabel tehnic
-    rows = [('Cod producător', esc(x['c'])), ('Cod produs în magazin', C)]
-    if b:
-        rows.append(('Brand / gamă', esc(b) + ((' – ' + BR['prod']) if BR.get('prod') and BR['prod'] != b else '')))
-    if x['col']:
-        rows.append(('Colecție', esc(x['col'])))
-    d = x['dim']
-    if d.get('H'): rows.append(('Înălțime', '%s mm' % nr(d['H'])))
-    if d.get('A'): rows.append(('Lățime / adâncime', '%s mm' % nr(d['A'])))
-    if d.get('d'): rows.append(('Diametru', '%s mm' % nr(d['d'])))
-    if d.get('L'): rows.append(('Lungime', '%s mm' % nr(d['L'])))
-    if BR.get('mat'): rows.append(('Material', esc(BR['mat'])))
-    e = x['exp'] or {}
-    for k, lab in (('Dimensiune rola', 'Dimensiune rolă'), ('Repetare model', 'Raport model'), ('Greutate', 'Greutate'),
-                   ('Material / Suport', 'Material / suport'), ('Lavabilitate', 'Lavabilitate')):
-        if f in ('tapet', 'mostra') and e.get('atr: ' + k):
-            rows.append((lab, esc(e['atr: ' + k])))
-    if culoare(x): rows.append(('Culoare', culoare(x)))
-    if av.get('amorsat') or b in ('Arstyl', 'Wallstyl', 'Nomastyl'): rows.append(('Finisaj', 'preamorsat din fabrică, gata de vopsit'))
-    if av.get('b_s2'): rows.append(('Reacție la foc', 'B-s2,d0 pentru anumite aplicații (certificat la cerere, conform producătorului)'))
-    elif av.get('c_s3'): rows.append(('Reacție la foc', 'poate atinge C-s3,d0 (certificat la cerere, conform producătorului)'))
-    if b == 'ADRo':
-        rows.append(('Rezistențe', 'umiditate, UV, îngheț-dezgheț, impact (fișa produsului)'))
-    if x['zona'] in ('int', 'ext') and not x['acc'] and f not in ('tapet', 'mostra'):
-        rows.append(('Utilizare', 'interior' if x['zona'] == 'int' else 'exterior, fațadă'))
-    if av.get('belgia'): rows.append(('Origine', 'fabricat în Belgia'))
-    rows.append(('Comercializat de', VANZATOR))
-    out.append('<h2>Caracteristici tehnice</h2><table>%s</table>' % ''.join('<tr><th>%s</th><td>%s</td></tr>' % r for r in rows))
+    # 4. specificații (grupate ca pe eMAG)
+    out.append(specificatii(x['_atr']))
     # 5. cantități
     if not x['acc']:
         out.append('<h2>Câte bucăți îți trebuie</h2>' + cantitati(x))
@@ -929,6 +903,180 @@ def descriere(x, L, rel, sis, sc):
     return ''.join(out), faq, kw
 
 
+LOC = {'cornisa': 'îmbinarea perete–tavan', 'cornisa_led': 'îmbinarea perete–tavan', 'plinta': 'baza peretelui', 'plinta_led': 'baza peretelui',
+       'brau': 'perete, pe orizontală', 'profil': 'perete', 'profil_led': 'perete sau tavan', 'bagheta': 'perete (chenare, casete)',
+       'set_coltar': 'colțurile chenarelor de pe perete', 'rozeta': 'tavan, în jurul lustrei', 'panou': 'perete', 'riflaj': 'perete sau tavan',
+       'accent': 'perete', 'barna': 'tavan', 'ancadrament': 'în jurul ferestrelor și ușilor', 'solbanc': 'sub fereastră', 'cornisa_ext': 'sub streașină',
+       'brau_ext': 'fațadă, pe orizontală (între etaje, deasupra soclului)', 'termosistem': 'fațadă și soclu', 'coltar_ext': 'colțurile fațadei',
+       'cheie': 'deasupra ferestrei, în centrul ancadramentului', 'consola': 'sub solbanc sau cornișă', 'arcada': 'deasupra ferestrei',
+       'coloana': 'intrări, terase, foișoare', 'capitel': 'capătul de sus al coloanei sau pilastrului', 'baza': 'baza coloanei',
+       'pilastru': 'fațadă sau perete', 'gard': 'stâlpii gardului', 'gard_coama': 'coama zidului de gard'}
+STIL_SCURT = [(r'art deco', 'art deco'), (r'minimal', 'minimalist'), (r'classic|traditional|timeless', 'clasic'), (r'ornate|ornament|floral|leaf|acanth', 'ornamental'),
+              (r'modern|contemporary', 'modern'), (r'curv|round', 'linii curbe')]
+
+
+def atribute(x, sis, sc):
+    """atributele produsului, grupate ca în fișele eMAG: [(grup, nume, valoare)]. Doar valori cunoscute."""
+    f, b, d, e, av = x['fam'], x['brand'], x['dim'], x['exp'] or {}, x['av']
+    BR = BRAND.get(b or '', {})
+    C = '⟦%d⟧' % x['i']
+    A = []
+    g = lambda grup, nume, val: val not in (None, '', []) and A.append((grup, nume, str(val)))
+    G, DIM, MAT, PROP, MON, PAC, VAN = ('Caracteristici generale', 'Dimensiuni', 'Material și finisaj', 'Proprietăți',
+                                         'Montaj și întreținere', 'Conținut pachet', 'Producător și vânzător')
+    tap, lin = f in ('tapet', 'mostra'), f in LINIARE
+    g(G, 'Tip produs', FAM[f][0] or re.sub(r'\s+', ' ', x['n']).strip())
+    g(G, 'Brand', b if b else (x['col'] and TAPET.get(x['col'], {}).get('prod', '').split(' (')[0]))
+    g(G, 'Gamă / colecție', x['col'] or (b if b in ('Arstyl', 'Wallstyl', 'Nomastyl', 'Domostyl') else ''))
+    g(G, 'Model', esc(x['c']))
+    g(G, 'Utilizare', {'int': 'interior', 'ext': 'exterior (fațadă)', 'tap': 'interior', 'acc': 'montaj profile decorative'}.get(x['zona']))
+    g(G, 'Loc de montaj', LOC.get(f))
+    if x['zona'] == 'int' and not x['acc']:
+        g(G, 'Încăperi recomandate', 'living, dormitor, hol, bucătărie' + (', baie' if av.get('umid') or b in ('Arstyl', 'Wallstyl') else '') + '; birouri, HoReCa, spații comerciale')
+    elif x['zona'] == 'ext' and not x['acc']:
+        g(G, 'Aplicații', 'case, vile, blocuri, clădiri comerciale, restaurări de fațade')
+    stl = [ro for rx, ro in STIL_SCURT if re.search(rx, low((x['nmp'] or {}).get('descriere_en', '')))]
+    g(G, 'Stil', ', '.join(stl) if stl else (e.get('atr: Stil') or '').replace(' / ', ', ').lower())
+    cul = culoare(x).replace('albă', 'alb').replace('neagră', 'negru')
+    g(G, 'Culoare', cul)
+    if f in ('cornisa_led', 'plinta_led', 'profil_led'):
+        g(G, 'Compatibil bandă LED', 'Da (iluminat indirect)')
+    if 'flex' in low(x['n']):
+        g(G, 'Flexibil', 'Da, pentru pereți curbi și suprafețe rotunjite')
+    elif lin and not x['acc']:
+        g(G, 'Flexibil', 'Nu (profil rigid)')
+    # dimensiuni
+    if d.get('H'): g(DIM, 'Înălțime', '%s mm' % nr(d['H']))
+    if d.get('A'): g(DIM, 'Lățime / adâncime', '%s mm' % nr(d['A']))
+    if d.get('d'): g(DIM, 'Diametru', '%s mm' % nr(d['d']))
+    if d.get('L'): g(DIM, 'Lungime' if f not in ('coloana', 'pilastru') else 'Înălțime totală', '%s mm (%s m)' % (nr(d['L']), nr(d['L'] / 1000)))
+    if lin and d.get('H') and d.get('A'):
+        g(DIM, 'Secțiune (aprox.)', '%s cm²' % nr(round(d['H'] * d['A'] / 100, 1)))
+    if lin and d.get('L') and f not in ('termosistem',):
+        g(DIM, 'Acoperire per bucată', '%s m liniari' % nr(d['L'] / 1000))
+    if f in ('termosistem',) and d.get('H') and d.get('L'):
+        g(DIM, 'Acoperire per bucată', '%s m²' % nr(round(d['H'] * d['L'] / 1e6, 2)))
+    if f == 'panou' and d.get('H') and d.get('A') and d['H'] * d['A'] > 20000:
+        g(DIM, 'Acoperire per bucată (aprox.)', '%s m²' % nr(round(d['H'] * d['A'] / 1e6, 3)))
+    for k, lab in (('Grosime (mm)', 'Grosime'), ('Diametru interior (mm)', 'Diametru interior'), ('Lungime l1 (mm)', 'Latura 1'), ('Lungime l2 (mm)', 'Latura 2')):
+        v = (e.get('atr: ' + k) or '').replace(' mm', '')
+        if v and not (k == 'Grosime (mm)' and d.get('A')):
+            g(DIM, lab, v + ' mm')
+    if tap:
+        rl = e.get('atr: Dimensiune rola') or ''
+        m = re.match(r'([\d.]+)\s*x\s*([\d.]+)\s*m?\s*\(([\d.]+)\s*mp\)', rl)
+        if m:
+            g(DIM, 'Lățime rolă', '%s m' % nr(float(m.group(1))))
+            g(DIM, 'Lungime rolă', '%s m' % nr(float(m.group(2))))
+            g(DIM, 'Suprafață acoperită / rolă', '%s m²' % nr(float(m.group(3))))
+        else:
+            g(DIM, 'Dimensiune panou', rl)
+        g(DIM, 'Raport model', e.get('atr: Repetare model'))
+    if f == 'riflaj':
+        g(DIM, 'Dimensiune panou', '2600 x 565 mm')
+        for k in ('Suprafata acoperita/buc', 'Numar lamele/panou', 'Distanta intre lamele', 'Grosime lamele', 'Latime lamele', 'Grosime pasla'):
+            g(DIM, k.replace('Suprafata acoperita/buc', 'Suprafață acoperită / panou').replace('Numar', 'Număr').replace('Distanta intre', 'Distanța dintre')
+              .replace('Latime', 'Lățime'), e.get('atr: ' + k))
+    # material
+    g(MAT, 'Material', BR.get('mat') or (e.get('atr: Material / Suport') if tap else ''))
+    if b == 'ADRo':
+        g(MAT, 'Strat exterior', 'rășină cu nisip cuarțos (ADRo-Quartz)')
+        g(MAT, 'Suprafață', 'texturată, minerală')
+    if b in ('Arstyl', 'Wallstyl', 'Nomastyl') or av.get('amorsat'):
+        g(MAT, 'Finisaj din fabrică', 'preamorsat, gata de vopsit')
+    if b == 'Domostyl':
+        g(MAT, 'Finisaj din fabrică', 'strat de armare alb, neted, gata de vopsit')
+    if not tap and not x['acc'] and f != 'riflaj':
+        g(MAT, 'Vopsibil', 'Da, cu vopsea pe bază de apă' if b != 'ADRo' else 'Da, cu vopsea de fațadă (de ex. ADRo-Optim) sau se lasă în culoarea naturală')
+    if tap:
+        g(MAT, 'Greutate', e.get('atr: Greutate'))
+        g(MAT, 'Lavabilitate', e.get('atr: Lavabilitate'))
+        if 'cavalli' in low(x['col'] or ''):
+            g(MAT, 'Imprimare', 'digitală')
+        g(G, 'Încăperi recomandate', 'living, dormitor, hol, birouri, spații comerciale')
+    if f == 'riflaj':
+        g(MAT, 'Material', 'lamele cu finisaj lemn pe suport de pâslă acustică')
+    # proprietăți
+    if b == 'ADRo':
+        for k, lab in (('Rezistenta la Umiditate', 'Rezistență la umiditate'), ('Rezistenta la Inghet-Dezghet', 'Rezistență la îngheț-dezgheț'),
+                       ('Rezistenta UV', 'Rezistență UV'), ('Rezistența la impact', 'Rezistență la impact'), ('Rezistența la compresiune', 'Rezistență la compresiune')):
+            g(PROP, lab, e.get('atr: ' + k) or 'Da')
+    elif b in ('Arstyl', 'Wallstyl', 'Nomastyl', 'Domostyl'):
+        g(PROP, 'Rezistență la umiditate', 'Da')  # declarat de producător pentru toate cele patru game
+        if av.get('impact') or b in ('Arstyl', 'Wallstyl'):
+            g(PROP, 'Rezistență la impact', 'Da')
+        if b == 'Domostyl':
+            g(PROP, 'Rezistență la intemperii', 'Da (umiditate și variații de temperatură)')
+        if av.get('usor') or b in ('Nomastyl', 'Domostyl'):
+            g(PROP, 'Greutate redusă', 'Da, ușor de manevrat')
+    if av.get('b_s2'):
+        g(PROP, 'Reacție la foc', 'B-s2,d0 pentru anumite aplicații (certificat la cerere)')
+    elif av.get('c_s3'):
+        g(PROP, 'Reacție la foc', 'C-s3,d0 posibil (certificat la cerere)')
+    if av.get('ascunde'):
+        g(PROP, 'Spațiu în spate pentru cabluri', 'Da')
+    if av.get('apa'):
+        g(PROP, 'Scurgerea apei', 'Da, formă înclinată')
+    if f == 'riflaj':
+        g(PROP, 'Absorbție fonică', 'Da (pâslă acustică)')
+    # montaj
+    if sis or sc:
+        g(MON, 'Mod de montaj', 'lipire' + (' + fixare mecanică opțională la elementele mari' if b == 'ADRo' else ''))
+        sup = e.get('atr: Suport aplicare') if not tap else 'perete curat, uscat, neted'
+        g(MON, 'Suport', sup)
+        for rol, p, t in sis:
+            g(MON, {'lipire': 'Adeziv de lipire', 'îmbinare': 'Adeziv de îmbinare', 'chituire': 'Chituire rosturi', 'amorsă': 'Amorsă',
+                    'vopsea': 'Vopsea recomandată', 'alternativă': 'Adeziv alternativ'}.get(rol, rol.capitalize()), t)
+        if sc:
+            g(MON, 'Scule recomandate', ', '.join(re.sub(r'\s+', ' ', s_['n']) for s_ in sc))
+        if b == 'ADRo':
+            g(MON, 'Condiții de aplicare', '5–25 °C, umiditate sub 60% (ADRo-Fix)')
+        elif sis and sis[0][1] is not None and sis[0][1]['c'] == 'Adefix':
+            g(MON, 'Condiții de aplicare', '10–30 °C (Adefix)')
+        if lin:
+            g(MON, 'Tăiere la colțuri', 'la 45°, cu cutie de tăiere')
+        if not tap and f != 'riflaj':
+            g(MON, 'Întreținere', 'se șterge cu o lavetă umedă; se poate revopsi')
+    # pachet
+    if tap:
+        g(PAC, 'Conținut', '1 mostră 50 x 50 cm' if f == 'mostra' else '1 rolă / set de fâșii')
+    elif x['acc']:
+        g(PAC, 'Conținut', re.sub(r'\s+', ' ', x['n']))
+    else:
+        m = re.search(r'(\d+)\s*buc', low(x['n']))
+        g(PAC, 'Conținut', ('set de %s bucăți' % m.group(1)) if m else ('1 bară de %s mm' % nr(d['L']) if lin and d.get('L') else '1 bucată'))
+        g(PAC, 'Unitate de vânzare', 'set' if m else 'bucată')
+    g(PAC, 'Bucăți per bax', e.get('atr: Cantitate bax'))
+    # producător / vânzător
+    prod = BR.get('prod') if BR.get('prod') and BR.get('prod') != b else (TAPET.get(x['col'] or '', {}).get('prod') if tap else '')
+    g(VAN, 'Producător', prod or (b or ''))
+    tara = BR.get('tara') or ('Italia' if tap and re.search(r'Emiliana|Italy|Italia', TAPET.get(x['col'] or '', {}).get('prod', '')) else '')
+    if av.get('belgia'):
+        tara = 'Belgia'
+    g(VAN, 'Țara de origine', tara)
+    g(VAN, 'Cod producător', esc(x['c']))
+    g(VAN, 'Cod produs magazin', C)
+    ean = e.get('ean') or (x['nmp'] or {}).get('ean')
+    g(VAN, 'EAN / GTIN-13', ean)
+    g(VAN, 'Stare', 'nou')
+    g(VAN, 'Comercializat de', VANZATOR + ' (distribuitor, nu producător)')
+    return A
+
+
+def specificatii(A):
+    """tabele pe grupe, ca secțiunea „Specificații” de pe eMAG"""
+    h, grup = ['<h2>Specificații</h2>'], None
+    for gr, n, v in A:
+        if gr != grup:
+            if grup:
+                h.append('</table>')
+            h.append('<h3>%s</h3><table>' % gr)
+            grup = gr
+        h.append('<tr><th>%s</th><td>%s</td></tr>' % (n, v))
+    h.append('</table>')
+    return ''.join(h)
+
+
 def lk(t):
     rol, p, txt = t
     return a(p, esc(txt)) if p else esc(txt)
@@ -971,7 +1119,23 @@ def intrebari(x, sis):
     return q
 
 
-def jsonld(x, faq):
+def ldx(x):
+    """câmpurile schema.org Product care au proprietate proprie (nu additionalProperty)"""
+    A = {n: v for _, n, v in x['_atr']}
+    r = {}
+    for k, n in (('color', 'Culoare'), ('material', 'Material'), ('countryOfOrigin', 'Țara de origine'), ('pattern', 'Stil')):
+        if A.get(n):
+            r[k] = A[n]
+    d = x['dim']
+    for k, n in (('height', 'H'), ('depth', 'A'), ('width', 'L')):
+        if d.get(n):
+            r[k] = d[n]
+    if d.get('d'):
+        r['width'] = d['d']
+    return r
+
+
+def jsonld(x, faq, L_=()):
     ld = [{'@context': 'https://schema.org', '@type': 'Product', 'name': x['_h1'], 'sku': '⟦%d⟧' % x['i'], 'mpn': x['c'],
            'description': x['_meta'], 'url': '{B}' + x['_slug']}]
     if x['brand'] or x['col']:
@@ -983,6 +1147,17 @@ def jsonld(x, faq):
         ld[0]['gtin13'] = x['nmp']['ean']
     if x['brand'] in BRAND and BRAND[x['brand']]['prod'] != x['brand']:
         ld[0]['manufacturer'] = {'@type': 'Organization', 'name': BRAND[x['brand']]['prod']}
+    X = ldx(x)
+    for k in ('color', 'material', 'countryOfOrigin', 'pattern'):
+        if X.get(k):
+            ld[0][k] = X[k]
+    for k in ('height', 'depth', 'width'):
+        if X.get(k):
+            ld[0][k] = {'@type': 'QuantitativeValue', 'value': X[k], 'unitCode': 'MMT'}
+    ld[0]['itemCondition'] = 'https://schema.org/NewCondition'
+    ld[0]['category'] = FAM[x['fam']][0] or 'Adezivi și accesorii'
+    ld[0]['isRelatedTo'] = [{'@type': 'Product', 'name': y['_h1'], 'url': '{B}' + y['_slug']} for y, _ in inrudite(x, L_)[:6]]
+    ld[0]['additionalProperty'] = [{'@type': 'PropertyValue', 'name': n, 'value': re.sub('<[^>]+>', '', v)} for _, n, v in x['_atr']]
     ld[0]['offers'] = {'@type': 'Offer', 'priceCurrency': 'RON', 'price': '{P}', 'availability': 'https://schema.org/InStock',
                        'seller': {'@type': 'Organization', 'name': VANZATOR}}
     if faq:
@@ -1027,13 +1202,14 @@ def main():
         sis = sistem(x, L)
         sc = scule(x, L)
         rel = inrudite(x, L)
+        x['_atr'] = atribute(x, sis, sc)
         d, faq, kw = descriere(x, L, rel, sis, sc)
         rez.append(dict(i=x['i'], l=x['l'], src=x['src'], inc=bool(x.get('inc')), c=x['c'], cd=x['cdf'], acc=x['acc'], n=x['n'], k=x['k'], fam=x['fam'], z=x['zona'],
                         b=x['brand'] or x['col'] or '', h1=x['_h1'], t=x['_title'], m=x['_meta'], s=x['_slug'],
-                        hub=FAM[x['fam']][5], kw=kw[:5], d=d, faq=faq,
+                        hub=FAM[x['fam']][5], kw=kw[:5], d=d, faq=faq, atr=x['_atr'], ldx=ldx(x),
                         rel=[y['i'] for y, _ in rel], ad=[p['i'] for _, p, _ in sis if p], sc=[s['i'] for s in sc],
                         w=len(text_plain(d).split())))
-    LD = {x['i']: jsonld(x, r['faq']) for x, r in zip(L, rez)}
+    LD = {x['i']: jsonld(x, r['faq'], L) for x, r in zip(L, rez)}
     json.dump(rez, open(os.path.join(D, 'seo.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     cod = {r['i']: r for r in rez}
 
@@ -1046,11 +1222,11 @@ def main():
         with open(os.path.join(D, fn), 'w', encoding='utf-8-sig', newline='') as fh:
             w = csv.writer(fh)
             w.writerow(['cod', 'cod_producator', 'brand', 'familie', 'zona', 'nume_produs_h1', 'titlu_seo', 'meta_descriere', 'slug', 'url_sugerat',
-                        'cuvinte_cheie', 'descriere_html', 'faq', 'json_ld', 'profile_recomandate', 'adezivi_recomandati', 'scule_recomandate', 'nr_cuvinte'])
+                        'cuvinte_cheie', 'atribute', 'descriere_html', 'faq', 'json_ld', 'profile_recomandate', 'adezivi_recomandati', 'scule_recomandate', 'nr_cuvinte'])
             for r in rez:
                 R = lambda s: rezolva(s, df)
                 w.writerow([r['cd'] if df else r['c'], r['c'], r['b'], r['fam'], r['z'], R(r['h1']), R(r['t']), R(r['m']), R(r['s']),
-                            'https://decoflair.ro/' + R(r['s']), ', '.join(r['kw']), R(r['d']),
+                            'https://decoflair.ro/' + R(r['s']), ', '.join(r['kw']), R('; '.join('%s: %s' % (n, re.sub('<[^>]+>', '', v)) for _, n, v in r['atr'])), R(r['d']),
                             R(' | '.join('%s – %s' % (q, re.sub('<[^>]+>', '', a_)) for q, a_ in r['faq'])),
                             R(json.dumps(LD[r['i']], ensure_ascii=False)),
                             ', '.join(cod[j]['cd' if df else 'c'] for j in r['rel']), ', '.join(cod[j]['c'] for j in r['ad']),

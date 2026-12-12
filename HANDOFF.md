@@ -22,6 +22,7 @@ Catalogul este in `decoflairhub-catalog-2027/livrare/`: HTML autonom cu cuprins,
 - Calculatorul de ofertă: Domostyl a trecut la „Exterior” în foile de produse.
 - Pagina de partajat: `seo/descrieri-seo-deco-flair-hub.html`, un singur fișier HTML de ~400 KB care merge offline. Are 291 de rânduri listate, cu alegerile din aplicație. Artefactul este privat: https://claude.ai/artifact/97F8qzv9cgVKXjfKEFq7Q6. Utilizatorul îl face public din Share.
 - Aplicația completă într-un singur fișier: `aplicatie_completa.py` creează `decoflairhub-listare-completa.html` (~22 MB, în .gitignore). Fișierul conține poze, listare da/nu, prețuri, comparator, SEO și exporturi, merge offline și l-am trimis utilizatorului pentru WhatsApp. Exportul CSV al aplicației comune descarcă direct și în afara Claude (`saveFile`).
+- 2026-12-12: descrierile au tabel „Specificații” cu atribute pe grupe, ca pe eMAG (mediana 37/produs). JSON-LD are additionalProperty, dimensiuni în mm, color/material/countryOfOrigin, itemCondition și isRelatedTo; exportul are coloanele atribute și atribute_json. Slug-urile păstrează „x” între dimensiuni și se termină în „-mm”. Am republicat aplicația comună și pagina SEO și am regenerat fișierul complet decoflairhub-listare-completa.html.
 - Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
 
 ## Deco&Flair Hub — exterior mai vizibil si configuratoare revizuite — Codex, 2026-12-12
