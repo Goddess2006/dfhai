@@ -1,0 +1,3137 @@
+{
+"28805": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28806": {
+"c": [
+"gri deschis",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28809": {
+"c": [
+"albastru închis",
+"gri închis",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"28810": {
+"c": [
+"alb",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28811": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28812": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28813": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28815": {
+"c": [
+"bej",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28817": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28818": {
+"c": [
+"bej",
+"maro"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28820": {
+"c": [
+"alb",
+"verde deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28821": {
+"c": [
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28822": {
+"c": [
+"bej",
+"alb",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28824": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28825": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28826": {
+"c": [
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28829": {
+"c": [
+"albastru",
+"gri închis",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"28831": {
+"c": [
+"alb"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28832": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28833": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28835": {
+"c": [
+"verde deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28836": {
+"c": [
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28841": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28843": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28845": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28847": {
+"c": [
+"gri închis",
+"gri",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28848": {
+"c": [
+"bej",
+"maro"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28849": {
+"c": [
+"albastru",
+"bej",
+"albastru închis"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"28854": {
+"c": [
+"alb",
+"gri deschis",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28855": {
+"c": [
+"verde deschis",
+"bej",
+"crem"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28856": {
+"c": [
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"28862": {
+"c": [
+"gri deschis",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28864": {
+"c": [
+"gri închis",
+"gri",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28865": {
+"c": [
+"bej",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28866": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "luminos"
+},
+"28867": {
+"c": [
+"maro",
+"bej",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"28869": {
+"c": [
+"maro",
+"bej",
+"gri închis"
+],
+"contrast": "puternic",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"28870": {
+"c": [
+"alb",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28871": {
+"c": [
+"alb",
+"bej",
+"crem"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28873": {
+"c": [
+"bej",
+"gri deschis",
+"alb"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28875": {
+"c": [
+"verde",
+"bej"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "cald",
+"lum": "luminos"
+},
+"28876": {
+"c": [
+"bej",
+"gri deschis",
+"alb"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28877": {
+"c": [
+"maro",
+"gri închis",
+"gri"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"28878": {
+"c": [
+"bej",
+"roșu",
+"roșu deschis"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "luminos"
+},
+"28879": {
+"c": [
+"maro",
+"albastru închis",
+"gri"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"28880": {
+"c": [
+"alb",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28881": {
+"c": [
+"alb",
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28882": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28883": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28884": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28885": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28886": {
+"c": [
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28887": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28888": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28890": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"28891": {
+"c": [
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"28892": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28893": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28894": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"28896": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"28897": {
+"c": [
+"gri închis",
+"verde",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45101": {
+"c": [
+"maro",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45102": {
+"c": [
+"gri",
+"gri deschis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"C45103": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45104": {
+"c": [
+"verde",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45105": {
+"c": [
+"oliv",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45106": {
+"c": [
+"maro",
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45107": {
+"c": [
+"maro"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45108": {
+"c": [
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "închis"
+},
+"C45109": {
+"c": [
+"gri deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"C45110": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"C45111": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45112": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45113": {
+"c": [
+"gri",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45114": {
+"c": [
+"oliv",
+"auriu"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45115": {
+"c": [
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"C45116": {
+"c": [
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"C45117": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45118": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45119": {
+"c": [
+"gri închis",
+"maro",
+"bej"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45120": {
+"c": [
+"gri",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "neutru",
+"lum": "luminos"
+},
+"C45121": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45122": {
+"c": [
+"gri",
+"gri închis",
+"verde"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45123": {
+"c": [
+"bej",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45124": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45125": {
+"c": [
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "închis"
+},
+"C45126": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45127": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45128": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45129": {
+"c": [
+"bej",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45130": {
+"c": [
+"bej",
+"gri închis",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45131": {
+"c": [
+"turcoaz"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"C45132": {
+"c": [
+"gri închis",
+"negru",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"C45133": {
+"c": [
+"gri închis",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45134": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45135": {
+"c": [
+"turcoaz",
+"gri închis",
+"turcoaz închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "închis"
+},
+"C45136": {
+"c": [
+"bej",
+"crem",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45137": {
+"c": [
+"gri închis",
+"maro"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C45138": {
+"c": [
+"auriu deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45139": {
+"c": [
+"turcoaz închis",
+"turcoaz"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "închis"
+},
+"C45140": {
+"c": [
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45141": {
+"c": [
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"C45142": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45143": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45144": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45145": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45146": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45147": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C45148": {
+"c": [
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C82602": {
+"c": [
+"bej",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C82603": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82605": {
+"c": [
+"gri deschis",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82606": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C82608": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82636": {
+"c": [
+"auriu deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82639": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82651": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82653": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82657": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82663": {
+"c": [
+"gri închis",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C82666": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82667": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82670": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82671": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C82672": {
+"c": [
+"crem",
+"gri deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"C83602": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C83603": {
+"c": [
+"gri deschis",
+"bej",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84601": {
+"c": [
+"negru",
+"gri închis",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"C84602": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84603": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84604": {
+"c": [
+"auriu deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84605": {
+"c": [
+"bej",
+"gri deschis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84606": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84607": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84608": {
+"c": [
+"gri",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"C84611": {
+"c": [
+"gri",
+"bej",
+"oliv"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84612": {
+"c": [
+"verde deschis",
+"alb",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84613": {
+"c": [
+"bej",
+"oliv",
+"maro"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84614": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84615": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84616": {
+"c": [
+"bej",
+"auriu deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84617": {
+"c": [
+"crem",
+"alb",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"C84618": {
+"c": [
+"gri",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"C84621": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84622": {
+"c": [
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"C84623": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84624": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84625": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84626": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84627": {
+"c": [
+"crem",
+"bej",
+"verde deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"C84631": {
+"c": [
+"maro închis",
+"maro",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"C84633": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84634": {
+"c": [
+"bej",
+"auriu deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84635": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84636": {
+"c": [
+"gri",
+"gri închis",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84637": {
+"c": [
+"bej",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84638": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84639": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84640": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84641": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84642": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84643": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84644": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84645": {
+"c": [
+"auriu deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84646": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84647": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84648": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84651": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84652": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84653": {
+"c": [
+"auriu",
+"auriu deschis",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84654": {
+"c": [
+"auriu deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84655": {
+"c": [
+"bej",
+"auriu deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84656": {
+"c": [
+"gri",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C84657": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C84658": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C85601": {
+"c": [
+"bej",
+"auriu deschis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C85602": {
+"c": [
+"albastru",
+"albastru deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "luminos"
+},
+"C85604": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C85606": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C85607": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"C85613": {
+"c": [
+"gri",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"C85614": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"C85615": {
+"c": [
+"maro",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19001": {
+"c": [
+"oliv",
+"bej",
+"auriu"
+],
+"contrast": "puternic",
+"dungi": true,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19002": {
+"c": [
+"bej",
+"negru",
+"gri închis"
+],
+"contrast": "puternic",
+"dungi": true,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19004": {
+"c": [
+"bej",
+"maro"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19005": {
+"c": [
+"bej",
+"negru",
+"oliv"
+],
+"contrast": "puternic",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19006": {
+"c": [
+"negru",
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"RC19007": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": true,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19008": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19009": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19010": {
+"c": [
+"gri",
+"gri deschis",
+"alb"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19011": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19012": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19013": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19014": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19016": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19017": {
+"c": [
+"auriu",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19018": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19019": {
+"c": [
+"gri închis",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19020": {
+"c": [
+"alb"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19021": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19023": {
+"c": [
+"negru",
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"RC19024": {
+"c": [
+"crem",
+"verde deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19025": {
+"c": [
+"gri închis",
+"negru"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19026": {
+"c": [
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19027": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19034": {
+"c": [
+"crem",
+"bej",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19035": {
+"c": [
+"gri",
+"gri închis",
+"verde deschis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19036": {
+"c": [
+"negru",
+"gri închis",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19037": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19038": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19039": {
+"c": [
+"verde deschis",
+"crem",
+"alb"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19040": {
+"c": [
+"maro închis",
+"maro"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19041": {
+"c": [
+"gri",
+"crem",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19042": {
+"c": [
+"auriu",
+"portocaliu"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19043": {
+"c": [
+"negru",
+"bej",
+"oliv"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19044": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19045": {
+"c": [
+"alb",
+"verde deschis",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19046": {
+"c": [
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19047": {
+"c": [
+"gri deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19050": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19052": {
+"c": [
+"alb",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19053": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19054": {
+"c": [
+"gri închis",
+"negru"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19055": {
+"c": [
+"gri",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19056": {
+"c": [
+"crem",
+"alb"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19057": {
+"c": [
+"bej",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19061": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19065": {
+"c": [
+"gri",
+"bej",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19066": {
+"c": [
+"bej",
+"gri"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19067": {
+"c": [
+"negru",
+"gri închis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"RC19068": {
+"c": [
+"bej",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"RC19069": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"RC19070": {
+"c": [
+"gri",
+"bej",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19071": {
+"c": [
+"gri",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19072": {
+"c": [
+"maro",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19101": {
+"c": [
+"bej",
+"negru",
+"oliv"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19102": {
+"c": [
+"auriu deschis",
+"negru",
+"oliv"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19103": {
+"c": [
+"gri închis",
+"gri",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19104": {
+"c": [
+"gri închis",
+"gri",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19105": {
+"c": [
+"negru",
+"gri închis",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19106": {
+"c": [
+"negru",
+"maro",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19107": {
+"c": [
+"turcoaz închis",
+"gri închis",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"RC19108": {
+"c": [
+"turcoaz închis",
+"gri",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"RC19109": {
+"c": [
+"turcoaz",
+"turcoaz închis",
+"verde"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"RC19110": {
+"c": [
+"turcoaz",
+"turcoaz închis",
+"verde"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"RC19111": {
+"c": [
+"negru",
+"gri închis",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19112": {
+"c": [
+"negru",
+"gri închis",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19113": {
+"c": [
+"negru",
+"gri închis",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19114": {
+"c": [
+"gri închis",
+"gri deschis",
+"negru"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"RC19115": {
+"c": [
+"negru",
+"gri închis"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"RC19116": {
+"c": [
+"negru",
+"gri",
+"oliv"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"RC19117": {
+"c": [
+"negru",
+"maro închis",
+"auriu"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19118": {
+"c": [
+"oliv",
+"maro închis",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19119": {
+"c": [
+"oliv",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19120": {
+"c": [
+"oliv",
+"maro închis",
+"gri închis"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"RC19121": {
+"c": [
+"gri închis",
+"gri",
+"negru"
+],
+"contrast": "puternic",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19122": {
+"c": [
+"gri închis",
+"gri",
+"negru"
+],
+"contrast": "puternic",
+"dungi": true,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19123": {
+"c": [
+"gri închis",
+"negru",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19124": {
+"c": [
+"gri închis",
+"negru",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19125": {
+"c": [
+"gri închis",
+"gri",
+"negru"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"RC19126": {
+"c": [
+"gri închis",
+"negru",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19127": {
+"c": [
+"gri închis",
+"gri",
+"negru"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19128": {
+"c": [
+"gri închis",
+"negru",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"RC19129": {
+"c": [
+"gri închis",
+"negru",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TCW001TCAHPUB009": {
+"c": [
+"albastru",
+"albastru deschis",
+"alb"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"TCW001TCAHPUC068": {
+"c": [
+"gri închis",
+"roșu",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TCW001TCAI5UL005": {
+"c": [
+"negru",
+"maro",
+"oliv"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"TCW001TCAI5UL007": {
+"c": [
+"albastru închis",
+"bej",
+"maro închis"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"TCW001TCAI5UL015": {
+"c": [
+"albastru închis",
+"oliv",
+"portocaliu deschis"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"TCW001TCAI5UL033": {
+"c": [
+"maro închis",
+"maro"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "închis"
+},
+"TCW001TCAI5UZ005": {
+"c": [
+"negru",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"TCW001TCAI5UZ007": {
+"c": [
+"albastru închis",
+"gri deschis",
+"gri închis"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "închis"
+},
+"TCW001TCAI5UZ022": {
+"c": [
+"alb",
+"albastru închis",
+"gri"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"TCW001TCAI8UB003": {
+"c": [
+"alb",
+"albastru închis",
+"albastru"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"TCW001TCAI8UB011": {
+"c": [
+"albastru",
+"albastru închis",
+"albastru deschis"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"TCW002TCAHPUC074": {
+"c": [
+"auriu",
+"albastru închis",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97201": {
+"c": [
+"gri",
+"gri închis",
+"bej"
+],
+"contrast": "moderat",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97202": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97203": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97204": {
+"c": [
+"bej",
+"verde deschis",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97205": {
+"c": [
+"alb",
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97206": {
+"c": [
+"gri deschis",
+"bej",
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97207": {
+"c": [
+"bej",
+"verde deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97208": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97209": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97210": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"TO97211": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97212": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97213": {
+"c": [
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97214": {
+"c": [
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97216": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "mediu"
+},
+"TO97217": {
+"c": [
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97218": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97219": {
+"c": [
+"alb"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97220": {
+"c": [
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "rece",
+"lum": "luminos"
+},
+"TO97221": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97222": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+},
+"TO97223": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97224": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97225": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97226": {
+"c": [
+"alb"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97227": {
+"c": [
+"alb",
+"gri deschis"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "luminos"
+},
+"TO97228": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97232": {
+"c": [
+"gri",
+"bej"
+],
+"contrast": "puternic",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97233": {
+"c": [
+"crem",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97234": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97235": {
+"c": [
+"auriu deschis",
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97236": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97237": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97238": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97242": {
+"c": [
+"crem"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97243": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97244": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97245": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "mediu"
+},
+"TO97246": {
+"c": [
+"bej"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "cald",
+"lum": "luminos"
+},
+"TO97247": {
+"c": [
+"gri"
+],
+"contrast": "discret",
+"dungi": false,
+"ton": "neutru",
+"lum": "mediu"
+}
+}

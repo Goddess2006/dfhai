@@ -33,3 +33,18 @@ Refacere: `python3 pagina_partajare.py <iesirea aplicatie_comuna.py> [alegeri.js
 - Atributele intră și în JSON-LD (`additionalProperty` / `PropertyValue`, cu grupa în `propertyID`). JSON-LD mai primește `color`, `material`, `countryOfOrigin`, `pattern`, `height`/`depth`/`width` în mm (`QuantitativeValue`, `MMT`), `itemCondition` NewCondition, `category` și `isRelatedTo` (6 produse înrudite).
 - Exportul are două coloane noi: `atribute` („Nume: valoare; …”) și `atribute_json`.
 - URL-uri: am păstrat „x” între dimensiuni. Este corect: literă mică ASCII, cum folosesc eMAG și Dedeman, iar Google tratează „-” ca separator. Nu folosim caracterul „×” (s-ar codifica %C3%97). Slug-ul se termină acum în „-mm”, de exemplu `cornisa-tavan-arstyl-z11-148x69-mm`. Toate slug-urile sunt validate cu `[a-z0-9-]` și au cel mult 84 de caractere.
+
+## Descrieri unice și coduri completate — 2026-12-12
+
+- Cele 23 de coduri de exterior care nu aveau descriere sunt acum generate din `selectie-exterior.csv`:
+  - NFC109 și NFC110: nume de pe site;
+  - NCO1–7 (coloane) și NP, NP3, NP20, NP46 (panouri de fațadă, familie nouă `panou_ext`): dimensiunile din centralizatorul de matrițe;
+  - linia XPS de 1,2 m (NAE…, NSE…, NCE101): dimensiunile din listarea Dedeman, material polistiren extrudat. NAE105 și NAE147 nu au dimensiuni, așa că rămân marcate „de completat”.
+  - S-a adăugat și NCL109. Codurile se compară normalizat, deci „A 119” și „A119” nu se mai dublează.
+- Textele sunt formulate diferit de la un produs la altul. Formulările se aleg stabil, după cod: deschidere, structura paragrafelor, titlurile secțiunilor, lista de probleme (amestecată și selectată), atmosferă, montaj, întrebări și răspunsuri.
+- Fiecare produs are și conținut calculat din datele lui:
+  - o secțiune nouă despre alegerea dimensiunii: proporții calculate din dimensiuni, formele din fișa Noël & Marquet, modelele vecine din aceeași gamă cu link;
+  - exemple de calcul al cantității pe scenarii diferite.
+- Similaritatea medie față de cel mai apropiat produs din aceeași familie (shingle-uri de 5 cuvinte, fără tabele și coduri) a scăzut de la 0,93 la 0,34.
+- Tapet: `culori_tapet.py` citește din poza principală de pe decoflair.ro nuanțele dominante, tonul (cald/rece), contrastul, luminozitatea și dungile. Rezultatul e în `culori-tapet.json` și ajunge în H1, în atribute, în JSON-LD (`color`) și în secțiunea „Culoare și motiv”.
+- Nu mai scriem „nu este producător”. Peste tot apare doar „distribuitor”.
