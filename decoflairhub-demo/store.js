@@ -49,7 +49,7 @@
   thumbnails.forEach((button, index) => {
     button.addEventListener("click", () => {
       gallery.src = button.dataset.photo;
-      gallery.alt = index === 0 ? mainAlt : `${mainAlt} · imaginea ${index + 1}`;
+      gallery.alt = button.dataset.photoAlt || (index === 0 ? mainAlt : `${mainAlt} · imaginea ${index + 1}`);
       thumbnails.forEach(thumb => thumb.setAttribute("aria-pressed", String(thumb === button)));
     });
   });

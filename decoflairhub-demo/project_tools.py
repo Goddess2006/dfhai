@@ -10,7 +10,7 @@ REPO = ROOT.parent
 CONTACT = "office@decoflair.ro"
 
 
-def product_data(site, out):
+def product_data(site, out, noel):
     groups = {"arcade": [], "coloane": [], "baze": [], "capiteluri": [], "exterior": [], "interior": []}
     rates = json.loads((ROOT / "consum-interior.json").read_text())
     source = (REPO / "nmc-configurator-exterior/configurator.html").read_text()
@@ -44,7 +44,8 @@ def product_data(site, out):
             face, thickness = next(iter(sizes)) if len(sizes) == 1 else (None, None)
             groups["exterior"].append({**item, "width": face, "depth": thickness})
         if pid in rates:
-            groups["interior"].append({**item, **rates[pid]})
+            photos = noel.get(pid, [])
+            groups["interior"].append({**item, **rates[pid], "image": photos[0].public if photos else item["image"]})
     for entries in groups.values():
         entries.sort(key=lambda item: (item.get("category", ""), item["code"].casefold(), item["label"]))
     (out / "date-proiecte.json").write_text(json.dumps(groups, ensure_ascii=False, separators=(",", ":")))
@@ -71,12 +72,12 @@ def numeric(value):
 
 def materials_view(base):
     return f'''<nav class="inline tools-jumps" aria-label="Tipul de proiect">
-      <a class="button secondary" href="#exterior-adezivi">Exterior ADRo</a>
-      <a class="button secondary" href="#interior-adezivi">Interior ADEFIX</a>
+      <a class="button secondary" href="#exterior-adezivi">Adezivi pentru exterior</a>
+      <a class="button secondary" href="#interior-adezivi">Adezivi pentru interior</a>
     </nav>
     <section class="page-block project-tool" data-materials id="exterior-adezivi">
-      <h2>Exterior ADRo</h2>
-      <p>Adaugă profilele efectiv montate, fără rezerva de debitare. Verifică lățimea de lipire și completează manual cotele lipsă.</p>
+      <header class="material-heading"><h2>Exterior ADRo</h2>
+      <p>Adaugă profilele efectiv montate, fără rezerva de debitare. Verifică lățimea de lipire și completează manual cotele lipsă.</p></header>
       <form data-exterior>
         <div data-rows></div>
         <div class="inline tool-actions"><button class="button secondary" type="button" data-add>Adaugă profil</button>
@@ -90,8 +91,8 @@ def materials_view(base):
       Cantitățile sunt estimative. Variantele ADRo Quartz sunt alternative.</p>
     </section>
     <section class="page-block project-tool" data-materials id="interior-adezivi">
-      <h2>Interior ADEFIX</h2>
-      <p>Alege modelele NOËL &amp; MARQUET pentru care există o rată publicată. Cantitatea se introduce în unitatea afișată pentru model.</p>
+      <header class="material-heading"><h2>Interior ADEFIX</h2>
+      <p>Alege modelele NOËL &amp; MARQUET pentru care există o rată publicată. Cantitatea se introduce în unitatea afișată pentru model.</p></header>
       <form data-interior>
         <div data-rows></div>
         <div class="inline tool-actions"><button class="button secondary" type="button" data-add>Adaugă profil</button>

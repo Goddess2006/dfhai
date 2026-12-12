@@ -5,11 +5,15 @@ from functools import lru_cache
 from html import escape
 from pathlib import Path
 import re
+import sys
 from urllib.parse import urlparse
 
 from selection import CHAPTERS
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "noel-marquet"))
+from media import gallery, section
+
 OUT = ROOT / "livrare"
 EXPORT = ROOT.parent / "decoflair-export-migrare/produse/produse-complet.csv"
 DOMAIN = "decoflairhub.ro"
@@ -24,6 +28,8 @@ SERVICES = (
     ("Produse personalizate", "Pentru piese atipice, trimite desenul și cotele. Confirmăm ce se poate executa înainte de ofertare.", "produse-personalizate", "03-produse-personalizate.jpg"),
     ("Randări 3D", "Verifici proporțiile și relația dintre profile, culori și suprafețe înainte de montaj.", "randare-3d", "04-randari-3d.jpg"),
 )
+OFFICIAL_AMBIENTS = {"plinte": "plinte", "tavan": "tavan", "chenare": "caroiaj", "lumina": "lumina", "panouri": "panouri"}
+
 AMBIENTS = {
     "plinte": ("Plintă albă cu detaliu vizibil la pardoseală", "Ambient ilustrativ"),
     "tavan": ("Rozetă și cornișe într-o zonă de dining", "Ambient ilustrativ"),
@@ -42,8 +48,15 @@ AMBIENTS = {
 
 @lru_cache(maxsize=None)
 def asset(name):
-    content_type = "image/png" if name.endswith(".png") else "image/jpeg"
-    return f'data:{content_type};base64,' + b64encode((ROOT / "assets" / name).read_bytes()).decode()
+    path = ROOT / "assets" / name
+    key = path.stem
+    if isinstance(name, str) and name == f"{key}.jpg" and key in OFFICIAL_AMBIENTS:
+        path = section(OFFICIAL_AMBIENTS[key])[0].file
+    if name == "sectiune-fd2.jpg":
+        photos, _, _ = gallery(PRODUCTS["75780"])
+        path = next(photo.file for photo in photos if photo.role == "sectiune")
+    content_type = "image/png" if path.suffix == ".png" else "image/jpeg"
+    return f'data:{content_type};base64,' + b64encode(path.read_bytes()).decode()
 
 
 def image(name, alt, classes="", eager=False):
@@ -53,6 +66,8 @@ def image(name, alt, classes="", eager=False):
 
 def ambient(key):
     alt, credit = AMBIENTS[key]
+    if key in OFFICIAL_AMBIENTS:
+        alt, credit = section(OFFICIAL_AMBIENTS[key])[1], "NOËL & MARQUET"
     mode = "interior" if key in {"chenare", "lumina", "plinte", "tavan"} else key
     return (f'<figure class="ambient ambient-{mode}">{image(key + ".jpg", alt)}'
             f'<figcaption>{escape(credit)}</figcaption></figure>')
@@ -89,12 +104,14 @@ def product(pid, title, chapter_title, family):
     source = row["url_vechi"]
     assert urlparse(source).hostname == "decoflair.ro", source
     code = row["cod_produs"]
+    official, _, _ = gallery(row) if family == "Interior" or pid in {"77207", "83016"} else ([], "", "")
+    photo = official[0].file if official else f"produse/{pid}.jpg"
     specifications = product_details(row)
     spec = f'<p class="spec">{escape(specifications)}</p>' if specifications else ""
     search = " ".join((title, code, chapter_title, family, row["nume"], row["producator"]))
     return (f'<article class="product" id="produs-{pid}" data-product="{pid}" data-search="{escape(search)}">'
             f'<a class="product-image" href="{escape(source)}" aria-label="Fișă de produs: {escape(title)}">'
-            f'{image(f"produse/{pid}.jpg", title)}</a><div class="product-info"><h3>{escape(title)}</h3>'
+            f'{image(photo, title)}</a><div class="product-info"><h3>{escape(title)}</h3>'
             f'<p class="product-code">{escape(code) if len(code) < 31 else f"Ref. {pid}"}</p>'
             f'{spec}'
             f'<div class="product-actions screen"><a href="{escape(source)}">Fișa produsului</a>'

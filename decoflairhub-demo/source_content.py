@@ -21,12 +21,13 @@ def old_key(url):
 
 
 class EditorialHTML(HTMLParser):
-    def __init__(self, source_url, base, routes, local_images):
+    def __init__(self, source_url, base, routes, local_images, include_images):
         super().__init__()
         self.source_url = source_url
         self.base = base
         self.routes = routes
         self.local_images = local_images
+        self.include_images = include_images
         self.parts = []
         self.skip = []
 
@@ -62,6 +63,8 @@ class EditorialHTML(HTMLParser):
             if address := self.address(attrs["href"]):
                 output["href"] = address
         if tag == "img":
+            if not self.include_images:
+                return
             source = attrs.get("src", "")
             parsed = urlsplit(urljoin(self.source_url, source))
             if source in self.local_images:
@@ -100,8 +103,8 @@ class EditorialHTML(HTMLParser):
             self.parts.append(escape(data, quote=False))
 
 
-def editorial(source, source_url, base, routes, local_images=None):
-    parser = EditorialHTML(source_url, base, routes, local_images or {})
+def editorial(source, source_url, base, routes, local_images=None, *, include_images=True):
+    parser = EditorialHTML(source_url, base, routes, local_images or {}, include_images)
     parser.feed(source)
     parser.close()
     return "".join(parser.parts)

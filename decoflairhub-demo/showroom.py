@@ -2,6 +2,8 @@
 from html import escape
 from urllib.parse import quote
 
+from media import SECTIONS, section
+
 THERMO = "exterior/termosistem-decorativ-placi-decorative-exterior/"
 CORNICE = "exterior/cornisa-decorativa-exterior/"
 WINDOW = "exterior/ancadramente-ferestre/"
@@ -18,16 +20,21 @@ SOCIAL = (
 
 GUIDES = (
     ("Chenare decorative", "Alege ritmul și proporțiile înainte să tai primul brâu.", "caroiaj", "inspiratie/articole/chenare-decorative-perete-modele-dimensiuni-proportii/", RAILS, "Vezi brâurile"),
-    ("Cornișe pentru lumină indirectă", "Vezi unde poți ascunde banda LED și cum se schimbă lumina din cameră.", "lumina-guide", "inspiratie/articole/cornisa-led-iluminat-indirect-eleganta-interior/", "interior/profil-banda-led/", "Vezi profilele LED"),
+    ("Cornișe pentru lumină indirectă", "Vezi unde poți ascunde banda LED și cum se schimbă lumina din cameră.", "lumina", "inspiratie/articole/cornisa-led-iluminat-indirect-eleganta-interior/", "interior/profil-banda-led/", "Vezi profilele LED"),
     ("Fațade de case", "Leagă ancadramentele, cornișa și colțurile într-o singură compoziție.", "termo-vila", "inspiratie/articole/cele-mai-frumoase-fatade-de-case/", "exterior/", "Vezi gama de exterior"),
     ("Termosistem decorativ", "Alege liniile panoului în funcție de volum, ferestre și lumină.", "termo-detaliu", "inspiratie/termosisteme-decorative/", THERMO, "Vezi panourile"),
     ("Coloane decorative", "Verifică proporțiile corpului, bazei și capitelului.", "comanda", "inspiratie/articole/coloane-decorative-exterior-ghid-alegere-montaj/", "produse-la-comanda/", "Mergi la configurator"),
-    ("Plinte decorative", "Alege înălțimea plintei și trecerea dintre pardoseală și perete.", "podea-guide", "inspiratie/articole/cum-alegi-plinta-decorativa-perfecta/", "interior/plinta-polimer-decorativa/", "Vezi plintele"),
+    ("Plinte decorative", "Alege înălțimea plintei și trecerea dintre pardoseală și perete.", "pardoseala", "inspiratie/articole/cum-alegi-plinta-decorativa-perfecta/", "interior/plinta-polimer-decorativa/", "Vezi plintele"),
 )
 
 
 def picture(base, key, alt=""):
-    return (f'<img class="editorial-image" src="{base}assets/showroom/{key}.webp" width="960" height="640" '
+    if key in SECTIONS:
+        photo, description = section(key)
+        path, alt = photo.public, description
+    else:
+        path = f"assets/showroom/{key}.webp"
+    return (f'<img class="editorial-image" src="{base}{path}" width="960" height="640" '
             f'alt="{escape(alt)}" loading="lazy" decoding="async">')
 
 
@@ -168,7 +175,7 @@ def wall_section(base="", category=False):
         entries = (
             ("Două registre", "Dă ritm unui living înalt cu un brâu continuu și chenare mai scurte la bază.", "caroiaj", "produse/brau-decorativwl2-wallstyl/", "Vezi modelul WL2"),
             ("Trei panouri înalte", "Repetă același contur pe un perete lung și păstrează rosturi egale.", "chenare-hol", "produse/brau-decorativwl1-wallstyl/", "Vezi modelul WL1"),
-            ("Un perete de accent", "Grupează chenarele în jurul patului sau pe peretele din spatele canapelei.", "chenare-dormitor", "produse/brau-decorativwl3-wallstyl/", "Vezi modelul WL3"),
+            ("Un perete de accent", "Combină chenarele cu un registru inferior într-o nuanță mai închisă.", "chenare-dormitor", "produse/brau-decorativwl3-wallstyl/", "Vezi modelul WL3"),
         )
         return f'''<section class="section" id="modele-caroiate"><h2>Modele de caroiaje pentru pereți</h2>
           <p>Idei de compoziție cu brâuri din portofoliul nostru. Ambianțele ilustrează tipul de montaj.</p>

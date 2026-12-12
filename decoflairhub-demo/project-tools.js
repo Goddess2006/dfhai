@@ -39,7 +39,11 @@
     const rates = form.querySelector("[data-rates]");
     if (rates) resultRows.forEach((row, i) => rates.insertAdjacentHTML("beforeend",
       `<label>${row.name} (${row.unit}/${row.denominator})<input name="rate-${i}" type="number" step="0.001" min="0" max="100" value="${row.rate}" required></label>`));
-    const reset = () => { results.textContent = "Calculează după ce completezi sau modifici cotele."; };
+    const reset = () => { results.textContent = ""; };
+    function syncRemoveButtons() {
+      const onlyOne = container.children.length === 1;
+      for (const button of container.querySelectorAll("[data-remove]")) button.hidden = onlyOne;
+    }
     function addRow() {
       const row = document.createElement("fieldset");
       row.innerHTML = `<legend>Profil</legend><div class="project-fields">
@@ -48,7 +52,7 @@
         <label>Lungime montată pe bară (m)<input type="number" name="length" min="0.001" max="20" step="0.001" value="2" required></label>
         <label>Lățime de lipire (mm)<input type="number" name="width" min="1" max="3000" step="0.1" required></label>
         <label>Grosime (mm)<input type="number" name="depth" min="1" max="3000" step="0.1" required></label>` :
-        `<label>Cantitate (<span data-unit>alege modelul</span>)<input type="number" name="quantity" min="0.01" max="20000" step="0.01" required></label>`}
+        `<label><span>Cantitate (<span data-unit>alege modelul</span>)</span><input type="number" name="quantity" min="0.01" max="20000" step="0.01" required></label>`}
         <button class="button secondary" type="button" data-remove>Elimină rândul</button></div>`;
       container.append(row);
       const select = row.querySelector("select");
@@ -66,9 +70,13 @@
       });
       row.querySelector("[data-remove]").addEventListener("click", () => {
         if (container.children.length === 1) return;
+        const focusTarget = row.nextElementSibling || row.previousElementSibling;
         row.remove();
+        syncRemoveButtons();
+        focusTarget.querySelector("select").focus();
         reset();
       });
+      syncRemoveButtons();
       reset();
       return select;
     }

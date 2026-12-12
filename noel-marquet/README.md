@@ -19,3 +19,15 @@ CUBE, CORAL…); acestea își păstrează pozele de pe decoflair.ro / nmcromani
 
 Refacere completă: `python3 noel-marquet/nm.py scrape && python3 noel-marquet/imagini_selectie.py && (cd nmc-calculator-oferta && python3 tools/imagini_nm.py && python3 build.py)`,
 apoi aplicațiile de listare (`tools/aplicatie_listare.py`), `aplicatie_comuna.py` și `propunere-listare/export_dev.py`.
+
+## Demo Deco&Flair Hub
+
+`media.py` folosește potrivirea `nm.potrivire` pe cod și EAN din export și leagă imaginile locale prin identificatorul
+asset din URL-ul oficial. Site-ul `noel-marquet.ro` redirecționează către `noel-marquet.be`; biblioteca locală
+folosește URL-urile aceleiași galerii de pe `noel-marquet.net`. Fotografia ADEFIX PLUS provine direct din
+catalogul oficial și este inclusă în `media/`.
+
+În demo sunt acoperite 210 din 267 de fișe din ramura Interior. 196 coincid și pe cod și pe EAN.
+La 14 este confirmat codul. Același model poate avea fotografie de produs, secțiune și exemple de montaj.
+Cele 57 fără corespondent își păstrează imaginea disponibilă. Imaginile de secțiune comercială (ambianțe
+de categorie) au o listă explicită în `SECTIONS`. Modulul este folosit și la generarea catalogului 2027.

@@ -428,3 +428,45 @@ html[data-access-motion] *, html[data-access-motion] *::before, html[data-access
   .exterior-zone-grid .editorial-card p { font-size: .9rem; }
 }
 .sal-badge img { width: 250px; height: 50px; max-width: 100%; object-fit: contain; }
+.page-visual .technical-image { object-fit: contain; background: #fff; }
+.page-visual .gallery > img { object-fit: contain; background: #fff; }
+
+.materials-page { width: min(100%, 850px); margin-inline: auto; }
+.materials-page .page-intro { text-align: center; margin-bottom: clamp(20px, 4vw, 40px); }
+.materials-page .page-intro p { margin-inline: auto; }
+.materials-page .tools-jumps { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem; }
+.materials-page .button { border-radius: 12px; min-height: 48px; }
+.materials-page .tools-jumps .button { border-radius: 999px; }
+.materials-page .project-tool {
+  border-radius: 20px;
+  padding: clamp(14px, 3.7vw, 36px);
+  box-shadow: 0 8px 26px #47322c0b;
+}
+.material-heading { margin-bottom: clamp(18px, 2.8vw, 26px); }
+.material-heading p { max-width: 62ch; }
+.materials-page fieldset { border-radius: 14px; padding: clamp(12px, 2vw, 20px); }
+.materials-page .project-fields { gap: clamp(10px, 2vw, 17px); align-items: end; }
+.materials-page .project-fields input, .materials-page .project-fields select {
+  min-height: 48px;
+  padding-inline: .75rem;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+.materials-page [data-remove] { justify-self: start; }
+.materials-page [data-exterior] [data-remove] { grid-column: 1 / -1; }
+.materials-page .tool-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; }
+.materials-page [data-results]:not(:empty) {
+  padding: 1rem clamp(12px, 2.5vw, 24px);
+  margin-top: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.materials-page [data-results] > p:first-child { margin-top: 0; font-weight: 650; }
+.materials-page .material-results { margin-bottom: 0; }
+@media (max-width: 520px) {
+  .materials-page .project-fields { grid-template-columns: minmax(0, 1fr); }
+  .materials-page .tool-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .materials-page .tools-jumps { margin-bottom: 20px; }
+  .materials-page .tools-jumps .button { width: 100%; }
+}
