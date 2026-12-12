@@ -178,6 +178,49 @@
   if (!calculator) return;
   const result = document.querySelector("[data-config-result]");
   const formatLength = new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 3 });
+  const metres = mm => formatLength.format(mm / 1000);
+
+  function packCuts(lengths, bar, kerf) {
+    const remaining = [];
+    for (const cut of [...lengths].sort((a, b) => b - a)) {
+      const size = cut + kerf;
+      const index = remaining.findIndex(free => free >= size);
+      if (index < 0) remaining.push(bar - cut);
+      else remaining[index] -= size;
+    }
+    return remaining.length;
+  }
+
+  function packFrame(short, long, shortCount, longCount, bar, kerf) {
+    const capacity = bar + kerf;
+    const small = short + kerf;
+    const large = long + kerf;
+    const lowerBound = Math.ceil((small * shortCount + large * longCount) / capacity);
+    if (small === large) return Math.ceil((shortCount + longCount) / Math.floor(capacity / small));
+
+    const cuts = [...Array(shortCount).fill(short), ...Array(longCount).fill(long)];
+    const upperBound = packCuts(cuts, bar, kerf);
+    if (lowerBound === upperBound) return upperBound;
+
+    // At a fixed count of long pieces per bar, keep the maximum room for short pieces.
+    const maxLong = Math.min(longCount, Math.floor(capacity / large));
+    const shortSlots = Array.from({ length: maxLong + 1 },
+      (_, count) => Math.floor((capacity - count * large) / small));
+    let best = Array(longCount + 1).fill(-1);
+    best[0] = 0;
+    for (let bars = 1; bars < upperBound; bars += 1) {
+      const next = Array(longCount + 1).fill(-1);
+      for (let used = 0; used <= Math.min(longCount, (bars - 1) * maxLong); used += 1) {
+        if (best[used] < 0) continue;
+        for (let added = 0; added <= Math.min(maxLong, longCount - used); added += 1) {
+          next[used + added] = Math.max(next[used + added], best[used] + shortSlots[added]);
+        }
+      }
+      if (bars >= lowerBound && next[longCount] >= shortCount) return bars;
+      best = next;
+    }
+    return upperBound;
+  }
 
   calculator.addEventListener("submit", event => {
     event.preventDefault();
@@ -187,43 +230,67 @@
     const height = mm("height");
     const bar = mm("bar");
     const reserve = fields.reserve.valueAsNumber;
+    const kerf = fields.kerf.valueAsNumber;
     let length;
     let bars;
+    let linear = false;
 
     if (calculator.dataset.config === "plinte") {
-      length = 2 * (width + height) - mm("openings");
-      if (length <= 0) {
-        result.textContent = "Totalul golurilor trebuie să fie mai mic decât perimetrul camerei.";
-        return;
+      const input = fields.runs.value.trim();
+      if (input) {
+        const parts = input.split(/[;\s]+/).filter(Boolean);
+        const runs = parts.map(segment => /^\d+(?:[.,]\d{1,3})?$/.test(segment) ? Math.round(Number(segment.replace(",", ".")) * 1000) : NaN);
+        if (!runs.length || runs.length > 200 || runs.some(run => !Number.isFinite(run) || run < 10 || run > 100000)) {
+          result.textContent = "Introdu între 1 și 200 de tronsoane, fiecare de la 0,01 la 100 m. Separă cotele prin punct și virgulă.";
+          return;
+        }
+        length = runs.reduce((sum, run) => sum + run, 0);
+        const wholeBars = runs.reduce((sum, run) => sum + Math.floor(run / bar), 0);
+        bars = wholeBars + packCuts(runs.map(run => run % bar).filter(Boolean), bar, kerf);
+      } else {
+        length = 2 * (width + height) - mm("openings");
+        if (length <= 0) {
+          result.textContent = "Totalul golurilor trebuie să fie mai mic decât perimetrul camerei.";
+          return;
+        }
+        linear = true;
+        bars = Math.ceil(length / bar);
       }
-      bars = Math.ceil(length / bar);
     } else {
       const count = fields.count.valueAsNumber;
-      const twoWidths = fields.sides?.value !== "3";
-      const segments = Array.from({ length: count }, () =>
-        twoWidths ? [width, width, height, height] : [width, height, height]).flat();
-      length = segments.reduce((sum, segment) => sum + segment, 0);
-      // Allow 5 mm per cut. Pack longest pieces first, keeping reusable offcuts.
-      const cuts = segments.map(segment => segment + 5).sort((a, b) => b - a);
-      if (cuts[0] > bar) {
-        result.textContent = "O latură, cu adaosul de tăiere de 5 mm, depășește lungimea barei.";
+      const widths = (fields.sides?.value === "3" ? 1 : 2) * count;
+      const heights = 2 * count;
+      length = width * widths + height * heights;
+      if (Math.max(width, height) > bar) {
+        result.textContent = "O latură depășește lungimea barei. Alege o bară mai lungă sau stabilește separat poziția îmbinării.";
         return;
       }
-      const remaining = [];
-      cuts.forEach(cut => {
-        const index = remaining.findIndex(free => free >= cut);
-        if (index === -1) remaining.push(bar - cut);
-        else remaining[index] -= cut;
-      });
-      bars = remaining.length;
+      bars = width <= height
+        ? packFrame(width, height, widths, heights, bar, kerf)
+        : packFrame(height, width, heights, widths, bar, kerf);
     }
 
-    const extra = Math.ceil((length * reserve) / (100 * bar));
-    const total = bars + extra;
-    const label = total === 1 ? "bară estimată" : "bare estimate";
-    result.textContent = `${formatLength.format(length / 1000)} m utili · ${total} ${label}`
-      + (extra ? ` (inclusiv ${extra} rezervă).` : ".");
+    const total = Math.max(bars, Math.ceil(length * (100 + reserve) / (100 * bar)));
+    const label = total === 1 ? "bară" : "bare";
+    const details = [];
+    if (linear) details.push("Minim liniar, cu îmbinări. Introdu tronsoanele pentru a ține cont de tăieturi.");
+    if (total > bars) details.push(`Include ${total - bars} ${total - bars === 1 ? "bară suplimentară" : "bare suplimentare"} pentru rezerva netă.`);
+    else if (reserve) details.push("Rezerva liniară aleasă este deja acoperită de lungimea barelor din calcul.");
+    result.textContent = `${metres(length)} m utili · ${total} ${label}.` + (details.length ? ` ${details.join(" ")}` : "");
   });
+
+  const substrate = document.querySelector("[data-substrate]");
+  function updateRecommendedAdhesive() {
+    document.querySelectorAll("[data-adhesive-for]").forEach(card => {
+      const preferred = card.dataset.adhesiveFor === substrate.value;
+      card.classList.toggle("adhesive-preferred", preferred);
+      card.querySelector("[data-adhesive-selected]").hidden = !preferred;
+    });
+  }
+  if (substrate) {
+    substrate.addEventListener("change", updateRecommendedAdhesive);
+    updateRecommendedAdhesive();
+  }
 
   calculator.addEventListener("input", () => {
     result.textContent = "Dimensiunile s-au schimbat. Calculează din nou.";
