@@ -25,3 +25,7 @@ Pagina aplicației comune e `aplicatie-comuna/index.html`; scriptul o copiază l
 ## Descrieri SEO în aplicația comună
 
 `seo/genereaza.py` scrie pentru fiecare produs un nume (H1), un titlu SEO cu dimensiuni, o meta descriere, un slug, o descriere lungă (problemă rezolvată, atmosferă, date tehnice, cantități, montaj, FAQ), JSON-LD și legături interne către profile, adezivi și scule. Detaliile sunt în `seo/README.md`. `aplicatie_comuna.py` leagă fiecare variantă de fișa ei, după slug și apoi după cod, și pune `seo.json` lângă aplicație. În aplicație, vizualizarea **Descrieri SEO** are bifa pentru prefixul DF și exportul la alegere (CSV, JSON sau HTML; ce produse; ce coloane). Acoperire: 742 din cele 765 de produse ale aplicației.
+
+## Aplicația completă într-un singur fișier (WhatsApp)
+
+`aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.

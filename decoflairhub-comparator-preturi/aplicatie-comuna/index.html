@@ -230,7 +230,7 @@ const CLS=['A','B','C','X'],TABS=['Toate','A','B','ACC','C','X'];
 const TIP={produs:'produs',aplicare:'aplicare',sectiune:'secțiune'};
 const LKEY='dfh-listare-comun-v1';
 let D,I={},st={prefix:'DF',it:{}},sel=new Set(),fG='',fT='Toate',cur='',db=null;
-try{Object.assign(st,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
+try{const ls=localStorage.getItem(LKEY);Object.assign(st,ls?JSON.parse(ls):(window.__ALEGERI?{it:window.__ALEGERI}:{}))}catch(e){}  // __ALEGERI: alegerile de pornire din versiunea fișier unic
 const PK={},IMG={};
 const pack=n=>PK[n]||(PK[n]=fetch(`img/p${n}.json`).then(r=>r.json()).then(o=>{Object.assign(IMG,o);return o}).catch(()=>({})));
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}},{rootMargin:'400px'});
@@ -449,9 +449,7 @@ function csv(){
   return '﻿'+out.join('\r\n');
 }
 $('#dl').addEventListener('click',async()=>{
-  const name=`listare-decoflairhub-${st.prefix}.csv`,data=csv();
-  try{const dw=await window.claude?.use?.('downloads');if(!dw)throw 0;try{await dw.save({filename:name,data})}catch(e){await dw.save({filename:name,data:new Blob([data],{type:'text/csv'})})}$('#save').textContent='Descărcat '+name}
-  catch(e){try{await navigator.clipboard.writeText(data);$('#save').textContent='Descărcarea nu e disponibilă aici; CSV-ul a fost copiat'}catch(err){$('#save').textContent='Descărcarea nu e disponibilă aici'}}
+  const name=`listare-decoflairhub-${st.prefix}.csv`;saveFile(name,csv(),'text/csv');
 });
 
 // ---------- descrieri SEO (seo/genereaza.py): ⟦i⟧ = codul produsului i, ⟪i⟫ = codul în slug, {B} = adresa magazinului
