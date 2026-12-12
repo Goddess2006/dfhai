@@ -7,6 +7,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from migration_data import EXPORT, POLICIES, SERVICES, Migration, source_image
+from project_tools import custom_callout, materials_view, product_data, quotation_view
 from source_content import editorial, old_key
 
 ROOT = Path(__file__).resolve().parent
@@ -103,7 +104,7 @@ def emit(path, title, description, main, schema=(), catalog=True, canonical_prev
         structured = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     menu = "".join(f'<a href="{base}{key}/index.html">{name}</a>' for key, name in
                    (("interior", "Interior"), ("exterior", "Exterior"), ("categorii", "Categorii"),
-                    ("servicii", "Servicii"), ("inspiratie", "Inspirație")))
+                    ("servicii", "Servicii"), ("inspiratie", "Inspirație"), ("catalog-2027", "Catalog 2027")))
     brand = (f'<a class="brand" href="{base}index.html" aria-label="Deco&amp;Flair Hub · Acasă">'
              '<span class="brand-symbol" aria-hidden="true"></span>'
              f'<img class="brand-original" src="{base}assets/logo-decoflair.png" width="450" height="173" alt="">'
@@ -253,8 +254,10 @@ def home(items, site):
         <section class="wrap service-strip"><div><h2>Alege după proiect</h2>
           <p>Compară formele profilelor sau estimează câte bare îți trebuie.</p></div>
           <div class="inline"><a class="button secondary" href="cauta-dupa-forma/index.html">Caută după formă</a>
-          <a class="button secondary" href="configuratoare/index.html">Configuratoare</a></div>
+          <a class="button secondary" href="configuratoare/index.html">Configuratoare</a>
+          <a class="button secondary" href="necesar-materiale/">Necesar materiale</a></div>
         </section>
+        {custom_callout()}
         <section class="wrap section"><div class="sectionhead"><h2>Profile pentru proiectul tău</h2>
           <a class="textlink" href="catalog/index.html">Vezi catalogul →</a></div>
           <div class="grid products">{featured}</div></section>
@@ -664,7 +667,9 @@ def tool_pages(items, site):
                       f'<p>{escape(desc)}</p></article>' for key, title, desc, *_ in calculators)
     emit("configuratoare/", "Configuratoare pentru profile decorative", "Estimează necesarul pentru plinte, chenare și ferestre.",
          in_wrap(intro(crumb, "Configuratoare", "Introdu cotele proiectului și vezi de câte bare ai nevoie.")
-                 + f'<div class="feature-grid">{entries}</div>'), [schema])
+                 + f'<div class="feature-grid">{entries}</div>'
+                 '<div class="inline"><a class="button secondary" href="../necesar-materiale/">Necesar materiale</a>'
+                 '<a class="button secondary" href="../produse-la-comanda/">Arcade și coloane la comandă</a></div>'), [schema])
     for key, title, desc, pid, alt, pairing, related_id, related_title in calculators:
         path = f"configuratoare/{key}/"
         base = "../../"
@@ -753,6 +758,8 @@ def site_map(site):
     sections = [
         ("Categorii", [(site.category_label(key), site.category_path(key)) for key in site.categories]),
         ("Alegere și servicii", [("Caută după formă", "cauta-dupa-forma/"), ("Configuratoare", "configuratoare/"),
+                               ("Catalog 2027", "catalog-2027/"), ("Necesar materiale", "necesar-materiale/"),
+                               ("Arcade și coloane la comandă", "produse-la-comanda/"),
                                *((details[0], site.page_path(slug)) for slug, details in SERVICES.items())]),
         ("Inspirație și magazin", [("Articole", "inspiratie/"), ("Portofoliu", "inspiratie/portofoliu/"),
                                   ("Contact", "contact/"), ("Despre Deco&Flair", "despre-noi/"),
@@ -821,9 +828,10 @@ def main():
     service_assets.mkdir(exist_ok=True)
     for _, _, image in PREMIUM_SERVICES:
         shutil.copyfile(REPO / "decoflair-servicii-2027-panorama" / image, service_assets / image)
-    for name in ("store.css", "store.js"):
+    for name in ("store.css", "store.js", "project-tools.js"):
         shutil.copyfile(ROOT / name, OUT / name)
     site = Migration()
+    product_data(site, OUT)
     shutil.copyfile(REPO / "decoflair-film-brand/assets/logo-wide.png", OUT / "assets/logo-decoflair.png")
     items = list(products(site))
     (OUT / "catalog.js").write_text("window.catalog = " + json.dumps(items, ensure_ascii=False) + ";\n", encoding="utf-8")
@@ -838,6 +846,12 @@ def main():
     information_pages(site)
     brand_pages(site)
     tool_pages(items, site)
+    for path, title, description, view in (
+        ("necesar-materiale/", "Necesar de materiale", "Calculează consumabilele pentru profile de interior și exterior.", materials_view),
+        ("produse-la-comanda/", "Arcade și coloane la comandă", "Alege modelul și adaugă cotele pentru cererea de ofertă.", quotation_view),
+    ):
+        crumb, schema = breadcrumbs("../", (title, path))
+        emit(path, title, description, in_wrap(intro(crumb, title, description) + view("../")), [schema], catalog=False)
     site_map(site)
     brand_preview()
     migration(site, items)
