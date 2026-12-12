@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Deco&Flair Hub — Catalog 2027 interactiv si brosura A4 — Codex, 2026-12-12
+Catalogul este in `decoflairhub-catalog-2027/livrare/`: HTML autonom cu cuprins, cautare, filtre si repere salvate, PDF RGB de 20 pagini A4 portret cu margini, si plansa de previzualizare. 49 de SKU-uri in 12 capitole, selectate dupa ID din exportul public. Include coperta ImageGen originala, cadre din portofoliul public, 49 poze de produs si sectiuni FD2/NA147, servicii, experienta si combinatii. Identitatea vizuala foloseste semnul si logotipul Deco&Flair Hub din demo; decoflairhub.ro apare pe fiecare pagina. Adresa noua raspundea cu o pagina HTTPS Not Available; linkurile de produs trimit la vechile fise din export si serviciile folosesc demo-ul. Verificate 20 de pagini A4 fara overflow, text si domeniu pe toate, 69 linkuri PDF si interactiuni Chromium la 320/390/1440 px. Consultare Claude Code la concept si revizie, cu OAuth expirat. Indicator propus: accesarea fisei de produs sau a consultantei din catalog. Livrat ca fisiere, fara publicare pe magazin.
+
 ## Descrieri SEO/GEO/AIO în aplicația comună de listare — Claude Code, 2026-12-12
 - Cerere: descrieri de produs optimizate SEO, GEO și AIO, cu titlu SEO cu dimensiuni, meta descriere, slug sugerat, legături interne și recomandări de profile, adezivi și scule. Formulare cu Codex. Bifă pentru prefixul DF și export la alegere. Link de trimis colegilor. Utilizatorul a precizat că este vorba de aplicația de listare (decoflairhub), nu de calculatorul de ofertă.
 - `decoflairhub-comparator-preturi/seo/`:
