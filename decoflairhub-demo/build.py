@@ -242,10 +242,12 @@ def home(items, site):
          f'''<section class="hero wrap">
           <div class="hero-copy"><span class="kicker">Profile decorative</span>
             <h1>De la interior<br>până la fațadă.</h1>
-            <p>Chenare, plinte, riflaje și ancadramente. Alege detaliile care leagă interiorul de fațadă.</p>
-            <div class="inline"><a class="button" href="interior/index.html">Vezi interiorul <span aria-hidden="true">→</span></a>
-            <a class="button secondary" href="exterior/index.html">Vezi exteriorul <span aria-hidden="true">→</span></a></div></div>
-          <picture>{img}</picture>
+            <p>Chenare, plinte, riflaje și ancadramente. Alege detaliile care leagă interiorul de fațadă.</p></div>
+          <div class="hero-mix">
+            <a href="interior/index.html">{img}<span>Interior</span></a>
+            <a href="exterior/index.html"><img src="assets/configuratoare/fatada.webp" width="720" height="840"
+              alt="Vilă contemporană cu ancadramente și solbancuri deschise" fetchpriority="high"><span>Exterior</span></a>
+          </div>
         </section>
         {home_application_sections()}
         <section class="wrap service-strip"><div><h2>Alege după proiect</h2>
@@ -398,6 +400,14 @@ def category_pages(site, items):
         theme = CATEGORIES.get(root)
         description = theme[1] if theme and row["parent_id"] == "" else row["meta_description"]
         picture = ambient(base, theme[2], theme[3]) if theme and row["parent_id"] == "" else ""
+        exterior_root = path == "exterior/"
+        action = ""
+        if exterior_root:
+            picture = (
+                f'<img class="exterior-cover" src="{base}assets/configuratoare/fatada.webp" width="720" height="840" '
+                'alt="Fațadă modernă cu ancadramente, solbancuri și cornișă discretă">'
+            )
+            action = f'<a class="button secondary" href="{base}configuratoare/ferestre/index.html">Calculează ancadramentele</a>'
         ids = site.category_items(key)
         featured = [item for item in items if item["id"] in ids]
         sections = link_tiles(base, [(site.category_label(child), site.category_path(child))
@@ -408,7 +418,7 @@ def category_pages(site, items):
                      + cards(featured, base) + "</div></section>") if featured else ""
         source_text = editorial(row["descriere_html"], row["url_vechi"], base, site.routes)
         reading = f'<section class="prose rich-body">{source_text}</section>' if source_text.strip() else ""
-        content = (intro(crumb, title, description, picture) + sections + selection
+        content = (intro(crumb, title, description, picture, action) + sections + selection
                    + archive_list(site, base, ids) + reading)
         seo_title = row["meta_title"].split(" | Deco")[0] or title
         emit(path, seo_title, description or title, in_wrap(content), [schema],
@@ -601,7 +611,7 @@ def brand_pages(site):
              + archive_list(site, "../../", ids)), [schema])
 
 
-def tool_pages(items):
+def tool_pages(items, site):
     by_id = {p["id"]: p for p in items}
     shapes = [
         ("plat", "Plat", "Profil cu față plană, potrivit pentru o linie discretă.", "75780"),
@@ -635,43 +645,106 @@ def tool_pages(items):
                  + shape_panel), catalog=False)
 
     calculators = [
-        ("plinte", "Plinte pentru o cameră", "Calculează lungimea de acoperit din dimensiunile camerei și golurile de ușă.", "75780"),
-        ("chenare", "Chenare de perete", "Estimează barele pentru mai multe chenare cu aceeași lățime și înălțime.", "75935"),
-        ("ferestre", "Ancadramente de fereastră", "Calculează laturile pentru rame de exterior, cu trei sau patru segmente.", "78705"),
+        ("plinte", "Plinte pentru o cameră", "Calculează din perimetru sau din lungimile măsurate pe fiecare tronson.",
+         "75780", "Plintă albă profilată la întâlnirea peretelui cu pardoseala",
+         "Alătură plinta FD2 și cornișa Z11. Repetă același alb la pardoseală și la tavan.",
+         "75217", "Vezi cornișa Z11"),
+        ("chenare", "Chenare de perete", "Calculează barele pentru chenare de aceeași dimensiune, refolosind resturile potrivite.",
+         "75935", "Perete cu chenare decorative și ușă cu ancadrament",
+         "Construiește un perete decorativ din brâuri WL1. Dacă vrei să pui în valoare relieful, completează-l cu lumină indirectă din cornișa IL18.",
+         "83996", "Vezi cornișa LED IL18"),
+        ("ferestre", "Ancadramente de fereastră", "Calculează barele pentru trei sau patru laturi la ferestre de aceeași dimensiune.",
+         "78705", "Fereastră de vilă cu ancadrament pe fațadă și solbanc",
+         "Asociază ancadramentul NA147 pe trei laturi cu solbancul NS110. Măsoară solbancul separat și verifică secțiunile înainte de comandă.",
+         "77714", "Vezi solbancul NS110"),
     ]
     crumb, schema = breadcrumbs("../", ("Configuratoare", "configuratoare/"))
-    entries = "".join(f'<article class="feature"><h2>{link("../", f"configuratoare/{key}/", title)}</h2>'
-                      f'<p>{desc}</p></article>' for key, title, desc, _ in calculators)
+    entries = "".join(f'<article class="feature config-card">{config_image("../", key, "")}'
+                      f'<h2>{link("../", f"configuratoare/{key}/", title)}</h2>'
+                      f'<p>{escape(desc)}</p></article>' for key, title, desc, *_ in calculators)
     emit("configuratoare/", "Configuratoare pentru profile decorative", "Estimează necesarul pentru plinte, chenare și ferestre.",
          in_wrap(intro(crumb, "Configuratoare", "Introdu cotele proiectului și vezi de câte bare ai nevoie.")
                  + f'<div class="feature-grid">{entries}</div>'), [schema])
-    for key, title, desc, pid in calculators:
+    for key, title, desc, pid, alt, pairing, related_id, related_title in calculators:
         path = f"configuratoare/{key}/"
-        crumb, schema = breadcrumbs("../../", ("Configuratoare", "configuratoare/"), (title, path))
+        base = "../../"
+        crumb, schema = breadcrumbs(base, ("Configuratoare", "configuratoare/"), (title, path))
         width = "Lățimea camerei" if key == "plinte" else "Lățimea pe linia de tăiere"
         height = "Lungimea camerei" if key == "plinte" else "Înălțimea pe linia de tăiere"
+        width_default, height_default = ("4", "5") if key == "plinte" else ("1.2", "1.5")
         controls = ('''<label>Goluri de ușă, total (m)<input name="openings" type="number" min="0"
-                     max="100" step="0.001" value="0" required></label>''' if key == "plinte" else
+                     max="100" step="0.001" value="0.9" required></label>
+                     <label class="config-wide">Tronsoane măsurate (m), opțional
+                       <textarea name="runs" rows="2" maxlength="1600" placeholder="4; 5; 4; 2,1; 2"></textarea>
+                       <small>Separă cotele prin punct și virgulă. Dacă le introduci, folosim tronsoanele, cu golurile deja scăzute.</small>
+                     </label>''' if key == "plinte" else
                     '''<label>Număr de rame<input name="count" type="number" min="1" max="200" value="1" required></label>''')
         if key == "ferestre":
             controls += '''<label for="window-sides">Contur</label><select id="window-sides" name="sides">
               <option value="3">Trei laturi, fără baza ferestrei</option>
               <option value="4">Patru laturi</option></select>'''
         product = by_id[pid]
+        bar = float(site.products[pid]["atr: Lungime (mm)"]) / 1000
+        guide = {
+            "plinte": "Pentru un necesar mai apropiat de montaj, măsoară separat porțiunile dintre colțuri și uși. Tronsoanele mai lungi decât o bară includ îmbinări.",
+            "chenare": "Măsoară toate laturile pe aceeași linie a profilului. Pentru dimensiuni diferite, calculează separat fiecare grup.",
+            "ferestre": "Introdu cotele profilului după trasaj. Dacă alegi trei laturi, solbancul se calculează separat.",
+        }[key]
         panel = f'''<div class="config-layout"><form class="config-form" data-config="{key}">
-          <label>{width} (m)<input name="width" type="number" min="0.01" max="100" step="0.001" value="1.2" required></label>
-          <label>{height} (m)<input name="height" type="number" min="0.01" max="100" step="0.001" value="1.5" required></label>
+          <label>{width} (m)<input name="width" type="number" min="0.01" max="100" step="0.001" value="{width_default}" required></label>
+          <label>{height} (m)<input name="height" type="number" min="0.01" max="100" step="0.001" value="{height_default}" required></label>
           {controls}
-          <label>Lungimea unei bare (m)<input name="bar" type="number" min="0.1" max="12" step="0.001" value="2" required></label>
-          <label>Rezervă (%)<input name="reserve" type="number" min="0" max="50" value="10" required></label>
+          <label>Lungimea unei bare (m)<input name="bar" type="number" min="0.1" max="12" step="0.001" value="{bar:g}" required></label>
+          <label>Grosimea tăieturii (mm)<input name="kerf" type="number" min="0" max="10" step="1" value="3" required></label>
+          <label>Rezervă liniară (%)<input name="reserve" type="number" min="0" max="50" step="1" value="0" required></label>
           <button type="submit" class="button">Calculează necesarul</button>
         </form><div class="config-note">
           <h2>Necesar orientativ</h2><p data-config-result role="status">Completează dimensiunile și calculează.</p>
-          <p>Verifică la montaj lungimile de tăiere, colțurile și grosimea lamei. Pentru ferestre, solbancul se alege separat.</p>
-          <p>{link("../../", product["path"], product["name"])}</p>
-          <a class="textlink" href="../../servicii/consultanta-premium/index.html">Cere ajutor la alegere →</a>
-        </div></div>'''
-        emit(path, title, desc, in_wrap(intro(crumb, title, desc) + panel), [schema])
+          <p>{escape(guide)}</p>
+          <p>Model de referință: {link(base, product["path"], product["name"])}</p>
+        </div></div>
+        <section class="page-block config-pairing"><h2>Cu ce îl poți combina</h2>
+          <p>{escape(pairing)}</p>{link(base, site.product_path(related_id), related_title)}
+        </section>'''
+        emit(path, title, desc, in_wrap(intro(crumb, title, desc, config_image(base, key, alt))
+             + panel + config_adhesives(site, base, key)), [schema])
+
+
+def config_image(base, key, alt):
+    return (f'<img class="config-image" src="{base}assets/configuratoare/{key}.webp" width="768" height="490" '
+            f'alt="{escape(alt)}" decoding="async">')
+
+
+def config_adhesives(site, base, key):
+    if key == "ferestre":
+        material = "Pentru modelul NA147, din polistiren expandat acoperit cu rășină."
+        products = (
+            ("77239", "ADRO-FIX pentru exterior", "Lipirea profilului pe suportul pregătit conform fișei sistemului.", ""),
+            ("84467", "ADRo-Kit A+B", "Material bicomponent pentru îmbinările dintre profile.", ""),
+        )
+        controls = ""
+    else:
+        model = "FD2" if key == "plinte" else "WL1"
+        material = f"Pentru modelul {model} WALLSTYL, din polimer dur HDPS."
+        products = (
+            ("77207", "ADEFIX 310 ml", "Lipire pe suport absorbant, la interior uscat.", "absorbant"),
+            ("83016", "ADEFIX PLUS 290 ml", "Lipire pe suport neabsorbant sau în spații umede la interior, conform fișei producătorului.", "special"),
+        )
+        controls = '''<label>Condiții de montaj<select data-substrate>
+          <option value="absorbant">Suport absorbant, interior uscat</option>
+          <option value="special">Suport neabsorbant sau spațiu umed</option>
+        </select></label>'''
+    cards = []
+    for pid, title, detail, variant in products:
+        preferred = variant == "absorbant"
+        match = f' data-adhesive-for="{variant}"' if variant else ""
+        status = (f'<small data-adhesive-selected{"" if preferred else " hidden"}>Pentru condițiile alese</small>'
+                  if variant else "")
+        cards.append(f'<article class="feature{" adhesive-preferred" if preferred else ""}"{match}>'
+                     f'<h3>{link(base, site.product_path(pid), title)}</h3>{status}<p>{escape(detail)}</p></article>')
+    return (f'<section class="page-block config-adhesives"><h2>Adezivi recomandați</h2>'
+            f'<p>{material}</p>{controls}<div class="feature-grid">{"".join(cards)}</div>'
+            f'<a class="textlink" href="{base}servicii/consultanta-premium/index.html">Cere ajutor pentru montaj</a></section>')
 
 
 def site_map(site):
@@ -764,7 +837,7 @@ def main():
     blog_pages(site)
     information_pages(site)
     brand_pages(site)
-    tool_pages(items)
+    tool_pages(items, site)
     site_map(site)
     brand_preview()
     migration(site, items)

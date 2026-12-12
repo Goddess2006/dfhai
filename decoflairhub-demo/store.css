@@ -57,8 +57,26 @@ p { margin: .65rem 0 1.1rem; }
 .hero { display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1fr); align-items: stretch; margin-top: 20px; background: var(--wash); }
 .hero-copy { align-self: center; padding: clamp(24px, 4vw, 70px); }
 .hero-copy h1 { text-wrap: initial; }
-.hero-copy p { color: var(--muted); max-width: 35ch; margin: 1.25rem 0 1.6rem; }
-.hero picture { min-width: 0; }
+.hero-copy p { color: var(--muted); max-width: 35ch; margin: 1.25rem 0 0; }
+.hero-mix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+  background: var(--paper);
+}
+.hero-mix a { display: grid; min-width: 0; text-decoration: none; }
+.hero-mix a > * { grid-area: 1 / 1; }
+.hero-mix span {
+  align-self: end;
+  justify-self: start;
+  margin: clamp(8px, 1.4vw, 18px);
+  padding: .35rem .7rem;
+  color: #23374b;
+  background: #faf7f2;
+  font-weight: 650;
+}
+.hero-mix a:hover span { text-decoration: underline; }
 .hero img { height: 100%; min-height: 440px; max-height: 660px; object-fit: cover; object-position: center; }
 .kicker { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1rem; font-weight: 700; color: var(--olive); }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; gap: .75rem; padding: .56rem 1.05rem; background: var(--olive); border: 1px solid var(--olive); color: #fff; text-decoration: none; font-size: .88rem; font-weight: 650; }
@@ -180,8 +198,8 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
   .hero, .detail, .landing { grid-template-columns: minmax(0, 1fr); }
   .hero { margin-top: 12px; }
   .hero-copy { padding: 25px 21px 23px; }
-  .hero-copy p { margin-block: .85rem 1rem; }
-  .hero img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .hero-copy p { margin-top: .85rem; }
+  .hero img { min-height: 0; height: auto; aspect-ratio: 4 / 5; }
   .nav a, .actions a { font-size: .8rem; }
   .actions { gap: 10px; }
   .grid:not(.products) { grid-template-columns: minmax(0, 1fr); }
@@ -192,10 +210,6 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
 }
 .listing-title { font-size: clamp(1.55rem, 3vw, 2.4rem); margin-bottom: 1rem; }
 .filter { margin-top: 1.5rem; }
-.hero-copy .inline { gap: .55rem; }
-@media (max-width: 600px) {
-  .hero-copy .button { padding-inline: .7rem; }
-}
 .filter-field { display: grid; gap: .3rem; max-width: 100%; }
 
 .nav { gap: 0 clamp(10px, 1.4vw, 20px); }
@@ -255,10 +269,17 @@ input, select { border: 1px solid #888c80; background: #fff; color: var(--ink); 
 .config-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
 .config-form label { align-self: stretch; grid-template-rows: 1fr auto; }
 .config-form label[for="window-sides"] { grid-column: 1 / -1; }
+.config-form .config-wide { grid-column: 1 / -1; grid-template-rows: auto auto auto; }
+.config-form textarea { width: 100%; padding: .45rem .6rem; font: inherit; border: 1px solid #888c80; }
+.config-form small { font-weight: 400; }
 .config-form select { grid-column: 1 / -1; }
 .config-form button { grid-column: 1 / -1; justify-self: start; }
 .config-note { padding: clamp(16px, 3vw, 40px); background: var(--wash); }
 .config-note [data-config-result] { font-weight: 700; }
+.config-card .config-image { aspect-ratio: 768 / 490; object-fit: cover; margin-bottom: 12px; }
+.config-pairing { padding: clamp(18px, 3vw, 32px); background: #eee3e0; color: #3a2f2c; }
+.config-adhesives label { max-width: 32rem; margin-bottom: 16px; }
+.config-adhesives .adhesive-preferred { background: #edf0ed; border-color: #68745a; }
 @media (max-width: 600px) {
   .page-intro.with-visual, .config-layout { grid-template-columns: minmax(0, 1fr); }
   .page-intro { padding: 24px 18px; }
