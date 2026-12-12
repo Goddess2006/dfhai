@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Deco&Flair.ro — patru servicii dintr-un cadru panoramic — Codex, 2026-12-12
+Kit in `decoflair-servicii-2027-panorama/`: panorama editoriala ImageGen 2048 × 768 px, patru carduri adiacente 512 × 768 px fara text, previzualizari desktop si mobil, prompturi si destinatii. Studioul, blatul si lumina sunt comune; subiectele in ordine sunt mostra de profil, macheta, profilul personalizat si randarea 3D pe monitor. In revizia interna s-a corectat anatomia in cadrul de parteneriate prin retus ImageGen. Cardurile se afiseaza in aceeasi ordine, 2:3, pe desktop cu rost mic si pe mobil unul sub altul. Verificate la 352 px/coloana desktop si cu 354 px pe viewport mobil de 390 px. Indicator: rata de clic de pe card spre serviciu in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Livrate ca fisiere pentru incarcare.
+
 ## Deco&Flair.ro — seria editoriala de servicii si paleta creta / cerneala — Codex, 2026-12-12
 Patru imagini noi 900 × 1350 px, 2:3, fara text, generate cu ImageGen si verificate vizual in `decoflair-servicii-2027-editorial/`: consultanta in showroom, parteneriat pe terasa unei vile, profil finisat la banc si randare 3D in studio. Noua propunere cromatica este creta #F5F4F0, albastru ceata #DCE7EA, cerneala #23374B, masliniu mineral #68745A si lemn afumat #795744. Alb pe cerneala 12,21:1. Plansa, codurile, prompturile si destinatiile sunt in folder. Consultarea Claude Code la concept si revizie a fost incercata, cu OAuth expirat. Punct de revizie la mobil: gestul consultantului si citirea planului, mostrei si ecranului. Indicator: rata de clic de pe card spre pagina fiecarui serviciu in primele 14 zile. Livrate ca fisiere pentru incarcare.
 
