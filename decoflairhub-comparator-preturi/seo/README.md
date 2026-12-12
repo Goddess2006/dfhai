@@ -21,3 +21,8 @@ Fișierele:
 Refacere: `python3 decoflairhub-comparator-preturi/seo/genereaza.py`, apoi `aplicatie_comuna.py` (copiază fișele folosite în `seo.json` lângă aplicație).
 
 Fără fișă: 23 de coduri de exterior fără pagină pe site și cu familie neclară (linia XPS DIY, panouri/plăci, „coloane / ornamente”). La codurile noi de exterior fără dimensiuni (marcate „de completat”), dimensiunile se completează înainte de publicare.
+
+## Pagina de partajat (WhatsApp, e-mail)
+
+`descrieri-seo-deco-flair-hub.html` este un singur fișier HTML (~400 KB) cu toate descrierile produselor din listare, comprimate în pagină. Se deschide în orice browser de telefon sau calculator, fără internet, cont sau server. Are aceleași funcții ca vizualizarea din aplicație: căutare, filtru exterior/interior, „doar produsele listate”, bifă și câmp pentru prefix, copiere pe câmpuri și export CSV/JSON/HTML. Link publicat: https://claude.ai/artifact/97F8qzv9cgVKXjfKEFq7Q6.
+Refacere: `python3 pagina_partajare.py <iesirea aplicatie_comuna.py> [alegeri.json]`. `alegeri.json` conține ce e listat și prețurile alese în aplicație (colecția `alegeri` din baza aplicației comune). Șablonul este `pagina-partajare.html`.
