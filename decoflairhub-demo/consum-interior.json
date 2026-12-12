@@ -1,0 +1,1434 @@
+{
+  "74486": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT10 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "74494": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT11 WALLSTYL®",
+    "perUnit": 0.4,
+    "unit": "m"
+  },
+  "74509": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT26 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "74517": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT5 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "74524": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT6 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "74531": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT7 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "74538": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT9 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "74693": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "GR NOMASTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "74744": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "O16 NOMASTYL ®",
+    "perUnit": 0.08070000000000001,
+    "unit": "pc"
+  },
+  "74765": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "SL NOMASTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "74870": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R1 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "pc"
+  },
+  "74884": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R10 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "pc"
+  },
+  "74896": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R11 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "pc"
+  },
+  "74909": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R12 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "pc"
+  },
+  "74922": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R13 ARSTYL®",
+    "perUnit": 0.0646,
+    "unit": "pc"
+  },
+  "74934": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R14 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "pc"
+  },
+  "74959": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R15 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "pc"
+  },
+  "74996": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R1520 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "pc"
+  },
+  "75008": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R16 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "pc"
+  },
+  "75021": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R17 ARSTYL®",
+    "perUnit": 0.0646,
+    "unit": "pc"
+  },
+  "75034": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R18 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "pc"
+  },
+  "75047": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R20 ARSTYL®",
+    "perUnit": 0.4839,
+    "unit": "pc"
+  },
+  "75072": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R24 ARSTYL®",
+    "perUnit": 0.4839,
+    "unit": "pc"
+  },
+  "75085": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R25 ARSTYL®",
+    "perUnit": 0.4839,
+    "unit": "pc"
+  },
+  "75134": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R5 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "pc"
+  },
+  "75172": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R6 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "pc"
+  },
+  "75197": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R8 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "pc"
+  },
+  "75209": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "R9 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "pc"
+  },
+  "75217": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z11 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "m"
+  },
+  "75224": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1220 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75231": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1240 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75240": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1250 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75248": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z15 ARSTYL®",
+    "perUnit": 0.113,
+    "unit": "m"
+  },
+  "75256": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z16 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75264": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z17 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "m"
+  },
+  "75272": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z18 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75280": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z19 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75289": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z2 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75296": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z20 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75303": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z21 ARSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75311": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z22 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75319": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z24 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75327": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z3 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75335": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z4 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "m"
+  },
+  "75343": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z40 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "m"
+  },
+  "75351": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z41 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "m"
+  },
+  "75360": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z42 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "m"
+  },
+  "75367": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z5 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "m"
+  },
+  "75375": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z52 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75383": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z51 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "m"
+  },
+  "75391": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z6 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75399": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z7 ARSTYL®",
+    "perUnit": 0.4194,
+    "unit": "m"
+  },
+  "75406": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z8 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75413": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z9 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75435": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT25 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75479": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "ST2 NOMASTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75487": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "ST3 NOMASTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75495": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "ST4 NOMASTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75505": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "AD21 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "75514": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "AD22 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "75524": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "AD23 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "75765": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD22 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75773": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD1 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75780": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD2 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75823": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WE2 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75831": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "m"
+  },
+  "75839": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z10 ARSTYL®",
+    "perUnit": 0.113,
+    "unit": "m"
+  },
+  "75846": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z12 ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "75854": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z13 ARSTYL®",
+    "perUnit": 0.1775,
+    "unit": "m"
+  },
+  "75868": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z30 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75883": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z32 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "75920": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WD1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75927": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WE1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75935": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75943": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL2 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75951": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL3 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75959": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL4 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75966": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL5 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "75975": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL6 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "75983": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WO1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76001": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WD2 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76066": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "L1 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "76074": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "L2 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "76092": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "L4 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "76100": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "L5 ARSTYL®",
+    "perUnit": 0.4033,
+    "unit": "m"
+  },
+  "76108": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT3 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "76116": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT4 WALLSTYL®",
+    "perUnit": 0.4,
+    "unit": "m"
+  },
+  "76445": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT8 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76469": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL1 FLEX WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "76477": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD7 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76484": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD15 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "76492": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD11 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "76500": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "T4 NOMASTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76732": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "LIQUID ARSTYL®",
+    "perUnit": 0.2323,
+    "unit": "pc"
+  },
+  "76756": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WAVE ARSTYL®",
+    "perUnit": 0.2323,
+    "unit": "pc"
+  },
+  "76766": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FT1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76776": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FT2 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76783": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FB1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76791": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FB2 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "76798": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD20 WALLSTYL®",
+    "perUnit": 0.4,
+    "unit": "m"
+  },
+  "76810": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "AD24 ARSTYL®",
+    "perUnit": 0.3226,
+    "unit": "m"
+  },
+  "76817": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z101 ARSTYL®",
+    "perUnit": 0.08070000000000001,
+    "unit": "m"
+  },
+  "76823": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z102 ARSTYL®",
+    "perUnit": 0.08070000000000001,
+    "unit": "m"
+  },
+  "76830": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z103 ARSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "76838": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z104 ARSTYL®",
+    "perUnit": 0.08070000000000001,
+    "unit": "m"
+  },
+  "76850": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "SP3-4 ARSTYL®",
+    "perUnit": 0.0484,
+    "unit": "pc"
+  },
+  "76876": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "SP2-5 ARSTYL®",
+    "perUnit": 0.0484,
+    "unit": "pc"
+  },
+  "76890": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "SP1 ARSTYL®",
+    "perUnit": 0.0646,
+    "unit": "m"
+  },
+  "76898": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "SP2 ARSTYL®",
+    "perUnit": 0.0646,
+    "unit": "m"
+  },
+  "76921": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT22 WALLSTYL®",
+    "perUnit": 0.4,
+    "unit": "m"
+  },
+  "76929": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WD4 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "76938": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "W1 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "77100": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "SP3 ARSTYL®",
+    "perUnit": 0.0646,
+    "unit": "m"
+  },
+  "77114": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z10 FLEX ARSTYL®",
+    "perUnit": 0.113,
+    "unit": "m"
+  },
+  "77121": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z13 FLEX ARSTYL®",
+    "perUnit": 0.1775,
+    "unit": "m"
+  },
+  "77128": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1240 FLEX ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "77135": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z15 FLEX ARSTYL®",
+    "perUnit": 0.113,
+    "unit": "m"
+  },
+  "77142": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z16 FLEX ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "77381": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL2 FLEX WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77388": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL1 ARSTYL®",
+    "perUnit": 0.1291,
+    "unit": "m"
+  },
+  "77395": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL2 ARSTYL®",
+    "perUnit": 0.1936,
+    "unit": "m"
+  },
+  "77503": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "CF1 WALLSTYL®",
+    "perUnit": 0.1291,
+    "unit": "m"
+  },
+  "77511": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL1 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77520": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL3 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "77528": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL5 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77535": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL6 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "77583": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL9 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77591": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL4 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77599": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL2 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77616": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD21 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "77976": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z19 FLEX ARSTYL®",
+    "perUnit": 0.242,
+    "unit": "m"
+  },
+  "77983": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z14 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "m"
+  },
+  "78407": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL7 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "78416": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL3 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "78425": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL4 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "78465": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FLOWER ARSTYL®",
+    "perUnit": 0.2323,
+    "unit": "pc"
+  },
+  "78474": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD2S WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "78482": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "CF2 WALLSTYL®",
+    "perUnit": 0.1291,
+    "unit": "m"
+  },
+  "78490": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "CF3 WALLSTYL®",
+    "perUnit": 0.1291,
+    "unit": "m"
+  },
+  "78652": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "GL NOMASTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "79694": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL5 ARSTYL®",
+    "perUnit": 0.1291,
+    "unit": "m"
+  },
+  "79699": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL6 ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "m"
+  },
+  "79706": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL7 MEMORY ARSTYL®",
+    "perUnit": 0.2259,
+    "unit": "m"
+  },
+  "79711": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL8 ARSTYL®",
+    "perUnit": 0.3871,
+    "unit": "m"
+  },
+  "79715": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL9 MEMORY ARSTYL®",
+    "perUnit": 0.3871,
+    "unit": "m"
+  },
+  "79719": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "BW1 NOMASTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "79723": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "CF2S WALLSTYL®",
+    "perUnit": 0.1291,
+    "unit": "m"
+  },
+  "79726": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD15S WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "79735": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "T40 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "79739": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WD5 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "79742": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL17 WALLSTYL®",
+    "perUnit": 0.4,
+    "unit": "m"
+  },
+  "79747": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL10 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "79752": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL11 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "82334": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "NE4 PURE NOMASTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "82861": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL12 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "82862": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1220 FLEX ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "82863": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL10 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "82865": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "NE1 PURE NOMASTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "82866": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "NE2 PURE NOMASTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "82934": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "PUZZLE ARSTYL®",
+    "perUnit": 0.1549,
+    "unit": "pc"
+  },
+  "82935": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "PYRAMID ARSTYL®",
+    "perUnit": 0.1549,
+    "unit": "pc"
+  },
+  "83044": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD2S FLEX WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "83045": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT15 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "83046": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT17 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "83047": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WT16 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "83048": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL11 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "83049": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WL10 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "83988": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "CANELE L ARSTYL®",
+    "perUnit": 0.3097,
+    "unit": "pc"
+  },
+  "83989": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "CANELE S ARSTYL®",
+    "perUnit": 0.3097,
+    "unit": "pc"
+  },
+  "83990": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD20S WALLSTYL®",
+    "perUnit": 0.4,
+    "unit": "m"
+  },
+  "83993": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FD7S WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  },
+  "83994": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FT2 FLEX WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "83995": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL13 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "83996": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "IL18 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "83997": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "WD2 FLEX WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "83998": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1360 ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "83999": {
+    "glue": "ADEFIX® PLUS",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "Z1360 FLEX ARSTYL®",
+    "perUnit": 0.1613,
+    "unit": "m"
+  },
+  "84612": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX® PLUS",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL12 WALLSTYL®",
+    "perUnit": 0.22260000000000002,
+    "unit": "m"
+  },
+  "84613": {
+    "glue": "ADEFIX®",
+    "joint": "ADEFIX®",
+    "jointPerUnit": 0.007692307692307693,
+    "name": "FL13 WALLSTYL®",
+    "perUnit": 0.142,
+    "unit": "m"
+  }
+}
