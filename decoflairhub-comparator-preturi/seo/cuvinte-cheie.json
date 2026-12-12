@@ -1,0 +1,24 @@
+{
+ "_sursa": "Semrush, baza ro (Google România), volum lunar mediu, extras 12.12.2026. Folosit de genereaza.py pentru titluri, meta și text.",
+ "cornisa_int": [["cornisa tavan", 1300], ["cornise tavan", 1300], ["cornisa", 1900], ["cornisa decorativa", 320], ["cornisa tavan led", 320], ["cornisa led", 210], ["cornisa perete", 140], ["cornisa duropolimer", 90], ["cornisa polistiren", 50]],
+ "profil": [["profile decorative", 880], ["profile decorative interior", 880], ["profil decorativ", 210], ["profile decorative perete", 140], ["polistiren decorativ", 720]],
+ "plinta": [["plinta duropolimer", 2900], ["plinta", 2400], ["plinta alba", 1300], ["plinta polimer", 1000], ["plinta tavan", 590], ["plinta led", 480], ["plinta decorativa", 390], ["plinta polistiren", 210], ["plinta poliuretan", 110], ["plinta 10 cm", 110]],
+ "bagheta": [["baghete polistiren", 2900], ["bagheta decorativa", 590], ["baghete decorative perete", 480], ["baghete perete", 260], ["chenare decorative perete", 260], ["brau decorativ", 210]],
+ "ancadrament": [["ancadrament fereastra", 390], ["ancadramente exterior", 170], ["profile decorative exterior", 1300], ["profile decorative fatada", 140], ["ancadramente polistiren", 40]],
+ "solbanc": [["glafuri exterior", 1900], ["solbanc", 720], ["glaf exterior", 720], ["pervaz exterior", 480]],
+ "cornisa_ext": [["profile decorative exterior", 1300], ["cornisa exterior", 110], ["profile decorative fatada", 140], ["brau decorativ exterior", 90]],
+ "brau_ext": [["profile decorative exterior", 1300], ["brau decorativ", 210], ["profile decorative fatada", 140], ["brau decorativ exterior", 90]],
+ "ornament_ext": [["ornamente polistiren exterior", 260], ["capitel", 390], ["cheie de bolta", 140], ["coloane decorative", 140], ["pilastru", 110]],
+ "termosistem": [["termosistem", 260], ["termosistem decorativ", 210], ["profile decorative fatada", 140]],
+ "gard": [["capac stalp gard", 1300], ["capace stalpi gard", 1300], ["capace gard", 1000]],
+ "rozeta": [["rozeta polistiren", 320], ["rozeta tavan", 170], ["rozete decorative", 70]],
+ "panou": [["riflaje", 9900], ["panouri decorative", 5400], ["riflaje lemn", 3600], ["riflaj perete", 880], ["panouri decorative perete", 590], ["panouri decorative 3d", 480], ["panouri 3d perete", 260]],
+ "led": [["scafa tavan", 1000], ["banda led tavan", 590], ["profil led tavan", 480], ["plinta led", 480], ["cornisa tavan led", 320], ["scafa led", 260]],
+ "adeziv": [["adeziv polistiren", 6600], ["adeziv tapet", 390]],
+ "tapet": [["tapet", 18100], ["tapet dormitor", 4400], ["tapet 3d", 1600], ["tapet living", 1000], ["tapet vinil", 480], ["tapet floral", 320], ["tapet lavabil", 260]],
+ "scule": [["fierastrau polistiren", 110]],
+ "_serp": {
+  "cornisa tavan": ["fabricadeprofile.ro", "nmcromania.ro", "elegance-decor.ro", "leroymerlin.ro", "xtdeco.ro", "dedeman.ro"],
+  "profile decorative exterior": ["elegance-decor.ro", "mathaus.ro", "dedeman.ro", "nmcromania.ro", "hornbach.ro"]
+ }
+}

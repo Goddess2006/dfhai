@@ -21,3 +21,7 @@ Pagina aplicației comune e `aplicatie-comuna/index.html`; scriptul o copiază l
 
 ## Poze noel-marquet.net (12.12.2026)
 În aplicația comună și în `propunere-listare/` pozele produselor Noël & Marquet vin de pe noel-marquet.net (potrivire după EAN sau cod, vezi `../noel-marquet/README.md`). Listarea are coloanele `sursa_imagini`, `imagini_url` (URL-uri la sursă, 1600×1600) și `imagini_locale`; `imagini_decoflair` a ieșit. `aplicatie_comuna.py` numără acum singur pachetele de poze ale exteriorului.
+
+## Descrieri SEO în aplicația comună
+
+`seo/genereaza.py` scrie pentru fiecare produs un nume (H1), un titlu SEO cu dimensiuni, o meta descriere, un slug, o descriere lungă (problemă rezolvată, atmosferă, date tehnice, cantități, montaj, FAQ), JSON-LD și legături interne către profile, adezivi și scule. Detaliile sunt în `seo/README.md`. `aplicatie_comuna.py` leagă fiecare variantă de fișa ei, după slug și apoi după cod, și pune `seo.json` lângă aplicație. În aplicație, vizualizarea **Descrieri SEO** are bifa pentru prefixul DF și exportul la alegere (CSV, JSON sau HTML; ce produse; ce coloane). Acoperire: 742 din cele 765 de produse ale aplicației.

@@ -57,6 +57,26 @@ items = [curat_item(x, 'ext') for x in e['items']] + [curat_item(x, 'int') for x
 data = {'generat': e['generat'], 'prefix': e['prefix'], 'fn': fn, 'coduri': i['coduri'], 'ext': i['ext'],
         'dedeman': ded, 'curbe': curbe, 'kituri': e['kituri'], 'items': items}
 
+# descrierile SEO (seo/genereaza.py): legătura variantă -> fișă SEO după slug, apoi după cod
+SEO = json.load(open(Path(__file__).parent / 'seo' / 'seo.json'))
+pe_slug = {r['l']: r['i'] for r in SEO}
+pe_cod = {}
+for r in SEO:
+    pe_cod.setdefault(r['c'], r['i'])
+folosite = set()
+for it in items:
+    for v in it['var']:
+        si = pe_slug.get(v.get('slug')) if v.get('slug') in pe_slug else pe_cod.get(v['cod'])
+        if si is not None:
+            v['si'] = si
+            folosite.add(si)
+    it['si'] = next((v['si'] for v in it['var'] if 'si' in v), pe_cod.get(it['cod']))
+    if it['si'] is not None:
+        folosite.add(it['si'])
+for j in list(folosite):  # și produsele spre care trimit legăturile
+    folosite |= set(SEO[j]["rel"] + SEO[j]["ad"] + SEO[j]["sc"])
+seo = [r if r['i'] in folosite else None for r in SEO]
+
 s = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 for w in ('"marja_ok"', 'partener', 'cerere dovedita', 'private-label', 'Brico Depot', 'costul'):
     assert w not in s, w
@@ -65,6 +85,7 @@ assert all(x['vanz'] == 0 and x['marja'] == '' for x in items)
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / 'img').mkdir(exist_ok=True)
 (OUT / 'data.json').write_text(s)
+(OUT / 'seo.json').write_text(json.dumps(seo, ensure_ascii=False, separators=(',', ':')))
 chei = set()
 for src, off in ((EXT, 0), (INT, OFF)):
     for p in sorted((src / 'img').glob('p*.json')):
@@ -75,4 +96,4 @@ for src, off in ((EXT, 0), (INT, OFF)):
         chei |= set(o)
         shutil.copy(p, OUT / 'img' / f'p{n}.json')
 shutil.copy(Path(__file__).parent / 'aplicatie-comuna' / 'index.html', OUT / 'index.html')
-print('items', len(items), 'ext', len(e['items']), 'int', len(i['items']), 'ded', len(ded), 'imagini', len(chei))
+print('seo', len(folosite), 'fișe,', sum(1 for it in items if it['si'] is not None), 'produse cu descriere;', 'items', len(items), 'ext', len(e['items']), 'int', len(i['items']), 'ded', len(ded), 'imagini', len(chei))

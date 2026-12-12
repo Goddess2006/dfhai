@@ -137,6 +137,30 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .pair .sx img{width:100%;height:100%;object-fit:contain}
 .pin{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
 .pin input{width:120px}
+/* descrieri SEO */
+.seov{display:none;overflow:auto;min-height:0}
+.app.seo{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
+.app.seo aside,.app.seo main,.app.seo .sheet{display:none}
+.app.seo .seov{display:block}
+.sgrid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.2fr);gap:16px;align-items:start}
+.slist{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:8px;position:sticky;top:0}
+.slist>button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:8px 10px}
+.slist>button[aria-current=true]{background:var(--pickbg)}
+.slist b{font:700 14px Archivo,Inter}.slist span{font-size:13px;color:var(--mute)}
+.sf{display:grid;gap:4px;margin-bottom:12px}
+.sf label{font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sf output{display:block;font-feature-settings:"calt" 0;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--panel);white-space:pre-wrap;word-break:break-word}
+.sf .btn{min-height:30px;padding:2px 10px;font-size:13px}
+.cnt{font-weight:400}.cnt.bad{color:var(--red);font-weight:600}
+.prev{border:1px solid var(--line);border-radius:8px;padding:4px 18px 14px;font-size:15px}
+.prev h2{font-size:20px;margin:20px 0 6px}.prev h3{font-size:16px;margin:12px 0 4px}.prev a{color:var(--pick)}
+.prev table{border-collapse:collapse}.prev th,.prev td{border-bottom:1px solid var(--line);padding:4px 10px 4px 0;text-align:left;vertical-align:top}
+.sl{margin:4px 0 12px;padding-left:18px;font-size:14px}.sl .lk{border:0;background:none;padding:0;color:var(--pick);font-weight:700;text-decoration:underline}
+.exp{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.exp .cols{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0}
+.exp .row2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.seov textarea{font:12px/1.4 ui-monospace,monospace}
+@media(max-width:1000px){.sgrid{grid-template-columns:minmax(0,1fr)}.slist{position:static;max-height:40vh}}
 @media(max-width:1000px){.app,.app.open{grid-template-columns:minmax(0,1fr)}aside{display:none}#gsel{display:block}.sheet{position:fixed;inset:0;z-index:20}.app:not(.open) .sheet{display:none}}
 @media(max-width:600px){.row{grid-template-columns:24px 60px minmax(0,1fr)}.ph{width:60px;height:50px}.ctl{grid-column:2/-1;justify-content:flex-start}.two{grid-template-columns:minmax(0,1fr)}.top .stat{order:3;width:100%}}
 </style>
@@ -144,7 +168,7 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 <body>
 <header class="top">
   <h1>decoflairhub · exterior și interior</h1>
-  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button></div>
+  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button></div>
   <div class="stat" id="stat"></div>
   <span class="sp"></span>
   <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
@@ -175,6 +199,25 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
     <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Preț pe metru liniar față de mărimea secțiunii"></svg></div>
     <div class="lg"><span><i style="background:var(--pick)"></i>competitiv</span><span><i style="background:#b7791f"></i>ușor peste</span><span><i style="background:var(--red)"></i>scump</span><span><i style="background:transparent;border:2px solid var(--mute)"></i>Dedeman (EPS, 2 m)</span><span>Linia punctată: nivelul pieței la Dedeman. Apasă pe un punct ca să deschizi produsul.</span></div>
     <div class="scroll"><table class="ct"><thead><tr><th>Noi</th><th>Cod</th><th class="n">Lei/bară</th><th class="n">Lei/ml</th><th>Cel mai asemănător la Dedeman</th><th class="n">Lei/ml</th><th class="n">Diferență</th><th>Verdict</th><th class="n">Preț țintă</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div>
+  </div></section>
+  <section class="seov" id="seov" aria-label="Descrieri SEO"><div class="cw">
+    <div><h2>Descrieri SEO, GEO și AIO</h2><p class="note" style="max-width:92ch;margin:6px 0 0">Fiecare produs are nume (H1), titlu SEO cu dimensiuni, meta descriere, slug și URL sugerat, o descriere lungă (ce problemă rezolvă, atmosfera, date tehnice, câte bucăți îți trebuie, montaj pas cu pas, întrebări frecvente), JSON-LD și legături interne către profilele, adezivii și sculele potrivite. Textele spun clar că Deco&amp;Flair Hub <b>comercializează</b> produsele: Arstyl, Wallstyl, Nomastyl și Domostyl sunt ale Noël &amp; Marquet (Belgia), iar ADRo, Dynamic și colecțiile de tapet au producătorii lor; nu sunt mărci proprii. Cuvintele-cheie vin din Semrush (Google România). Legăturile folosesc slugurile sugerate și adresa magazinului de mai jos.</p></div>
+    <div class="tools" style="padding:0;border:0">
+      <input type="search" id="sq" placeholder="Caută cod sau nume" aria-label="Caută în descrieri">
+      <select id="sz" aria-label="Zona"><option value="">Exterior și interior</option><option value="ext">Exterior</option><option value="int">Interior</option></select>
+      <label class="note"><input type="checkbox" id="sonly" checked> doar ce listez</label>
+      <label class="note"><input type="checkbox" id="sdf" checked> coduri cu prefix <b id="spx">DF</b></label>
+      <label class="note" for="sbase">Adresa magazinului</label><input id="sbase" value="https://decoflair.ro/" style="width:210px" aria-label="Adresa magazinului">
+      <span class="note" id="scount"></span>
+    </div>
+    <details class="exp"><summary>Export după bunul plac</summary>
+      <div class="row2"><label class="note" for="sfmt">Format</label><select id="sfmt"><option value="csv">CSV (se deschide în Excel)</option><option value="json">JSON</option><option value="html">HTML (document de citit / revizuit)</option></select>
+        <label class="note" for="ssc">Ce exporți</label><select id="ssc"><option value="shown">Produsele din lista de mai jos</option><option value="listed">Toate produsele listate</option><option value="all">Toate produsele cu descriere</option><option value="cur">Doar produsul deschis</option></select>
+        <span class="note">Codurile ies <b id="sdfx">cu prefix</b> (bifa de sus).</span></div>
+      <div class="cols" id="scols"></div>
+      <div class="row2"><button class="btn" data-scall="1">Toate coloanele</button><button class="btn" data-scall="0">Niciuna</button><span class="sp"></span><button class="btn pri" id="sexp">Exportă</button></div>
+    </details>
+    <div class="sgrid"><div class="slist" id="slist" role="listbox" aria-label="Produse"></div><div id="sdet"><p class="note">Alege un produs din listă.</p></div></div>
   </div></section>
   <section class="sheet" id="sheet" aria-label="Fișa produsului"></section>
 </div>
@@ -287,6 +330,7 @@ function sheet(k){
     ${it.var.length?`<div class="scroll"><table><thead><tr><th>Cod vechi</th><th>Cod nou</th><th>Nume</th><th class="n">Preț</th><th>EAN</th><th>Stoc</th></tr></thead><tbody>${it.var.map(v=>`<tr><td>${esc(v.cod)}</td><td><b>${esc(nouVar(it,v.cod))}</b></td><td>${esc(v.nume)}</td><td class="n">${lei(v.pret)}</td><td>${esc(v.ean)}</td><td>${esc(v.stoc)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nu are pagină pe decoflair.ro: descrierea și pozele trebuie făcute de la zero.</p>'}</div>
     ${v0?`<details open><summary>Descriere</summary><div class="desc" id="desc"></div></details>
     <details><summary>Atribute (${v0.atr.length})</summary><div class="scroll"><table><tbody>${v0.atr.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div></details>
+    ${it.si!=null?`<p><button class="btn" data-seoopen="${esc(k)}">Descrierea SEO a produsului →</button></p>`:''}
     <details><summary>Legături și SEO</summary><p class="note">Asemănătoare: ${esc(v0.sim.map(x=>x+' → '+(I[x]?nou(I[x]):auto(x,'A'))).join(', ')||'—')}</p><p class="note">Cumpărate împreună: ${esc(v0.imp.join(', ')||'—')}</p><p class="note">Categorie: ${esc(v0.cat)}</p><p class="note">Meta title: ${esc(v0.mt)}</p>${/^https:\/\//.test(v0.url)?`<p class="note"><a href="${esc(v0.url)}" target="_blank" rel="noopener">Pagina actuală pe decoflair.ro</a></p>`:''}</details>`:''}
   </div>`;
   if(v0){const d=$('#desc');d.innerHTML=safeHtml(v0.desc)}
@@ -336,8 +380,8 @@ function drawChart(){const s=svgEl();if(!s||vw!=='cmp')return;const W=s.clientWi
   for(const it of ours){const v=verd(it),ml=price(it)/(it.cmp.L/1000);g+=`<circle data-open="${esc(it.k)}" cx="${X(it.cmp.W*it.cmp.D)}" cy="${Y(ml)}" r="${listed(it)?7:5}" fill="${col[v]||'var(--mute)'}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(it.cod)}: ${lei(price(it))} lei, ${lei(ml)} lei/ml, ${it.cmp.W}×${it.cmp.D} mm · ${esc(v)}</title></circle>`}
   s.innerHTML=g}
 const ro=new ResizeObserver(()=>drawChart());ro.observe($('#fig'));
-function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
-function refreshAll(){if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
+function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
+function refreshAll(){if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
 
 // descrierea vine din magazinul nostru, dar o curăț: doar text și etichete simple de formatare
 function safeHtml(h){const t=document.createElement('template');t.innerHTML=h||'';const ok=new Set(['P','BR','B','STRONG','I','EM','UL','OL','LI','H2','H3','H4','SPAN','DIV','TABLE','TBODY','TR','TD','TH']);
@@ -349,6 +393,12 @@ function act(keys,b){
 document.addEventListener('click',e=>{
   const t=e.target;
   const vb=t.closest('[data-v]');if(vb){setView(vb.dataset.v);return}
+  const so=t.closest('[data-seoopen]');if(so){const k=so.dataset.seoopen;sheet('');setView('seo').then(()=>{const r=(sRows.find(x=>x.k===k))||(SEO&&seoRows().find(x=>x.k===k));if(r)seoDet(r)});return}
+  const sr=t.closest('[data-srow]');if(sr){seoDet(sRows[+sr.dataset.srow]);return}
+  const sg=t.closest('[data-sgo]');if(sg){seoGo(+sg.dataset.sgo);return}
+  const sc=t.closest('[data-copy]');if(sc){copyFrom(sc.dataset.copy,sc);return}
+  const sa=t.closest('[data-scall]');if(sa){document.querySelectorAll('[data-scol]').forEach(x=>x.checked=sa.dataset.scall==='1');saveSv();return}
+  if(t.id==='sexp'){seoExport();return}
   const cf=t.closest('[data-cf]');if(cf){cFam=cf.dataset.cf;renderCmp();return}
   const cvb=t.closest('[data-cv]');if(cvb){cVer=cvb.dataset.cv;renderCmp();return}
   const tb=t.closest('[data-tinta]');if(tb){const it=I[tb.dataset.tinta];setIt(it.k,{p:it.cmp.tinta});refreshRow(it.k);refreshAll();return}
@@ -374,10 +424,13 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='nt'){setIt(cur,{o:t.value.trim()});return}
   if(t.id==='pp'){const v=parseFloat(t.value.replace(',','.'));setIt(cur,{p:isFinite(v)&&v>0?Math.round(v*100)/100:null});refreshRow(cur);refreshAll();return}
   if(t.id==='conly'){renderCmp();return}
+  if(t.id==='sonly'||t.id==='sdf'||t.id==='sbase'){sv.only=$('#sonly').checked;sv.df=$('#sdf').checked;sv.base=($('#sbase').value.trim()||'https://decoflair.ro/').replace(/\/?$/,'/');saveSv();renderSeo();return}
+  if(t.matches('[data-scol]')){saveSv();return}
   if(t.id==='gsel'){fG=t.value;sel.clear();render();return}
 });
 ['#q','#fl','#so'].forEach(s=>$(s).addEventListener('input',render));
-$('#pref').addEventListener('change',e=>{st.prefix=(e.target.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'DF');e.target.value=st.prefix;persist(['__setari']);render();if(cur)sheet(cur)});
+['#sq','#sz'].forEach(s=>$(s).addEventListener('input',()=>renderSeo()));
+$('#pref').addEventListener('change',e=>{st.prefix=(e.target.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'DF');e.target.value=st.prefix;persist(['__setari']);if(vw==='seo')renderSeo();else render();if(cur)sheet(cur)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)sheet('')});
 
 // export: un rând pe variantă de pe site, ca selectie/listare-interior.csv
@@ -401,11 +454,91 @@ $('#dl').addEventListener('click',async()=>{
   catch(e){try{await navigator.clipboard.writeText(data);$('#save').textContent='Descărcarea nu e disponibilă aici; CSV-ul a fost copiat'}catch(err){$('#save').textContent='Descărcarea nu e disponibilă aici'}}
 });
 
+// ---------- descrieri SEO (seo/genereaza.py): ⟦i⟧ = codul produsului i, ⟪i⟫ = codul în slug, {B} = adresa magazinului
+let SEO=null,seoP=null,VC=null,sCur='',sRows=[];
+const sv=Object.assign({df:true,base:'https://decoflair.ro/',only:true,cols:null},st.seo||{});
+const SCOLS=[['cod','Cod'],['cod_producator','Cod producător'],['brand','Brand / colecție'],['gama','Gama'],['nume_h1','Nume produs (H1)'],['titlu_seo','Titlu SEO'],['meta_descriere','Meta descriere'],['slug','Slug'],['url','URL sugerat'],['cuvinte_cheie','Cuvinte-cheie'],['descriere_html','Descriere HTML'],['descriere_text','Descriere text simplu'],['faq','Întrebări frecvente'],['json_ld','JSON-LD'],['profile_recomandate','Profile recomandate'],['adezivi_scule','Adezivi și scule'],['link_uri_interne','Legături interne (URL)'],['nr_cuvinte','Nr. cuvinte'],['pret','Preț'],['ean','EAN']];
+const SDEF=['cod','cod_producator','brand','nume_h1','titlu_seo','meta_descriere','slug','url','cuvinte_cheie','descriere_html','faq','json_ld','profile_recomandate','adezivi_scule'];
+const PRODUCATOR={Arstyl:'Noël & Marquet',Wallstyl:'Noël & Marquet',Nomastyl:'Noël & Marquet',Domostyl:'Noël & Marquet'};
+const ZN={int:'Profile decorative interior',ext:'Profile decorative exterior',tap:'Tapet',acc:'Adezivi și accesorii'};
+const snorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const strip=h=>{const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('h2,h3,p,li,tr').forEach(e=>e.append(' '));return t.content.textContent.replace(/\s+/g,' ').trim()};
+function saveSv(){sv.cols=[...document.querySelectorAll('[data-scol]:checked')].map(x=>x.dataset.scol);st.seo=sv;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}}
+const loadSeo=()=>seoP||(seoP=fetch('seo.json').then(r=>r.json()).then(a=>{SEO=a;VC={};for(const it of D.items){if(!VC[it.cod])VC[it.cod]=it;for(const v of it.var)if(!VC[v.cod])VC[v.cod]=it}return a}).catch(()=>{SEO=[];return SEO}));
+function scode(i,df){const r=SEO[i];if(!r)return '';if(!df||r.acc)return r.c;const it=VC[r.c];if(it)return it.cod===r.c?nou(it):nouVar(it,r.c);return auto(r.c,'A')}
+function sres(x,df){return String(x??'').replace(/⟪(\d+)⟫/g,(_,i)=>slugify(scode(+i,df))).replace(/⟦(\d+)⟧/g,(_,i)=>scode(+i,df)).replace(/\{B\}/g,sv.base)}
+function seoRows(){const rows=[];for(const it of D.items){if(!it.var.length){if(it.si!=null&&SEO[it.si])rows.push({k:it.k,it,v:null,si:it.si,cod:it.cod,pret:price(it)});continue}
+  for(const v of it.var){if(v.si==null||!SEO[v.si])continue;rows.push({k:it.k,it,v,si:v.si,cod:v.cod,pret:v.cod===it.cod&&S(it.k).p!=null?S(it.k).p:v.pret})}}return rows}
+const rid=r=>r.k+'|'+r.cod;
+function sld(row,df){const r=SEO[row.si],v=row.v,url=sv.base+sres(r.s,df);
+  const p={'@context':'https://schema.org','@type':'Product',name:sres(r.h1,df),sku:scode(r.i,df),mpn:r.c,description:sres(r.m,df),url};
+  if(r.b)p.brand={'@type':'Brand',name:r.b};if(v&&v.ean)p.gtin13=v.ean;if(PRODUCATOR[r.b])p.manufacturer={'@type':'Organization',name:PRODUCATOR[r.b]};
+  p.offers={'@type':'Offer',priceCurrency:'RON',seller:{'@type':'Organization',name:'Deco&Flair Hub'}};if(row.pret)p.offers.price=Number(row.pret).toFixed(2);if(v&&/in stoc/i.test(v.stoc||''))p.offers.availability='https://schema.org/InStock';
+  const out=[p];
+  if(r.faq.length)out.push({'@context':'https://schema.org','@type':'FAQPage',mainEntity:r.faq.map(([q,a])=>({'@type':'Question',name:strip(sres(q,df)),acceptedAnswer:{'@type':'Answer',text:strip(sres(a,df))}}))});
+  out.push({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Acasă',item:sv.base},{'@type':'ListItem',position:2,name:ZN[r.z]||ZN.int,item:sv.base+r.hub},{'@type':'ListItem',position:3,name:sres(r.h1,df),item:url}]});
+  return out}
+async function renderSeo(){
+  if(!$('#scols').children.length){const on=new Set(sv.cols||SDEF);$('#scols').innerHTML=SCOLS.map(([c,l])=>`<label class="note"><input type="checkbox" data-scol="${c}"${on.has(c)?' checked':''}> ${esc(l)}</label>`).join('')}
+  $('#spx').textContent=st.prefix;$('#sdf').checked=sv.df;$('#sonly').checked=sv.only;$('#sbase').value=sv.base;$('#sdfx').textContent=sv.df?'cu prefix '+st.prefix:'fără prefix';
+  if(!SEO){$('#slist').innerHTML='<p class="empty">Se încarcă descrierile…</p>';await loadSeo()}
+  if(!SEO.length){$('#slist').innerHTML='<p class="empty warn">Descrierile nu s-au putut încărca.</p>';return}
+  const q=snorm($('#sq').value),z=$('#sz').value;
+  sRows=seoRows().filter(r=>(!sv.only||listed(r.it))&&(!z||r.it.zona===z)&&(!q||snorm(r.cod+' '+scode(r.si,true)+' '+sres(SEO[r.si].h1,sv.df)).includes(q)));
+  $('#scount').textContent=sRows.length+' produse';
+  $('#slist').innerHTML=sRows.length?sRows.map((r,j)=>`<button role="option" data-srow="${j}" aria-current="${rid(r)===sCur}"><b>${esc(scode(r.si,sv.df))}</b><span>${SEO[r.si].inc?'<span class="warn">de completat</span> · ':''}${SEO[r.si].w} cuvinte</span><span style="grid-column:1/-1">${esc(sres(SEO[r.si].h1,sv.df))}</span></button>`).join(''):'<p class="empty">Niciun produs pentru filtrul ales.</p>';
+  const c=sRows.find(r=>rid(r)===sCur)||sRows[0];if(c)seoDet(c);else $('#sdet').innerHTML='';
+}
+function seoGo(i){const all=SEO?seoRows():[];const r=sRows.find(x=>x.si===i)||all.find(x=>x.si===i)||{k:'',it:{fam:'nu e în listare',zona:SEO[i].z},v:null,si:i,cod:SEO[i].c,pret:null};seoDet(r);$('#sdet').scrollIntoView({block:'start'})}
+function seoDet(row){sCur=rid(row);const r=SEO[row.si],df=sv.df,sl=sres(r.s,df);
+  document.querySelectorAll('#slist [data-srow]').forEach(b=>b.setAttribute('aria-current',sRows[+b.dataset.srow]===row));
+  const fld=(id,lab,val,lim)=>`<div class="sf"><label>${lab}${lim?` <span class="cnt${val.length>lim?' bad':''}">${val.length}/${lim} caractere</span>`:''} <button class="btn" data-copy="${id}">Copiază</button></label><output id="${id}">${esc(val)}</output></div>`;
+  const lnk=a=>a.filter(i=>SEO[i]).map(i=>`<li><button class="lk" data-sgo="${i}">${esc(scode(i,df))}</button> ${esc(sres(SEO[i].h1,df))}</li>`).join('');
+  $('#sdet').innerHTML=`<h3 style="font-size:22px;margin-bottom:4px">${esc(scode(r.i,df))} <span class="note">${esc(r.b||'')} · ${esc(row.it.fam)}${row.pret?' · '+lei(row.pret)+' lei':''}</span></h3>
+    ${r.inc?'<p class="warn">Produsul nu are încă pagină pe decoflair.ro: completează dimensiunile în nume, titlu și tabelul tehnic înainte de publicare.</p>':''}
+    ${fld('s_h1','Nume produs (H1)',sres(r.h1,df),120)}${fld('s_t','Titlu SEO',sres(r.t,df),60)}${fld('s_m','Meta descriere',sres(r.m,df),155)}
+    ${fld('s_s','Slug sugerat',sl)}${fld('s_u','URL sugerat',sv.base+sl)}
+    <div class="sf"><label>Cuvinte-cheie țintă (Semrush, Google România)</label><output>${esc(r.kw.join(', ')||'—')}</output></div>
+    <div class="two"><div><h4>Profile recomandate</h4><ul class="sl">${lnk(r.rel)||'<li class="note">—</li>'}</ul></div><div><h4>Adezivi și scule necesare</h4><ul class="sl">${lnk([...r.ad,...r.sc])||'<li class="note">—</li>'}</ul></div></div>
+    <div class="sf"><label>Descriere, ${r.w} cuvinte <button class="btn" data-copy="s_html">Copiază HTML</button><button class="btn" data-copy="s_txt">Copiază text</button></label></div>
+    <div class="prev" id="s_prev"></div>
+    <details><summary>HTML</summary><textarea id="s_html" rows="10" readonly style="width:100%"></textarea></details>
+    <details><summary>JSON-LD (Product, FAQPage, BreadcrumbList)</summary><p><button class="btn" data-copy="s_ld">Copiază</button></p><textarea id="s_ld" rows="12" readonly style="width:100%"></textarea></details>
+    <textarea id="s_txt" hidden></textarea>`;
+  const h=sres(r.d,df),pv=$('#s_prev');pv.innerHTML=h;pv.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+  $('#s_html').value=h;$('#s_txt').value=strip(h);$('#s_ld').value='<script type="application/ld+json">\n'+JSON.stringify(sld(row,df),null,1)+'\n<\/script>';
+}
+async function copyFrom(id,btn){const e=$('#'+id);const x=e.value!==undefined&&e.tagName!=='OUTPUT'?e.value:e.textContent;let ok=false;
+  try{await navigator.clipboard.writeText(x);ok=true}catch(err){const ta=document.createElement('textarea');ta.value=x;document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(e2){}ta.remove()}
+  const o=btn.textContent;btn.textContent=ok?'Copiat':'Nu s-a putut copia';setTimeout(()=>btn.textContent=o,1400)}
+async function saveFile(name,data,type){
+  if(window.claude?.use){try{const dw=await window.claude.use('downloads');if(!dw)throw 0;try{await dw.save({filename:name,data})}catch(e){await dw.save({filename:name,data:new Blob([data],{type})})}$('#save').textContent='Descărcat '+name;return}catch(e){}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();$('#save').textContent='Descărcat '+name}
+  catch(e){try{await navigator.clipboard.writeText(data);$('#save').textContent='Descărcarea nu e disponibilă aici; am copiat conținutul'}catch(err){$('#save').textContent='Descărcarea nu e disponibilă aici'}}}
+function seoExport(){if(!SEO)return;saveSv();const fmt=$('#sfmt').value,sc=$('#ssc').value,df=sv.df,cols=[...document.querySelectorAll('[data-scol]:checked')].map(x=>x.dataset.scol);
+  if(!cols.length){$('#save').textContent='Alege cel puțin o coloană';return}
+  const all=seoRows(),rows=sc==='cur'?all.filter(r=>rid(r)===sCur):sc==='shown'?sRows:sc==='listed'?all.filter(r=>listed(r.it)):all;
+  const val=(row,c)=>{const r=SEO[row.si];switch(c){
+    case 'cod':return scode(r.i,df);case 'cod_producator':return r.c;case 'brand':return r.b;case 'gama':return row.it.fam;
+    case 'nume_h1':return sres(r.h1,df);case 'titlu_seo':return sres(r.t,df);case 'meta_descriere':return sres(r.m,df);case 'slug':return sres(r.s,df);case 'url':return sv.base+sres(r.s,df);
+    case 'cuvinte_cheie':return r.kw.join(', ');case 'descriere_html':return sres(r.d,df);case 'descriere_text':return strip(sres(r.d,df));
+    case 'faq':return r.faq.map(([q,a])=>strip(sres(q,df))+' – '+strip(sres(a,df))).join(' | ');case 'json_ld':return fmt==='json'?sld(row,df):JSON.stringify(sld(row,df));
+    case 'profile_recomandate':return r.rel.filter(i=>SEO[i]).map(i=>scode(i,df)).join(', ');case 'adezivi_scule':return[...r.ad,...r.sc].filter(i=>SEO[i]).map(i=>scode(i,df)).join(', ');
+    case 'link_uri_interne':return[...r.rel,...r.ad,...r.sc].filter(i=>SEO[i]).map(i=>sv.base+sres(SEO[i].s,df)).join(' ');
+    case 'nr_cuvinte':return r.w;case 'pret':return row.pret??'';case 'ean':return row.v?row.v.ean:''}};
+  const tag=(df?st.prefix:'fara-prefix')+'-'+sc,base='descrieri-seo-'+tag;
+  if(fmt==='csv'){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    saveFile(base+'.csv','\ufeff'+[cols.join(','),...rows.map(r=>cols.map(c=>q(val(r,c))).join(','))].join('\r\n'),'text/csv')}
+  else if(fmt==='json')saveFile(base+'.json',JSON.stringify(rows.map(r=>Object.fromEntries(cols.map(c=>[c,val(r,c)]))),null,1),'application/json');
+  else{const art=rows.map(r=>{const x=SEO[r.si];return `<article><p class="m">${cols.filter(c=>!['descriere_html','descriere_text','json_ld','nume_h1'].includes(c)).map(c=>`<b>${esc(c.replace(/_/g,' '))}:</b> ${esc(val(r,c))}`).join('<br>')}</p>${cols.includes('nume_h1')?`<h1>${esc(sres(x.h1,df))}</h1>`:''}${cols.includes('descriere_html')||cols.includes('descriere_text')?sres(x.d,df):''}${cols.includes('json_ld')?`<script type="application/ld+json">${JSON.stringify(sld(r,df))}<\/script>`:''}</article>`}).join('<hr>');
+    saveFile(base+'.html',`<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>Descrieri SEO Deco&amp;Flair Hub</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:30px auto;padding:0 16px}article{margin:30px 0}.m{font-size:13px;color:#555;background:#f5f2ea;padding:10px}th,td{text-align:left;padding:3px 10px 3px 0;border-bottom:1px solid #ddd}</style></head><body>${art}</body></html>`,'text/html')}
+}
+
 fetch('data.json').then(r=>r.json()).then(async d=>{
   D=d;FN=d.fn||{};cFam=Object.keys(FN)[0]||'';for(const it of d.items)I[it.k]=it;$('#pref').value=st.prefix;
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
-  render();if(location.hash==='#comparator')setView('cmp');$('#save').textContent='Salvat în acest browser';
+  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');$('#save').textContent='Salvat în acest browser';
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
     if(!db)return;
@@ -414,7 +547,7 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
     if(!a.metadata?.fromCache||a.docs.length){if(!a.metadata?.fromCache&&a.docs.length)st.it={};for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
     if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;
     $('#pref').value=st.prefix;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
-    if(vw==='cmp')renderCmp();else render();if(cur)sheet(cur);$('#save').textContent='Salvat în cont';
+    if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else render();if(cur)sheet(cur);$('#save').textContent='Salvat în cont';
   }catch(e){db=null;$('#save').textContent='Salvat doar în acest browser'}
 }).catch(()=>{$('#list').innerHTML='<p class="empty warn">Datele nu s-au putut încărca.</p>'});
 }

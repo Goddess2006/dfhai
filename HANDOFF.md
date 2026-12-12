@@ -3,6 +3,22 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Descrieri SEO/GEO/AIO în aplicația comună de listare — Claude Code, 2026-12-12
+- Cerere: descrieri de produs optimizate SEO, GEO și AIO, cu titlu SEO cu dimensiuni, meta descriere, slug sugerat, legături interne și recomandări de profile, adezivi și scule. Formulare cu Codex. Bifă pentru prefixul DF și export la alegere. Link de trimis colegilor. Utilizatorul a precizat că este vorba de aplicația de listare (decoflairhub), nu de calculatorul de ofertă.
+- `decoflairhub-comparator-preturi/seo/`:
+  - `genereaza.py` produce 1196 de fișe (median ~710 cuvinte) și scrie `seo.json`, `descrieri-seo.csv` și `exemple.md`.
+  - Cuvintele-cheie sunt din Semrush (`cuvinte-cheie.json`).
+  - Faptele vin din fișele noel-marquet.net (am adăugat `avantaje_en` și `aplicare_en` în `noel-marquet/produse-noel-marquet.json`, cu `nm.py en`) și din atributele decoflair.ro.
+  - Brandurile sunt prezentate ca ale producătorilor. Deco&Flair Hub apare ca vânzător.
+- `aplicatie_comuna.py` leagă variantele de fișe și scrie `seo.json`. `aplicatie-comuna/index.html` are vizualizarea „Descrieri SEO”:
+  - copiere pe câmpuri, previzualizare, HTML și JSON-LD;
+  - bifa pentru codurile cu prefix;
+  - adresa magazinului;
+  - export CSV, JSON sau HTML, cu domeniul și coloanele alese.
+- Codex: brief-ul de revizie este în `seo/REVIZIE-CODEX.md`. Consultarea rămâne neconfirmată, pentru că de aici nu pot apela Codex. Observațiile intră în `genereaza.py`.
+- Calculatorul de ofertă: Domostyl a trecut la „Exterior” în foile de produse.
+- Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
+
 ## Calculator ofertă: foi de produse pe categorii + link online — Claude Code, 2026-12-12
 - Cerere: link la calculator și „sheet”-uri separate pe categoria de produs (interior, exterior etc.).
 - `template.html`: rândul „Foaie de produse” (Toate / Interior / Exterior / Tapet / Adezivi și accesorii / Altele) în fiecare foaie de ofertă; filtrează căutarea + categoriile, reținut per foaie. Grupa: din categoria produsului, apoi din denumire (`grupa()`).
