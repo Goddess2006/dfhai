@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Deco&Flair Hub — panorama in Servicii Premium pe demo public — Codex, 2026-12-12
+Sectiunea a fost integrata pe homepage si pe pagina `/servicii/`, cu cele patru imagini contigue din `decoflair-servicii-2027-panorama/`, titluri sub imagini si linkuri la paginile individuale. Patru coloane cu 10 px intre carduri peste 700 px, o coloana pe telefon, acelasi raport 2:3. Publicat pe https://decoflairhub-demo.nmcromania-5784.chatgpt.site/servicii/#servicii-premium (Sites versiunea 3). Verificate anonim HTTP 200, noindex pe homepage/servicii si 1117 pagini in pachet, imagini identice cu sursa si Chromium pe linkul public la 320/390/768/1440 px. Consultarea de revizie Claude Code a fost incercata, cu OAuth expirat. Site-ul live decoflair.ro nu a fost modificat.
+
 ## Deco&Flair.ro — patru servicii dintr-un cadru panoramic — Codex, 2026-12-12
 Kit in `decoflair-servicii-2027-panorama/`: panorama editoriala ImageGen 2048 × 768 px, patru carduri adiacente 512 × 768 px fara text, previzualizari desktop si mobil, prompturi si destinatii. Studioul, blatul si lumina sunt comune; subiectele in ordine sunt mostra de profil, macheta, profilul personalizat si randarea 3D pe monitor. In revizia interna s-a corectat anatomia in cadrul de parteneriate prin retus ImageGen. Cardurile se afiseaza in aceeasi ordine, 2:3, pe desktop cu rost mic si pe mobil unul sub altul. Verificate la 352 px/coloana desktop si cu 354 px pe viewport mobil de 390 px. Indicator: rata de clic de pe card spre serviciu in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Livrate ca fisiere pentru incarcare.
 

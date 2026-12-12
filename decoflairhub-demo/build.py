@@ -24,6 +24,13 @@ CATEGORIES = {
                 "riflaj-stejar-ambient", "Colț de lectură cu fotoliu deschis și perete cu riflaj din lemn"),
 }
 
+PREMIUM_SERVICES = (
+    ("consultanta-premium", "Consultanta specializata", "01-consultanta-specializata.jpg"),
+    ("parteneriate", "Parteneriate", "02-parteneriate.jpg"),
+    ("produse-personalizate", "Produse personalizate", "03-produse-personalizate.jpg"),
+    ("randare-3d", "Randari 3D", "04-randari-3d.jpg"),
+)
+
 SELECTION = {
     "75935": ("interior", "Brâu decorativ WL1", ["nmc-newsletter-decembrie-2026/assets/wl1-1.jpg",
                                               "nmc-newsletter-decembrie-2026/assets/wl1-2.jpg"]),
@@ -188,7 +195,21 @@ def category_card(key):
             f'<h3>{title}<span class="arrow" aria-hidden="true">↗</span></h3><p>{description}</p></a>')
 
 
-def home(items):
+def premium_services(site, base):
+    cards_html = "".join(
+        f'<li><a href="{base}{anchor(site.page_path(slug))}">'
+        f'<img src="{base}assets/servicii/{image}" width="512" height="768" '
+        f'alt="" loading="lazy" decoding="async"><h3>{escape(title)}</h3></a></li>'
+        for slug, title, image in PREMIUM_SERVICES
+    )
+    return (
+        '<section class="premium-services" id="servicii-premium" aria-labelledby="servicii-premium-titlu">'
+        '<h2 id="servicii-premium-titlu">Servicii Premium Deco&amp;Flair</h2>'
+        f'<ul class="premium-services-grid">{cards_html}</ul></section>'
+    )
+
+
+def home(items, site):
     img = ambient("", "living-chenare", "Living modern cu chenare fine, canapea din in și pardoseală de stejar", hero=True)
     collections = "".join(category_card(key) for key in CATEGORIES)
     featured = cards([items[i] for i in [3, 0, 4, 1]], "")
@@ -218,10 +239,7 @@ def home(items):
           <p>Pornește de la proporțiile ferestrelor, apoi alege cât de discret vrei să fie profilul.</p>
           <a class="button secondary" href="inspiratie/interior-si-fatada/index.html">Citește ghidul →</a></div>
         </section>
-        <section class="wrap section service-strip"><div><h2>Ai un proiect în lucru?</h2>
-          <p>Consultanță, randări 3D și profile de exterior la comandă.</p></div>
-          <a class="button secondary" href="servicii/index.html">Vezi serviciile →</a>
-        </section>''',
+        <div class="wrap section">{premium_services(site, "")}</div>''',
          [{"@type": "WebSite", "name": BRAND, "url": url("")}])
 
 
@@ -402,13 +420,8 @@ def service_pages(site):
     content = intro(crumb, "Servicii pentru proiectul tău",
                     "Alege sprijinul de care ai nevoie, de la selecția profilelor la personalizarea fațadei.",
                     ambient("../", "living-chenare", "Living cu chenare decorative și canapea din in", hero=True))
-    cards_html = "".join(
-        f'<article class="feature"><h2>{link("../", site.page_path(slug), name)}</h2>'
-        f'<p>{escape(desc)}</p><a class="textlink" href="../{anchor(site.page_path(slug))}">Vezi serviciul →</a></article>'
-        for slug, (name, desc, _, _) in SERVICES.items()
-    )
     emit("servicii/", "Servicii de amenajare și proiectare", "Consultanță, randări 3D, profile la comandă și parteneriate.",
-         in_wrap(content + f'<div class="feature-grid">{cards_html}</div>'), [schema])
+         in_wrap(content + premium_services(site, "../")), [schema])
     for slug, (name, desc, asset, cta) in SERVICES.items():
         path = site.page_path(slug)
         base = "../../"
@@ -702,13 +715,17 @@ def migration(site, featured):
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
+    service_assets = OUT / "assets/servicii"
+    service_assets.mkdir(exist_ok=True)
+    for _, _, image in PREMIUM_SERVICES:
+        shutil.copyfile(REPO / "decoflair-servicii-2027-panorama" / image, service_assets / image)
     for name in ("store.css", "store.js"):
         shutil.copyfile(ROOT / name, OUT / name)
     site = Migration()
     shutil.copyfile(REPO / "decoflair-film-brand/assets/logo-wide.png", OUT / "assets/logo-decoflair.png")
     items = list(products(site))
     (OUT / "catalog.js").write_text("window.catalog = " + json.dumps(items, ensure_ascii=False) + ";\n", encoding="utf-8")
-    home(items)
+    home(items, site)
     category_pages(site, items)
     for item in items:
         product_page(item)
