@@ -3,6 +3,14 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Poze de produs de pe noel-marquet.net în calculator și în propunerile de listare — Claude Code, 2026-12-12
+- Cerere: toate pozele de produs din calculatorul de ofertă și din propunerile de listare decoflairhub înlocuite cu cele de pe noel-marquet.net, potrivite după cod sau EAN.
+- `noel-marquet/` (nou): `nm.py` (scrape 320 produse, potrivire EAN → cod), `imagini_selectie.py`, `desene.cjs`, `potriviri.csv`, README cu acoperirea.
+- Calculator: `tools/imagini_nm.py` → 207/561 miniaturi NMC și 230/989 Deco&Flair noi; `Calculator-Oferta.html` refăcut.
+- Selecții: 18 coduri exterior + 209 interior cu poze noel-marquet.net (folderul golit și rescris, `imagini.csv` actualizat).
+- Listarea pentru dev: 157/291 rânduri pe noel-marquet.net; coloane noi `sursa_imagini`, `imagini_url` (în locul `imagini_decoflair`). Docul de propunere actualizat (Imagini + tabelul de coloane). Aplicația comună republicată (19 pachete de poze).
+- Fără corespondent: Domostyl de exterior NA/NC/NS/NP, ADRo, LX, Accent 3D, tapet, modele scoase din gamă.
+
 ## Deco&Flair Hub — panorama in Servicii Premium pe demo public — Codex, 2026-12-12
 Sectiunea a fost integrata pe homepage si pe pagina `/servicii/`, cu cele patru imagini contigue din `decoflair-servicii-2027-panorama/`, titluri sub imagini si linkuri la paginile individuale. Patru coloane cu 10 px intre carduri peste 700 px, o coloana pe telefon, acelasi raport 2:3. Publicat pe https://decoflairhub-demo.nmcromania-5784.chatgpt.site/servicii/#servicii-premium (Sites versiunea 3). Verificate anonim HTTP 200, noindex pe homepage/servicii si 1117 pagini in pachet, imagini identice cu sursa si Chromium pe linkul public la 320/390/768/1440 px. Consultarea de revizie Claude Code a fost incercata, cu OAuth expirat. Site-ul live decoflair.ro nu a fost modificat.
 
