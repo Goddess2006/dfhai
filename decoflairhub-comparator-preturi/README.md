@@ -17,3 +17,7 @@ Pagina aplicației comune e `aplicatie-comuna/index.html`; scriptul o copiază l
 `propunere-listare/` conține fișierele de import date mai departe către dev, cu documentul „Propunere de listare decoflairhub.ro” (https://claude.ai/artifact/CnMNJ1s9WSw1vx9E2ChGPD):
 - `listare-decoflairhub.xlsx` (foaia Toate + o foaie pe categoria de pe site) și `listare-decoflairhub.csv`: 271 de produse, 291 de rânduri.
 - `export_dev.py`: refacere din CSV-ul descărcat din aplicația comună (`python3 export_dev.py listare-decoflairhub-DF.csv propunere-listare`). Adaugă `categorie_site`, căi complete la imagini și scoate coloanele de comparație cu Dedeman.
+
+
+## Poze noel-marquet.net (12.12.2026)
+În aplicația comună și în `propunere-listare/` pozele produselor Noël & Marquet vin de pe noel-marquet.net (potrivire după EAN sau cod, vezi `../noel-marquet/README.md`). Listarea are coloanele `sursa_imagini`, `imagini_url` (URL-uri la sursă, 1600×1600) și `imagini_locale`; `imagini_decoflair` a ieșit. `aplicatie_comuna.py` numără acum singur pachetele de poze ale exteriorului.

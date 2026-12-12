@@ -8,7 +8,7 @@ import json, re, shutil, sys
 from pathlib import Path
 
 EXT, INT, OUT = map(Path, sys.argv[1:4])
-OFF = 8  # pachetele de imagini ale interiorului vin după cele 8 ale exteriorului
+OFF = len(list((EXT / 'img').glob('p*.json')))  # pachetele de imagini ale interiorului vin după cele ale exteriorului
 INTERN = re.compile(r'buc|v[aâ]nz|cerere|private-label|lan[țt]|brico|marj|cost|partener|prefix ad', re.I)
 
 
@@ -39,9 +39,11 @@ i = json.load(open(INT / 'data.json'))
 assert not ({x['k'] for x in e['items']} & {x['k'] for x in i['items']})
 
 for it in i['items']:
-    it['pk'] += OFF
+    if it.get('pk') is not None:
+        it['pk'] += OFF
 for v in i['ext'].values():
-    v['pk'] += OFF
+    if v.get('pk') is not None:
+        v['pk'] += OFF
 
 FN_EXT = {'anc': 'Ancadramente', 'cor': 'Cornișe', 'sol': 'Solbancuri', 'col': 'Colțare'}
 fn = {'ext:' + k: 'Ext · ' + v for k, v in FN_EXT.items()}

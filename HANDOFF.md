@@ -3,6 +3,14 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Poze de produs de pe noel-marquet.net în calculator și în propunerile de listare — Claude Code, 2026-12-12
+- Cerere: toate pozele de produs din calculatorul de ofertă și din propunerile de listare decoflairhub înlocuite cu cele de pe noel-marquet.net, potrivite după cod sau EAN.
+- `noel-marquet/` (nou): `nm.py` (scrape 320 produse, potrivire EAN → cod), `imagini_selectie.py`, `desene.cjs`, `potriviri.csv`, README cu acoperirea.
+- Calculator: `tools/imagini_nm.py` → 207/561 miniaturi NMC și 230/989 Deco&Flair noi; `Calculator-Oferta.html` refăcut.
+- Selecții: 18 coduri exterior + 209 interior cu poze noel-marquet.net (folderul golit și rescris, `imagini.csv` actualizat).
+- Listarea pentru dev: 157/291 rânduri pe noel-marquet.net; coloane noi `sursa_imagini`, `imagini_url` (în locul `imagini_decoflair`). Docul de propunere actualizat (Imagini + tabelul de coloane). Aplicația comună republicată (19 pachete de poze).
+- Fără corespondent: Domostyl de exterior NA/NC/NS/NP, ADRo, LX, Accent 3D, tapet, modele scoase din gamă.
+
 ## Deco&Flair.ro — patru servicii dintr-un cadru panoramic — Codex, 2026-12-12
 Kit in `decoflair-servicii-2027-panorama/`: panorama editoriala ImageGen 2048 × 768 px, patru carduri adiacente 512 × 768 px fara text, previzualizari desktop si mobil, prompturi si destinatii. Studioul, blatul si lumina sunt comune; subiectele in ordine sunt mostra de profil, macheta, profilul personalizat si randarea 3D pe monitor. In revizia interna s-a corectat anatomia in cadrul de parteneriate prin retus ImageGen. Cardurile se afiseaza in aceeasi ordine, 2:3, pe desktop cu rost mic si pe mobil unul sub altul. Verificate la 352 px/coloana desktop si cu 354 px pe viewport mobil de 390 px. Indicator: rata de clic de pe card spre serviciu in primele 14 zile. Consultarea Claude Code a fost incercata la concept si revizie, cu OAuth expirat. Livrate ca fisiere pentru incarcare.
 
