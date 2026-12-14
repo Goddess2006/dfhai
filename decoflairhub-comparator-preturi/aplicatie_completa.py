@@ -3,15 +3,21 @@
 Conține tot: poze, listare da/nu, clase, prețuri, comparatorul cu Dedeman, descrierile SEO și exporturile.
 Merge fără internet și fără cont; alegerile se salvează în browserul fiecăruia.
 Utilizare: python3 aplicatie_completa.py <dir_aplicatie_comuna> [alegeri.json] [iesire.html]
+  --intern date-interne/vanzari.json: versiune PRIVATĂ cu vânzările în pagină (-> ...-INTERN.html, ignorat de git; nu se trimite în afara firmei)
   alegeri.json: alegerile de pornire {cod: {l: listat, p: preț, c: clasă, n: cod nou}} (colecția `alegeri` din aplicația publicată)
 """
 import base64, gzip, io, json, sys
 from pathlib import Path
 from PIL import Image
 
+ARG = sys.argv[1:]
+INTERN = None
+if '--intern' in ARG:  # versiunea privată: vânzările (și costurile) din date-interne/vanzari.json, în pagină
+    j = ARG.index('--intern'); INTERN = json.load(open(ARG[j + 1])); del ARG[j:j + 2]
+sys.argv[1:] = ARG
 APP = Path(sys.argv[1])
 ALEG = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[2] else {}
-OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).parent / 'decoflairhub-listare-completa.html'
+OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).parent / ('decoflairhub-listare-completa-INTERN.html' if INTERN else 'decoflairhub-listare-completa.html')
 MAX, Q = 420, 68
 
 
@@ -39,7 +45,7 @@ for p in sorted((APP / 'img').glob('p*.json'), key=lambda p: int(p.stem[1:])):
 
 alegeri = {k: {x: v[x] for x in ('l', 'p', 'c', 'n', 'o') if x in v} for k, v in ALEG.items()}
 shim = """<script>
-window.__ALEGERI=%s;
+window.__ALEGERI=%s;%s
 // fișierele aplicației sunt în pagină: fetch('data.json') etc. le citește de aici
 (()=>{const f0=window.fetch?window.fetch.bind(window):null;
 window.fetch=async(u,o)=>{const el=document.getElementById('f:'+String(u).replace(/^\\.\\//,''));
@@ -48,7 +54,7 @@ window.fetch=async(u,o)=>{const el=document.getElementById('f:'+String(u).replac
   if(el.dataset.gz){const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
   return new Response(t,{headers:{'content-type':'application/json'}})}})();
 </script>
-""" % json.dumps(alegeri, separators=(',', ':'))
+""" % (json.dumps(alegeri, separators=(',', ':')), '\nwindow.__VANZARI=%s;' % json.dumps(INTERN, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') if INTERN else '')
 html = (Path(__file__).parent / 'aplicatie-comuna' / 'index.html').read_text()
 html = html.replace('<title>decoflairhub — listare și prețuri</title>', '<title>decoflairhub — listare, prețuri și descrieri SEO</title>')
 i = html.index('<script>\n{')

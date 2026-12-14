@@ -26,6 +26,20 @@ Pagina aplicației comune e `aplicatie-comuna/index.html`; scriptul o copiază l
 
 `seo/genereaza.py` scrie pentru fiecare produs un nume (H1), un titlu SEO cu dimensiuni, o meta descriere, un slug, o descriere lungă (problemă rezolvată, atmosferă, date tehnice, cantități, montaj, FAQ), JSON-LD și legături interne către profile, adezivi și scule. Detaliile sunt în `seo/README.md`. `aplicatie_comuna.py` leagă fiecare variantă de fișa ei, după slug și apoi după cod, și pune `seo.json` lângă aplicație. În aplicație, vizualizarea **Descrieri SEO** are bifa pentru prefixul DF și exportul la alegere (CSV, JSON sau HTML; ce produse; ce coloane). Acoperire: 742 din cele 765 de produse ale aplicației.
 
+## Vânzări și vedete (14.12.2026)
+A patra vedere a aplicației comune, `#vanzari`. Are patru tab-uri:
+- **Top pe categorii**: după valoare sau cantitate, pe 2025, 2026 la zi sau ambii ani.
+- **Best-sellere de listat**: cod nou cu DF și nume nou luat din H1-ul SEO; se trimit în listare cu bifă, cod și notă.
+- **Vedete de preț**: preț propus = Dedeman ±%, sau preț mediu de distribuție × 1,21 + %, plafonat la o reducere maximă și la cel puțin 2× costul; „→ Preia” pune prețul în listare.
+- **ADRo în lanțuri**: H/HN, BD, AD și XXX legate de codul NMC.
+
+Din fiecare rând se poate deschide fișa (care are și un bloc de vânzări), comparatorul sau descrierea SEO.
+
+Vânzările NU intră în aplicația publicată și nici în git:
+- Aplicația publicată și HTML-ul complet citesc fișierul .xlsx în browser și îl țin doar în localStorage.
+- Versiunea privată se generează cu `python3 vanzari.py <xlsx>` (scrie `date-interne/vanzari.json`), apoi `python3 aplicatie_completa.py --intern date-interne/vanzari.json <dir_app> [alegeri.json]`, care produce `decoflairhub-listare-completa-INTERN.html`.
+- Ambele, `date-interne/` și `*INTERN*.html`, sunt ignorate de git. Fișierul INTERN conține costuri și numele lanțurilor: nu se trimite în afara firmei.
+
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
 `aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.

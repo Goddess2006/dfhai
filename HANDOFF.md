@@ -27,6 +27,11 @@ Catalogul este in `decoflairhub-catalog-2027/livrare/`: HTML autonom cu cuprins,
 - Aplicația completă într-un singur fișier: `aplicatie_completa.py` creează `decoflairhub-listare-completa.html` (~22 MB, în .gitignore). Fișierul conține poze, listare da/nu, prețuri, comparator, SEO și exporturi, merge offline și l-am trimis utilizatorului pentru WhatsApp. Exportul CSV al aplicației comune descarcă direct și în afara Claude (`saveFile`).
 - 2026-12-12: descrierile au tabel „Specificații” cu atribute pe grupe, ca pe eMAG (mediana 37/produs). JSON-LD are additionalProperty, dimensiuni în mm, color/material/countryOfOrigin, itemCondition și isRelatedTo; exportul are coloanele atribute și atribute_json. Slug-urile păstrează „x” între dimensiuni și se termină în „-mm”. Am republicat aplicația comună și pagina SEO și am regenerat fișierul complet decoflairhub-listare-completa.html.
 - 2026-12-12 (2): am completat cele 23 de coduri fără descriere (NFC, NCO, NP, linia XPS 1,2 m; NAE105 și NAE147 fără dimensiuni). Textele sunt acum unice: similaritatea medie a scăzut de la 0,93 la 0,34. Culorile tapetului vin din poze (`seo/culori_tapet.py`). Am eliminat „nu este producător”, rămâne „distribuitor”. Aplicația comună are toate cele 765 de produse descrise.
+- 14.12.2026, Claude Code: am adăugat vederea „Vânzări și vedete” (`#vanzari`) în aplicația comună, cu top pe categorii, best-sellere cu nume nou, vedete de preț și ADRo în lanțuri, plus transfer în listare, comparator și SEO.
+  - `vanzari.py` citește exportul DistribNet.
+  - Versiunea privată se face cu `aplicatie_completa.py --intern`.
+  - Vânzările și costurile stau în `date-interne/` (gitignored); artefactul publicat nu are vânzări.
+  - De lămurit cu utilizatorul: ce lanț este AD*, prefixul XXX și categoriile din „Alte game”.
 - (rezolvat mai sus) Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
 
 ## Deco&Flair Hub — exterior mai vizibil si configuratoare revizuite — Codex, 2026-12-12
