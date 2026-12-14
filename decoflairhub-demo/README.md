@@ -53,3 +53,10 @@ Alt-urile și exemplele de `srcset` sunt în `build.py`. Folosește hero-ul cu p
 Biblioteca comună Deco&Flair a fost consultată înainte de generare. Conceptul și revizia au fost trimise către Claude Code prin fluxul creativ comun, cu brief-uri fără date interne. Sesiunea OAuth era expirată la ambele verificări, astfel că nu există feedback confirmat de la Claude. La concept s-a cerut un cadraj și o prioritate mobilă. La revizie s-au cerut o îmbunătățire vizuală și una comercială pentru prima pagină cu interiorul și exteriorul vizibile.
 
 Pentru discuția în Claude Code despre combinarea demo-urilor, vezi [brief-ul de revizie](CLAUDE-REVIZIE.md). Sursa artefactului privat „variante interfata site nou” rămâne indisponibilă, așa că reproducerile de flux sunt implementate aici ca propuneri funcționale, din cerințele utilizatorului și datele de catalog.
+
+## Demo complet într-un fișier HTML
+
+Rulează `python3 decoflairhub-demo/build.py`, apoi `python3 decoflairhub-demo/export_demo.py` într-un mediu cu Pillow.
+Exportul `livrare/DecoFlairHub-Demo-Complet.html` se deschide direct în browser. Include rutele din build,
+categoriile, căutarea după formă, configuratoarele, coșul de test și PDF-urile catalogului și cererii de ofertă.
+Imaginile care vin din surse externe și linkurile către magazine, e-mail și WhatsApp cer conexiune.

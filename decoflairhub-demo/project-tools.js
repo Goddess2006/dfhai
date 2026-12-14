@@ -1,5 +1,7 @@
 (() => {
-  const scriptRoot = new URL(".", document.currentScript.src);
+  const offline = window.decoFlairOffline;
+  const scriptRoot = offline ? null : new URL(".", document.currentScript.src);
+  const resource = path => offline ? offline.resource("/" + path) : new URL(path, scriptRoot);
   const number = new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 3 });
   const resultRows = [
     { name: "ADRo-FIX · lipire", rate: 2, base: "surface", unit: "kg", pack: 4, denominator: "m²" },
@@ -167,7 +169,7 @@
       const image = preview.querySelector("img");
       image.hidden = !model.image;
       if (model.image) { image.src = model.image; image.alt = model.label; padHeight(image); }
-      preview.querySelector("a").href = new URL(model.path.slice(1), scriptRoot);
+      preview.querySelector("a").href = offline ? offline.route(model.path) : new URL(model.path.slice(1), scriptRoot);
     }
 
     function populate() {
@@ -232,7 +234,7 @@
       if (!pdfLibrary) {
         pdfLibrary = new Promise((resolve, reject) => {
           const script = document.createElement("script");
-          script.src = new URL("assets/jspdf.umd.min.js", scriptRoot);
+          script.src = resource("assets/jspdf.umd.min.js");
           script.onload = resolve;
           script.onerror = () => { pdfLibrary = null; script.remove(); reject(new Error("PDF library unavailable")); };
           document.head.append(script);
@@ -242,7 +244,7 @@
     }
 
     async function buildPdf(lines, isColumn) {
-      const [response] = await Promise.all([fetch(new URL("assets/cerere-regular.ttf", scriptRoot)), loadPdfLibrary()]);
+      const [response] = await Promise.all([fetch(resource("assets/cerere-regular.ttf")), loadPdfLibrary()]);
       if (!response.ok) throw new Error("Font unavailable");
       const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
       const font = new Uint8Array(await response.arrayBuffer());
@@ -340,7 +342,7 @@
     });
   }
 
-  fetch(new URL("date-proiecte.json", scriptRoot))
+  fetch(resource("date-proiecte.json"))
     .then(response => { if (!response.ok) throw new Error("Catalog unavailable"); return response.json(); })
     .then(data => {
       setupMaterials(data, "exterior");

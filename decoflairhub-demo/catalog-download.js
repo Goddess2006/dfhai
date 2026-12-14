@@ -4,7 +4,7 @@
   async function loadBrochure() {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "brosura.js";
+      script.src = window.decoFlairOffline?.resource("brosura.js") ?? "brosura.js";
       script.onload = () => { script.remove(); resolve(); };
       script.onerror = () => { script.remove(); reject(new Error("Brochure unavailable")); };
       document.head.append(script);

@@ -113,7 +113,8 @@
         const row = document.createElement("article");
         row.className = "cartitem";
         row.innerHTML = '<img alt="" width="75" height="57"><div><a></a><p class="muted"></p></div><div></div>';
-        row.querySelector("img").src = base + product.images[0];
+        const image = base + product.images[0];
+        row.querySelector("img").src = window.decoFlairOffline?.resource(image) ?? image;
         const link = row.querySelector("a");
         link.href = base + product.path + "index.html";
         link.textContent = product.name;
