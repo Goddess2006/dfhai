@@ -39,7 +39,11 @@
     const rates = form.querySelector("[data-rates]");
     if (rates) resultRows.forEach((row, i) => rates.insertAdjacentHTML("beforeend",
       `<label>${row.name} (${row.unit}/${row.denominator})<input name="rate-${i}" type="number" step="0.001" min="0" max="100" value="${row.rate}" required></label>`));
-    const reset = () => { results.textContent = "Calculează după ce completezi sau modifici cotele."; };
+    const reset = () => { results.textContent = ""; };
+    function syncRemoveButtons() {
+      const onlyOne = container.children.length === 1;
+      for (const button of container.querySelectorAll("[data-remove]")) button.hidden = onlyOne;
+    }
     function addRow() {
       const row = document.createElement("fieldset");
       row.innerHTML = `<legend>Profil</legend><div class="project-fields">
@@ -48,7 +52,7 @@
         <label>Lungime montată pe bară (m)<input type="number" name="length" min="0.001" max="20" step="0.001" value="2" required></label>
         <label>Lățime de lipire (mm)<input type="number" name="width" min="1" max="3000" step="0.1" required></label>
         <label>Grosime (mm)<input type="number" name="depth" min="1" max="3000" step="0.1" required></label>` :
-        `<label>Cantitate (<span data-unit>alege modelul</span>)<input type="number" name="quantity" min="0.01" max="20000" step="0.01" required></label>`}
+        `<label><span>Cantitate (<span data-unit>alege modelul</span>)</span><input type="number" name="quantity" min="0.01" max="20000" step="0.01" required></label>`}
         <button class="button secondary" type="button" data-remove>Elimină rândul</button></div>`;
       container.append(row);
       const select = row.querySelector("select");
@@ -66,9 +70,13 @@
       });
       row.querySelector("[data-remove]").addEventListener("click", () => {
         if (container.children.length === 1) return;
+        const focusTarget = row.nextElementSibling || row.previousElementSibling;
         row.remove();
+        syncRemoveButtons();
+        focusTarget.querySelector("select").focus();
         reset();
       });
+      syncRemoveButtons();
       reset();
       return select;
     }
@@ -138,11 +146,19 @@
     let draftURL = "";
     let file;
     let pdfLibrary;
-    for (const [name, list] of [["base", "baze"], ["capital", "capiteluri"]]) {
-      addOption(fields[name], "", "Fără");
-      addOption(fields[name], "consultant", "Aleg împreună cu un consultant");
-      for (const model of data[list]) addOption(fields[name], model.id, `${model.code} · ${model.label}`);
+    function addAccessoryGroup(select, models, label) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const model of models) group.append(new Option(`${model.code || model.id} · ${model.label}`, model.id));
+      select.append(group);
     }
+    for (const select of [fields.base, fields.capital]) {
+      addOption(select, "", "Fără");
+      addOption(select, "consultant", "Aleg împreună cu un consultant");
+    }
+    addAccessoryGroup(fields.base, data.baze, "Modele de bază");
+    addAccessoryGroup(fields.base, data.capiteluri, "Coduri de capitel pentru bază · de confirmat");
+    addAccessoryGroup(fields.capital, data.capiteluri, "Coduri de capitel");
 
     function updatePreview() {
       const model = data[fields.kind.value].find(row => row.id === fields.model.value);
@@ -248,7 +264,7 @@
         y += wrapped.length * 5 + 2;
       }
       doc.text(isColumn ? "X: dimensiunea stâlpului. Y: înălțimea zonei acoperite." :
-        "X: lățimea la bază. Y: distanța de la bază la vârful arcadei.", 20, y + 6);
+        "X: lățimea la bază. Y: înălțimea arcadei, maximum X ÷ 2.", 20, y + 6);
       doc.text(`Contact ofertare: ${contact}`, 20, 280);
       return doc.output("blob");
     }
@@ -273,6 +289,11 @@
       if (!model) return;
       invalidate();
       const isColumn = fields.kind.value === "coloane";
+      if (!isColumn && fields.y.valueAsNumber > fields.x.valueAsNumber / 2) {
+        status.textContent = "Pentru o arcadă, Y trebuie să fie cel mult jumătate din X.";
+        fields.y.focus();
+        return;
+      }
       const lines = [
         `Produs: ${isColumn ? "Coloană / stâlp decorativ" : "Arcadă"}`,
         `Model: ${model.label} | Cod: ${model.code}`,

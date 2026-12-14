@@ -2,23 +2,32 @@
 import csv
 import json
 import shutil
+import sys
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from migration_data import EXPORT, POLICIES, SERVICES, Migration, source_image
-from project_tools import custom_callout, materials_view, product_data, quotation_view
+from inventory import availability, stock_details, stock_line, stock_request
+from project_tools import materials_view, product_data, quotation_view
 from source_content import editorial, old_key
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 OUT = ROOT / "dist"
+sys.path.insert(0, str(REPO / "noel-marquet"))
+from media import ARTICLE_SECTIONS, CATEGORY_SECTIONS, OFFICIAL, SECTIONS, gallery, section
+from ambients import MODERN_INTERIORS, interior_picture
+from showroom import (ACCENTS, CORNER, CORNICE, GUIDES, NCL113, RAILS, SOCIAL, THERMO, WINDOW,
+                      accessible_controls, custom_entry, editorial_card, exterior_zones, footer,
+                      guide_cards, picture, thermo_gallery, wall_section, whatsapp)
+
 DOMAIN = "https://decoflairhub.ro"
 BRAND = "Deco&Flair Hub"
 
 CATEGORIES = {
     "interior": ("Profile decorative de interior", "Chenare de perete, plinte și cornișe pentru lumină indirectă.",
-                 "interior-chenare", "Hol luminos cu chenare decorative vopsite în verde salvie"),
+                 "interior-chenare", "Dormitor cu chenare decorative"),
     "exterior": ("Profile decorative de exterior", "Ancadramente și cornișe care definesc conturul fațadei.",
                  "fatada-ancadrament", "Fereastră închisă la culoare cu ancadrament discret pe o fațadă deschisă"),
     "riflaje": ("Riflaje acustice", "Panouri cu lamele din lemn pentru un perete cu ritm și căldură.",
@@ -45,11 +54,16 @@ SELECTION = {
     "79222": ("exterior", "Cornișă de exterior NC158", [
         "decoflairhub-selectie-exterior/imagini/NC158/NC158-01-produs.jpg",
         "decoflairhub-selectie-exterior/imagini/NC158/NC158-02-sectiune.jpg"]),
+    "82922": ("exterior", "Accent decorativ 3D A113", ["decoflairhub-demo/assets/showroom/a113-produs.jpg"]),
+    "75687": ("exterior", "Termosistem decorativ FUGA PANEL 1", ["decoflairhub-catalog-2027/assets/produse/75687.jpg"]),
+    "75943": ("interior", "Brâu decorativ WL2", ["decoflairhub-catalog-2027/assets/produse/75943.jpg"]),
+    "75217": ("interior", "Cornișă decorativă Z11", ["decoflairhub-catalog-2027/assets/produse/75217.jpg"]),
     "84556": ("riflaje", "Riflaj acustic stejar deschis", ["decoflair-trend-2027/assets/riflaj.jpg"]),
 }
 
 SITE_PAGES = []
 RENDERED = set()
+PHOTO_LABELS = {"produs": "Fotografie de produs", "sectiune": "Desen de secțiune", "aplicare": "Exemplu de montaj"}
 
 
 def anchor(path):
@@ -104,7 +118,7 @@ def emit(path, title, description, main, schema=(), catalog=True, canonical_prev
         structured = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     menu = "".join(f'<a href="{base}{key}/index.html">{name}</a>' for key, name in
                    (("interior", "Interior"), ("exterior", "Exterior"), ("categorii", "Categorii"),
-                    ("servicii", "Servicii"), ("inspiratie", "Inspirație"), ("catalog-2027", "Catalog 2027")))
+                    ("servicii", "Servicii"), ("ghiduri", "Ghiduri"), ("catalog-2027", "Catalog 2027")))
     brand = (f'<a class="brand" href="{base}index.html" aria-label="Deco&amp;Flair Hub · Acasă">'
              '<span class="brand-symbol" aria-hidden="true"></span>'
              f'<img class="brand-original" src="{base}assets/logo-decoflair.png" width="450" height="173" alt="">'
@@ -122,9 +136,10 @@ def emit(path, title, description, main, schema=(), catalog=True, canonical_prev
 <link rel="stylesheet" href="{base}store.css">
 <script src="{base}catalog.js" defer></script>
 <script src="{base}store.js" defer></script>
+<script src="{base}showroom.js" defer></script>
 {structured}
 </head>
-<body data-base="{base}">
+<body data-base="{base}"{(' class="home-page"' if not path else '')}>
 <a class="skip button" href="#continut">Sari la conținut</a>
 <div class="demo">Previzualizare magazin · Prețuri din catalogul de migrare</div>
 <header class="sitehead">
@@ -138,19 +153,8 @@ def emit(path, title, description, main, schema=(), catalog=True, canonical_prev
   </div>
 </header>
 <main id="continut">{main}</main>
-<footer class="foot">
-  <div class="wrap">
-    <div>{brand}</div>
-    <nav aria-label="Informații magazin">
-      <a href="{base}contact/index.html">Contact</a>
-      <a href="{base}informatii/index.html">Livrare și retur</a>
-      <a href="{base}servicii/index.html">Servicii</a>
-      <a href="{base}branduri/index.html">Branduri</a>
-      <a href="{base}despre-noi/index.html">Despre Deco&amp;Flair</a>
-      <a href="{base}harta-site/index.html">Harta site-ului</a>
-    </nav>
-  </div>
-</footer>
+{footer(base, brand)}
+{accessible_controls()}
 </body>
 </html>
 """
@@ -159,20 +163,44 @@ def emit(path, title, description, main, schema=(), catalog=True, canonical_prev
     dest.write_text(page, encoding="utf-8")
 
 
-def products(site):
+def interior_image(base, key, css="editorial-image"):
+    path, alt, width, height = interior_picture(key)
+    return (f'<img class="{css}" src="{base}{path}" width="{width}" height="{height}" '
+            f'alt="{escape(alt)}" loading="lazy" decoding="async">')
+
+
+def gallery_markup(base, photos, title, labels=None, credit=False):
+    labels = labels or ["Imagine"] * len(photos)
+    thumbs = []
+    for i, (photo, label) in enumerate(zip(photos, labels), 1):
+        alt = f"{label} · {title}" if credit else (title if i == 1 else f"{title} · imaginea {i}")
+        thumbs.append(f'<button type="button" data-photo="{base}{photo}" data-photo-alt="{escape(alt)}" '
+                      f'aria-label="{escape(label)} {i}" aria-pressed="{str(i == 1).lower()}">'
+                      f'<img src="{base}{photo}" width="76" height="57" alt="" loading="lazy"></button>')
+    credit_text = f'<p class="image-note">Imagini <a href="{OFFICIAL}">NOËL &amp; MARQUET</a></p>' if credit else ""
+    controls = f'<div class="thumbs">{"".join(thumbs)}</div>' if len(photos) > 1 else ""
+    return (f'<div class="gallery"><img data-gallery src="{base}{photos[0]}" width="700" height="525" alt="{escape(title)}">'
+            f'{controls}{credit_text}</div>')
+
+
+def products(site, noel):
     catalog = site.products
     for pid, (category, name, sources) in SELECTION.items():
         row = catalog[pid]
-        photos = []
-        for number, source in enumerate(sources, start=1):
-            photo = f"assets/produs-{pid}-{number}.jpg"
-            shutil.copyfile(REPO / source, OUT / photo)
-            photos.append(photo)
+        official = noel.get(pid, [])
+        photos = [photo.public for photo in official]
+        if not photos:
+            for number, source in enumerate(sources, start=1):
+                photo = f"assets/produs-{pid}-{number}.jpg"
+                shutil.copyfile(REPO / source, OUT / photo)
+                photos.append(photo)
         yield {
             "id": pid, "category": category, "name": name, "images": photos,
+            "photo_labels": [PHOTO_LABELS[photo.role] for photo in official],
+            "section_photo": next((photo.public for photo in official if photo.role == "sectiune"), ""),
             "path": f'produse/{row["slug_propus"]}/', "sku": row["cod_produs"],
             "cents": round(float(row["pret_cu_tva"]) * 100),
-            "old_url": row["url_vechi"],
+            "old_url": row["url_vechi"], "stock": availability(row),
             "specs": {label: row.get(f"atr: {field}", "") for label, field in (
                 ("Lungime", "Lungime (mm)"), ("Înălțime", "Înălțime (mm)"),
                 ("Lățime", "Lățime (mm)"), ("Material", "Material"), ("Finisaj", "Finisaj"),
@@ -185,37 +213,37 @@ def cards(items, base):
         f'<article class="card" data-tile="{p["id"]}"><a href="{base}{anchor(p["path"])}">'
         f'<img src="{base}{p["images"][0]}" width="480" height="360" loading="lazy" alt="{escape(p["name"])}">'
         f'<div class="card-copy"><h3>{escape(p["name"])}</h3>'
-        f'<strong>{currency(p["cents"])}</strong><small>TVA inclus</small></div></a></article>'
+        f'<strong>{currency(p["cents"])}</strong><small>TVA inclus</small>{stock_line(p["stock"])}</div></a></article>'
         for p in items
     )
 
 
 def home_application_sections():
-    shortcuts = (("Exterior", "exterior"), ("Tapet", "tapet"), ("Riflaje", "riflaje"))
+    shortcuts = (("Tapet", "tapet", "tapet"), ("Riflaje", "riflaje", "riflaje"),
+                 ("Inspirație", "ghiduri", "interior-cover"))
     applications = (
-        ("Tavan", "Cornise si rozete care definesc conturul tavanului.", "tavan",
+        ("Tavan", "Cornișe discrete și rozete pentru tavan.", "tavan",
          "interior/cornisa-decorativa-interior/", "Vezi cornisele"),
         ("Perete", "Chenare care dau ritm unui perete simplu.", "perete",
          "interior/chenare-decorative-perete/", "Vezi chenarele"),
-        ("Pardoseala", "Plinte care leaga finisajul peretelui de pardoseala.", "pardoseala",
+        ("Pardoseală", "Plinte care leagă peretele de pardoseală.", "pardoseala",
          "interior/plinta-polimer-decorativa/", "Vezi plintele"),
-        ("Lumina", "Profile pentru benzi LED si iluminat indirect.", "lumina",
+        ("Lumină", "Profile pentru benzi LED și iluminat indirect.", "lumina",
          "interior/profil-banda-led/", "Vezi profilele LED"),
     )
-    quick_links = "".join(
-        f'<a href="{slug}/index.html"><img src="assets/amenajare/{slug}.webp" width="640" height="252" '
-        f'alt="" loading="lazy" decoding="async"><span>{title}</span></a>'
-        for title, slug in shortcuts
-    )
+    quick_links = []
+    for title, slug, image in shortcuts:
+        photo = (interior_image("", image) if image in SECTIONS else
+                 f'<img src="assets/amenajare/{image}.webp" width="640" height="252" alt="" loading="lazy" decoding="async">')
+        quick_links.append(f'<a href="{slug}/index.html">{photo}<span>{title}</span></a>')
     tiles = "".join(
-        f'<article class="application-card"><img src="assets/amenajare/{image}.webp" width="560" height="470" '
-        f'alt="" loading="lazy" decoding="async"><h3>{title}</h3><p>{description}</p>'
+        f'<article class="application-card">{interior_image("", image)}<h3>{title}</h3><p>{description}</p>'
         f'<a class="button secondary" href="{anchor(path)}">{label}</a></article>'
         for title, description, image, path, label in applications
     )
-    return f'''<nav class="wrap collection-shortcuts" aria-label="Colectii Deco&amp;Flair">{quick_links}</nav>
+    return f'''<nav class="wrap collection-shortcuts" aria-label="Colectii Deco&amp;Flair">{"".join(quick_links)}</nav>
         <section class="section application-section" id="colectii" aria-labelledby="aplicatii-titlu">
-          <div class="wrap"><h2 id="aplicatii-titlu">Alege dupa zona</h2>
+          <div class="wrap"><h2 id="aplicatii-titlu">Alege zona din interior</h2>
             <div class="application-grid">{tiles}</div>
           </div>
         </section>'''
@@ -235,21 +263,61 @@ def premium_services(site, base):
     )
 
 
+def carousel(title, section_id, path, product_cards):
+    return f'''<section class="section wrap" id="{section_id}" data-carousel aria-labelledby="{section_id}-titlu">
+      <div class="sectionhead"><div><h2 id="{section_id}-titlu">{title}</h2>
+        <a class="textlink" href="{anchor(path)}">Explorează gama →</a></div>
+        <div class="carousel-controls" hidden>
+          <button type="button" class="button secondary" data-scroll="-1" aria-controls="{section_id}-lista" aria-label="Produsele anterioare">←</button>
+          <button type="button" class="button secondary" data-scroll="1" aria-controls="{section_id}-lista" aria-label="Produsele următoare">→</button>
+        </div></div>
+      <div class="carousel-track" id="{section_id}-lista" tabindex="0" role="group" aria-label="{title}">{product_cards}</div>
+    </section>'''
+
+
 def home(items, site):
-    img = ambient("", "living-chenare", "Living modern cu chenare fine, canapea din in și pardoseală de stejar", hero=True)
-    featured = cards([items[i] for i in [3, 0, 4, 1]], "")
+    selected = {item["id"]: item for item in items}
+    interior = cards([selected[key] for key in ("75935", "75780", "83996", "75943", "75217")], "")
+    exterior = cards([selected[key] for key in ("75687", "78705", "79222", "82922")], "")
+    accent = site.product_path("82922")
+    exterior += ('<article class="card"><a href="' + anchor(NCL113) + '">'
+                 '<img src="assets/showroom/ncl113.jpg" alt="Colțar de exterior NCL113" width="480" height="360" loading="lazy">'
+                 '<div class="card-copy"><h3>Colțar de exterior NCL113</h3><small>Cere detalii</small></div></a></article>')
+    stories = (
+        ("Lumina ascunsă în cornișă", "O lumină mai blândă pentru living, cu profile pentru bandă LED.", "lumina",
+         "interior/profil-banda-led/", "Vezi cornișele LED"),
+        ("Ancadrament și solbanc", "Finisează fereastra cu două profile care urmăresc aceleași linii.", "ferestre",
+         WINDOW, "Vezi ancadramentele"),
+        ("NCL113 la colț de fațadă", "Ia ca reper muchiile clădirii și alege ritmul bosajelor.", "colturi",
+         NCL113, "Descoperă NCL113", (CORNER, "Vezi toate colțarele")),
+        ("Accent 3D de mari dimensiuni", "Un singur element poate da proporție unui perete exterior amplu.", "accent",
+         accent, "Vezi A113", (ACCENTS, "Vezi ornamentele 3D")),
+    )
+    story_cards = "".join(editorial_card("", *story) for story in stories)
     emit("", "Profile decorative pentru interior și exterior",
-         "Descoperă profile decorative pentru interior și exterior: chenare, plinte, ancadramente, cornișe și riflaje.",
-         f'''<section class="hero wrap">
-          <div class="hero-copy"><span class="kicker">Profile decorative</span>
-            <h1>De la interior<br>până la fațadă.</h1>
-            <p>Chenare, plinte, riflaje și ancadramente. Alege detaliile care leagă interiorul de fațadă.</p></div>
-          <div class="hero-mix">
-            <a href="interior/index.html">{img}<span>Interior</span></a>
-            <a href="exterior/index.html"><img src="assets/configuratoare/fatada.webp" width="720" height="840"
-              alt="Vilă contemporană cu ancadramente și solbancuri deschise" fetchpriority="high"><span>Exterior</span></a>
+         "Profile decorative pentru interior și fațadă, termosistem, ancadramente, cornișe, brâuri și ghiduri cu modele de amenajare.",
+         f'''<section class="hero wrap" aria-labelledby="titlu-homepage">
+          <div class="hero-copy">
+            <h1 id="titlu-homepage">Profile decorative, de la interior la fațadă.</h1>
+            <p>De la un perete cu chenare la o fațadă cu relief. Vezi cum se potrivesc profilele în proiectul tău.</p>
+            <a class="textlink" href="catalog-2027/">Răsfoiește catalogul 2027</a>
           </div>
+          <picture class="hero-photo">
+            <source media="(max-width: 700px)" srcset="assets/amenajare/prag-mobil.webp" width="720" height="570">
+            <img src="assets/amenajare/prag-larg.webp" width="1086" height="487" fetchpriority="high"
+              alt="Living cu chenare deschis spre terasa unei case moderne cu ancadramente simple">
+          </picture>
         </section>
+        <div class="wrap">{thermo_gallery()}</div>
+        <section class="wrap section project-stories" id="idei-pentru-proiect">
+          <div class="sectionhead"><h2>Detalii care fac proiectul</h2>
+            <a class="textlink" href="ghiduri/index.html">Vezi ghidurile →</a></div>
+          <div class="story-grid">{story_cards}</div>
+        </section>
+        {carousel("Selecție de interior", "produse-interior", "interior/", interior)}
+        {wall_section()}
+        {carousel("Selecție de exterior", "produse-exterior", "exterior/", exterior)}
+        <div class="wrap">{exterior_zones()}</div>
         {home_application_sections()}
         <section class="wrap service-strip"><div><h2>Alege după proiect</h2>
           <p>Compară formele profilelor sau estimează câte bare îți trebuie.</p></div>
@@ -257,15 +325,12 @@ def home(items, site):
           <a class="button secondary" href="configuratoare/index.html">Configuratoare</a>
           <a class="button secondary" href="necesar-materiale/">Necesar materiale</a></div>
         </section>
-        {custom_callout()}
-        <section class="wrap section"><div class="sectionhead"><h2>Profile pentru proiectul tău</h2>
-          <a class="textlink" href="catalog/index.html">Vezi catalogul →</a></div>
-          <div class="grid products">{featured}</div></section>
+        {custom_entry()}
         <section class="wrap section home-ambient" id="ambient" aria-labelledby="ambient-titlu">
           <picture>
             <source media="(max-width: 700px)" srcset="assets/amenajare/ambient-mobil.webp" width="768" height="600">
             <img src="assets/amenajare/ambient-larg.webp" width="1440" height="720" loading="lazy" decoding="async"
-              alt="Living luminos cu chenare, textile deschise si lumina indirecta la tavan">
+              alt="Living contemporan cu chenare în tonuri de fildeș și lumină indirectă la tavan">
           </picture>
           <div class="home-ambient-copy">
             <h2 id="ambient-titlu">Detaliile schimba spatiul</h2>
@@ -273,8 +338,15 @@ def home(items, site):
             <a class="button secondary" href="inspiratie/interior-si-fatada/index.html">Citeste ghidul de amenajare</a>
           </div>
         </section>
+        <section class="wrap section" id="ghiduri"><div class="sectionhead"><h2>Ghiduri de amenajare</h2>
+          <a class="textlink" href="ghiduri/index.html">Toate ghidurile →</a></div>{guide_cards(limit=3)}</section>
         <div class="wrap section">{premium_services(site, "")}</div>''',
-         [{"@type": "WebSite", "name": BRAND, "url": url("")}])
+         [{"@type": "WebSite", "name": BRAND, "url": url("")},
+          {"@type": "OnlineStore", "name": BRAND, "legalName": "Deco & Flair Hub SRL", "url": url(""),
+           "vatID": "RO54681700", "telephone": "+40765740280", "email": "office@decoflair.ro",
+           "address": {"@type": "PostalAddress", "streetAddress": "Str. Renului nr. 3, Sector 2",
+                       "addressLocality": "București", "addressCountry": "RO"},
+           "sameAs": [address for _, address, _ in SOCIAL]}])
 
 
 def product_page(product):
@@ -283,24 +355,27 @@ def product_page(product):
     title = p["name"]
     category = p["category"]
     crumb, schema = breadcrumbs(base, (CATEGORIES[category][0], f"{category}/"), (title, p["path"]))
-    gallery = "".join(f'<button type="button" data-photo="{base}{photo}" aria-label="Imaginea {i}" '
-                      f'aria-pressed="{str(i == 1).lower()}"><img src="{base}{photo}" width="76" height="57" alt=""></button>'
-                      for i, photo in enumerate(p["images"], 1))
     specs = "".join(f"<dt>{escape(label)}</dt><dd>{escape(value)}"
                     f'{" mm" if value.isdecimal() and label in {"Lungime", "Înălțime", "Lățime"} else ""}</dd>'
                     for label, value in p["specs"].items())
     description = f'{title}. Consultă fotografiile, prețul și datele tehnice pentru proiectul tău.'
+    stock = p["stock"]
+    if stock["state"] == "available":
+        max_units = min(999, stock["quantity"] or 999)
+        action = f'''<form class="inline" data-add="{p["id"]}">
+            <label>Cantitate<input class="quantity" name="quantity" type="number" value="1" min="1" max="{max_units}" required></label>
+            <button class="button" type="submit">Adaugă în coș</button>
+          </form><p role="status" data-add-status></p>'''
+    else:
+        action = stock_request(stock, title, p["sku"])
     emit(p["path"], title, description, f'''<div class="wrap inner">{crumb}
       <div class="detail">
-        <div class="gallery"><img data-gallery src="{base}{p["images"][0]}" width="700" height="525" alt="{escape(title)}">
-        <div class="thumbs">{gallery if len(p["images"]) > 1 else ""}</div></div>
+        {gallery_markup(base, p["images"], title, p["photo_labels"], bool(p["photo_labels"]))}
         <div><h1>{escape(title)}</h1><p class="muted">Cod {escape(p["sku"])}</p>
           <p><span class="price">{currency(p["cents"])}</span> <small>TVA inclus</small></p>
-          <form class="inline" data-add="{p["id"]}">
-            <label>Cantitate<input class="quantity" name="quantity" type="number" value="1" min="1" max="999" required></label>
-            <button class="button" type="submit">Adaugă în coș</button>
-          </form>
-          <p role="status" data-add-status></p>
+          {stock_details(stock, p["old_url"])}
+          {action}
+          {whatsapp(title, p["sku"])}
           <h2>Detalii produs</h2><dl class="specs">{specs}</dl>
           <a class="textlink" href="{base}informatii/index.html">Informații despre livrare și retur</a>
         </div></div></div>''', [schema, {
@@ -346,7 +421,7 @@ def supporting_pages(items):
          f'''<div class="wrap inner">{crumb}
          <section class="landing"><div><span class="kicker">Ghid de amenajare</span>
          <h1>Cum asortezi profilele de interior cu cele de fațadă</h1></div>
-         {ambient(base, "interior-chenare", CATEGORIES["interior"][3])}</section>
+         {interior_image(base, "interior-cover")}</section>
          <article class="prose">
          <h2>Pornește de la ferestre</h2><p>Într-o cameră cu ferestre înalte, păstrează aceeași direcție verticală când trasezi chenarele. La exterior, repetă aceeași lățime vizuală a ramei pe ferestre de dimensiuni apropiate.</p>
          <p><a href="{base}interior/index.html">Vezi profilele de interior</a> · <a href="{base}exterior/index.html">Vezi profilele de exterior</a></p>
@@ -389,6 +464,7 @@ def archive_list(site, base, ids, title="Modele din catalogul de migrare"):
 def category_pages(site, items):
     overview = link_tiles("../", [(site.category_label(key), site.category_path(key))
                                   for key in site.children[""]])
+    overview += link_tiles("../", [("Tablouri decorative handmade", "tablouri-decorative/")])
     crumb, schema = breadcrumbs("../", ("Categorii", "categorii/"))
     emit("categorii/", "Toate categoriile", "Explorează gamele Deco&Flair pentru interior și exterior.",
          in_wrap(intro(crumb, "Toate categoriile", "Alege o gamă și răsfoiește modelele după utilizare.")
@@ -403,6 +479,10 @@ def category_pages(site, items):
         theme = CATEGORIES.get(root)
         description = theme[1] if theme and row["parent_id"] == "" else row["meta_description"]
         picture = ambient(base, theme[2], theme[3]) if theme and row["parent_id"] == "" else ""
+        if key in CATEGORY_SECTIONS:
+            visual = CATEGORY_SECTIONS[key]
+            css = "editorial-image technical-image" if visual in {"flexibil", "adezivi"} else "editorial-image"
+            picture = interior_image(base, visual, css)
         exterior_root = path == "exterior/"
         action = ""
         if exterior_root:
@@ -419,16 +499,27 @@ def category_pages(site, items):
             sections = '<section class="page-block"><h2>Explorează gama</h2>' + sections + "</section>"
         selection = ('<section class="page-block"><h2>Din selecția demo</h2><div class="grid products">'
                      + cards(featured, base) + "</div></section>") if featured else ""
-        source_text = editorial(row["descriere_html"], row["url_vechi"], base, site.routes)
+        source_text = editorial(row["descriere_html"], row["url_vechi"], base, site.routes, include_images=key not in CATEGORY_SECTIONS)
         reading = f'<section class="prose rich-body">{source_text}</section>' if source_text.strip() else ""
-        content = (intro(crumb, title, description, picture, action) + sections + selection
+        showcase = ""
+        if exterior_root:
+            showcase = thermo_gallery(base) + exterior_zones(base)
+        elif path == THERMO:
+            showcase = thermo_gallery(base, category=True)
+        elif path == RAILS:
+            showcase = wall_section(base, category=True)
+        elif path == CORNER:
+            showcase = '<section class="page-block"><h2>Colțar în prim-plan</h2>' + editorial_card(
+                base, "Colțar NCL113", "Vezi profilul și cere detalii pentru proiectul tău.", "colturi",
+                NCL113, "Descoperă NCL113") + "</section>"
+        content = (intro(crumb, title, description, picture, action) + showcase + sections + selection
                    + archive_list(site, base, ids) + reading)
         seo_title = row["meta_title"].split(" | Deco")[0] or title
         emit(path, seo_title, description or title, in_wrap(content), [schema],
              catalog=not (row["promo"] == "DA"))
 
 
-def archive_products(site, featured):
+def archive_products(site, featured, noel):
     live_preview = {p["id"] for p in featured}
     for key, row in site.products.items():
         if key in live_preview:
@@ -437,23 +528,32 @@ def archive_products(site, featured):
         base = "../../"
         title = row["nume"]
         category = row["categorie_id"]
+        stock = availability(row)
+        action = (f'<a class="button" href="{escape(row["url_vechi"])}">Comandă pe Deco&amp;Flair.ro</a>'
+                  if stock["state"] == "available" else stock_request(stock, title, row["cod_produs"]))
         trail = site.category_trail(category) if category in site.categories else [("Categorii", "categorii/")]
         crumb, schema = breadcrumbs(base, *trail, (title, path))
         image = source_image(row["imagine_principala"])
         picture = f'<img src="{escape(image)}" width="640" height="480" alt="{escape(title)}">' if image else ""
-        details = editorial(row["descriere_html"], row["url_vechi"], base, site.routes)
+        official = noel.get(key, [])
+        if official:
+            picture = gallery_markup(base, [photo.public for photo in official], title,
+                                     [PHOTO_LABELS[photo.role] for photo in official], credit=True)
+        details = editorial(row["descriere_html"], row["url_vechi"], base, site.routes, include_images=not official)
         parts = [f'<dt>{label}</dt><dd>{escape(row[field])}</dd>' for label, field in (
             ("Producător", "producator"), ("Material", "atr: Material"), ("Lungime (mm)", "atr: Lungime (mm)"),
             ("Înălțime (mm)", "atr: Înălțime (mm)"), ("Lățime (mm)", "atr: Lățime (mm)"),
             ("Aplicabilitate", "atr: Aplicabilitate")) if row[field]]
         tech = '<dl class="specs">' + "".join(parts) + "</dl>" if parts else ""
         product_data = {"@type": "Product", "name": title, "sku": row["cod_produs"], "url": url(path)}
-        if image:
+        if official:
+            product_data["image"] = [url(photo.public) for photo in official]
+        elif image:
             product_data["image"] = image
-        emit(path, title, row["meta_description"] or title, in_wrap(intro(crumb, title, image=picture)
-             + f'<div class="prose rich-body"><p>Cod produs: <strong>{escape(row["cod_produs"])}</strong></p>'
-               '<p class="muted">Fișă din catalogul de migrare. Listarea comercială se confirmă la lansare.</p>'
-             + tech + details + "</div>"), [schema, product_data], catalog=False, canonical_preview=True)
+        summary = (f'<p>Cod produs: <strong>{escape(row["cod_produs"])}</strong></p>'
+                   + stock_details(stock, row["url_vechi"]) + action + " " + whatsapp(title, row["cod_produs"]))
+        emit(path, title, row["meta_description"] or title, in_wrap(intro(crumb, title, image=picture, action=summary)
+             + f'<div class="prose rich-body">{tech}{details}</div>'), [schema, product_data], catalog=False, canonical_preview=True)
 
 
 def service_pages(site):
@@ -519,7 +619,9 @@ def blog_pages(site):
         listing = []
         for i, row in enumerate(topic_rows):
             _, hero = article_media_by_slug[row["slug"]]
-            photo = f'<img src="{base}{hero}" alt="" width="360" height="224" loading="lazy">' if hero and i < 3 else ""
+            section_key = ARTICLE_SECTIONS.get(row["slug"])
+            photo = (interior_image(base, section_key) if section_key else
+                     f'<img src="{base}{hero}" alt="" width="360" height="224" loading="lazy">' if hero and i < 3 else "")
             listing.append(f'<article class="feature">{photo}<h2>{link(base, site.article_path(row), row["title"])}</h2>'
                            f'<p>{escape(row["meta_description"])}</p></article>')
         guide = ""
@@ -527,6 +629,7 @@ def blog_pages(site):
             guide = link_tiles(base, [
                 ("Cum asortezi profilele de interior cu cele de fațadă", "inspiratie/interior-si-fatada/"),
                 ("Portofoliu", "inspiratie/portofoliu/"),
+                ("Ghiduri de amenajare", "ghiduri/"),
             ])
         content = intro(crumb, title, description) + subjects + guide + '<div class="feature-grid">' + "".join(listing) + "</div>"
         emit(path, title, description, in_wrap(content), [schema])
@@ -537,10 +640,14 @@ def blog_pages(site):
         crumb, schema = breadcrumbs(base, ("Inspirație", "inspiratie/"), (title, path))
         media, hero = article_media_by_slug[row["slug"]]
         local = {name: base + target for name, target in media.items()}
-        image = f'<img src="{base}{hero}" alt="" width="640" height="440">' if hero else ""
+        section_key = ARTICLE_SECTIONS.get(row["slug"])
+        image = (interior_image(base, section_key) if section_key else
+                 f'<img src="{base}{hero}" alt="" width="640" height="440">' if hero else "")
         body = editorial(row["content_html_local"], row["url"], base, site.routes, local)
         markup = {"@type": "BlogPosting", "headline": title, "description": row["meta_description"], "url": url(path)}
-        if hero:
+        if section_key:
+            markup["image"] = url(interior_picture(section_key)[0])
+        elif hero:
             markup["image"] = url(hero)
         for field, attr in (("date_published", "datePublished"), ("date_modified", "dateModified")):
             if row[field]:
@@ -549,7 +656,10 @@ def blog_pages(site):
             markup["author"] = {"@type": "Person", "name": row["author"]}
         emit(path, row["meta_title"] or title, row["meta_description"], in_wrap(
              intro(crumb, title, row["meta_description"], image)
-             + f'<article class="prose rich-body">{body}</article>'), [schema, markup])
+             + f'<article class="prose rich-body">{body}</article>'
+             + "".join(f'<p class="inline"><a class="button secondary" href="{base}{category}index.html">{label}</a>'
+                       f'<a class="textlink" href="{base}ghiduri/index.html">Toate ghidurile →</a></p>'
+                       for _, _, _, story, category, label in GUIDES if story == path)), [schema, markup])
 
 
 def information_pages(site):
@@ -627,7 +737,7 @@ def tool_pages(items, site):
     choices = "".join(f'<option value="{code}">{title}</option>' for code, title in options.items())
     shape_cards = "".join(
         f'<article class="card shape-card" data-shape="{code}" data-zone="{by_id[pid]["category"]}">'
-        f'<a href="../{anchor(by_id[pid]["path"])}"><img src="../{by_id[pid]["images"][0 if pid == "83996" else 1]}" '
+        f'<a href="../{anchor(by_id[pid]["path"])}"><img src="../{by_id[pid]["section_photo"] or by_id[pid]["images"][0 if pid == "83996" else 1]}" '
         f'alt="Imagine de catalog pentru {escape(by_id[pid]["name"])}" width="480" height="360" loading="lazy">'
         f'<div class="card-copy"><h3>{escape(by_id[pid]["name"])}</h3><p>{desc}</p></div></a></article>'
         for code, _, desc, pid in shapes
@@ -662,9 +772,9 @@ def tool_pages(items, site):
          "77714", "Vezi solbancul NS110"),
     ]
     crumb, schema = breadcrumbs("../", ("Configuratoare", "configuratoare/"))
-    entries = "".join(f'<article class="feature config-card">{config_image("../", key, "")}'
+    entries = "".join(f'<article class="feature config-card">{config_image("../", key, alt)}'
                       f'<h2>{link("../", f"configuratoare/{key}/", title)}</h2>'
-                      f'<p>{escape(desc)}</p></article>' for key, title, desc, *_ in calculators)
+                      f'<p>{escape(desc)}</p></article>' for key, title, desc, _, alt, *_ in calculators)
     emit("configuratoare/", "Configuratoare pentru profile decorative", "Estimează necesarul pentru plinte, chenare și ferestre.",
          in_wrap(intro(crumb, "Configuratoare", "Introdu cotele proiectului și vezi de câte bare ai nevoie.")
                  + f'<div class="feature-grid">{entries}</div>'
@@ -752,6 +862,49 @@ def config_adhesives(site, base, key):
             f'<a class="textlink" href="{base}servicii/consultanta-premium/index.html">Cere ajutor pentru montaj</a></section>')
 
 
+def showroom_pages():
+    title = "Ghiduri și idei de amenajare"
+    crumb, schema = breadcrumbs("../", (title, "ghiduri/"))
+    desc = "Pornește de la o amenajare, vezi proporțiile și găsește profilele pentru proiectul tău."
+    emit("ghiduri/", title, desc, in_wrap(intro(crumb, title, desc) + guide_cards("../")), [schema])
+    for path, title, description, label, destination in (
+        ("tablouri-decorative/", "Tablouri decorative handmade",
+         "În curând, tablouri lucrate manual din lemn și alte materiale, pentru pereți cu textură.", "Idei pentru pereți", "ghiduri/"),
+        ("b2b/", "Deco&Flair Hub pentru profesioniști",
+         "În curând, un spațiu pentru arhitecți, designeri, echipe de montaj și viitorii parteneri ai Deco&Flair Hub.",
+         "Contactează echipa", "contact/"),
+    ):
+        crumb, schema = breadcrumbs("../", (title, path))
+        action = f'<a class="button secondary" href="../{anchor(destination)}">{label}</a>'
+        emit(path, title, description, in_wrap(intro(crumb, title, description, action=action)), [schema], catalog=False)
+    title = "Accesibilitate"
+    crumb, schema = breadcrumbs("../", (title, "accesibilitate/"))
+    desc = "Opțiuni de afișare și contact pentru asistență."
+    emit("accesibilitate/", title, desc, in_wrap(intro(crumb, title, desc) + """
+       <section class="prose rich-body"><h2>Opțiuni de afișare</h2>
+       <p>Din butonul Accesibilitate poți mări textul, crește contrastul, sublinia legăturile și reduce mișcarea.
+       Setările se aplică pe paginile vizitate din același browser. Poți reveni oricând la setările inițiale.</p>
+       <h2>Cere ajutor</h2><p>Dacă întâmpini dificultăți, scrie la
+       <a href="mailto:office@decoflair.ro">office@decoflair.ro</a> sau sună la
+       <a href="tel:+40765740280">0765 740 280</a>. Include pagina și acțiunea pe care doreai să o faci.</p></section>
+       """), [schema], catalog=False)
+    title = "Colțar decorativ de exterior NCL113"
+    base = "../../"
+    crumb, schema = breadcrumbs(base, ("Exterior", "exterior/"), ("Colțare", CORNER), (title, NCL113))
+    desc = "Profil de accent pentru colțurile fațadelor. Consultă imaginile produsului și cere o ofertă pentru proiectul tău."
+    photos = '<div class="guide-grid">' + "".join(
+        f'<img src="{base}assets/showroom/ncl113{suffix}.jpg" width="480" height="360" alt="{alt}">'
+        for suffix, alt in (("", "Colțar NCL113"), ("-sectiune-1", "Secțiunea colțarului NCL113"),
+                            ("-sectiune-2", "Vedere tehnică NCL113"))) + "</div>"
+    status = stock_line({"state": "confirm", "quantity": None})
+    action = f'<p class="stock-details">{status}</p>' + stock_request({"state": "order"}, title, "NCL113") + whatsapp(title, "NCL113")
+    emit(NCL113, title, desc, in_wrap(intro(crumb, title, desc, action=action) + photos
+         + f'<section class="section"><h2>Idee de aplicare pe fațadă</h2>{picture(base, "colturi", "Fațadă cu bosaje la colț")} '
+           '<p>Ambianță ilustrativă pentru amplasarea colțarelor.</p></section>'), [schema, {
+             "@type": "Product", "name": title, "sku": "NCL113", "image": url("assets/showroom/ncl113.jpg"), "url": url(NCL113),
+         }], canonical_preview=True)
+
+
 def site_map(site):
     crumb, schema = breadcrumbs("../", ("Harta site-ului", "harta-site/"))
     content = intro(crumb, "Harta site-ului", "Explorează catalogul, serviciile, ghidurile și informațiile magazinului.")
@@ -761,7 +914,8 @@ def site_map(site):
                                ("Catalog 2027", "catalog-2027/"), ("Necesar materiale", "necesar-materiale/"),
                                ("Arcade și coloane la comandă", "produse-la-comanda/"),
                                *((details[0], site.page_path(slug)) for slug, details in SERVICES.items())]),
-        ("Inspirație și magazin", [("Articole", "inspiratie/"), ("Portofoliu", "inspiratie/portofoliu/"),
+        ("Inspirație și magazin", [("Articole", "inspiratie/"), ("Ghiduri", "ghiduri/"), ("Portofoliu", "inspiratie/portofoliu/"),
+                                  ("Parteneri B2B", "b2b/"), ("Tablouri decorative", "tablouri-decorative/"),
                                   ("Contact", "contact/"), ("Despre Deco&Flair", "despre-noi/"),
                                   ("Branduri", "branduri/"), ("Informații magazin", "informatii/"),
                                   ("Cont", "cont/"), ("Formular de retur", "retur/"), ("Newsletter", "newsletter/")]),
@@ -824,23 +978,42 @@ def migration(site, featured):
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
+    showroom_assets = OUT / "assets/showroom"
+    showroom_assets.mkdir(exist_ok=True)
+    for name, file in (
+        ("ncl113.jpg", "NCL113-01-produs.jpg"), ("ncl113-sectiune-1.jpg", "NCL113-02-sectiune.jpg"),
+        ("ncl113-sectiune-2.jpg", "NCL113-03-sectiune.jpg"),
+    ):
+        shutil.copyfile(REPO / "decoflairhub-selectie-exterior/imagini/NCL113" / file, showroom_assets / name)
     service_assets = OUT / "assets/servicii"
     service_assets.mkdir(exist_ok=True)
     for _, _, image in PREMIUM_SERVICES:
         shutil.copyfile(REPO / "decoflair-servicii-2027-panorama" / image, service_assets / image)
-    for name in ("store.css", "store.js", "project-tools.js"):
+    for name in ("store.css", "store.js", "project-tools.js", "showroom.js"):
         shutil.copyfile(ROOT / name, OUT / name)
     site = Migration()
-    product_data(site, OUT)
+    noel = {}
+    available = {section(key)[0] for key in SECTIONS.keys() - MODERN_INTERIORS.keys()}
+    for key in site.category_items("136"):
+        photos, _, _ = gallery(site.products[key])
+        if photos:
+            noel[key] = photos
+            available.update(photos)
+    asset_dir = OUT / "assets/noel-marquet"
+    asset_dir.mkdir(exist_ok=True)
+    for photo in available:
+        shutil.copyfile(photo.file, OUT / photo.public)
+    print(f"NOËL & MARQUET: {len(noel)}/{len(site.category_items('136'))} fișe, {len(available)} imagini.")
+    product_data(site, OUT, noel)
     shutil.copyfile(REPO / "decoflair-film-brand/assets/logo-wide.png", OUT / "assets/logo-decoflair.png")
-    items = list(products(site))
+    items = list(products(site, noel))
     (OUT / "catalog.js").write_text("window.catalog = " + json.dumps(items, ensure_ascii=False) + ";\n", encoding="utf-8")
     home(items, site)
     category_pages(site, items)
     for item in items:
         product_page(item)
     supporting_pages(items)
-    archive_products(site, items)
+    archive_products(site, items, noel)
     service_pages(site)
     blog_pages(site)
     information_pages(site)
@@ -851,7 +1024,11 @@ def main():
         ("produse-la-comanda/", "Arcade și coloane la comandă", "Alege modelul și adaugă cotele pentru cererea de ofertă.", quotation_view),
     ):
         crumb, schema = breadcrumbs("../", (title, path))
-        emit(path, title, description, in_wrap(intro(crumb, title, description) + view("../")), [schema], catalog=False)
+        content = intro(crumb, title, description) + view("../")
+        if view is materials_view:
+            content = f'<div class="materials-page">{content}</div>'
+        emit(path, title, description, in_wrap(content), [schema], catalog=False)
+    showroom_pages()
     site_map(site)
     brand_preview()
     migration(site, items)
