@@ -69,6 +69,7 @@ input.cell[data-f=cod_nmc]{text-align:left}
 button.rm{background:transparent;color:var(--mut);border:1px solid var(--rule);font-weight:500;font-size:13px;padding:0;width:36px;min-height:36px}
 button.rm:hover{color:var(--red);border-color:var(--red)}
 .chip.rs{border-color:var(--red);color:var(--red)}
+.man{color:var(--red)!important}
 .chains .lab{font-size:13px;color:var(--mut);font-weight:500}
 @media(max-width:700px){.stack td:has(>button.rm){justify-content:flex-end}.stack td:has(>button.rm)::before{content:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.cat{display:none}}
 </style>
@@ -89,7 +90,7 @@ button.rm:hover{color:var(--red);border-color:var(--red)}
         <button id="htmBtn" class="ghost" disabled>Descarcă pagina HTML</button>
         <a id="liveLink" class="btn" href="https://claude.ai/artifact/ESabx8EDJcntsTLxbSCvhS" target="_blank" rel="noopener" hidden>Deschide versiunea live</a>
       </div>
-      <div class="st" id="st2" style="color:var(--mut);font-size:13px">Butonul aduce prețurile NMC și Dedeman de pe site-uri; durează în jur de 5 minute, iar tabelul se schimbă singur când e gata.</div>
+      <div class="st" id="st2" style="color:var(--mut);font-size:13px">Butonul verifică prețurile pe site-uri: NMC și Dedeman pe toată gama, Hornbach și Brico pe produsele cu link salvat. Durează în jur de 5–10 minute; tabelul se schimbă singur când e gata. Prețurile completate manual rămân până le ștergi.</div>
     </div>
   </div>
   <div class="chains" id="chains">
@@ -102,7 +103,7 @@ button.rm:hover{color:var(--red);border-color:var(--red)}
     <select id="ref" aria-label="Lanțul de referință"></select>
     <span class="lab" style="margin-left:auto">Afișează:</span>
     <label><input type="checkbox" id="onlyStock"> Doar produse de stoc Dedeman</label>
-    <label><input type="checkbox" id="showAch"> Achiziție și adaos Dedeman</label>
+    <label><input type="checkbox" id="showAch"> Achiziție și adaos lanțuri</label>
   </div>
   <div class="kpis" id="kpis"></div>
 </div></div>
@@ -121,7 +122,15 @@ button.rm:hover{color:var(--red);border-color:var(--red)}
     <h3 style="font:600 19px/1.25 'Source Serif 4',serif;margin:22px 0 0">Pe trepte de adaos <span style="font:400 13px Inter,sans-serif;color:var(--mut)">(codurile îngroșate sunt de stoc)</span></h3>
     <div class="tiers" id="tiers"></div>
   </section>
-  <h2>Toate produsele</h2>
+  <section id="alSec" hidden style="margin-bottom:36px">
+    <h2 id="alT">Adaosul fiecărui lanț</h2>
+    <p class="lede">Completează prețul de achiziție fără TVA al fiecărui lanț; cu TVA, adaosul (preț raft / achiziție cu TVA − 1) și adaosul în lei se calculează pe loc. La Dedeman, prețurile din fișierul de achiziție sunt deja trecute; o valoare scrisă aici le înlocuiește. Hornbach și Brico: produsele din echivalențe.</p>
+    <div class="kpis" id="alK"></div>
+    <div class="bar" id="alChips"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Cod</th><th>Dimensiuni (mm)</th><th class="n">Preț raft</th><th class="n">Achiziție fără TVA</th><th class="n">Achiziție cu TVA</th><th class="n">Adaos</th><th class="n">Adaos (lei)</th><th></th></tr></thead><tbody id="alTb"></tbody></table></div>
+  </section>
+  <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between"><h2 style="margin:0">Toate produsele</h2><button id="editBtn" class="ghost" hidden aria-pressed="false">Editează prețuri și linkuri</button></div>
+  <p class="lede" id="editHint" hidden style="margin-top:8px">Scrie prețul corect peste cel de pe site (gol = revine la prețul de pe site) și, dacă vrei, linkul produsului: la următoarea sincronizare prețul se verifică direct pe acel link. Linkurile se păstrează în spate și nu se afișează; prețul devine clicabil. Se salvează la ieșirea din câmp.</p>
   <div class="bar" id="chips"></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Caută cod sau dimensiune">
@@ -170,6 +179,18 @@ const fmtT=iso=>{try{return new Date(iso).toLocaleString("ro-RO",{day:"2-digit",
 let data=STATIC,sync=null,cfg=null,cat="Toate",sortK="cat",sortDir=1,db=null,mcp=null,canEdit=false;
 let sel={nmc:true,ded:true,hornbach:true,brico:true},ref="nmc",showAch=false,onlyStock=false,ach=window.__ADRO_ACH__||null,stoc=window.__ADRO_STOC__||null;
 const isStock=c=>!!stoc?.coduri?.includes(c);
+let manual=window.__ADRO_MANUAL__||null,links=window.__ADRO_LINKS__||null,achl=window.__ADRO_ACHL__||null,editMode=false,alChain="ded";
+const LOCAL={manual:v=>manual=v,linkuri:v=>links=v,achlant:v=>achl=v,echiv:v=>echiv=v};
+const canWrite=()=>!!STATIC||canEdit;
+const lantKey=l=>l==="Brico"?"brico":"hornbach";
+const TVA=()=>1+((ach?.cota_tva??21)/100);
+async function saveDoc(name,obj){
+  obj={...obj,updated_at:new Date().toISOString()};LOCAL[name](obj);render();
+  if(STATIC){try{localStorage.setItem("adro-local-"+name,JSON.stringify(obj))}catch(e){}return}
+  try{await db.doc("cmp/"+name).set(obj)}catch(err){alert("Nu am putut salva ("+(err?.code||"eroare")+"). Reîncarcă pagina.")}
+}
+const setIn=(doc,key,field,val)=>{const rows={...(doc?.rows||{})},o={...(rows[key]||{})};if(val==null||val==="")delete o[field];else o[field]=val;if(Object.keys(o).length)rows[key]=o;else delete rows[key];return{...(doc||{}),rows}};
+const parseNum=v=>{v=String(v??"").trim().replace(/\s/g,"").replace(/lei|ron/gi,"");if(!v)return null;if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,"").replace(",",".");else v=v.replace(/,/g,"");const n=parseFloat(v);return n>0?Math.round(n*100)/100:undefined};
 try{const p=JSON.parse(localStorage.getItem("adro-cmp")||"null");if(p&&p.sel){sel={...sel,...p.sel};ref=p.ref||ref;showAch=!!p.showAch;onlyStock=!!p.onlyStock}}catch(e){}
 const save=()=>{try{localStorage.setItem("adro-cmp",JSON.stringify({sel,ref,showAch,onlyStock}))}catch(e){}};
 let excl=new Set();try{excl=new Set(JSON.parse(localStorage.getItem("adro-cmp-excl")||"[]"))}catch(e){}
@@ -186,8 +207,11 @@ function syncControls(){
   const c=chosen();if(!c.includes(ref))ref=c[0]||"nmc";
   $("ref").innerHTML=c.map(k=>`<option value="${k}"${k===ref?" selected":""}>${esc(CH[k])}</option>`).join("");
 }
-function rows(all){return (data?.rows||[]).filter(r=>!excl.has("p:"+r.cod)&&(all||!onlyStock||isStock(r.cod))).map(r=>{const o={...r};others().forEach(k=>{o["d_"+k]=dl(r[ref],r[k])});
-  const a=ach?.rows?.[r.cod];if(a){o.ach_fara=a.fara;o.ach_cu=a.cu;o.adaos=dl(r.ded,a.cu);o.adaos_lei=r.ded!=null?r.ded-a.cu:null}o.stoc=isStock(r.cod);return o})}
+function eqIdx(){const m={};(echiv?.rows||[]).forEach(e=>{if(!e.cod_nmc)return;const k=lantKey(e.lant)+":"+e.cod_nmc,p=eqPrice(e);if(p!=null&&!m[k])m[k]={p,e}});return m}
+function rows(all){const EI=eqIdx();return (data?.rows||[]).filter(r=>!excl.has("p:"+r.cod)&&(all||!onlyStock||isStock(r.cod))).map(r=>{const o={...r};
+  KEYS.forEach(k=>{let site=r[k];if(k==="hornbach"||k==="brico"){const l=data.lant?.[k+":"+r.cod],q=EI[k+":"+r.cod];site=l?.p??q?.p??r[k];if(q&&!l)o[k+"_from"]=q.e.cod_lant}
+    const m=manual?.rows?.[r.cod]?.[k];o[k+"_site"]=site;o[k+"_man"]=m!=null;o[k]=m??site;o[k+"_url"]=links?.rows?.[r.cod]?.[k]||r[k+"_url"]||data.lant?.[k+":"+r.cod]?.url||null});
+  const af=achl?.rows?.["ded:"+r.cod]?.fara??ach?.rows?.[r.cod]?.fara;if(af!=null){o.ach_fara=af;o.ach_cu=Math.round(af*TVA()*100)/100;o.adaos=dl(o.ded,o.ach_cu);o.adaos_lei=o.ded!=null?o.ded-o.ach_cu:null}others().forEach(k=>{o["d_"+k]=dl(o[ref],o[k])});o.stoc=isStock(r.cod);return o})}
 const ACH_COLS=[["ach_fara","Achiziție Dedeman fără TVA"],["ach_cu","Achiziție cu TVA"],["ded","Preț raft Dedeman"],["adaos","Adaos Dedeman"],["adaos_lei","Adaos (lei)"]];
 function renderAch(){
   const sec=$("achSec");sec.hidden=!showAch;if(!showAch)return;
@@ -219,7 +243,8 @@ function render(){
   $("kpis").innerHTML=[...k2,...k1].map(([v,l])=>`<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
   $("chartT").textContent=main?`Diferența ${rn} față de ${CH[main.k]}, produs cu produs`:"Diferența pe produse";
   $("chartL").textContent=main?`Fiecare punct e un produs cu același cod la ambele lanțuri. Dreapta liniei de zero: ${rn} mai scump. Linia scurtă neagră e media categoriei.${O.length>1?" Graficul arată primul lanț bifat cu produse comune; restul sunt în tabel.":""}`:"Nu există produse comune pentru lanțurile bifate.";
-  drawChart(main&&main.k);renderAch();renderTable();renderEq();renderStockDim();renderShape();
+  $("editBtn").hidden=!canWrite();$("editBtn").textContent=editMode?"Gata cu editarea":"Editează prețuri și linkuri";$("editBtn").setAttribute("aria-pressed",editMode);$("editHint").hidden=!editMode;
+  drawChart(main&&main.k);renderAch();renderAl();renderTable();renderEq();renderStockDim();renderShape();
 }
 
 const svg=$("svg"),fig=$("fig");let chartK=null;
@@ -255,7 +280,10 @@ function renderTable(){
     if(A==null&&Bv==null)return 0;if(A==null)return 1;if(Bv==null)return -1;return (A>Bv?1:A<Bv?-1:0)*sortDir||String(p.cod).localeCompare(q2.cod)});
   const d=v=>v==null?"—":`<span class="${v>0?"up":"dn"}">${esc(pct(v))}</span>`;
   const price=(r,k)=>{const v=r[k],u=href(r[k+"_url"]),miss=v==null&&r[k+"_2610"]!=null,prev=r[k+"_prev"];
+    if(editMode&&canWrite())return `<td class="n" data-l="${esc(CH[k])}"><input class="cell pin" data-cod="${esc(r.cod)}" data-k="${k}" value="${r[k+"_man"]?esc(String(v)):""}" placeholder="${esc(r[k+"_site"]!=null?lei(r[k+"_site"]):"preț")}" style="width:6.5em" inputmode="decimal" aria-label="Preț ${esc(CH[k])} ${esc(r.cod)}"><input class="cell lin" data-cod="${esc(r.cod)}" data-k="${k}" value="${esc(links?.rows?.[r.cod]?.[k]||"")}" placeholder="link produs" style="width:6.5em;margin-top:4px;display:block;margin-left:auto" aria-label="Link ${esc(CH[k])} ${esc(r.cod)}"></td>`;
     let h=v==null?"—":(u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(lei(v))}</a>`:esc(lei(v)));
+    if(r[k+"_man"])h+=`<span class="sm man">manual${r[k+"_site"]!=null&&Math.abs(r[k+"_site"]-v)>.005?" · site "+esc(lei(r[k+"_site"])):""}</span>`;
+    else if(r[k+"_from"])h+=`<span class="sm">${esc(r[k+"_from"])}</span>`;
     if(prev!=null)h+=`<span class="sm">înainte ${esc(lei(prev))}</span>`;
     else{const o=r[k+"_2610"];if(v!=null&&o!=null&&Math.abs(v-o)>.005)h+=`<span class="sm">26.10: ${esc(lei(o))} (${esc(pct(v/o-1))})</span>`}
     if(k==="ded"&&v!=null&&r.ded_status==="COMANDA")h+=`<span class="sm">pe comandă</span>`;
@@ -266,7 +294,11 @@ function renderTable(){
     ||`<tr><td colspan="${cols.length+1}" style="padding:20px 8px;color:var(--mut)">Niciun produs pentru selecția curentă.</td></tr>`;
 }
 $("chips").addEventListener("click",e=>{onRestore(e);const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;renderTable()}});
-$("q").addEventListener("input",renderTable);$("onlyCmp").addEventListener("change",renderTable);
+$("q").addEventListener("input",renderTable);
+$("tb").addEventListener("change",e=>{const i=e.target.closest("input.cell");if(!i||!canWrite())return;const cod=i.dataset.cod,k=i.dataset.k;
+  if(i.classList.contains("pin")){const v=parseNum(i.value);if(v===undefined){i.value="";return}saveDoc("manual",setIn(manual,cod,k,v))}
+  else{const v=i.value.trim();if(v&&!v.startsWith("https://")){i.value="";i.placeholder="doar https://";return}saveDoc("linkuri",setIn(links,cod,k,v||null))}});
+$("editBtn").addEventListener("click",()=>{editMode=!editMode;render()});$("onlyCmp").addEventListener("change",renderTable);
 $("thr").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;sortDir=sortK===k?-sortDir:(k.startsWith("d_")?-1:1);sortK=k;renderTable()});
 $("chains").addEventListener("change",e=>{
   if(e.target.dataset.ch){sel[e.target.dataset.ch]=e.target.checked}
@@ -280,13 +312,14 @@ $("chains").addEventListener("change",e=>{
 function renderSync(){
   const st=$("st"),btn=$("syncBtn");st.classList.remove("err");
   let t="Ultima sincronizare: "+(data?fmtT(data.synced_at):"—");
-  if(STATIC){st.textContent=t+" (copie salvată)";btn.hidden=true;$("liveLink").hidden=false;$("st2").textContent="Aceasta e o copie a paginii, cu prețurile din momentul descărcării. Pentru prețuri la zi și sincronizare, deschide versiunea live.";return}
+  if(STATIC){st.textContent=t+" (copie salvată)";btn.hidden=true;$("liveLink").hidden=false;$("st2").textContent="Aceasta e o copie a paginii, cu prețurile din momentul descărcării. Pentru prețuri la zi și sincronizare, deschide versiunea live. Prețurile și linkurile pe care le completezi în copie rămân doar în acest browser.";return}
   const s=sync?.state,age=sync?.requested_at?(Date.now()-new Date(sync.requested_at))/60000:0;
   let busy=false;
   if(s==="requested"&&age<20){t=`Sincronizare cerută la ${fmtT(sync.requested_at)}. Pornește în 1–2 minute…`;busy=true}
-  else if(s==="running"&&age<30){t="Sincronizare în curs: se citesc prețurile NMC și Dedeman…";busy=true}
+  else if(s==="running"&&age<30){t="Sincronizare în curs: se citesc prețurile de pe site-uri…";busy=true}
   else if(s==="error"){t=`Ultima sincronizare a eșuat: ${sync.message||"eroare necunoscută"}. ${t}`;st.classList.add("err")}
   else if(s==="requested"||s==="running"){t=`Sincronizarea cerută nu s-a terminat. ${t}`;st.classList.add("err")}
+  const ls=data?.stats?.lanturi;if(ls)t+=" · "+Object.entries(ls).map(([k,v])=>`${CH[k]||k}: ${v.ok} din ${v.n} linkuri citite`).join(", ");
   st.textContent=t;
   btn.disabled=busy||!canEdit||!cfg?.trigger_id||!mcp;
   btn.textContent=busy?"Se sincronizează…":"Sincronizează acum";
@@ -336,6 +369,9 @@ $("xlsBtn").addEventListener("click",async()=>{
       const w3=XLSX.utils.aoa_to_sheet([["Formă","Secțiune (mm)","NMC (medie)","Coduri NMC","Brico","Coduri Brico","Hornbach","Coduri Hornbach","Dedeman stoc","Coduri Dedeman","NMC vs Brico","NMC vs Hornbach","NMC vs Dedeman"],
         ...S.map(s=>[s.cat,s.sec,m(s.nmc),s.nmc.map(x=>x.cod).join(", "),m(s.brico),s.brico.map(x=>x.cod).join(", "),m(s.hornbach),s.hornbach.map(x=>x.cod).join(", "),m(s.ded),s.ded.map(x=>x.cod).join(", "),dvv(s.nmc,s.brico),dvv(s.nmc,s.hornbach),dvv(s.nmc,s.ded)])]);
       pf(w3,S.length,[10,11,12]);w3["!cols"]=[12,12,11,22,10,16,10,16,11,16,12,12,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w3,"Pe formă și secțiune")}
+    if(ach||achl){const C={ded:"Dedeman",hornbach:"Hornbach",brico:"Brico"},A=[];Object.keys(C).forEach(k=>alItems(k).forEach(x=>A.push([C[k],x.cod,x.sub||"",x.dim||"",x.raft,x.redus,x.fara,x.cu,x.ad,x.lei])));
+      const w5=XLSX.utils.aoa_to_sheet([["Lanț","Cod","Detaliu","Dimensiuni","Preț raft","Preț redus","Achiziție fără TVA","Achiziție cu TVA","Adaos","Adaos (lei)"],...A]);pf(w5,A.length,[8]);
+      w5["!cols"]=[10,12,14,16,10,10,12,12,10,10].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w5,"Achiziție lanțuri")}
     const out=XLSX.write(wb,{type:"array",bookType:"xlsx"});
     await saveFile(`Comparatie_preturi_${stamp()}.xlsx`,new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
   }catch(e){}
@@ -349,7 +385,7 @@ $("htmBtn").addEventListener("click",async()=>{
     doc.querySelectorAll("[data-ch]").forEach(i=>{i.checked?i.setAttribute("checked",""):i.removeAttribute("checked")});
     const main=doc.querySelector('script[data-keep="main"]');
     const ds=document.createElement("script");
-    ds.textContent="window.__ADRO_DATA__="+JSON.stringify(data).replace(/</g,"\\u003c")+";"+(showAch&&ach?"window.__ADRO_ACH__="+JSON.stringify(ach).replace(/</g,"\\u003c")+";":"")+(stoc?"window.__ADRO_STOC__="+JSON.stringify(stoc).replace(/</g,"\\u003c")+";":"")+(echiv?"window.__ADRO_ECHIV__="+JSON.stringify(echiv).replace(/</g,"\\u003c")+";":"");
+    ds.textContent="window.__ADRO_DATA__="+JSON.stringify(data).replace(/</g,"\\u003c")+";"+[["ACH",ach],["MANUAL",manual],["LINKS",links],["ACHL",achl]].map(([n,v])=>v?`window.__ADRO_${n}__=`+JSON.stringify(v).replace(/</g,"\\u003c")+";":"").join("")+(stoc?"window.__ADRO_STOC__="+JSON.stringify(stoc).replace(/</g,"\\u003c")+";":"")+(echiv?"window.__ADRO_ECHIV__="+JSON.stringify(echiv).replace(/</g,"\\u003c")+";":"");
     main.parentNode.insertBefore(ds,main);
     const html="<!doctype html>\n"+doc.outerHTML;
     await saveFile(`Comparatie_preturi_ADRO_${stamp()}.html`,new Blob([html],{type:"text/html"}));
@@ -359,7 +395,8 @@ $("htmBtn").addEventListener("click",async()=>{
 const SHAPES=["Ancadrament","Solbanc","Cornișă"];
 let echiv=window.__ADRO_ECHIV__||null,eqFilter="Toate";
 const nmcRow=c=>(data?.rows||[]).find(r=>r.cod===String(c||"").trim().toUpperCase())||null;
-const eqPrice=e=>e.pret_nou??e.pret_vechi??null;
+const eqSite=e=>data?.lant?.[lantKey(e.lant)+":"+e.cod_lant]?.p??null;
+const eqPrice=e=>e.pret_nou??eqSite(e)??e.pret_vechi??null;
 const eqPromo=e=>e.pret_nou!=null&&e.reducere_nou?Math.round(e.pret_nou*(1-e.reducere_nou)*100)/100:null;
 const shapeOf=(e,n)=>n?.cat||({BDA:"Ancadrament",BDS:"Solbanc",BDC:"Cornișă",HNA:"Ancadrament",HNS:"Solbanc",HNC:"Cornișă",BDCL:"Colțar"}[(e.cod_lant.match(/^(BDCL|[A-Z]{3})/)||[])[1]]||"");
 function secArr(dim){const v=(String(dim||"").match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",",".")));if(v.length<3)return null;
@@ -371,13 +408,12 @@ function eqRows(all){return (echiv?.rows||[]).filter(e=>all||!excl.has("e:"+e.id
   return{...e,n,cat:shapeOf(e,n),dim:e.dim_lant||n?.dim||"",promo:pr,var:e.pret_nou!=null&&e.pret_vechi?e.pret_nou/e.pret_vechi-1:null,
     dn:dl(n?.nmc,p),dv:dl(n?.nmc,e.pret_vechi),dp:dl(n?.nmc,pr)}})}
 async function saveEq(id,field,val){
-  if(!echiv||STATIC||!canEdit)return;
-  const rows=echiv.rows.map(e=>e.id===id?{...e,[field]:val}:e);echiv={...echiv,rows};render();
-  try{await db.doc("cmp/echiv").update({rows,updated_at:new Date().toISOString()})}catch(err){$("eqMsg").textContent="Nu am putut salva modificarea ("+(err?.code||"eroare")+"). Reîncarcă pagina."}
+  if(!echiv||!canWrite())return;
+  saveDoc("echiv",{...echiv,rows:echiv.rows.map(e=>e.id===id?{...e,[field]:val}:e)});
 }
 function renderEq(){
   const sec=$("eqSec");if(!echiv){sec.hidden=true;return}sec.hidden=false;
-  const E=eqRows(),ed=canEdit&&!STATIC,dv=echiv.data_vechi||"26.10",dn=echiv.data_nou||"acum";
+  const E=eqRows(),ed=canWrite(),dv=echiv.data_vechi||"26.10",dn=echiv.data_nou||"acum";
   const sum=["Brico","Hornbach"].map(l=>{const r=E.filter(e=>e.lant===l),g=k=>r.filter(e=>e[k]!=null).map(e=>e[k]);
     return{l,n:r.length,v:g("var"),d:g("dn"),o:g("dv"),p:g("dp")}});
   const b=sum[0];
@@ -392,12 +428,12 @@ function renderEq(){
   $("eqHd").innerHTML=["Lanț","Cod lanț","Cod NMC","Dimensiuni (mm)","Preț NMC acum",`Preț ${dv}`,`Listă ${dn}`,"Reducere","Preț redus","Creștere listă","Δ NMC vs listă nouă",`Δ NMC vs ${dv}`,""].map((t,i)=>`<th class="${i>3&&i<12?"n":""}">${esc(t)}</th>`).join("");
   const inp=(e,f,v,w,ph)=>ed?`<input class="cell" data-id="${esc(e.id)}" data-f="${f}" value="${esc(v??"")}" placeholder="${esc(ph)}" style="width:${w}" inputmode="${f==="cod_nmc"?"text":"decimal"}">`:esc(f==="cod_nmc"?(v||"—"):f==="reducere_nou"?(v?pct(-v):"—"):lei(v));
   $("eqTb").innerHTML=E.filter(e=>eqFilter==="Toate"||e.lant===eqFilter).map(e=>`<tr>
-    <td data-l="Lanț">${esc(e.lant)}</td><td data-l="Cod lanț" style="min-width:12em"><b>${esc(e.cod_lant)}</b>${e.nota?`<span class="sm">${esc(e.nota)}</span>`:""}</td>
+    <td data-l="Lanț">${esc(e.lant)}</td><td data-l="Cod lanț" style="min-width:12em"><b>${(()=>{const u=href(links?.rows?.[e.cod_lant]?.[lantKey(e.lant)]||data?.lant?.[lantKey(e.lant)+":"+e.cod_lant]?.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.cod_lant)}</a>`:esc(e.cod_lant)})()}</b>${e.nota?`<span class="sm">${esc(e.nota)}</span>`:""}${editMode&&ed?`<input class="cell lin" data-lk="${esc(e.cod_lant)}" data-k="${lantKey(e.lant)}" value="${esc(links?.rows?.[e.cod_lant]?.[lantKey(e.lant)]||"")}" placeholder="link produs ${esc(e.lant)}" style="width:11em;margin-top:4px;display:block;text-align:left" aria-label="Link ${esc(e.cod_lant)}">`:""}</td>
     <td data-l="Cod NMC">${inp(e,"cod_nmc",e.cod_nmc,"7.5em","cod NMC")}${e.cod_nmc&&!e.n?`<span class="sm">nu e pe site-ul NMC</span>`:""}</td>
     <td data-l="Dimensiuni">${esc(e.dim||"—")}</td>
     <td class="n" data-l="Preț NMC acum">${e.n?.nmc!=null?(href(e.n.nmc_url)?`<a href="${esc(e.n.nmc_url)}" target="_blank" rel="noopener">${esc(lei(e.n.nmc))}</a>`:esc(lei(e.n.nmc))):"—"}</td>
     <td class="n" data-l="Preț ${esc(dv)}">${inp(e,"pret_vechi",e.pret_vechi,"6em","—")}${e.promo_vechi?`<span class="sm">promo ${esc(lei(e.promo_vechi))}</span>`:""}</td>
-    <td class="n" data-l="Listă ${esc(dn)}">${inp(e,"pret_nou",e.pret_nou,"6em","completează")}</td>
+    <td class="n" data-l="Listă ${esc(dn)}">${inp(e,"pret_nou",e.pret_nou,"6em",eqSite(e)!=null?lei(eqSite(e)):"completează")}${eqSite(e)!=null?`<span class="sm">site ${esc(lei(eqSite(e)))}</span>`:""}</td>
     <td class="n" data-l="Reducere">${ed?`<input class="cell" data-id="${esc(e.id)}" data-f="reducere_nou" value="${e.reducere_nou?esc(String(Math.round(e.reducere_nou*1000)/10)):""}" placeholder="%" style="width:4.5em" inputmode="decimal">`:(e.reducere_nou?esc(pct(-e.reducere_nou)):"—")}</td>
     <td class="n" data-l="Preț redus">${e.promo!=null?`<b>${esc(lei(e.promo))}</b>`:"—"}</td>
     <td class="n" data-l="Creștere listă">${dEl(e.var)}</td>
@@ -405,8 +441,9 @@ function renderEq(){
     <td class="n" data-l="Δ NMC vs ${esc(dv)}">${dEl(e.dv)}</td>
     <td>${rmBtn("e:"+e.id)}</td></tr>`).join("")||`<tr><td colspan="13" style="padding:20px 8px;color:var(--mut)">Toate rândurile sunt scoase din selecție.</td></tr>`;
 }
-$("eqTb").addEventListener("change",e=>{const i=e.target.closest("input.cell");if(!i)return;const f=i.dataset.f;let v=i.value.trim();
-  if(f==="cod_nmc")v=v.toUpperCase();else{v=v===""?null:parseFloat(v.replace(/\s/g,"").replace("%","").replace(",","."));if(v!=null&&!(v>0)){i.value="";return}if(f==="reducere_nou"&&v!=null){if(v>=100){i.value="";return}v=v>1?v/100:v}}
+$("eqTb").addEventListener("change",e=>{const i=e.target.closest("input.cell");if(!i)return;
+  if(i.dataset.lk){const v=i.value.trim();if(v&&!v.startsWith("https://")){i.value="";i.placeholder="doar https://";return}saveDoc("linkuri",setIn(links,i.dataset.lk,i.dataset.k,v||null));return}const f=i.dataset.f;let v=i.value.trim();
+  if(f==="cod_nmc")v=v.toUpperCase();else{v=v===""?null:parseFloat(v.replace(/\s/g,"").replace("%","").replace(",","."));if(f!=="reducere_nou"&&v!=null)v=parseNum(v)??null;if(v!=null&&!(v>0)){i.value="";return}if(f==="reducere_nou"&&v!=null){if(v>=100){i.value="";return}v=v>1?v/100:v}}
   saveEq(i.dataset.id,f,v)});
 $("eqChips").addEventListener("click",e=>{onRestore(e);const b=e.target.closest("[data-e]");if(b){eqFilter=b.dataset.e;renderEq()}});
 
@@ -455,13 +492,44 @@ function renderShape(){
   $("shTb").innerHTML=S.map(s=>`<tr><td data-l="Formă">${esc(s.cat)}</td><td data-l="Secțiune (mm)"><b>${esc(s.sec)}</b></td>${cell(s.nmc,"NMC")}${cell(s.brico,"Brico")}${cell(s.hornbach,"Hornbach")}${cell(s.ded,"Dedeman stoc")}
     <td class="n" data-l="NMC vs Brico">${dd(s.nmc,s.brico)}</td><td class="n" data-l="NMC vs Hornbach">${dd(s.nmc,s.hornbach)}</td><td class="n" data-l="NMC vs Dedeman">${dd(s.nmc,s.ded)}</td></tr>`).join("");
 }
+/* Achiziție și adaos pe lanțuri: prețul de achiziție (fără TVA) se completează pe fiecare produs */
+function alItems(k){
+  const R=rows(true);
+  const L=k==="brico"?"Brico":"Hornbach",E=k==="ded"?[]:eqRows().filter(e=>e.lant===L&&eqPrice(e)!=null),seen=new Set(E.map(e=>e.cod_nmc).filter(Boolean));
+  const base=k==="ded"?R.filter(r=>r.ded!=null).map(r=>{const o=achl?.rows?.["ded:"+r.cod]?.fara,f=ach?.rows?.[r.cod]?.fara;return{key:"ded:"+r.cod,cod:r.cod,sub:r.cat,dim:r.dim,raft:r.ded,redus:null,fara:o??f??null,man:o!=null,ph:f}}):null;
+  return (base||[...E.map(e=>({key:k+":"+e.cod_lant,cod:e.cod_lant,sub:e.cod_nmc?"NMC "+e.cod_nmc:"",dim:e.dim,raft:eqPrice(e),redus:e.promo})),
+    ...R.filter(r=>r[k]!=null&&!r[k+"_from"]&&!seen.has(r.cod)).map(r=>({key:k+":"+r.cod,cod:r.cod,sub:"cod NMC",dim:r.dim,raft:r[k],redus:null}))])
+    .map(x=>{if(x.fara===undefined){x.fara=achl?.rows?.[x.key]?.fara??null;x.man=x.fara!=null}return x})
+    .filter(x=>!excl.has("a:"+x.key))
+    .map(x=>{x.cu=x.fara!=null?Math.round(x.fara*TVA()*100)/100:null;x.ad=dl(x.raft,x.cu);x.adr=dl(x.redus,x.cu);x.lei=x.cu!=null?x.raft-x.cu:null;return x});
+}
+function renderAl(){
+  const sec=$("alSec");sec.hidden=!showAch;if(!showAch)return;
+  const ed=canWrite(),C={ded:"Dedeman",hornbach:"Hornbach",brico:"Brico"};
+  const S=Object.keys(C).map(k=>{const I=alItems(k),a=I.filter(x=>x.ad!=null);return{k,n:I.length,na:a.length,m:avg(a.map(x=>x.ad))}});
+  const w=S.filter(x=>x.na);
+  $("alT").textContent=w.length?w.map(x=>`${C[x.k]} ${pct(x.m)}`).join(" · ")+" adaos mediu peste prețul de achiziție":"Adaosul fiecărui lanț";
+  $("alK").innerHTML=S.map(x=>`<div class="kpi"><div class="v">${esc(x.na?pct(x.m):"—")}</div><div class="l">adaos ${esc(C[x.k])} (${x.na} din ${x.n} produse cu achiziție)</div></div>`).join("");
+  $("alChips").innerHTML=Object.keys(C).map(k=>`<button class="chip" aria-pressed="${k===alChain}" data-al="${k}">${C[k]}</button>`).join("")+restoreBtn("a:");
+  const I=alItems(alChain);
+  $("alTb").innerHTML=I.map(x=>`<tr><td data-l="Cod"><b>${esc(x.cod)}</b>${x.sub?`<span class="sm">${esc(x.sub)}</span>`:""}</td><td data-l="Dimensiuni">${esc(x.dim||"—")}</td>
+    <td class="n" data-l="Preț raft">${esc(lei(x.raft))}${x.redus!=null?`<span class="sm">redus ${esc(lei(x.redus))}</span>`:""}</td>
+    <td class="n" data-l="Achiziție fără TVA">${ed?`<input class="cell" data-ak="${esc(x.key)}" value="${x.man?esc(String(x.fara)):""}" placeholder="${esc(x.ph!=null?lei(x.ph):"completează")}" style="width:6.5em" inputmode="decimal" aria-label="Achiziție ${esc(x.cod)}">`:esc(lei(x.fara))}${x.man&&x.ph!=null?`<span class="sm man">manual · fișier ${esc(lei(x.ph))}</span>`:""}</td>
+    <td class="n" data-l="Achiziție cu TVA">${esc(lei(x.cu))}</td>
+    <td class="n" data-l="Adaos">${x.ad==null?"—":`<b>${esc(pct(x.ad))}</b>`}${x.adr!=null?`<span class="sm">la preț redus ${esc(pct(x.adr))}</span>`:""}</td>
+    <td class="n" data-l="Adaos (lei)">${esc(lei(x.lei))}</td><td>${rmBtn("a:"+x.key)}</td></tr>`).join("")||`<tr><td colspan="8" style="padding:20px 8px;color:var(--mut)">Niciun produs cu preț la raft pentru acest lanț.</td></tr>`;
+}
+$("alChips").addEventListener("click",e=>{onRestore(e);const b=e.target.closest("[data-al]");if(b){alChain=b.dataset.al;renderAl()}});
+$("alTb").addEventListener("change",e=>{const i=e.target.closest("input[data-ak]");if(!i||!canWrite())return;const v=parseNum(i.value);if(v===undefined){i.value="";return}saveDoc("achlant",setIn(achl,i.dataset.ak,"fara",v))});
+
+if(STATIC){for(const n of Object.keys(LOCAL)){try{const v=JSON.parse(localStorage.getItem("adro-local-"+n)||"null");if(v)LOCAL[n](v)}catch(e){}}}
 function boot(){render();renderSync();$("xlsBtn").disabled=false;$("htmBtn").disabled=!!STATIC}
 if(STATIC){boot()}
 else (async()=>{
   const c=window.claude;
   db=c?await c.use("db"):null;
   if(!db){$("lede").textContent="Prețurile nu se pot încărca în această vizualizare. Deschide pagina în claude.ai.";return}
-  c.use("user").then(u=>{canEdit=!!u?.canEdit?.();renderSync()});
+  c.use("user").then(u=>{canEdit=!!u?.canEdit?.();renderSync();if(data)render()});
   c.use("mcp").then(m=>{mcp=m;renderSync()});
   db.doc("cmp/current").onSnapshot(s=>{
     if(!s.exists){$("empty").hidden=false;$("empty").textContent="Încă nu există prețuri sincronizate. Apasă „Sincronizează acum”.";$("lede").textContent="";return}
@@ -469,6 +537,8 @@ else (async()=>{
   db.doc("cmp/sync").onSnapshot(s=>{sync=s.exists?s.data():null;renderSync()},()=>{});
   db.doc("cmp/echiv").onSnapshot(s=>{if(document.activeElement?.classList?.contains("cell"))return;echiv=s.exists?s.data():null;if(data)render()},()=>{});
   db.doc("cmp/stoc").onSnapshot(s=>{stoc=s.exists?s.data():null;if(data)render()},()=>{});
+  const busy=()=>document.activeElement?.classList?.contains("cell");
+  [["manual",v=>manual=v],["linkuri",v=>links=v],["achlant",v=>achl=v]].forEach(([n,f])=>db.doc("cmp/"+n).onSnapshot(s=>{if(busy())return;f(s.exists?s.data():null);if(data)render()},()=>{}));
   db.doc("cmp/achizitie").onSnapshot(s=>{ach=s.exists?s.data():null;if(data)render()},()=>{});
   db.doc("cmp/config").onSnapshot(s=>{cfg=s.exists?s.data():null;renderSync()},()=>{});
   setInterval(renderSync,60000);
