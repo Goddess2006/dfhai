@@ -139,6 +139,23 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .pin input{width:120px}
 /* descrieri SEO */
 .seov{display:none;overflow:auto;min-height:0}
+.vanv{display:none;overflow:auto;min-height:0}
+.app.van{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
+.app.van.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}
+.app.van aside,.app.van main{display:none}
+.app.van .vanv{display:block}
+.vcat{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.vcat h3{font-size:18px}
+.vdet[hidden]{display:none}
+.vdet{border:2px solid var(--pick);border-radius:8px;padding:12px;display:grid;gap:8px}
+.vdet .sh{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.vload{border:1px dashed var(--line);border-radius:8px;padding:14px;background:var(--sand)}
+.vlk{display:inline-flex;gap:4px;flex-wrap:wrap}
+.vlk .btn{padding:2px 8px;font-size:13px}
+.vnm{min-width:220px;max-width:420px}
+td.neg{color:var(--red)}
+.vbar{display:block;width:80px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--pick) var(--w),var(--line) var(--w))}
+.vanv input[type=number]{padding:2px 4px}
 .app.seo{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
 .app.seo aside,.app.seo main,.app.seo .sheet{display:none}
 .app.seo .seov{display:block}
@@ -168,7 +185,7 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 <body>
 <header class="top">
   <h1>decoflairhub · exterior și interior</h1>
-  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button></div>
+  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button></div>
   <div class="stat" id="stat"></div>
   <span class="sp"></span>
   <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
@@ -218,6 +235,22 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
       <div class="row2"><button class="btn" data-scall="1">Toate coloanele</button><button class="btn" data-scall="0">Niciuna</button><span class="sp"></span><button class="btn pri" id="sexp">Exportă</button></div>
     </details>
     <div class="sgrid"><div class="slist" id="slist" role="listbox" aria-label="Produse"></div><div id="sdet"><p class="note">Alege un produs din listă.</p></div></div>
+  </div></section>
+  <section class="vanv" id="vanv" aria-label="Vânzări și vedete"><div class="cw">
+    <div><h2>Vânzări, best-sellere și vedete de preț</h2><p class="note" style="max-width:100ch;margin:6px 0 0">Top pe categorii, best-sellerele de listat pe decoflair.ro cu cod și nume nou, vedetele de preț (produse care s-ar vinde mult mai bine cu un preț mai mic) și profilele ADRo vândute în lanțuri. Vânzările nu fac parte din aplicație: le încarci din fișierul exportat din DistribNet și rămân doar în acest browser. Din fiecare rând treci direct în fișa produsului, în listare, în comparator sau la descrierea SEO.</p><p class="note" id="vsrc"></p></div>
+    <div class="vload" id="vload"><p><b>Încarcă vânzările</b>: fișierul .xlsx din DistribNet („Explorator vânzări”, foaia Vanzari), cu coloanele Gamă, Produs, Cant. și Valoare pentru doi ani.</p></div>
+    <div class="tools" style="padding:0;border:0"><label class="btn">Încarcă .xlsx <input type="file" id="vfile" accept=".xlsx" hidden></label><button class="btn" id="vclear">Șterge vânzările din browser</button><span class="note" id="vmsg"></span></div>
+    <div id="vbody" hidden>
+      <div class="tools" style="padding:0;border:0"><div class="tabs" role="group" aria-label="Analiză"><button data-vt="top" aria-pressed="true">Top pe categorii</button><button data-vt="bs" aria-pressed="false">Best-sellere de listat</button><button data-vt="ved" aria-pressed="false">Vedete de preț</button><button data-vt="lant" aria-pressed="false">ADRo în lanțuri</button></div>
+        <select id="vm" aria-label="Criteriu"><option value="v">după valoare</option><option value="q">după cantitate</option></select>
+        <select id="vper" aria-label="Perioada"></select>
+        <select id="vcat" aria-label="Categoria"></select>
+        <input type="search" id="vq" placeholder="Caută cod sau nume" aria-label="Caută în vânzări">
+        <label class="note"><input type="checkbox" id="vproj"> cu comenzile pe proiect (NKCT/NKAR)</label>
+        <button class="btn" id="vcsv">Exportă tabelul (CSV)</button></div>
+      <div class="vdet" id="vdet" hidden></div>
+      <div id="vout"></div>
+    </div>
   </div></section>
   <section class="sheet" id="sheet" aria-label="Fișa produsului"></section>
 </div>
@@ -319,6 +352,7 @@ function sheet(k){
       <button class="sw" data-l data-k="${esc(k)}" aria-pressed="${listed(it)}">${listed(it)?'Listat':'Nelistat'}</button></div>
     ${it.conf.length?`<p class="warn">Atenție: ${it.conf.map(esc).join(' · ')}</p>`:''}
     ${cmpBlock(it)}
+    ${vBlock(it)}
     <div class="two"><div class="fld"><label for="cn">Cod nou (gol = automat ${esc(auto(it.cod,it.niv))})</label><input id="cn" value="${esc(S(k).n||'')}" placeholder="${esc(auto(it.cod,it.niv))}"></div>
       <div class="fld"><label>Clasa din analiză</label><input value="${esc(it.niv)}${S(k).c&&S(k).c!==it.niv?' (mutat în '+esc(S(k).c)+')':''}" disabled></div></div>
     ${du?`<p class="warn">Codul nou ${esc(nou(it))} e folosit și de: ${du.filter(x=>x!==it.cod).map(esc).join(', ')}</p>`:''}
@@ -380,8 +414,159 @@ function drawChart(){const s=svgEl();if(!s||vw!=='cmp')return;const W=s.clientWi
   for(const it of ours){const v=verd(it),ml=price(it)/(it.cmp.L/1000);g+=`<circle data-open="${esc(it.k)}" cx="${X(it.cmp.W*it.cmp.D)}" cy="${Y(ml)}" r="${listed(it)?7:5}" fill="${col[v]||'var(--mute)'}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(it.cod)}: ${lei(price(it))} lei, ${lei(ml)} lei/ml, ${it.cmp.W}×${it.cmp.D} mm · ${esc(v)}</title></circle>`}
   s.innerHTML=g}
 const ro=new ResizeObserver(()=>drawChart());ro.observe($('#fig'));
-function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
-function refreshAll(){if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
+// ---------------------------------------------------------------- Vânzări și vedete
+// Vânzările NU sunt în aplicație: se încarcă în browser (fișierul .xlsx din DistribNet) și rămân doar în acest browser,
+// sau vin din versiunea privată (window.__VANZARI). Alegerile (best-seller, nume nou, preț propus) stau în st.van, local.
+const VKEY='dfh-vanzari-v1';let VZ=null,VA=null,vTab='top',vCur='';
+function vzLoad(){try{VZ=window.__VANZARI||JSON.parse(localStorage.getItem(VKEY)||'null')}catch(e){VZ=null}VA=null}
+const VS=()=>{st.van=st.van||{};st.van.set=Object.assign({m:'v',per:'t',k:3,n:10,proj:false,cat:'',q:'',mq:20,pd:0,pm:40,rm:35,lant:{}},st.van.set||{});return st.van.set};
+const VB=b=>(st.van=st.van||{},st.van.b=st.van.b||{},st.van.b[b]||{});
+function vSetB(b,patch){const v={...VB(b),...patch};for(const x in v)if(v[x]==null||v[x]==='')delete v[x];if(Object.keys(v).length)st.van.b[b]=v;else delete st.van.b[b];persist([])}
+const vn=c=>String(c??'').toUpperCase().trim().replace(/\.+$/,'').replace(/\s+/g,' ');
+const van_=c=>c.replace(/[^A-Z0-9]/g,'');
+let CATN=null,VARK=null;
+function catOf(c){if(!CATN){CATN={};for(const k in D.cat||{})CATN[van_(k)]=CATN[van_(k)]||k}const k=(D.cat||{})[c]?c:CATN[van_(c)];return k?{k,x:D.cat[k]}:null}
+function itemOf(c){if(!VARK){VARK={};for(const it of D.items){VARK[vn(it.cod)]=it.k;for(const v of it.var)VARK[vn(v.cod)]=VARK[vn(v.cod)]||it.k}}return I[VARK[c]||VARK[van_(c)]]||null}
+const vstrip=x=>{const m=x.match(/^(.*?\d)(?:\s*-?\s*1[.,]25|C90|CFC|\s*-\s*\d+\s*CM.*)$/);return m?m[1].trim():x};
+const PRE=[[/^NK(CT|AR)/,'Comenzi pe proiect (NKCT / NKAR)'],[/^(NA|NAE|REMA|REFA)\d/,'Exterior · Ancadramente'],[/^(NS|NSE)\d/,'Exterior · Solbancuri'],[/^(NC|NCE)\d/,'Exterior · Cornișe'],
+  [/^NCL\d/,'Exterior · Colțare'],[/^(NCB|NCD)\d/,'Exterior · Chei de boltă și console'],[/^(NFC|NCO|NPC|NPB|NP\d|NPP\d|NCC|A\s?\d)/,'Exterior · Coloane, pilaștri și ornamente'],
+  [/^ST\d/,'Exterior · Capace gard'],[/^(FUGA|SIDDING|NT\d)/,'Exterior · Termosistem'],[/^(ADRO|RASINA)/,'Adezivi, finisaje și scule'],[/^TAP\d/,'Tapet']];
+function vBase(c,g,known){const ok=k=>known.has(k)||!!catOf(k)||!!itemOf(k);
+  if(/^ADRO/i.test(g)){
+    if(c.startsWith('XXX')&&ok(vstrip(c.slice(3))))return{b:vstrip(c.slice(3)),t:'lant',p:'XXX'};
+    for(const P of['BD','AD','H'])if(c.startsWith(P)&&c.length>P.length+1){const r=c.slice(P.length),cand=vstrip(r[0]==='N'?r:'N'+r);if(/\d/.test(cand)&&cand!==c&&ok(cand))return{b:cand,t:'lant',p:P}}}
+  if(c.startsWith('XXX')&&ok(vstrip(c.slice(3))))return{b:vstrip(c.slice(3)),t:'lant',p:'XXX'};
+  const m=c.match(/^TAP(\d+)$/);if(m){const k=Object.keys(D.cat||{}).find(k=>D.cat[k][0]==='Tapet'&&k.replace(/\D/g,'')===m[1]&&!/MOSTR/i.test(D.cat[k][1]));if(k)return{b:k,t:'var'}}
+  const b=vstrip(c);return{b:ok(b)?b:c,t:b===c||!ok(b)?'propriu':'var'}}
+const ZQ=()=>({q:[0,0],v:[0,0]});
+function vAgg(){if(VA||!VZ)return VA;const known=new Set(VZ.r.map(r=>vn(r[0]))),M={};
+  for(const [c0,g,q0,q1,v0,v1] of VZ.r){const c=vn(c0);if(!c||c==='TOTAL')continue;const z=vBase(c,g,known);
+    const A=M[z.b]||(M[z.b]={b:z.b,g,own:ZQ(),ch:{},codes:[]});const o=z.t==='lant'?(A.ch[z.p]=A.ch[z.p]||ZQ()):A.own;
+    o.q[0]+=q0;o.q[1]+=q1;o.v[0]+=v0;o.v[1]+=v1;A.codes.push({c,t:z.t,p:z.p||'',q:[q0,q1],v:[v0,v1]});if(z.t!=='lant')A.g=g}
+  const DED={};for(const d of D.dedeman||[])DED[vn(d.cod)]=d;
+  for(const A of Object.values(M)){const ct=catOf(A.b),it=itemOf(A.b);A.it=it;A.cat=(ct&&ct.x[0])||(it&&it.fam)||(PRE.find(([rx])=>rx.test(A.b))||[])[1]||(/^ALTE/i.test(A.g)?'Alte game · '+(A.b.match(/^[A-Z]+/)||['diverse'])[0]:'Altele · '+(A.b.match(/^[A-Z]+/)||['diverse'])[0]);
+    A.nume=(it&&(it.var[0]?.nume||it.nume))||(ct&&ct.x[1])||'';A.site=(ct&&ct.x[2])||null;A.ded=DED[A.b]||null;A.proj=/^NK(CT|AR)/.test(A.b);
+    A.cost=VZ.cost&&VZ.cost[A.b]||null}
+  VA=Object.values(M);return VA}
+const vs2=a=>a[0]+a[1];
+function vPer(o,per){return per==='0'?o[0]:per==='1'?o[1]:o[0]+o[1]}
+function vTot(A,per,what){let s=vPer(A.own[what],per);for(const p in A.ch)s+=vPer(A.ch[p][what],per);return s}
+const vSite=A=>A.it?price(A.it):A.site;
+function vAvg(A){const q=vs2(A.own.q),v=vs2(A.own.v);return q>0&&v>0?v/q:null}
+function vTrend(A){const q0=vTot(A,'0','q'),q1=vTot(A,'1','q');return q0>0?q1/q0-1:null}
+const nf=(v,d=0)=>v==null||!isFinite(v)?'—':v.toLocaleString('ro-RO',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=v=>v==null||!isFinite(v)?'—':(v>0?'+':'')+Math.round(v*100)+'%';
+const lname=p=>(VS().lant[p]||(VZ&&VZ.lant&&VZ.lant[p])||('lanț '+p));
+function vNou(A){const it=A.it;return VB(A.b).cod||(it?nou(it):auto(A.b,'A'))}
+let SEOC=null;
+function vNume(A){const o=VB(A.b).nume;if(o)return o;const cn=vNou(A);
+  if(SEO){if(!SEOC){SEOC={};SEO.forEach((r,i)=>{if(r)SEOC[vn(r.c)]=SEOC[vn(r.c)]??i})}const i=SEOC[A.b];if(i!=null)return sres(SEO[i].h1,true)}
+  return(A.nume||A.b).replace(new RegExp(A.b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),cn)}
+function vFiltered(){const s=VS(),q=(s.q||'').toLowerCase();return vAgg().filter(A=>(s.proj||!A.proj)&&(!s.cat||A.cat===s.cat)&&(!q||(A.b+' '+A.nume+' '+A.codes.map(x=>x.c).join(' ')).toLowerCase().includes(q)))}
+function vMetric(A){const s=VS();return vTot(A,s.per,s.m==='q'?'q':'v')}
+function vCats(L){const C={};for(const A of L){const c=C[A.cat]||(C[A.cat]={cat:A.cat,v:0,q:0,L:[]});c.v+=vTot(A,VS().per,'v');c.q+=vTot(A,VS().per,'q');c.L.push(A)}
+  return Object.values(C).sort((a,b)=>b.v-a.v)}
+function vProp(A){const s=VS(),o=VB(A.b).pv;if(o)return{p:o,src:'ales de tine'};const av=vAvg(A),site=vSite(A);let p=null,src='';
+  if(A.ded){p=A.ded.pret*(1+s.pd/100);src='Dedeman'+(s.pd?(s.pd>0?' +':' ')+s.pd+'%':'')}else if(av){p=av*1.21*(1+s.pm/100);src='preț mediu de vânzare + '+s.pm+'%'}
+  if(p&&A.cost){const fl=A.cost[0]*2*1.21;if(p<fl){p=fl;src+=', limitat la 2× cost'}}
+  if(p&&site&&s.rm&&p<site*(1-s.rm/100)){p=site*(1-s.rm/100);src+=', reducere maximă '+s.rm+'%'}
+  if(p&&site&&p>=site)return{p:null,src:'prețul actual e deja sub referință'};return{p:p?Math.round(p*100)/100:null,src}}
+function vScore(A){const site=vSite(A),pr=vProp(A).p,d=vTot(A,'t','q');if(!site||!pr||d<VS().mq)return 0;const red=1-pr/site;if(red<.08)return 0;
+  const chq=Object.values(A.ch).reduce((s,o)=>s+vs2(o.q),0),sh=d?chq/d:0,tr=vTrend(A);return Math.log1p(d)*red*(1+.5*sh)*(tr!=null&&tr>0?1.15:1)}
+const vLinks=A=>{const it=A.it,i=it&&it.si!=null?it.si:null;return `<span class="vlk">${it?`<button class="btn" data-open="${esc(it.k)}">Fișa</button>`:''}${it&&it.cmp?`<button class="btn" data-vcmp="${esc(it.k)}">Comparator</button>`:''}${i!=null?`<button class="btn" data-vsgo="${i}">SEO</button>`:''}</span>`};
+function vRowCells(A){const s=VS();return `<td><button class="lk" data-vd="${esc(A.b)}"><b>${esc(A.b)}</b></button></td><td class="vnm">${esc(A.nume||'—')}</td><td class="n">${nf(vTot(A,'0','q'))}</td><td class="n">${nf(vTot(A,'1','q'))}</td><td class="n ${(vTrend(A)??0)<0?'neg':''}">${pct(vTrend(A))}</td><td class="n">${nf(vTot(A,s.per,'v'))}</td>`}
+function renderVan(){const s=VS();vzLoad.done||(vzLoad(),vzLoad.done=1);if(VZ&&vTab==='bs'&&!SEO){loadSeo().then(renderVan)}
+  $('#vload').hidden=!!VZ;$('#vbody').hidden=!VZ;$('#vsrc').textContent=VZ?`Sursa: ${VZ.sursa||'fișier încărcat'} · ${VZ.r.length} coduri · perioade: ${(VZ.et||[]).join(' și ')}${window.__VANZARI?' · versiune privată':' · salvat doar în acest browser'}`:'';
+  if(!VZ)return;const E=VZ.et||['anul 1','anul 2'];
+  document.querySelectorAll('[data-vt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vt===vTab));
+  $('#vper').innerHTML=`<option value="t">Ambii ani</option><option value="0">${esc(E[0])}</option><option value="1">${esc(E[1])}</option>`;$('#vper').value=s.per;$('#vm').value=s.m;$('#vproj').checked=s.proj;$('#vq').value=s.q||'';
+  const all=vAgg().filter(A=>s.proj||!A.proj),cats=vCats(all);$('#vcat').innerHTML='<option value="">Toate categoriile</option>'+cats.map(c=>`<option ${c.cat===s.cat?'selected':''}>${esc(c.cat)}</option>`).join('');
+  const L=vFiltered(),C=vCats(L),hq=`<th class="n">Cant. ${esc(E[0])}</th><th class="n">Cant. ${esc(E[1])}</th><th class="n">Trend</th><th class="n">Valoare (lei, fără TVA)</th>`;
+  let h='';
+  if(vTab==='top'){h=`<div class="tools" style="padding:0;border:0"><label class="note">Primele <input id="vn" type="number" min="1" max="200" value="${s.n}" style="width:64px"> din fiecare categorie, după ${s.m==='q'?'cantitate':'valoare'}</label></div>`+
+    C.map(c=>{const T=c.L.sort((a,b)=>vMetric(b)-vMetric(a)).slice(0,s.n),tot=s.m==='q'?c.q:c.v;return `<div class="vcat"><h3>${esc(c.cat)} <span class="note">${c.L.length} produse · ${nf(c.v)} lei · ${nf(c.q)} buc</span></h3><div class="scroll"><table class="ct"><thead><tr><th>#</th><th>Cod</th><th>Nume</th>${hq}<th class="n">Pondere</th><th class="n">Preț mediu (fără TVA)</th><th class="n">Preț site</th><th>Lanțuri</th><th></th></tr></thead><tbody>`+
+      T.map((A,i)=>`<tr><td>${i+1}</td>${vRowCells(A)}<td class="n">${tot?Math.round(vMetric(A)/tot*100)+'%':'—'}</td><td class="n">${lei(vAvg(A))}</td><td class="n">${lei(vSite(A))}</td><td>${Object.keys(A.ch).map(p=>`<span class="tag" title="${esc(lname(p))}">${esc(p)}</span>`).join(' ')}${A.ded?'<span class="tag">Dedeman</span>':''}</td><td>${vLinks(A)}</td></tr>`).join('')+'</tbody></table></div></div>'}).join('')}
+  else if(vTab==='bs'){h=`<p class="note" style="max-width:95ch">Primele ${s.k} produse din fiecare categorie, după ${s.m==='q'?'cantitate':'valoare'} (vânzări proprii + lanțuri), fără comenzile pe proiect. Bifează ce listezi pe decoflair.ro: codul și numele nou sunt propuse automat (codul cu prefixul ${esc(st.prefix)}, numele din descrierea SEO) și le poți schimba. „→ Listare” trimite bifa, codul nou și prețul în fișa de listare.</p>
+    <div class="tools" style="padding:0;border:0"><label class="note">Câte pe categorie <input id="vk" type="number" min="1" max="50" value="${s.k}" style="width:60px"></label><button class="btn" data-vbsall="1">Bifează toate din listă</button><button class="btn" data-vbsall="0">Debifează</button><button class="btn pri" data-vbsgo="1">→ Listare: trimite bifatele</button><span class="note" id="vbsn"></span></div>`+
+    C.map(c=>{const T=c.L.filter(A=>!A.proj).sort((a,b)=>vMetric(b)-vMetric(a)).slice(0,s.k);if(!T.length)return '';return `<div class="vcat"><h3>${esc(c.cat)}</h3><div class="scroll"><table class="ct"><thead><tr><th>Aleg</th><th>Cod vechi</th><th>Cod nou</th><th>Nume nou</th><th class="n">${s.m==='q'?'Cantitate':'Valoare'}</th><th class="n">Preț site</th><th class="n">Dedeman</th><th>În listare</th><th></th></tr></thead><tbody>`+
+      T.map(A=>`<tr><td><input type="checkbox" data-vbs="${esc(A.b)}" ${VB(A.b).bs?'checked':''} aria-label="Best-seller ${esc(A.b)}"></td><td><button class="lk" data-vd="${esc(A.b)}"><b>${esc(A.b)}</b></button></td><td><input data-vcod="${esc(A.b)}" value="${esc(VB(A.b).cod||'')}" placeholder="${esc(vNou(A))}" style="width:120px"></td><td><input data-vnume="${esc(A.b)}" value="${esc(VB(A.b).nume||'')}" placeholder="${esc(vNume(A))}" style="width:100%;min-width:260px"></td><td class="n">${nf(vMetric(A))}</td><td class="n">${lei(vSite(A))}</td><td class="n">${A.ded?lei(A.ded.pret):'—'}</td><td>${A.it?(listed(A.it)?'<span class="tag">listat</span>':'<span class="note">nelistat</span>'):'<span class="note">nu e în aplicație</span>'}${Object.keys(A.ch).length||A.ded?' <span class="warn" title="Se vinde și în lanțuri">lanțuri</span>':''}</td><td>${A.it?`<button class="btn" data-vlist="${esc(A.b)}">→ Listare</button>`:''}${vLinks(A)}</td></tr>`).join('')+'</tbody></table></div></div>'}).join('')}
+  else if(vTab==='ved'){const V=L.map(A=>({A,sc:vScore(A)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,80),mx=V[0]?.sc||1;
+    h=`<p class="note" style="max-width:100ch">Vedete de preț: produse cu cerere mare (vânzări proprii + lanțuri, cel puțin ${s.mq} buc în 2 ani) al căror preț de pe site e cu mult peste referință. Referința e prețul de la Dedeman pentru același cod ${s.pd?(s.pd>0?'+':'')+s.pd+'% ':''}sau, dacă nu e la Dedeman, prețul mediu de vânzare cu TVA + ${s.pm}% (prețul mediu e de distribuție, deci sub raft)${s.rm?`; reducerea e plafonată la ${s.rm}% din prețul de pe site`:''}${VZ.cost?'; nu coborâm sub 2× costul de producție':''}. Scorul crește cu cererea, cu reducerea posibilă, cu ponderea lanțurilor și cu trendul pozitiv. Prețul propus se poate schimba și se trimite în listare cu „→ Preia”.</p>
+    <div class="tools" style="padding:0;border:0"><label class="note">Minim buc. în 2 ani <input id="vmq" type="number" min="0" value="${s.mq}" style="width:70px"></label><label class="note">Față de Dedeman <input id="vpd" type="number" value="${s.pd}" style="width:60px">%</label><label class="note">Fără Dedeman: preț mediu + <input id="vpm" type="number" value="${s.pm}" style="width:60px">%</label><label class="note">Reducere maximă <input id="vrm" type="number" min="0" max="90" value="${s.rm}" style="width:60px">%</label><span class="note">${V.length} vedete</span></div>
+    <div class="scroll"><table class="ct"><thead><tr><th>Scor</th><th>Cod</th><th>Nume</th><th>Categorie</th><th class="n">Cerere 2 ani</th><th class="n">Trend</th><th class="n">Lanțuri</th><th class="n">Preț site</th><th class="n">Dedeman</th><th class="n">Preț mediu cu TVA</th><th class="n">Preț propus</th><th class="n">Reducere</th><th></th></tr></thead><tbody>`+
+    V.map(({A,sc})=>{const pr=vProp(A),site=vSite(A),chq=Object.values(A.ch).reduce((x,o)=>x+vs2(o.q),0),d=vTot(A,'t','q');return `<tr><td><span class="vbar" style="--w:${Math.round(sc/mx*100)}%"></span></td><td><button class="lk" data-vd="${esc(A.b)}"><b>${esc(A.b)}</b></button></td><td class="vnm">${esc(A.nume||'—')}</td><td class="note">${esc(A.cat)}</td><td class="n">${nf(d)}</td><td class="n">${pct(vTrend(A))}</td><td class="n">${d?Math.round(chq/d*100)+'%':'—'}</td><td class="n">${lei(site)}</td><td class="n">${A.ded?lei(A.ded.pret):'—'}</td><td class="n">${vAvg(A)?lei(vAvg(A)*1.21):'—'}</td><td class="n"><input data-vpv="${esc(A.b)}" value="${pr.p?String(pr.p).replace('.',','):''}" style="width:86px;text-align:right" title="${esc(pr.src)}" aria-label="Preț propus ${esc(A.b)}"></td><td class="n"><b>${pr.p&&site?Math.round((1-pr.p/site)*100)+'%':'—'}</b></td><td>${A.it?`<button class="btn" data-vtake="${esc(A.b)}">→ Preia în listare</button>`:''}${A.it&&A.it.cmp&&A.it.cmp.tinta?`<button class="btn" data-vtinta="${esc(A.b)}" title="Prețul țintă din comparator: ${lei(A.it.cmp.tinta)}">← țintă comparator</button>`:''}${vLinks(A)}</td></tr>`}).join('')+'</tbody></table></div>'}
+  else{const P=[...new Set(L.flatMap(A=>Object.keys(A.ch)))].sort(),R=L.filter(A=>Object.keys(A.ch).length||A.ded).sort((a,b)=>vTot(b,s.per,'q')-vTot(a,s.per,'q'));
+    h=`<p class="note" style="max-width:100ch">Profilele ADRo/NMC vândute și în lanțuri. Codurile lanțurilor sunt legate de codul NMC după regula „prefix lanț + cod fără N” (HNA204 = NA204, BDCL106 = NCL106, ADA102 = NA102); variantele (1,25 m, C90, CFC) intră la codul de bază. Prețul mediu e valoarea împărțită la cantitate, fără TVA. Dedeman vinde sub codul NMC; prețul de raft e din 10.12.2026.</p>
+    <div class="tools" style="padding:0;border:0">${P.map(p=>`<label class="note">${esc(p)} = <input data-vlant="${esc(p)}" value="${esc(VS().lant[p]||'')}" placeholder="${esc((VZ.lant&&VZ.lant[p])||'numele lanțului')}" style="width:150px"></label>`).join('')}</div>
+    <div class="scroll"><table class="ct"><thead><tr><th>Cod NMC</th><th>Nume</th><th class="n">Propriu buc.</th><th class="n">Preț mediu</th>${P.map(p=>`<th class="n">${esc(lname(p))} buc.</th><th class="n">Preț mediu</th>`).join('')}<th class="n">Pondere lanțuri</th><th class="n">Dedeman raft</th><th class="n">Preț site</th><th>Clasa</th><th></th></tr></thead><tbody>`+
+    R.map(A=>{const own=vPer(A.own.q,s.per),tq=vTot(A,s.per,'q');return `<tr><td><button class="lk" data-vd="${esc(A.b)}"><b>${esc(A.b)}</b></button></td><td class="vnm">${esc(A.nume||'—')}</td><td class="n">${nf(own)}</td><td class="n">${own?lei(vPer(A.own.v,s.per)/own):'—'}</td>${P.map(p=>{const o=A.ch[p];const q=o?vPer(o.q,s.per):0;return `<td class="n">${q?nf(q):'—'}</td><td class="n">${q?lei(vPer(o.v,s.per)/q):'—'}</td>`}).join('')}<td class="n">${tq?Math.round((tq-own)/tq*100)+'%':'—'}</td><td class="n">${A.ded?lei(A.ded.pret):'—'}</td><td class="n">${lei(vSite(A))}</td><td>${A.it?esc(cls(A.it)):'—'}</td><td>${vLinks(A)}</td></tr>`}).join('')+'</tbody></table></div>'}
+  $('#vout').innerHTML=h;if(vTab==='bs')vBsCount();vDet()}
+function vBsCount(){const n=Object.values((st.van||{}).b||{}).filter(x=>x.bs).length;const e=$('#vbsn');if(e)e.textContent=n+' bifate'}
+function vDet(){const A=vCur&&vAgg().find(x=>x.b===vCur),e=$('#vdet');if(!A){e.hidden=true;return}e.hidden=false;const E=VZ.et,pr=vProp(A),it=A.it;
+  e.innerHTML=`<div class="sh"><h3 style="font-size:19px">${esc(A.b)} <span class="note">${esc(A.cat)}</span></h3><button class="btn" data-vd="" aria-label="Închide">✕</button></div>
+  <p>${esc(A.nume||'')}</p>
+  <div class="scroll"><table class="ct"><thead><tr><th>Cod vândut</th><th>Tip</th><th class="n">Cant. ${esc(E[0])}</th><th class="n">Cant. ${esc(E[1])}</th><th class="n">Valoare ${esc(E[0])}</th><th class="n">Valoare ${esc(E[1])}</th><th class="n">Preț mediu</th></tr></thead><tbody>${A.codes.map(x=>`<tr><td>${esc(x.c)}</td><td>${x.t==='lant'?esc(lname(x.p)):x.t==='var'?'variantă':'cod propriu'}</td><td class="n">${nf(x.q[0])}</td><td class="n">${nf(x.q[1])}</td><td class="n">${nf(x.v[0])}</td><td class="n">${nf(x.v[1])}</td><td class="n">${vs2(x.q)?lei(vs2(x.v)/vs2(x.q)):'—'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="mt"><span>Preț site <b>${lei(vSite(A))}</b></span><span>Dedeman <b>${A.ded?lei(A.ded.pret):'—'}</b></span><span>Preț mediu cu TVA <b>${vAvg(A)?lei(vAvg(A)*1.21):'—'}</b></span><span>Propus <b>${pr.p?lei(pr.p):'—'}</b> <span class="note">${esc(pr.src)}</span></span>${A.cost?`<span>Marjă <b>${esc(A.cost[1]||'—')}</b></span>`:''}</div>
+  <div class="vlk">${it?`<button class="btn" data-open="${esc(it.k)}">Fișa produsului</button><button class="btn" data-vlist="${esc(A.b)}">${listed(it)?'✓ Listat · trimite codul și prețul':'→ Listez pe decoflairhub'}</button>`:'<span class="note">Codul nu e în aplicația de listare.</span>'}${pr.p&&it?`<button class="btn" data-vtake="${esc(A.b)}">→ Preia prețul propus (${lei(pr.p)})</button>`:''}${it&&it.cmp?`<button class="btn" data-vcmp="${esc(it.k)}">Comparator</button>`:''}${it&&it.si!=null?`<button class="btn" data-vsgo="${it.si}">Descriere SEO</button>`:''}<label class="note"><input type="checkbox" data-vbs="${esc(A.b)}" ${VB(A.b).bs?'checked':''}> best-seller de listat</label></div>`}
+function vBlock(it){if(!VZ)return '';const A=vAgg().find(x=>x.it===it);if(!A)return '';const E=VZ.et;
+  return `<div style="border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:6px"><h3 style="font-size:17px">Vânzări</h3><div class="mt"><span>${esc(E[0])} <b>${nf(vTot(A,'0','q'))}</b> buc</span><span>${esc(E[1])} <b>${nf(vTot(A,'1','q'))}</b> buc</span><span>Trend <b>${pct(vTrend(A))}</b></span>${Object.keys(A.ch).map(p=>`<span>${esc(lname(p))} <b>${nf(vs2(A.ch[p].q))}</b></span>`).join('')}</div><p><button class="btn" data-vgo="${esc(A.b)}">Vezi în Vânzări și vedete →</button></p></div>`}
+function vSend(A,withPrice){const it=A.it;if(!it)return;const p={l:true};const cn=VB(A.b).cod;if(cn)p.n=cn.toUpperCase();if(withPrice){const pr=vProp(A).p;if(pr)p.p=pr}const o0=S(it.k).o||'',nm=VB(A.b).nume,tg=withPrice?'Vedetă de preț':'Best-seller '+(A.cat||''),add=[tg,nm&&'nume nou: '+nm].filter(x=>x&&!o0.includes(x));if(add.length)p.o=(o0?o0+' · ':'')+add.join(' · ');setIt(it.k,p);refreshRow(it.k)}
+function vCsv(){const s=VS(),E=VZ.et,L=vFiltered(),q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};let H,R;
+  if(vTab==='bs'){H=['categorie','cod_vechi','cod_nou','nume_nou','best_seller','valoare','cantitate','pret_site','pret_dedeman','in_aplicatie','listat'];
+    R=vCats(L).flatMap(c=>c.L.filter(A=>!A.proj).sort((a,b)=>vMetric(b)-vMetric(a)).slice(0,s.k)).map(A=>[A.cat,A.b,vNou(A),vNume(A),VB(A.b).bs?'DA':'',Math.round(vTot(A,s.per,'v')),vTot(A,s.per,'q'),vSite(A)??'',A.ded?A.ded.pret:'',A.it?'DA':'NU',A.it&&listed(A.it)?'DA':'NU'])}
+  else if(vTab==='ved'){H=['cod','nume','categorie','cerere_2_ani','trend','pondere_lanturi','pret_site','pret_dedeman','pret_mediu_cu_tva','pret_propus','reducere','sursa_pret'];
+    R=L.map(A=>({A,sc:vScore(A)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).map(({A})=>{const pr=vProp(A),d=vTot(A,'t','q'),chq=Object.values(A.ch).reduce((x,o)=>x+vs2(o.q),0);return[A.b,A.nume,A.cat,d,vTrend(A)==null?'':Math.round(vTrend(A)*100)+'%',d?Math.round(chq/d*100)+'%':'',vSite(A)??'',A.ded?A.ded.pret:'',vAvg(A)?Math.round(vAvg(A)*121)/100:'',pr.p??'',pr.p&&vSite(A)?Math.round((1-pr.p/vSite(A))*100)+'%':'',pr.src]})}
+  else{H=['categorie','cod','nume','cant_'+E[0],'cant_'+E[1],'valoare_'+E[0],'valoare_'+E[1],'trend','pret_mediu_fara_tva','pret_site','pret_dedeman','coduri_vandute'];
+    R=vCats(L).flatMap(c=>c.L.sort((a,b)=>vMetric(b)-vMetric(a)).slice(0,vTab==='top'?s.n:1e9)).map(A=>[A.cat,A.b,A.nume,vTot(A,'0','q'),vTot(A,'1','q'),Math.round(vTot(A,'0','v')),Math.round(vTot(A,'1','v')),vTrend(A)==null?'':Math.round(vTrend(A)*100)+'%',vAvg(A)?Math.round(vAvg(A)*100)/100:'',vSite(A)??'',A.ded?A.ded.pret:'',A.codes.map(x=>x.c+(x.t==='lant'?' ('+lname(x.p)+')':'')).join(' | ')])}
+  saveFile(`vanzari-${vTab}.csv`,'﻿'+[H,...R].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+// .xlsx citit direct în browser (fără biblioteci): zip -> sheet XML
+async function unzipX(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('Fișierul nu e .xlsx');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const F={},td=new TextDecoder();
+  for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+    F[name]=async()=>{const s0=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),d=u8.subarray(s0,s0+cs);if(meth===0)return td.decode(d);return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}}
+  return F}
+async function readXlsx(file){const F=await unzipX(await file.arrayBuffer()),X=t=>new DOMParser().parseFromString(t,'application/xml');
+  const wb=X(await F['xl/workbook.xml']()),rels=X(await F['xl/_rels/workbook.xml.rels']()),sh=[...wb.getElementsByTagName('sheet')];
+  const s=sh.find(x=>/v[aâ]nz/i.test(x.getAttribute('name')))||sh[0],rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  let tg=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid).getAttribute('Target').replace(/^\/?(xl\/)?/,'');tg='xl/'+tg;
+  const ss=F['xl/sharedStrings.xml']?[...X(await F['xl/sharedStrings.xml']()).getElementsByTagName('si')].map(x=>x.textContent):[];
+  const rows=[];for(const r of X(await F[tg]()).getElementsByTagName('row')){const a=[];for(const c of r.getElementsByTagName('c')){const ref=c.getAttribute('r')||'',L=ref.replace(/\d+/g,'');let ci=0;for(const ch of L)ci=ci*26+ch.charCodeAt(0)-64;ci--;
+      const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];a[ci<0?a.length:ci]=t==='s'?ss[+v.textContent]:t==='inlineStr'?c.textContent:v?(isNaN(+v.textContent)?v.textContent:+v.textContent):null}rows.push(a)}
+  const hi=rows.findIndex(r=>r.some(x=>typeof x==='string'&&/produs|cod/i.test(x))&&r.some(x=>typeof x==='string'&&/cant/i.test(x)));if(hi<0)throw new Error('Nu găsesc capul de tabel (Produs, Cant., Valoare)');
+  const hd=rows[hi].map(x=>String(x??'')),col=(rx,n=1)=>hd.map((h,i)=>[h,i]).filter(([h])=>rx.test(h)&&!h.includes('%')).slice(0,n).map(x=>x[1]);
+  const cc=col(/^produs|^cod/i)[0],cg=col(/gam/i)[0],cq=col(/cant/i,2),cv=col(/valoare/i,2);if(cq.length<2||cv.length<2)throw new Error('Trebuie două coloane de cantitate și două de valoare');
+  const r=[];for(const x of rows.slice(hi+1)){const c=x[cc];if(c==null||String(c).trim().toUpperCase()==='TOTAL')continue;const N=i=>Math.round((+x[i]||0)*100)/100;r.push([String(c).trim(),cg!=null?String(x[cg]??''):'',N(cq[0]),N(cq[1]),N(cv[0]),N(cv[1])])}
+  return{sursa:file.name,foaie:s.getAttribute('name'),et:cq.map(i=>hd[i].replace(/^cant\.?\s*/i,'').trim()),r,lant:{}}}
+function vInit(){
+  $('#vfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('#vmsg').textContent='Citesc fișierul…';
+    try{const z=await readXlsx(f);if(window.__VANZARI&&!confirm('Înlocuiești datele din versiunea privată cu fișierul încărcat (doar în acest browser)?'))return;localStorage.setItem(VKEY,JSON.stringify(z));window.__VANZARI=null;vzLoad();$('#vmsg').textContent=`Am încărcat ${z.r.length} coduri.`;renderVan()}
+    catch(err){$('#vmsg').textContent='Nu am putut citi fișierul: '+err.message}});
+  $('#vclear').addEventListener('click',()=>{if(!confirm('Ștergi vânzările din acest browser?'))return;localStorage.removeItem(VKEY);window.__VANZARI=null;vzLoad();renderVan()});
+  $('#vanv').addEventListener('click',e=>{const t=e.target;
+    const vt=t.closest('[data-vt]');if(vt){vTab=vt.dataset.vt;renderVan();return}
+    const vd=t.closest('[data-vd]');if(vd){vCur=vd.dataset.vd;vDet();if(vCur)$('#vdet').scrollIntoView({block:'nearest'});return}
+    const vl=t.closest('[data-vlist]');if(vl){const A=vAgg().find(x=>x.b===vl.dataset.vlist);vSend(A,false);renderVan();return}
+    const vk=t.closest('[data-vtake]');if(vk){const A=vAgg().find(x=>x.b===vk.dataset.vtake);vSend(A,true);vk.textContent='✓ Preluat';return}
+    const vti=t.closest('[data-vtinta]');if(vti){const A=vAgg().find(x=>x.b===vti.dataset.vtinta);vSetB(A.b,{pv:A.it.cmp.tinta});renderVan();return}
+    const vc=t.closest('[data-vcmp]');if(vc){e.stopPropagation();const it=I[vc.dataset.vcmp];cFam=it.cmp.fam;setView('cmp');sheet(it.k);return}
+    const ba=t.closest('[data-vbsall]');if(ba){document.querySelectorAll('[data-vbs]').forEach(x=>vSetB(x.dataset.vbs,{bs:ba.dataset.vbsall==='1'?1:null}));renderVan();return}
+    if(t.closest('[data-vbsgo]')){let n=0;for(const A of vAgg())if(VB(A.b).bs&&A.it){vSend(A,false);n++}$('#vbsn').textContent=`${n} trimise în listare`;stats();return}
+    if(t.id==='vcsv'){vCsv();return}});
+  $('#vanv').addEventListener('change',e=>{const t=e.target,s=VS();
+    if(t.matches('[data-vbs]')){vSetB(t.dataset.vbs,{bs:t.checked?1:null});vBsCount();return}
+    if(t.matches('[data-vcod]')){vSetB(t.dataset.vcod,{cod:t.value.trim().toUpperCase()});return}
+    if(t.matches('[data-vnume]')){vSetB(t.dataset.vnume,{nume:t.value.trim()});return}
+    if(t.matches('[data-vpv]')){const v=parseFloat(t.value.replace(',','.'));vSetB(t.dataset.vpv,{pv:isFinite(v)&&v>0?Math.round(v*100)/100:null});renderVan();return}
+    if(t.matches('[data-vlant]')){s.lant[t.dataset.vlant]=t.value.trim();persist([]);renderVan();return}
+    const map={vm:'m',vper:'per',vcat:'cat',vn:'n',vk:'k',vmq:'mq',vpd:'pd',vpm:'pm',vrm:'rm'};if(map[t.id]){const k=map[t.id];s[k]=['n','k','mq','pd','pm','rm'].includes(k)?(+t.value||0):t.value;persist([]);renderVan();return}
+    if(t.id==='vproj'){s.proj=t.checked;persist([]);renderVan();return}});
+  $('#vq').addEventListener('input',e=>{VS().q=e.target.value;clearTimeout(vInit.t);vInit.t=setTimeout(renderVan,200)});
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-vgo]');if(g){vCur=g.dataset.vgo;sheet('');setView('van')}
+    const sg=e.target.closest('[data-vsgo]');if(sg){e.stopPropagation();sheet('');const i=+sg.dataset.vsgo;setView('seo').then(()=>seoGo(i))}},true);
+}
+
+function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
+function refreshAll(){if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
 
 // descrierea vine din magazinul nostru, dar o curăț: doar text și etichete simple de formatare
 function safeHtml(h){const t=document.createElement('template');t.innerHTML=h||'';const ok=new Set(['P','BR','B','STRONG','I','EM','UL','OL','LI','H2','H3','H4','SPAN','DIV','TABLE','TBODY','TR','TD','TH']);
@@ -540,7 +725,8 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
   D=d;FN=d.fn||{};cFam=Object.keys(FN)[0]||'';for(const it of d.items)I[it.k]=it;$('#pref').value=st.prefix;
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
-  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');$('#save').textContent='Salvat în acest browser';
+  vInit();
+  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');$('#save').textContent='Salvat în acest browser';
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
     if(!db)return;

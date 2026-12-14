@@ -77,6 +77,43 @@ for j in list(folosite):  # și produsele spre care trimit legăturile
     folosite |= set(SEO[j]["rel"] + SEO[j]["ad"] + SEO[j]["sc"])
 seo = [r if r['i'] in folosite else None for r in SEO]
 
+# catalogul de coduri pentru funcția „Vânzări”: cod normalizat -> [categorie, nume, preț site cu TVA, url]
+# (doar date publice de pe decoflair.ro și din descrieri; vânzările se încarcă separat, în browser)
+FAMCAT = {'cornisa': 'Interior · Cornișe', 'cornisa_led': 'Interior · Scafe și LED', 'profil_led': 'Interior · Scafe și LED',
+          'plinta': 'Interior · Plinte', 'plinta_led': 'Interior · Plinte', 'brau': 'Interior · Brâuri', 'profil': 'Interior · Profile decorative',
+          'bagheta': 'Interior · Baghete și chenare', 'set_coltar': 'Interior · Baghete și chenare', 'rozeta': 'Interior · Rozete',
+          'panou': 'Interior · Panouri și ornamente 3D', 'riflaj': 'Interior · Panouri și ornamente 3D', 'accent': 'Interior · Panouri și ornamente 3D',
+          'barna': 'Interior · Profile decorative', 'kit': 'Interior · Profile decorative',
+          'ancadrament': 'Exterior · Ancadramente', 'arcada': 'Exterior · Ancadramente', 'solbanc': 'Exterior · Solbancuri',
+          'cornisa_ext': 'Exterior · Cornișe', 'brau_ext': 'Exterior · Brâuri', 'termosistem': 'Exterior · Termosistem',
+          'coltar_ext': 'Exterior · Colțare', 'cheie': 'Exterior · Chei de boltă și console', 'consola': 'Exterior · Chei de boltă și console',
+          'coloana': 'Exterior · Coloane, pilaștri și ornamente', 'capitel': 'Exterior · Coloane, pilaștri și ornamente',
+          'baza': 'Exterior · Coloane, pilaștri și ornamente', 'pilastru': 'Exterior · Coloane, pilaștri și ornamente',
+          'panou_ext': 'Exterior · Coloane, pilaștri și ornamente', 'gard': 'Exterior · Capace gard', 'gard_coama': 'Exterior · Capace gard',
+          'tapet': 'Tapet', 'mostra': 'Tapet', 'adeziv': 'Adezivi, finisaje și scule', 'scula': 'Adezivi, finisaje și scule'}
+nc = lambda c: re.sub(r'\s+', ' ', str(c or '').upper().strip().rstrip('.')).strip()
+cat = {}
+for r in SEO:
+    cat.setdefault(nc(r['c']), [FAMCAT.get(r['fam'], 'Altele'), re.sub(r'\s+', ' ', r['n']).strip(), None, ''])
+import csv
+EXPORT = Path(__file__).resolve().parent.parent / 'decoflair-export-migrare' / 'produse' / 'produse-complet.csv'
+if EXPORT.exists():
+    for r in csv.DictReader(open(EXPORT, encoding='utf-8-sig')):
+        k = nc(r['cod_produs'])
+        p = float(r['pret_special_cu_tva'] or 0) or float(r['pret_cu_tva'] or 0) or None
+        x = cat.setdefault(k, [None, r['nume'].strip(), None, ''])
+        if not x[0]:
+            cp = r['categorie_cale'].lower()
+            x[0] = 'Tapet' if cp.startswith('tapet') or 'tapet' in cp else 'Adezivi, finisaje și scule' if 'adez' in cp else (
+                ('Exterior · ' if 'exterior' in cp else 'Interior · ') + r['categorie_cale'].split('>')[-1].strip()) if '>' in cp else 'Altele'
+        x[2] = x[2] or (round(p, 2) if p else None)
+for it in items:  # prețul și numele din listare au prioritate
+    for v in it['var'] or [{'cod': it['cod'], 'nume': it['nume'], 'pret': it['pret']}]:
+        x = cat.setdefault(nc(v['cod']), [None, v['nume'], None, ''])
+        x[0] = x[0] or ('Exterior · ' + it['fam'].split(' · ')[-1] if it['zona'] == 'ext' else 'Interior · ' + it['fam'].split(' · ')[-1])
+        x[2] = v.get('pret') or x[2]
+        x[3] = v.get('slug', '') or x[3]
+data['cat'] = cat
 s = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 for w in ('"marja_ok"', 'partener', 'cerere dovedita', 'private-label', 'Brico Depot', 'costul'):
     assert w not in s, w
