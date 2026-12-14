@@ -124,10 +124,10 @@ button.rm:hover{color:var(--red);border-color:var(--red)}
   </section>
   <section id="alSec" hidden style="margin-bottom:36px">
     <h2 id="alT">Adaosul fiecărui lanț</h2>
-    <p class="lede">Cantitățile și valorile sunt vânzările NMC către fiecare lanț (2025 întreg, 2026 la zi). Achiziția folosită: valoarea scrisă manual, altfel prețul mediu din vânzări (valoare / cantitate, fără TVA), altfel lista de achiziție; unde lipsește, e estimată din adaosul median al lanțului pe același profil. Adaos = preț raft / achiziție cu TVA − 1; marja brută = (preț raft fără TVA − achiziție) × cantitatea 2026.</p>
+    <p class="lede">Cantitățile și valorile sunt vânzările NMC către fiecare lanț (2025 întreg, 2026 la zi). Achiziția folosită: valoarea scrisă manual, altfel prețul mediu din vânzări (valoare / cantitate), altfel lista de achiziție; unde lipsește, e estimată din adaosul median al lanțului pe același profil. Toate valorile și prețurile sunt cu TVA 21%. Adaos = preț raft / achiziție − 1; marja brută = (preț raft − achiziție) × cantitatea 2026.</p>
     <div class="kpis" id="alK"></div>
     <div class="bar" id="alChips"></div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Cod</th><th>Dimensiuni (mm)</th><th class="n">Cant. 2025</th><th class="n">Cant. 2026</th><th class="n">Valoare 2026</th><th class="n">Preț raft</th><th class="n">Achiziție fără TVA</th><th class="n">Achiziție cu TVA</th><th class="n">Adaos</th><th class="n">Marjă brută 2026</th><th></th></tr></thead><tbody id="alTb"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Cod</th><th>Dimensiuni (mm)</th><th class="n">Cant. 2025</th><th class="n">Cant. 2026</th><th class="n">Valoare 2026</th><th class="n">Preț raft</th><th class="n">Achiziție cu TVA</th><th class="n">Adaos</th><th class="n">Marjă brută 2026</th><th></th></tr></thead><tbody id="alTb"></tbody></table></div>
   </section>
   <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between"><h2 style="margin:0">Toate produsele</h2><button id="editBtn" class="ghost" hidden aria-pressed="false">Editează prețuri și linkuri</button></div>
   <p class="lede" id="editHint" hidden style="margin-top:8px">Scrie prețul corect peste cel de pe site (gol = revine la prețul de pe site) și, dacă vrei, linkul produsului: la următoarea sincronizare prețul se verifică direct pe acel link. Linkurile se păstrează în spate și nu se afișează; prețul devine clicabil. Se salvează la ieșirea din câmp.</p>
@@ -171,15 +171,15 @@ button.rm:hover{color:var(--red);border-color:var(--red)}
     <p class="lede" style="font-size:14px">Referința = mediana prețurilor la raft din Dedeman, Hornbach și Brico, pe metru liniar; prețul pe piesă e pentru 2 m. Ultima coloană arată achiziția mediană a lanțurilor (din vânzările NMC) și cât e referința peste ea.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Profil</th><th>Clasa de secțiune</th><th class="n">Referință lei/ml</th><th class="n">Preț de referință / piesă</th><th class="n">Dedeman lei/ml</th><th class="n">Hornbach lei/ml</th><th class="n">Brico lei/ml</th><th class="n">NMC lei/ml</th><th class="n">Achiziție lanțuri lei/ml</th></tr></thead><tbody id="clTb"></tbody></table></div>
     <h3 style="font:600 19px/1.25 'Source Serif 4',serif;margin:28px 0 4px">Cel mai profitabil lanț, pe tip de profil</h3>
-    <p class="lede" style="font-size:14px">Adaos mediu ponderat cu valoarea vânzărilor 2026, cantitatea vândută în 2026 și marja brută estimată a lanțului (preț raft fără TVA − achiziție, × cantitate).</p>
+    <p class="lede" style="font-size:14px">Adaos mediu ponderat cu valoarea vânzărilor 2026, cantitatea vândută în 2026 și marja brută estimată a lanțului ((preț raft − achiziție) × cantitate, cu TVA).</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Profil</th><th class="n">Dedeman</th><th class="n">Hornbach</th><th class="n">Brico</th><th>Cel mai profitabil</th></tr></thead><tbody id="prTb"></tbody></table></div>
   </section>
   <section id="shSec" hidden style="margin-top:40px">
     <h2 id="shT">Pe formă și secțiune</h2>
-    <p class="lede">Produse de aceeași formă și aceeași secțiune (lungime 2 m), indiferent de cod. Brico și Hornbach: prețul nou dacă e completat, altfel cel din 26.10. Dedeman: doar produsele de stoc. Sub fiecare preț mediu, codurile incluse.</p>
+    <p class="lede">Produse de aceeași formă și aceeași secțiune (lungime 2 m), indiferent de cod. Brico și Hornbach: prețul actual de pe site. Dedeman: doar produsele de stoc. Sub fiecare preț mediu, codurile incluse.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Formă</th><th>Secțiune (mm)</th><th class="n">NMC</th><th class="n">Brico</th><th class="n">Hornbach</th><th class="n">Dedeman stoc</th><th class="n">NMC vs Brico</th><th class="n">NMC vs Hornbach</th><th class="n">NMC vs Dedeman</th></tr></thead><tbody id="shTb"></tbody></table></div>
   </section>
-  <p class="foot" id="foot">Prețuri cu TVA. Δ = prețul lanțului de referință / prețul celuilalt lanț − 1 (pozitiv = referința e mai scumpă). Galben = cod care avea preț pe 26.10 și acum nu mai apare pe site.</p>
+  <p class="foot" id="foot">Prețuri cu TVA. Δ = prețul lanțului de referință / prețul celuilalt lanț − 1 (pozitiv = referința e mai scumpă). Toate prețurile, valorile vândute și achizițiile sunt cu TVA 21%.</p>
 </div></div>
 
 <script data-keep src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -238,16 +238,16 @@ const qL=v=>v==null?"—":Math.round(v).toLocaleString("ro-RO");
 const qSplit=r=>[["q_ded","D"],["q_hornbach","H"],["q_brico","B"]].filter(([k])=>r[k]).map(([k,l])=>l+" "+qL(r[k])).join(" · ");
 function baseRows(){const B=data?.rows||[],have=new Set(B.map(r=>r.cod));return B.concat(Object.entries(manual?.rows||{}).filter(([c])=>!have.has(c)).map(([c,m])=>({cod:c,cat:m._cat||catOfCode(c),dim:m._dim||"",manual_only:true})))}
 function rows(all){const EI=eqIdx();return baseRows().filter(r=>!excl.has("p:"+r.cod)&&(all||!onlyStock||isStock(r.cod))).map(r=>{const o={...r};
-  KEYS.forEach(k=>{let site=r[k];if(k==="hornbach"||k==="brico"){const l=data.lant?.[k+":"+r.cod],q=EI[k+":"+r.cod];site=l?.p??q?.p??r[k];if(q&&!l)o[k+"_from"]=q.e.cod_lant}
-    const m=manual?.rows?.[r.cod]?.[k];o[k+"_site"]=site;o[k+"_man"]=m!=null;o[k]=m??site;o[k+"_url"]=links?.rows?.[r.cod]?.[k]||r[k+"_url"]||data.lant?.[k+":"+r.cod]?.url||null});
+  KEYS.forEach(k=>{let site=r[k];if(k==="hornbach"||k==="brico"){const l=data.lant?.[k+":"+r.cod],q=EI[k+":"+r.cod];site=l?.p??q?.p??r[k];if(q&&!l)o[k+"_from"]=q.e.cod_lant;if(l?.p==null&&!q)o[k+"_old"]=r[k]!=null}
+    const m=manual?.rows?.[r.cod]?.[k];o[k+"_site"]=site;o[k+"_man"]=m!=null;o[k]=m??site;o[k+"_url"]=links?.rows?.[r.cod]?.[k]||r[k+"_url"]||data.lant?.[k+":"+r.cod]?.url||null;if(o[k+"_old"]&&o[k+"_url"]&&!o[k+"_man"]){o[k]=null;o[k+"_site"]=null}});
   const af=achl?.rows?.["ded:"+r.cod]?.fara??ach?.rows?.[r.cod]?.fara;if(af!=null){o.ach_fara=af;o.ach_cu=Math.round(af*TVA()*100)/100;o.adaos=dl(o.ded,o.ach_cu);o.adaos_lei=o.ded!=null?o.ded-o.ach_cu:null}others().forEach(k=>{o["d_"+k]=dl(o[ref],o[k])});o.stoc=isStock(r.cod);Object.assign(o,qOf(r.cod));return o})}
-const ACH_COLS=[["ach_fara","Achiziție Dedeman fără TVA"],["ach_cu","Achiziție cu TVA"],["ded","Preț raft Dedeman"],["adaos","Adaos Dedeman"],["adaos_lei","Adaos (lei)"]];
+const ACH_COLS=[["ach_cu","Achiziție Dedeman cu TVA"],["ded","Preț raft Dedeman"],["adaos","Adaos Dedeman"],["adaos_lei","Adaos (lei)"]];
 function renderAch(){
   const sec=$("achSec");sec.hidden=!showAch;if(!showAch)return;
   if(!ach){$("achT").textContent="Adaosul Dedeman";$("achL").textContent="Prețurile de achiziție nu sunt încărcate.";$("tiers").innerHTML="";return}
   const R=rows().filter(r=>r.adaos!=null),m=avg(R.map(r=>r.adaos));
   $("achT").textContent=`Dedeman vinde în medie cu ${pct(m)} peste prețul de achiziție`;
-  $("achL").textContent=`${R.length} produse au atât preț de achiziție (fără TVA ${ach.cota_tva||21}% + TVA), cât și preț la raft pe dedeman.ro. Adaos = preț raft / preț achiziție cu TVA − 1. Prețuri de achiziție din ${ach.data||"lista încărcată"}.`;
+  $("achL").textContent=`${R.length} produse au atât preț de achiziție, cât și preț la raft pe dedeman.ro (ambele cu TVA ${ach.cota_tva||21}%). Adaos = preț raft / preț achiziție − 1. Prețuri de achiziție din ${ach.data||"lista încărcată"}.`;
   const A=rows(true).filter(r=>r.adaos!=null),S=A.filter(r=>r.stoc),Co=A.filter(r=>!r.stoc),ms=avg(S.map(r=>r.adaos)),mc=avg(Co.map(r=>r.adaos)),mm=Math.max(ms||0,mc||0)||1;
   $("svc").hidden=!stoc;
   if(stoc){$("svcT").textContent=ms!=null&&mc!=null?`Pe produsele de stoc Dedeman pune ${pct(ms)}, pe cele de comandă ${pct(mc)}: diferență de ${Math.abs((mc-ms)*100).toLocaleString("ro-RO",{maximumFractionDigits:1})} puncte`:"Stoc vs comandă";
@@ -266,7 +266,7 @@ function render(){
   if(!O.length)$("title").textContent="Bifează cel puțin două lanțuri ca să le compari";
   else if(!main)$("title").textContent=`${rn} nu are produse cu același cod la ${O.map(k=>CH[k]).join(", ")}`;
   else $("title").textContent=`${rn} e mai ${main.avg>0?"scump":"ieftin"} decât ${CH[main.k]}: ${main.avg>0?main.up:main.dn} din ${main.n} produse comparabile, în medie cu ${pct(main.avg)}`;
-  $("lede").textContent=`${R.length} produse ADRO: ancadramente, solbancuri, cornișe, colțare și chei de boltă. NMC și Dedeman sincronizate pe ${fmtT(data.synced_at)}; Hornbach și Brico din ${data.data_hornbach_brico||"26.10.2026"}.`+(STATIC?" Copie salvată; pentru prețurile la zi deschide versiunea live.":"");
+  $("lede").textContent=`${R.length} produse ADRO: ancadramente, solbancuri, cornișe, colțare și chei de boltă. NMC și Dedeman sincronizate pe ${fmtT(data.synced_at)}; Hornbach și Brico: prețurile actuale de pe site-urile lor (14.12.2026).`+(STATIC?" Copie salvată; pentru prețurile la zi deschide versiunea live.":"");
   const k1=chosen().map(k=>[R.filter(r=>r[k]!=null).length,`produse cu preț ${CH[k]}`]);
   const k2=st.map(s=>[s.n?pct(s.avg):"—",`${rn} față de ${CH[s.k]} (${s.n} produse)`]);
   $("kpis").innerHTML=[...k2,...k1].map(([v,l])=>`<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
@@ -308,13 +308,12 @@ function renderTable(){
   R.sort((p,q2)=>{const A=sortK==="cat"?CATS.indexOf(p.cat):p[sortK],Bv=sortK==="cat"?CATS.indexOf(q2.cat):q2[sortK];
     if(A==null&&Bv==null)return 0;if(A==null)return 1;if(Bv==null)return -1;return (A>Bv?1:A<Bv?-1:0)*sortDir||String(p.cod).localeCompare(q2.cod)});
   const d=v=>v==null?"—":`<span class="${v>0?"up":"dn"}">${esc(pct(v))}</span>`;
-  const price=(r,k)=>{const v=r[k],u=href(r[k+"_url"]),miss=v==null&&r[k+"_2610"]!=null,prev=r[k+"_prev"];
+  const price=(r,k)=>{const v=r[k],u=href(r[k+"_url"]),miss=false;
     if(editMode&&canWrite())return `<td class="n" data-l="${esc(CH[k])}"><input class="cell pin" data-cod="${esc(r.cod)}" data-k="${k}" value="${r[k+"_man"]?esc(String(v)):""}" placeholder="${esc(r[k+"_site"]!=null?lei(r[k+"_site"]):"preț")}" style="width:6.5em" inputmode="decimal" aria-label="Preț ${esc(CH[k])} ${esc(r.cod)}"><input class="cell lin" data-cod="${esc(r.cod)}" data-k="${k}" value="${esc(links?.rows?.[r.cod]?.[k]||"")}" placeholder="link produs" style="width:6.5em;margin-top:4px;display:block;margin-left:auto" aria-label="Link ${esc(CH[k])} ${esc(r.cod)}"></td>`;
     let h=v==null?"—":(u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(lei(v))}</a>`:esc(lei(v)));
     if(r[k+"_man"])h+=`<span class="sm man">manual${r[k+"_site"]!=null&&Math.abs(r[k+"_site"]-v)>.005?" · site "+esc(lei(r[k+"_site"])):""}</span>`;
     else if(r[k+"_from"])h+=`<span class="sm">${esc(r[k+"_from"])}</span>`;
-    if(prev!=null)h+=`<span class="sm">înainte ${esc(lei(prev))}</span>`;
-    else{const o=r[k+"_2610"];if(v!=null&&o!=null&&Math.abs(v-o)>.005)h+=`<span class="sm">26.10: ${esc(lei(o))} (${esc(pct(v/o-1))})</span>`}
+    if(v!=null&&r[k+"_old"]&&!r[k+"_man"])h+=`<span class="sm">preț vechi, fără link</span>`;
     if(k==="ded"&&v!=null&&r.ded_status==="COMANDA")h+=`<span class="sm">pe comandă</span>`;
     if(k==="nmc"&&v!=null&&r.nmc_stoc===false)h+=`<span class="sm">stoc epuizat</span>`;
     return `<td class="n${miss?" miss":""}" data-l="${esc(CH[k])}">${h}</td>`};
@@ -391,26 +390,26 @@ $("xlsBtn").addEventListener("click",async()=>{
     if(stoc){const D=stockDimRows();const w4=XLSX.utils.aoa_to_sheet([["Formă","Secțiune (mm)","Cod stoc","NMC","Dedeman","Hornbach","Cod Hornbach","Dim. Hornbach","Brico listă","Brico redus","Cod Brico","Dim. Brico","Alte coduri NMC (aceeași secțiune)","NMC vs Dedeman","NMC vs Hornbach","NMC vs Brico listă","NMC vs Brico redus","Vândut 2026 Dedeman (buc.)","Vândut 2026 Hornbach (buc.)","Vândut 2026 Brico (buc.)"],
       ...D.map(s=>[s.cat,s.sec,s.cod,s.nmc,s.ded,s.hp,s.h?.e.cod_lant||"",s.h?.e.dim||"",s.bp,s.bpr,s.b?.e.cod_lant||"",s.b?.e.dim||"",s.alt.map(x=>x.cod+" "+lei(x.p)).join(", "),s.dd,s.dh,s.db,s.dbp,s.qd,s.qh,s.qb])]);
       pf(w4,D.length,[13,14,15,16]);w4["!cols"]=[12,12,10,9,9,9,10,14,9,9,10,14,34,11,11,11,11,12,12,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w4,"Stoc pe dimensiuni")}
-    if(echiv){const E=eqRows(),dv=echiv.data_vechi||"26.10",dn=echiv.data_nou||"nou";const w2=XLSX.utils.aoa_to_sheet([["Lanț","Cod lanț","Cod NMC","Dimensiuni","Preț NMC acum",`Preț ${dv}`,`Promo ${dv}`,`Listă ${dn}`,"Reducere","Preț redus","Creștere listă","Δ NMC vs listă nouă","Δ NMC vs preț redus",`Δ NMC vs ${dv}`,"Notă","Vândut 2026 (buc.)"],
-      ...E.map(e=>[e.lant,e.cod_lant,e.cod_nmc||"",e.dim,e.n?.nmc??null,e.pret_vechi,e.promo_vechi,e.pret_nou,e.reducere_nou||null,e.promo,e.var,e.dn,e.dp,e.dv,e.nota||"",e.q26])]);
-      pf(w2,E.length,[10,11,12,13]);E.forEach((e,i)=>{const ce=w2[XLSX.utils.encode_cell({r:i+1,c:8})];if(ce&&typeof ce.v==="number")ce.z="0%"});
-      w2["!cols"]=[10,10,10,14,10,10,10,10,9,10,11,12,12,12,40,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w2,"Echivalențe Brico-Hornbach");
+    if(echiv){const E=eqRows(),dv=echiv.data_vechi||"26.10",dn=echiv.data_nou||"nou";const w2=XLSX.utils.aoa_to_sheet([["Lanț","Cod lanț","Cod NMC","Dimensiuni","Preț NMC acum",`Preț actual ${dn}`,"Reducere","Preț redus","Δ NMC vs preț actual","Δ NMC vs preț redus","Notă","Vândut 2026 (buc.)","Link"],
+      ...E.map(e=>[e.lant,e.cod_lant,e.cod_nmc||"",e.dim,e.n?.nmc??null,eqPrice(e),e.reducere_nou||null,e.promo,e.dn,e.dp,e.nota||"",e.q26,links?.rows?.[e.cod_lant]?.[lantKey(e.lant)]||""])]);
+      pf(w2,E.length,[8,9]);E.forEach((e,i)=>{const ce=w2[XLSX.utils.encode_cell({r:i+1,c:6})];if(ce&&typeof ce.v==="number")ce.z="0%"});
+      w2["!cols"]=[10,10,10,14,10,11,9,10,12,12,40,12,50].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w2,"Echivalențe Brico-Hornbach");
       const S=shapeRows(),m=a=>a.length?avg(a.map(x=>x.p)):null,dvv=(a,b)=>a.length&&b.length?m(a)/m(b)-1:null;
       const w3=XLSX.utils.aoa_to_sheet([["Formă","Secțiune (mm)","NMC (medie)","Coduri NMC","Brico","Coduri Brico","Hornbach","Coduri Hornbach","Dedeman stoc","Coduri Dedeman","NMC vs Brico","NMC vs Hornbach","NMC vs Dedeman"],
         ...S.map(s=>[s.cat,s.sec,m(s.nmc),s.nmc.map(x=>x.cod).join(", "),m(s.brico),s.brico.map(x=>x.cod).join(", "),m(s.hornbach),s.hornbach.map(x=>x.cod).join(", "),m(s.ded),s.ded.map(x=>x.cod).join(", "),dvv(s.nmc,s.brico),dvv(s.nmc,s.hornbach),dvv(s.nmc,s.ded)])]);
       pf(w3,S.length,[10,11,12]);w3["!cols"]=[12,12,11,22,10,16,10,16,11,16,12,12,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w3,"Pe formă și secțiune")}
-    {const A=[];Object.keys(CHL).forEach(k=>alItems(k).forEach(x=>A.push([CHL[k],x.cod,x.cat||"",x.sub||"",x.dim||"",x.q25,x.q26,x.v26,x.sa,x.raft,x.redus,x.fara,x.src||"",x.cu,x.ad,x.lei,x.profit])));
-      const w5=XLSX.utils.aoa_to_sheet([["Lanț","Cod","Profil","Detaliu","Dimensiuni","Cant. 2025","Cant. 2026","Valoare 2026 (fără TVA)","Achiziție medie din vânzări","Preț raft","Preț redus","Achiziție folosită fără TVA","Sursa achiziției","Achiziție cu TVA","Adaos","Adaos (lei)","Marjă brută 2026 (fără TVA)"],...A]);pf(w5,A.length,[14]);
-      w5["!cols"]=[10,14,14,14,16,9,9,12,11,9,9,11,14,10,9,9,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w5,"Vânzări și adaos lanțuri");
+    {const A=[];Object.keys(CHL).forEach(k=>alItems(k).forEach(x=>A.push([CHL[k],x.cod,x.cat||"",x.sub||"",x.dim||"",x.q25,x.q26,x.v26,x.sa,x.raft,x.redus,x.src||"",x.cu,x.ad,x.lei,x.profit])));
+      const w5=XLSX.utils.aoa_to_sheet([["Lanț","Cod","Profil","Detaliu","Dimensiuni","Cant. 2025","Cant. 2026","Valoare 2026 (cu TVA)","Achiziție medie din vânzări (cu TVA)","Preț raft","Preț redus","Sursa achiziției","Achiziție folosită (cu TVA)","Adaos","Adaos (lei)","Marjă brută 2026 (cu TVA)"],...A]);pf(w5,A.length,[13]);
+      w5["!cols"]=[10,14,14,14,16,9,9,12,12,9,9,14,12,9,9,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w5,"Vânzări și adaos lanțuri");
       const M=market(),G=M.groups,cp=(g,k)=>g.by[k]?[g.by[k].p,g.by[k].cod]:[null,""];
       const w6=XLSX.utils.aoa_to_sheet([["Profil","Secțiune (mm)","Secțiune cm²","NMC","Cod NMC","Dedeman","Cod Dedeman","Hornbach","Cod Hornbach","Brico","Cod Brico","Cel mai mic","La","Cel mai mare","La","Preț recomandat NMC","NMC vs recomandat","Vândut 2026 NMC total (buc.)","Vândut 2026 Dedeman","Vândut 2026 Hornbach","Vândut 2026 Brico","Vândut 2026 lanțuri total"],
         ...G.map(g=>[g.cat,g.sec,g.area?g.area/100:null,...cp(g,"nmc"),...cp(g,"ded"),...cp(g,"hornbach"),...cp(g,"brico"),g.lo?.p,g.lo?SRC[g.lo.ch]:"",g.hi?.p,g.hi?SRC[g.hi.ch]:"",g.rec,g.by.nmc&&g.rec?g.by.nmc.p/g.rec-1:null,g.qs.nmc??null,g.qs.ded??null,g.qs.hornbach??null,g.qs.brico??null,g.qch||null])]);
       pf(w6,G.length,[16]);w6["!cols"]=[13,16,9,9,10,9,10,9,10,9,10,10,9,10,9,11,10,12,11,11,11,12].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w6,"Piața pe dimensiuni");
-      const w7=XLSX.utils.aoa_to_sheet([["Profil","Clasa de secțiune","Referință lanțuri lei/ml (mediană)","Minim lei/ml","Maxim lei/ml","Preț de referință / piesă 2 m","Dedeman lei/ml","Hornbach lei/ml","Brico lei/ml","NMC lei/ml","NMC vs referință","Achiziție lanțuri lei/ml (mediană, fără TVA)","Referința peste achiziție","Vândut 2026 în lanțuri (buc.)","Coduri"],
+      const w7=XLSX.utils.aoa_to_sheet([["Profil","Clasa de secțiune","Referință lanțuri lei/ml (mediană)","Minim lei/ml","Maxim lei/ml","Preț de referință / piesă 2 m","Dedeman lei/ml","Hornbach lei/ml","Brico lei/ml","NMC lei/ml","NMC vs referință","Achiziție lanțuri lei/ml (mediană, cu TVA)","Referința peste achiziție","Vândut 2026 în lanțuri (buc.)","Coduri"],
         ...M.classes.map(c=>[c.cat,c.cls,c.ref,c.min,c.max,c.piesa,c.per.ded,c.per.hornbach,c.per.brico,c.nmc,c.nmc!=null&&c.ref?c.nmc/c.ref-1:null,c.ach,c.adaos,c.qty||null,c.codes.join(", ")])]);
       pf(w7,M.classes.length,[10,12]);w7["!cols"]=[12,24,12,9,9,12,10,10,10,10,10,13,12,12,50].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w7,"Referință pe clase");
       const QR=qtyRows().sort((a,b)=>b.t26-a.t26);
-      const wq=XLSX.utils.aoa_to_sheet([["Cod NMC","Coduri lanț echivalente","Categorie","Dimensiuni (mm)","Dedeman 2025","Dedeman 2026","Hornbach 2025","Hornbach 2026","Brico 2025","Brico 2026","Total 2025","Total 2026 la zi","2026 vs 2025","Valoare 2025 (fără TVA)","Valoare 2026 (fără TVA)","Valoare Dedeman 2025","Valoare Dedeman 2026","Valoare Hornbach 2025","Valoare Hornbach 2026","Valoare Brico 2025","Valoare Brico 2026"],
+      const wq=XLSX.utils.aoa_to_sheet([["Cod NMC","Coduri lanț echivalente","Categorie","Dimensiuni (mm)","Dedeman 2025","Dedeman 2026","Hornbach 2025","Hornbach 2026","Brico 2025","Brico 2026","Total 2025","Total 2026 la zi","2026 vs 2025","Valoare 2025 (cu TVA)","Valoare 2026 (cu TVA)","Valoare Dedeman 2025","Valoare Dedeman 2026","Valoare Hornbach 2025","Valoare Hornbach 2026","Valoare Brico 2025","Valoare Brico 2026"],
         ...QR.map(o=>[o.cod,o.alias.join(", "),o.cat,o.dim,o.ded25,o.ded26,o.hornbach25,o.hornbach26,o.brico25,o.brico26,o.t25,o.t26,o.ev,o.v25,o.v26,o.dedv25,o.dedv26,o.hornbachv25,o.hornbachv26,o.bricov25,o.bricov26]),
         ["TOTAL","","","",...["ded25","ded26","hornbach25","hornbach26","brico25","brico26","t25","t26"].map(k=>QR.reduce((s,o)=>s+o[k],0)),null,...["v25","v26","dedv25","dedv26","hornbachv25","hornbachv26","bricov25","bricov26"].map(k=>QR.reduce((s,o)=>s+o[k],0))]]);
       pf(wq,QR.length,[12]);wq["!cols"]=[14,22,18,16,10,10,10,10,10,10,11,11,10,14,14,13,13,13,13,13,13].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,wq,"Cantități pe produs");
@@ -420,7 +419,7 @@ $("xlsBtn").addEventListener("click",async()=>{
         ...PR.map(r=>[r.cat,...K3.flatMap(k=>[r[k].mw??r[k].m??null,r[k].q||null,r[k].v||null,r[k].p||null]),best(r)?CHL[best(r)]:""])]);
       pf(w8,PR.length,K3.map((k,j)=>1+j*4));w8["!cols"]=[18,...K3.flatMap(()=>[11,10,12,12]),16].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,w8,"Profitabilitate pe profil");
       /* Rezumat */
-      const RZ=[[`Analiza prețurilor ADRO · ${stamp()}`],[],["Lanțuri","Produse","Cant. 2025 (buc.)","Cant. 2026 (buc.)","Valoare 2026 (fără TVA)","Adaos ponderat","Marjă brută 2026 (fără TVA)"]];
+      const RZ=[[`Analiza prețurilor ADRO · ${stamp()}`],[],["Lanțuri","Produse","Cant. 2025 (buc.)","Cant. 2026 (buc.)","Valoare 2026 (cu TVA)","Adaos ponderat","Marjă brută 2026 (cu TVA)"]];
       const pcs=[];K3.forEach(k=>{const I=alItems(k),st=chainStats(I);RZ.push([CHL[k],I.length,I.reduce((s,x)=>s+(x.q25||0),0),st.q,st.v,st.mw??st.m??null,st.p]);pcs.push([RZ.length-1,5])});
       RZ.push([],["Preț față de mediana pieței, pe profil","NMC","Dedeman","Hornbach","Brico","Cel mai ieftin","Cel mai scump"]);
       PROF.forEach(c=>{const ix=M.idx[c]||{},o=Object.entries(ix).filter(([k,v])=>v&&v.n>=2).sort((a,b)=>a[1].m-b[1].m);if(!o.length)return;
@@ -457,7 +456,8 @@ const SHAPES=["Ancadrament","Solbanc","Cornișă"];
 let echiv=window.__ADRO_ECHIV__||null,eqFilter="Toate";
 const nmcRow=c=>(data?.rows||[]).find(r=>r.cod===String(c||"").trim().toUpperCase())||null;
 const eqSite=e=>data?.lant?.[lantKey(e.lant)+":"+e.cod_lant]?.p??null;
-const eqPrice=e=>e.pret_nou??eqSite(e)??e.pret_vechi??null;
+const eqLink=e=>!!(links?.rows?.[e.cod_lant]?.[lantKey(e.lant)]||data?.lant?.[lantKey(e.lant)+":"+e.cod_lant]?.url);
+const eqPrice=e=>e.pret_nou??eqSite(e)??(eqLink(e)?null:e.pret_vechi)??null;
 const eqPromo=e=>e.pret_nou!=null&&e.reducere_nou?Math.round(e.pret_nou*(1-e.reducere_nou)*100)/100:null;
 const shapeOf=(e,n)=>n?.cat||({BDA:"Ancadrament",BDS:"Solbanc",BDC:"Cornișă",HNA:"Ancadrament",HNS:"Solbanc",HNC:"Cornișă",BDCL:"Colțar"}[(e.cod_lant.match(/^(BDCL|[A-Z]{3})/)||[])[1]]||"");
 function secArr(dim){const v=(String(dim||"").match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",",".")));if(v.length<3)return null;
@@ -478,29 +478,25 @@ function renderEq(){
   const sum=["Brico","Hornbach"].map(l=>{const r=E.filter(e=>e.lant===l),g=k=>r.filter(e=>e[k]!=null).map(e=>e[k]);
     return{l,n:r.length,v:g("var"),d:g("dn"),o:g("dv"),p:g("dp")}});
   const b=sum[0];
-  $("eqT").textContent=b.v.length?`Brico a ${avg(b.v)>=0?"mărit":"scăzut"} prețurile de listă cu ${pct(avg(b.v)).replace(/^[+-]/,"")} în medie față de ${dv} (${b.v.length} din ${b.n} produse)`:"Echivalențe Brico și Hornbach cu NMC";
-  $("eqL").textContent=(b.v.length?`Brico ${dv} → ${dn}. NMC: prețul actual de pe site. Unde Brico are reducere, prețul redus e trecut separat și nu intră în variația de listă.`:"Completează coloana „Preț nou” cu prețurile de acum de la Brico și Hornbach.")+(ed?"":" Doar editorii paginii pot modifica prețurile.");
-  const K=[];sum.forEach(s=>{if(s.v.length)K.push([pct(avg(s.v)),`creștere ${s.l} la listă, ${dv} → ${dn} (${s.v.length} produse)`]);
-    if(s.d.length)K.push([pct(avg(s.d)),`NMC față de ${s.l}${s.v.length?" listă nouă":""} (${s.d.length})`]);
-    if(s.v.length&&s.o.length)K.push([pct(avg(s.o)),`NMC față de ${s.l} ${dv} (${s.o.length})`]);
+  $("eqT").textContent=sum.filter(s=>s.d.length).length?"Echivalențe: NMC "+sum.filter(s=>s.d.length).map(s=>`${pct(avg(s.d))} față de ${s.l}`).join(", "):"Echivalențe Brico și Hornbach cu NMC";
+  $("eqL").textContent=(b.v.length?`Prețurile actuale (${dn}) de pe site-urile Brico și Hornbach și prețul NMC actual. Unde Brico are reducere, prețul redus e trecut separat.`:"Completează coloana „Preț nou” cu prețurile de acum de la Brico și Hornbach.")+(ed?"":" Doar editorii paginii pot modifica prețurile.");
+  const K=[];sum.forEach(s=>{
+    if(s.d.length)K.push([pct(avg(s.d)),`NMC față de ${s.l}, preț actual (${s.d.length} produse)`]);
     if(s.p.length)K.push([pct(avg(s.p)),`NMC față de ${s.l} cu reducere (${s.p.length} produse în promoție)`])});
   $("eqK").innerHTML=K.map(([v,l])=>`<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
   $("eqChips").innerHTML=["Toate","Brico","Hornbach"].map(c=>`<button class="chip" aria-pressed="${c===eqFilter}" data-e="${c}">${c}</button>`).join("")+restoreBtn("e:");
-  $("eqHd").innerHTML=["Lanț","Cod lanț","Cod NMC","Dimensiuni (mm)","Preț NMC acum",`Preț ${dv}`,`Listă ${dn}`,"Reducere","Preț redus","Creștere listă","Δ NMC vs listă nouă",`Δ NMC vs ${dv}`,""].map((t,i)=>`<th class="${i>3&&i<12?"n":""}">${esc(t)}</th>`).join("");
+  $("eqHd").innerHTML=["Lanț","Cod lanț","Cod NMC","Dimensiuni (mm)","Preț NMC acum",`Preț actual ${dn}`,"Reducere","Preț redus","Δ NMC vs preț actual",""].map((t,i)=>`<th class="${i>3&&i<9?"n":""}">${esc(t)}</th>`).join("");
   const inp=(e,f,v,w,ph)=>ed?`<input class="cell" data-id="${esc(e.id)}" data-f="${f}" value="${esc(v??"")}" placeholder="${esc(ph)}" style="width:${w}" inputmode="${f==="cod_nmc"?"text":"decimal"}">`:esc(f==="cod_nmc"?(v||"—"):f==="reducere_nou"?(v?pct(-v):"—"):lei(v));
   $("eqTb").innerHTML=E.filter(e=>eqFilter==="Toate"||e.lant===eqFilter).map(e=>`<tr>
     <td data-l="Lanț">${esc(e.lant)}</td><td data-l="Cod lanț" style="min-width:12em"><b>${(()=>{const u=href(links?.rows?.[e.cod_lant]?.[lantKey(e.lant)]||data?.lant?.[lantKey(e.lant)+":"+e.cod_lant]?.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.cod_lant)}</a>`:esc(e.cod_lant)})()}</b>${e.q26!=null?`<span class="sm">vândut 2026: ${esc(qL(e.q26))} buc.</span>`:""}${e.nota?`<span class="sm">${esc(e.nota)}</span>`:""}${editMode&&ed?`<input class="cell lin" data-lk="${esc(e.cod_lant)}" data-k="${lantKey(e.lant)}" value="${esc(links?.rows?.[e.cod_lant]?.[lantKey(e.lant)]||"")}" placeholder="link produs ${esc(e.lant)}" style="width:11em;margin-top:4px;display:block;text-align:left" aria-label="Link ${esc(e.cod_lant)}">`:""}</td>
     <td data-l="Cod NMC">${inp(e,"cod_nmc",e.cod_nmc,"7.5em","cod NMC")}${e.cod_nmc&&!e.n?`<span class="sm">nu e pe site-ul NMC</span>`:""}</td>
     <td data-l="Dimensiuni">${esc(e.dim||"—")}</td>
     <td class="n" data-l="Preț NMC acum">${e.n?.nmc!=null?(href(e.n.nmc_url)?`<a href="${esc(e.n.nmc_url)}" target="_blank" rel="noopener">${esc(lei(e.n.nmc))}</a>`:esc(lei(e.n.nmc))):"—"}</td>
-    <td class="n" data-l="Preț ${esc(dv)}">${inp(e,"pret_vechi",e.pret_vechi,"6em","—")}${e.promo_vechi?`<span class="sm">promo ${esc(lei(e.promo_vechi))}</span>`:""}</td>
-    <td class="n" data-l="Listă ${esc(dn)}">${inp(e,"pret_nou",e.pret_nou,"6em",eqSite(e)!=null?lei(eqSite(e)):"completează")}${eqSite(e)!=null?`<span class="sm">site ${esc(lei(eqSite(e)))}</span>`:""}</td>
+    <td class="n" data-l="Preț actual ${esc(dn)}">${inp(e,"pret_nou",e.pret_nou,"6em",eqSite(e)!=null?lei(eqSite(e)):"completează")}${eqSite(e)!=null?`<span class="sm">site ${esc(lei(eqSite(e)))}</span>`:""}</td>
     <td class="n" data-l="Reducere">${ed?`<input class="cell" data-id="${esc(e.id)}" data-f="reducere_nou" value="${e.reducere_nou?esc(String(Math.round(e.reducere_nou*1000)/10)):""}" placeholder="%" style="width:4.5em" inputmode="decimal">`:(e.reducere_nou?esc(pct(-e.reducere_nou)):"—")}</td>
     <td class="n" data-l="Preț redus">${e.promo!=null?`<b>${esc(lei(e.promo))}</b>`:"—"}</td>
-    <td class="n" data-l="Creștere listă">${dEl(e.var)}</td>
     <td class="n" data-l="Δ NMC vs listă nouă">${dEl(e.dn)}${e.dp!=null?`<span class="sm">vs redus ${esc(pct(e.dp))}</span>`:""}</td>
-    <td class="n" data-l="Δ NMC vs ${esc(dv)}">${dEl(e.dv)}</td>
-    <td>${rmBtn("e:"+e.id)}</td></tr>`).join("")||`<tr><td colspan="13" style="padding:20px 8px;color:var(--mut)">Toate rândurile sunt scoase din selecție.</td></tr>`;
+    <td>${rmBtn("e:"+e.id)}</td></tr>`).join("")||`<tr><td colspan="10" style="padding:20px 8px;color:var(--mut)">Toate rândurile sunt scoase din selecție.</td></tr>`;
 }
 $("eqTb").addEventListener("change",e=>{const i=e.target.closest("input.cell");if(!i)return;
   if(i.dataset.lk){const v=i.value.trim();if(v&&!v.startsWith("https://")){i.value="";i.placeholder="doar https://";return}saveDoc("linkuri",setIn(links,i.dataset.lk,i.dataset.k,v||null));return}const f=i.dataset.f;let v=i.value.trim();
@@ -557,7 +553,7 @@ function renderShape(){
 const CHL={ded:"Dedeman",hornbach:"Hornbach",brico:"Brico"};
 const isNmc=c=>/^(N[A-Z]|REMA|REFA|ST\d|ADRO)/.test(String(c||""));
 const PROF=["Ancadrament","Solbanc","Cornișă","Colțar","Cheie de boltă"];
-function salesIdx(){if(salesIdx.v===vanz)return salesIdx.m;const m={};(vanz?.rows||[]).forEach(s=>{const k=s.lant+":"+s.cod;if(!m[k])m[k]={...s};else{["q25","q26","v25","v26"].forEach(f=>m[k][f]+=s[f])}});salesIdx.v=vanz;salesIdx.m=m;return m}
+function salesIdx(){if(salesIdx.v===vanz)return salesIdx.m;const m={};(vanz?.rows||[]).forEach(s=>{const k=s.lant+":"+s.cod;const T=TVA(),w={...s,v25:(s.v25||0)*T,v26:(s.v26||0)*T};if(!m[k])m[k]=w;else{["q25","q26","v25","v26"].forEach(f=>m[k][f]+=w[f])}});salesIdx.v=vanz;salesIdx.m=m;return m}
 const salesAvg=s=>!s?null:s.q26>0&&s.v26>0?s.v26/s.q26:s.q25>0&&s.v25>0?s.v25/s.q25:null;
 const catOfCode=c=>{c=String(c||"").toUpperCase();if(/^ADRO|^XXX/.test(c))return"Adezivi și finisaje";if(/^(BDCL|HCL|NCL)/.test(c))return"Colțar";if(/^(BDCB|NCB)/.test(c))return"Cheie de boltă";if(/^(BDS|HNS|NS|REFA)/.test(c))return"Solbanc";if(/^(BDC|HNC|NC)/.test(c))return"Cornișă";if(/^(BDA|HNA|NA|REMA|A\d)/.test(c))return"Ancadrament";if(/^ST/.test(c))return"Capac stâlp și gard";if(/^NKCT/.test(c))return"Altele";return"Altele"};
 function geo(dim){const v=(String(dim||"").match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",",".")));if(v.length<2)return null;
@@ -573,13 +569,13 @@ function alItems(k){
   Object.values(SI).filter(s=>s.lant===k&&!have.has(k+":"+s.cod)).forEach(s=>I.push({key:k+":"+s.cod,cod:s.cod,sub:"doar în vânzări",cat:catOfCode(s.cod),dim:"",raft:null,redus:null}));
   I=I.filter(x=>!excl.has("a:"+x.key)).map(x=>{const s=SI[x.key],m=achl?.rows?.[x.key]?.fara,sa=salesAvg(s);
     x.q25=s?.q25??null;x.q26=s?.q26??null;x.v26=s?.v26??null;x.sa=sa!=null?Math.round(sa*100)/100:null;
-    x.man=m!=null;x.fara=m??x.sa??x.ph??null;x.src=m!=null?"manual":x.sa!=null?"vânzări":x.ph!=null?"listă achiziție":null;return x});
+    x.man=m!=null;x.fara=m??(x.sa!=null?x.sa/TVA():null)??x.ph??null;x.src=m!=null?"manual":x.sa!=null?"vânzări":x.ph!=null?"listă achiziție":null;return x});
   /* extrapolare: fără achiziție, dar cu preț la raft -> adaosul median al lanțului pe aceeași categorie */
   const med_=a=>{a=a.slice().sort((x,y)=>x-y);const n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null};
   const real=I.filter(x=>x.fara!=null&&x.raft!=null).map(x=>({cat:x.cat,a:x.raft/(x.fara*TVA())-1}));
   I.forEach(x=>{if(x.fara==null&&x.raft!=null){const a=med_(real.filter(y=>y.cat===x.cat).map(y=>y.a))??med_(real.map(y=>y.a));if(a!=null){x.fara=Math.round(x.raft/TVA()/(1+a)*100)/100;x.src="estimat"}}});
   return I.map(x=>{x.cu=x.fara!=null?Math.round(x.fara*TVA()*100)/100:null;x.ad=dl(x.raft,x.cu);x.adr=dl(x.redus,x.cu);x.lei=x.cu!=null&&x.raft!=null?x.raft-x.cu:null;
-    x.profit=x.lei!=null&&x.q26!=null?x.lei/TVA()*x.q26:null;return x});
+    x.profit=x.lei!=null&&x.q26!=null?x.lei*x.q26:null;return x});
 }
 function chainStats(I){const a=I.filter(x=>x.ad!=null&&x.src!=="estimat"),w=a.filter(x=>x.v26>0),sw=w.reduce((s,x)=>s+x.v26,0);
   return{n:I.length,na:a.length,m:avg(a.map(x=>x.ad)),mw:sw?w.reduce((s,x)=>s+x.ad*x.v26,0)/sw:null,q:I.reduce((s,x)=>s+(x.q26||0),0),v:I.reduce((s,x)=>s+(x.v26||0),0),p:I.reduce((s,x)=>s+(x.profit||0),0)}}
@@ -597,13 +593,12 @@ function renderAl(){
   $("alTb").innerHTML=I.map(x=>`<tr><td data-l="Cod"><b>${esc(x.cod)}</b><span class="sm">${esc([x.cat,x.sub].filter(Boolean).join(" · "))}</span></td><td data-l="Dimensiuni">${esc(x.dim||"—")}</td>
     <td class="n" data-l="Cant. 2025">${q(x.q25)}</td><td class="n" data-l="Cant. 2026">${q(x.q26)}</td><td class="n" data-l="Valoare 2026">${x.v26!=null?esc(leiK(x.v26)):"—"}</td>
     <td class="n" data-l="Preț raft">${esc(lei(x.raft))}${x.redus!=null?`<span class="sm">redus ${esc(lei(x.redus))}</span>`:""}</td>
-    <td class="n" data-l="Achiziție fără TVA">${ed?`<input class="cell" data-ak="${esc(x.key)}" value="${x.man?esc(String(x.fara)):""}" placeholder="${esc(x.fara!=null?lei(x.fara):"completează")}" style="width:6.5em" inputmode="decimal" aria-label="Achiziție ${esc(x.cod)}">`:esc(lei(x.fara))}<span class="sm${x.src==="manual"?" man":""}">${esc(x.src||"")}${x.src!=="vânzări"&&x.sa!=null?" · vânzări "+esc(lei(x.sa)):""}</span></td>
-    <td class="n" data-l="Achiziție cu TVA">${esc(lei(x.cu))}</td>
+    <td class="n" data-l="Achiziție cu TVA">${ed?`<input class="cell" data-ak="${esc(x.key)}" value="${x.man?esc(String(x.cu)):""}" placeholder="${esc(x.cu!=null?lei(x.cu):"completează")}" style="width:6.5em" inputmode="decimal" aria-label="Achiziție ${esc(x.cod)}">`:esc(lei(x.cu))}<span class="sm${x.src==="manual"?" man":""}">${esc(x.src||"")}${x.src!=="vânzări"&&x.sa!=null?" · vânzări "+esc(lei(x.sa)):""}</span></td>
     <td class="n" data-l="Adaos">${x.ad==null?"—":`<b>${esc(pct(x.ad))}</b>`}${x.adr!=null?`<span class="sm">la preț redus ${esc(pct(x.adr))}</span>`:""}</td>
-    <td class="n" data-l="Marjă brută 2026">${x.profit!=null?esc(leiK(x.profit)):"—"}</td><td>${rmBtn("a:"+x.key)}</td></tr>`).join("")||`<tr><td colspan="11" style="padding:20px 8px;color:var(--mut)">Niciun produs pentru acest lanț.</td></tr>`;
+    <td class="n" data-l="Marjă brută 2026">${x.profit!=null?esc(leiK(x.profit)):"—"}</td><td>${rmBtn("a:"+x.key)}</td></tr>`).join("")||`<tr><td colspan="10" style="padding:20px 8px;color:var(--mut)">Niciun produs pentru acest lanț.</td></tr>`;
 }
 $("alChips").addEventListener("click",e=>{onRestore(e);const b=e.target.closest("[data-al]");if(b){alChain=b.dataset.al;renderAl()}});
-$("alTb").addEventListener("change",e=>{const i=e.target.closest("input[data-ak]");if(!i||!canWrite())return;const v=parseNum(i.value);if(v===undefined){i.value="";return}saveDoc("achlant",setIn(achl,i.dataset.ak,"fara",v))});
+$("alTb").addEventListener("change",e=>{const i=e.target.closest("input[data-ak]");if(!i||!canWrite())return;const v=parseNum(i.value);if(v===undefined){i.value="";return}saveDoc("achlant",setIn(achl,i.dataset.ak,"fara",v==null?null:Math.round(v/TVA()*10000)/10000))});
 
 /* Cantități vândute pe produs */
 let qtCat="Toate",qtSort="t26",qtDir=-1;
@@ -662,7 +657,7 @@ function market(){
     return{...g,by,lo,hi,n:all.length,rec:r90(rec),rsrc,nmcAll:g.O.filter(o=>o.ch==="nmc"),qs,qch:CH3.reduce((a,k)=>a+(qs[k]||0),0)}}).filter(g=>g.n>=2||g.by.nmc)
     .sort((a,b)=>PROF.indexOf(a.cat)-PROF.indexOf(b.cat)||(a.len||0)-(b.len||0)||(a.area||0)-(b.area||0)||a.sec.localeCompare(b.sec,"ro",{numeric:true}));
   /* clase de dimensiuni (profile de 2 m): preț pe metru liniar */
-  const SI=salesIdx(),achOf={};Object.keys(CHL).forEach(k=>alItems(k).forEach(x=>{if(x.fara!=null&&x.src!=="estimat")achOf[k+":"+x.cod]=x.fara}));
+  const SI=salesIdx(),achOf={};Object.keys(CHL).forEach(k=>alItems(k).forEach(x=>{if(x.cu!=null&&x.src!=="estimat")achOf[k+":"+x.cod]=x.cu}));
   const classes=[];["Ancadrament","Solbanc","Cornișă"].forEach(c=>{CLS.forEach(cl=>{const P=O.filter(o=>o.cat===c&&o.g.area&&o.g.len>=1000&&clsOf(o.g.area)===cl);if(!P.length)return;
     const ml=o=>o.p/(o.g.len/1000),ch=P.filter(o=>CH3.includes(o.ch)),nm=P.filter(o=>o.ch==="nmc");
     const per={};CH3.forEach(k=>{const v=P.filter(o=>o.ch===k).map(ml);per[k]=v.length?medv(v):null});
@@ -670,7 +665,7 @@ function market(){
     const ref=ch.length?medv(ch.map(ml)):null,am=achs.length?medv(achs):null;
     const qq={};P.filter(o=>CH3.includes(o.ch)&&o.q!=null).forEach(o=>{qq[o.ch+":"+o.cod]=o.q});
     classes.push({qty:Object.values(qq).reduce((a,b)=>a+b,0),cat:c,cls:cl[2],n:P.length,nc:ch.length,ref,min:ch.length?Math.min(...ch.map(ml)):null,max:ch.length?Math.max(...ch.map(ml)):null,nmc:nm.length?medv(nm.map(ml)):null,per,ach:am,piesa:ref!=null?r90(ref*2):null,
-      adaos:ref!=null&&am!=null?ref/(am*TVA())-1:null,codes:[...new Set(P.map(o=>o.cod))]})})});
+      adaos:ref!=null&&am!=null?ref/am-1:null,codes:[...new Set(P.map(o=>o.cod))]})})});
   /* poziționarea lanțurilor: preț față de mediana grupului */
   const idx={};PROF.forEach(c=>{idx[c]={};["nmc",...CH3].forEach(k=>{const v=groups.filter(g=>g.cat===c&&g.by[k]).map(g=>{const m=medv(Object.values(g.by).map(o=>o.p));return g.by[k].p/m-1}).filter(x=>isFinite(x));idx[c][k]=v.length?{m:avg(v),n:v.length}:null})});
   /* profitabilitate pe lanț și categorie */
