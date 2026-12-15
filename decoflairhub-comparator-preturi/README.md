@@ -31,7 +31,7 @@ A patra vedere a aplicației comune, `#vanzari`. Are patru tab-uri:
 - **Top pe categorii**: după valoare sau cantitate, pe 2025, 2026 la zi sau ambii ani.
 - **Best-sellere de listat**: cod nou cu DF și nume nou luat din H1-ul SEO; se trimit în listare cu bifă, cod și notă.
 - **Vedete de preț**: preț propus = Dedeman ±%, sau preț mediu de distribuție × 1,21 + %, plafonat la o reducere maximă și la cel puțin 2× costul; „→ Preia” pune prețul în listare.
-- **ADRo în lanțuri**: H/HN, BD, AD și XXX legate de codul NMC.
+- **ADRo în lanțuri și eMAG**: H/HN = Hornbach, BD = Brico Dépôt, AD = eMAG, legate de codul NMC. XXX este marcajul intern „se vinde puțin”: intră la codul de bază, cu etichetă. BG-LX = baghete Dynamic, vândute doar la bax; SELIT = izolație sub parchet, nu e pe site.
 
 Din fiecare rând se poate deschide fișa (care are și un bloc de vânzări), comparatorul sau descrierea SEO.
 

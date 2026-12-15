@@ -14,7 +14,7 @@ SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else H / 'date-interne' / 'vanzari_
 OUT = H / 'date-interne' / 'vanzari.json'
 INTERN_EXT = H.parent / 'decoflairhub-selectie-exterior' / 'date-interne' / 'selectie-exterior-INTERN.xlsx'
 # prefixele de lanț (decoflairhub-selectie-exterior/tools/selectie.py, PRIVATE_LABEL): prefix + cod NMC fără „N”
-LANT = {'H': 'Hornbach', 'BD': 'Brico Dépôt', 'AD': 'AD (lanț de confirmat)', 'XXX': 'XXX (de identificat)'}
+LANT = {'H': 'Hornbach', 'BD': 'Brico Dépôt', 'AD': 'eMAG (coduri AD)'}  # XXX = marcaj intern „se vinde puțin”, nu canal
 
 wb = openpyxl.load_workbook(SRC, read_only=True, data_only=True)
 ws = next((w for w in wb.worksheets if re.search(r'v[aâ]nz', w.title, re.I)), wb.worksheets[0])
