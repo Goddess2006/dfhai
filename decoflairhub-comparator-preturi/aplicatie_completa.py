@@ -43,7 +43,7 @@ for p in sorted((APP / 'img').glob('p*.json'), key=lambda p: int(p.stem[1:])):
     o = json.load(open(p))
     blocuri.append(bloc('img/' + p.name, json.dumps({k: mic(v) for k, v in o.items()}, separators=(',', ':'))))
 
-alegeri = {k: {x: v[x] for x in ('l', 'p', 'c', 'n', 'o') if x in v} for k, v in ALEG.items()}
+alegeri = {k: {x: v[x] for x in ('l', 'p', 'c', 'n', 'o', 'd') if x in v} for k, v in ALEG.items()}
 shim = """<script>
 window.__ALEGERI=%s;%s
 // fișierele aplicației sunt în pagină: fetch('data.json') etc. le citește de aici
