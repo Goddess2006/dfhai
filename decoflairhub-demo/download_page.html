@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Descarcă demo-ul Deco&amp;Flair Hub</title>
+  <link rel="stylesheet" href="../store.css">
+  <style>
+    main { max-width: 46rem; margin: auto; padding: clamp(2rem, 9vw, 7rem) 1.25rem 3rem; }
+    h1 { margin-block: 1.25rem; }
+    p { max-width: 57ch; }
+    #status { min-height: 3rem; }
+    button:disabled { opacity: .7; cursor: wait; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../">Deco&amp;Flair Hub</a>
+    <h1>Demo complet, offline</h1>
+    <p>Deschide fișierul descărcat în browser pentru a testa categoriile, căutarea după formă și configuratoarele.</p>
+    <button class="button" type="button" id="download" data-package="__PACKAGE__" data-size="__BYTES__">Descarcă fișierul HTML · __SIZE__ MB</button>
+    <a class="button secondary" id="save" download="DecoFlairHub-Demo-Complet.html" hidden>Salvează fișierul HTML</a>
+    <p id="status" role="status"></p>
+    <noscript><p>Activează JavaScript în browser pentru a descărca fișierul.</p></noscript>
+  </main>
+  <script>
+    const button = document.getElementById("download");
+    const save = document.getElementById("save");
+    const status = document.getElementById("status");
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      status.textContent = "Se pregătește descărcarea…";
+      try {
+        const response = await fetch(button.dataset.package);
+        if (!response.ok || !response.body) throw new Error("Pachet indisponibil");
+        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+        const file = await new Response(stream, {headers: {"Content-Type": "text/html;charset=utf-8"}}).blob();
+        if (file.size !== Number(button.dataset.size)) throw new Error("Fișier incomplet");
+        const address = URL.createObjectURL(file);
+        save.href = address;
+        save.hidden = false;
+        button.hidden = true;
+        status.textContent = "Dacă descărcarea nu pornește automat, apasă Salvează fișierul HTML.";
+        save.click();
+        window.addEventListener("pagehide", event => {
+          if (!event.persisted) URL.revokeObjectURL(address);
+        });
+      } catch {
+        status.textContent = "Descărcarea a fost întreruptă. Încearcă din nou.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

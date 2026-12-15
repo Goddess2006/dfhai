@@ -60,3 +60,7 @@ Rulează `python3 decoflairhub-demo/build.py`, apoi `python3 decoflairhub-demo/e
 Exportul `livrare/DecoFlairHub-Demo-Complet.html` se deschide direct în browser. Include rutele din build,
 categoriile, căutarea după formă, configuratoarele, coșul de test și PDF-urile catalogului și cererii de ofertă.
 Imaginile care vin din surse externe și linkurile către magazine, e-mail și WhatsApp cer conexiune.
+
+Pentru ruta publică de descărcare, rulează `python3 decoflairhub-demo/prepare_download.py --dist <directorul-static>`.
+Ruta `/descarca-demo/` are `noindex` și livrează fișierul HTML prin browser. Compresia servește doar
+transferului, iar fișierul descărcat are aceiași octeți ca exportul local.
