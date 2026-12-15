@@ -2,6 +2,12 @@
 
 Probele pornesc de la imaginile celor trei galerii de produs Deco&Flair din arhiva comună.
 
+## Fundal alb pentru imaginile din demo
+
+Aplicat cu ImageGen integrat, o dată pentru fiecare cod NA147, NA108 și NA118, având imaginea `*-produs-nisipiu.jpg` ca sursă de editare.
+
+> Edit the supplied existing catalog image for product `<cod>`. Replace only the warm ivory background with seamless flat true pure white #FFFFFF (RGB 255,255,255), reaching every edge and both top and bottom; high key white studio sweep. Keep the product exactly as supplied: same pixel positioning/scale/angle, same shape and cross section/ridges, same fine natural mineral texture and unchanged warm cream-gray color on the bar. Keep its slight cast shadow physically believable and neutral. Do not recenter or zoom. Square, no added text, no props, no borders.
+
 ## NA147-produs
 
 Pixel-faithful controlled recoloring and higher resolution e-commerce studio photo, square. Input 1 is the exact SKU product photograph and edit target. Input 2 is the cross-section for geometry verification; do not render its drawings or text. NA147 80 × 35 mm. A slim multi-stepped classical molding with a crisp thin stepped edge at the window side and a shallow rounded/coved long face. Copy the nested contour, not a generic plain board nor an oversized rounded bead. STRICT: change only the color of mineral finish on the physical trim from old brown to natural quarry sand: quiet, low-chroma warm cream-gray / mineral greige. Neutral slightly warm midtone target around sRGB #C5BEB1 under neutral diffuse illumination. Real fine quartz granules, matte, gently variable mineral texture. Remove the yellow-orange ochre and brown cast. Not painted white, yellow beige, copper, golden brown, cement blue, or polished stone. Keep exact silhouette, right-end profile, number of ridges, proportions, view angle, long perspective, edges, shadows, surface material and neutral warm white studio background of source 1. No random bevels, new shapes, foam cross section color change, perspective change, items, graphic, watermark, text. Subtle evenly lit ivory background fitting Deco&Flair Hub's restrained palette. Render a single unobstructed bar, the right-end cut clearly visible and exact, same framing as reference.
