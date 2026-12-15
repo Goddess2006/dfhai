@@ -3,6 +3,7 @@
   const base = document.body.dataset.base;
   const cartKey = "decoflairhub-demo-cart-v1";
   const money = new Intl.NumberFormat("ro-RO", { style: "currency", currency: "RON" });
+  const sellingPrice = product => product.promo_cents ?? product.cents;
   const stockLimit = id => {
     const stock = items.get(id)?.stock;
     return stock?.state === "available" ? Math.min(999, stock.quantity ?? 999) : 0;
@@ -77,7 +78,7 @@
       const ordered = [...tiles];
       if (sort) {
         ordered.sort((left, right) => {
-          const difference = items.get(left.dataset.tile).cents - items.get(right.dataset.tile).cents;
+          const difference = sellingPrice(items.get(left.dataset.tile)) - sellingPrice(items.get(right.dataset.tile));
           return sort === "asc" ? difference : -difference;
         });
       }
@@ -85,7 +86,7 @@
       ordered.forEach(tile => {
         const product = items.get(tile.dataset.tile);
         tile.hidden = Boolean((category && category !== product.category) ||
-          !normalize(`${product.name} ${product.sku}`).includes(query));
+          !normalize([product.name, product.sku, ...(product.codes ?? [])].join(" ")).includes(query));
         if (!tile.hidden) visible += 1;
         grid.append(tile);
       });
@@ -100,7 +101,7 @@
   if (cartLines) {
     const isCheckout = !document.querySelector("[data-checkout]");
     function updateTotal() {
-      const total = Object.entries(cart).reduce((sum, [id, quantity]) => sum + items.get(id).cents * quantity, 0);
+      const total = Object.entries(cart).reduce((sum, [id, quantity]) => sum + sellingPrice(items.get(id)) * quantity, 0);
       document.querySelector("[data-total]").textContent = total
         ? `Subtotal: ${money.format(total / 100)}`
         : "";
@@ -120,7 +121,7 @@
         link.textContent = product.name;
         const summary = row.querySelector("p");
         function updateLine() {
-          summary.textContent = `${cart[id]} × ${money.format(product.cents / 100)}`;
+          summary.textContent = `${cart[id]} × ${money.format(sellingPrice(product) / 100)}`;
         }
         updateLine();
         if (!isCheckout) {

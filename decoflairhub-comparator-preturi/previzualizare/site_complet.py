@@ -20,6 +20,7 @@ import json
 import re
 import shutil
 import sys
+from collections import Counter
 from html import escape
 from pathlib import Path
 
@@ -70,7 +71,7 @@ def save_image(data, dest):
 
 
 def short_name(x):
-    return re.sub(r"\s*\|\s*Deco&Flair.*$", "", x["t"]) if x["t"] else x["nm"]
+    return re.sub(r"\s*\|\s*Deco&Flair.*$", "", x["t"]) if x["t"] else x["nm"] or x["n"]
 
 
 def our_products(site, dump_items, packs, new_photos):
@@ -78,11 +79,17 @@ def our_products(site, dump_items, packs, new_photos):
     by_code = {}
     for pid, row in site.products.items():
         by_code.setdefault(row["cod_produs"].strip().casefold(), pid)
+    by_slug = {row["slug_propus"]: pid for pid, row in site.products.items()}
+    by_ean = {row["ean"]: pid for pid, row in site.products.items() if row["ean"]}
+    image_roots = {zone: REPO / f"decoflairhub-selectie-{zone}" / "imagini"
+                   for zone in ("exterior", "interior")}
+    code_counts = Counter(x["c"] for x in dump_items)
     out, used, paths = [], set(), {site.product_path(k) for k in site.products}
     for x in dump_items:
-        if x["cat"] in EXCLUDE_CATS:
+        if not x["l"] or x["cat"] in EXCLUDE_CATS:
             continue
-        pid = next((by_code[v["c"].casefold()] for v in x["V"] if v["c"].casefold() in by_code), None)
+        pid = next((p for v in x["V"] if (p := by_slug.get(v.get("slug")) or by_ean.get(v["ean"])
+                                         or by_code.get(v["c"].casefold()))), None)
         pid = pid or by_code.get(x["c"].casefold())
         if pid in used:
             pid = None
@@ -105,10 +112,14 @@ def our_products(site, dump_items, packs, new_photos):
             labels.append(B.PHOTO_LABELS[f.stem.rsplit("-", 1)[-1]])
         for f, t in ([] if photos else x["img"][:MAXIMG]):
             uri = packs.get(f)
-            if not uri:
+            local = image_roots["exterior" if x["zona"] == "ext" else "interior"] / f
+            if not local.is_file() and not uri:
+                # Exporturile cu pachete au extensie JPEG și pentru unele surse PNG.
+                local = local.with_suffix(".png")
+            if not local.is_file() and not uri:
                 continue
-            rel = "assets/df/" + re.sub(r"\.[a-z]+$", ".webp", f)
-            save_image(base64.b64decode(uri.split(",", 1)[1]), B.OUT / rel)
+            rel = f"assets/df/{iid}/" + Path(f).with_suffix(".webp").name
+            save_image(base64.b64decode(uri.split(",", 1)[1]) if uri else local.read_bytes(), B.OUT / rel)
             photos.append(rel)
             labels.append(B.PHOTO_LABELS.get(t, "Imagine"))
         if not photos and x["c"] in new_photos:
@@ -117,6 +128,12 @@ def our_products(site, dump_items, packs, new_photos):
                 save_image(f.read_bytes(), B.OUT / rel)
                 photos.append(rel)
                 labels.append("Fotografie de produs")
+        if not photos and pid:
+            official, _, _ = B.gallery(site.products[pid])
+            for photo in official[:MAXIMG]:
+                shutil.copyfile(photo.file, B.OUT / photo.public)
+                photos.append(photo.public)
+                labels.append(B.PHOTO_LABELS[photo.role])
         if not photos:  # fără fotografie: o planșă cu codul și gabaritul, în culorile site-ului
             rel = f"assets/df/ph/{re.sub(r'[^A-Za-z0-9]+', '-', x['k'])}.svg"
             (B.OUT / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -132,18 +149,21 @@ def our_products(site, dump_items, packs, new_photos):
                 f'{escape(x["dim"] or "")} · fotografie în lucru</text></svg>', encoding="utf-8")
             photos.append(rel)
             labels.append("Fotografie în lucru")
-        stock = {"state": "available", "quantity": None, "lead": ""} if (x["V"] and x["V"][0]["stoc"]) else \
-            {"state": "order", "quantity": None, "lead": ""}
+        stock = B.availability(site.products[pid]) if pid else {"state": "order", "quantity": None, "lead": ""}
+        name = x["V"][0]["nm"] if x["V"] and code_counts[x["c"]] > 1 else short_name(x)
         item = {
-            "id": iid, "category": {"adezivi": "interior"}.get(x["root"], x["root"]), "name": short_name(x),
+            "id": iid, "category": x["root"], "name": name,
             "images": photos, "photo_labels": labels,
             "section_photo": photos[-1] if code else
                 next((p for p, l in zip(photos, labels) if l == B.PHOTO_LABELS["sectiune"]), ""),
             "path": path, "sku": x["n"], "cents": round((x["p"] or 0) * 100),
+            "promo_cents": round(x["pr"] * 100) if x["pr"] else None,
             "old_url": site.products[pid]["url_vechi"] if pid else "", "stock": stock, "specs": {},
             "codes": list(dict.fromkeys(c for c in [x["c"]] + [v[k] for v in x["V"] for k in ("c", "n")] if c and c != x["n"])),
         }
         EXTRA[iid] = {**x, "cat_id": CAT_ID.get(x["cat"], "144" if x["root"] == "exterior" else "136")}
+        if code_counts[x["c"]] > 1:
+            EXTRA[iid]["h1"] = name
         if x["s"]:
             BY_SEO[x["s"]] = iid
         out.append(item)
@@ -160,13 +180,9 @@ def install(dump_items, packs, new_photos):
         for item in selection:  # selecția demo rămâne (homepage, căutare după formă), cu cod nou și preț unic
             o = ours.pop(item["id"], None)
             if o:
-                old = site.products[item["id"]]["cod_produs"]
-                item = {**item, "sku": o["sku"], "cents": o["cents"] or item["cents"],
-                        "name": re.sub(r"\b" + re.escape(old) + r"\b", o["sku"], item["name"])}
-                if any("-nou-" in f for f in o["images"]):  # pozele noi înlocuiesc și pozele din selecția demo
-                    item.update({k: o[k] for k in ("images", "photo_labels", "section_photo")})
-                item["codes"] = o["codes"]
-                EXTRA[item["id"]]["demo"] = True
+                # Păstrează secțiunea pentru căutarea după formă dacă listarea are doar fotografia.
+                fallback_section = item["section_photo"] or (item["images"][1] if len(item["images"]) > 1 else "")
+                item = {**item, **o, "section_photo": o["section_photo"] or fallback_section}
             merged.append(item)
         missing = [o for o in ours.values() if o["images"][0].endswith(".svg")]
         print(f"produse: {len(merged) + len(ours)} (fără poză: {len(missing)})")
@@ -175,6 +191,8 @@ def install(dump_items, packs, new_photos):
     B.products = products
     B.product_page = product_page
     B.category_pages = category_pages
+    B.cards = cards
+    B.CATEGORIES["adezivi"] = ("Adezivi și accesorii", "", "", "")
 
 
 def badge(item):
@@ -189,7 +207,7 @@ def cards(items, base):
         img = (f'<img src="{base}{p["images"][0]}" width="480" height="360" loading="lazy" alt="{escape(p["name"])}">'
                if p["images"] else
                f'<div class="df-ph" role="img" aria-label="Fotografie în lucru"><span>{escape(p["sku"])}</span></div>')
-        price = B.currency(p["cents"]) if p["cents"] else "Preț la cerere"
+        price = price_markup(p)
         html.append(f'<article class="card" data-tile="{p["id"]}"><a href="{base}{B.anchor(p["path"])}">{badge(p)}{img}'
                     f'<div class="card-copy"><small class="df-code">{escape(p["sku"])}</small><h3>{escape(p["name"])}</h3>'
                     f'<strong>{price}</strong><small>TVA inclus</small>{B.stock_line(p["stock"])}</div></a></article>')
@@ -200,13 +218,19 @@ def order(items):
     return sorted(items, key=lambda p: (ORD.get(EXTRA.get(p["id"], {}).get("st"), 5), p["sku"]))
 
 
-STYLE = ('<style>.df-badge{position:absolute;margin:10px;padding:.3rem .5rem;font:650 .68rem/1 system-ui,sans-serif;'
+def price_markup(item):
+    listed = B.currency(item["cents"]) if item["cents"] else "Preț la cerere"
+    promo = item.get("promo_cents")
+    return f'<del>{listed}</del> <span>{B.currency(promo)}</span>' if promo else listed
+
+
+CATALOG_CSS = ('.df-badge{position:absolute;margin:10px;padding:.3rem .5rem;font:650 .68rem/1 system-ui,sans-serif;'
          'color:#fff;background:#424a38;z-index:1}.df-bs{background:#88643a}.df-ved{background:#7d5036}'
          '.card a{position:relative}.df-code{display:block;letter-spacing:.06em}'
          '.df-ph{display:grid;place-items:center;aspect-ratio:4/3;background:#edede4;color:#565a50;font:1.2rem Georgia,serif}'
          '.df-var{width:100%;border-collapse:collapse;font-size:.9rem}.df-var td,.df-var th{border-bottom:1px solid #dedfd4;'
          'padding:.4rem;text-align:left}.df-faq details{border-top:1px solid #dedfd4;padding:.5rem 0}'
-         '.df-faq summary{cursor:pointer;font-weight:600}</style>')
+         '.df-faq summary{cursor:pointer;font-weight:600}')
 
 
 def category_pages(site, items):
@@ -248,7 +272,7 @@ def category_pages(site, items):
             # pagina de gamă: best seller și vedete din toate subcategoriile; restul în subcategorii
             group = order([p for p in ours if EXTRA[p["id"]]["cat_id"] in sub and EXTRA[p["id"]]["st"] in ("bs", "ved")])
             heading = "Best seller și vedete"
-            featured = mine + group
+            featured = list({p["id"]: p for p in (mine + group)}.values())
         else:
             heading = "Produse"
             featured = mine
@@ -256,7 +280,8 @@ def category_pages(site, items):
                                        for child in site.children[key]]) if site.children[key] else ""
         if sections:
             sections = '<section class="page-block"><h2>Explorează gama</h2>' + sections + "</section>"
-        selection = (f'<section class="page-block"><h2>{heading} <small class="muted">({len(featured)})</small></h2>'
+        selection_id = ' id="selectie-demo"' if path == B.WINDOW else ""
+        selection = (f'<section class="page-block"{selection_id}><h2>{heading} <small class="muted">({len(featured)})</small></h2>'
                      '<div class="grid products">' + cards(featured, base) + "</div></section>") if featured else ""
         source_text = B.editorial(row["descriere_html"], row["url_vechi"], base, site.routes,
                                   include_images=key not in B.CATEGORY_SECTIONS)
@@ -272,8 +297,9 @@ def category_pages(site, items):
             showcase = '<section class="page-block"><h2>Colțar în prim-plan</h2>' + B.editorial_card(
                 base, "Colțar NCL113", "Vezi profilul și cere detalii pentru proiectul tău.", "colturi",
                 B.NCL113, "Descoperă NCL113") + "</section>"
-        content = (STYLE + B.intro(crumb, title, description, picture, action) + showcase + sections + selection
-                   + B.archive_list(site, base, ids) + reading)
+        content = (B.intro(crumb, title, description, picture, action) + showcase + sections + selection
+                   + (B.archive_list(site, base, ids) if not mine and root not in {
+                       "exterior", "interior", "riflaje", "adezivi-si-accesorii"} else "") + reading)
         seo_title = row["meta_title"].split(" | Deco")[0] or title
         B.emit(path, seo_title, description or title, B.in_wrap(content), [schema], catalog=not (row["promo"] == "DA"))
 
@@ -288,13 +314,15 @@ def product_page(p):
     crumb, schema = B.breadcrumbs(base, *site_trail, (p["sku"], p["path"]))
     title = x["h1"] or p["name"]
     stock = p["stock"]
-    if stock["state"] == "available":
+    if stock["state"] == "available" and p["cents"]:
         action = f'''<form class="inline" data-add="{p["id"]}">
-            <label>Cantitate<input class="quantity" name="quantity" type="number" value="1" min="1" max="999" required></label>
+            <label>Cantitate<input class="quantity" name="quantity" type="number" value="1" min="1" max="{min(999, stock["quantity"] or 999)}" required></label>
             <button class="button" type="submit">Adaugă în coș</button>
           </form><p role="status" data-add-status></p>'''
-    else:
+    elif stock["state"] != "available":
         action = B.stock_request(stock, p["name"], p["sku"])
+    else:
+        action = ""
     gallery = (B.gallery_markup(base, p["images"], title, p["photo_labels"]) if p["images"] else
                f'<div class="df-ph" role="img" aria-label="Fotografie în lucru"><span>{escape(p["sku"])} · fotografie în lucru</span></div>')
 
@@ -319,9 +347,9 @@ def product_page(p):
     note = ("Preț de nivel decoflairhub.ro." if x["root"] == "exterior" and x["st"] != "spec" else
             "Colecția specială · preț special pe nivelul de gabarit." if x["root"] == "exterior" else
             "Preț de listă.")
-    price = B.currency(p["cents"]) if p["cents"] else "Preț la cerere"
+    price = price_markup(p)
     ean = x["V"][0]["ean"] if x["V"] else ""
-    B.emit(p["path"], p["name"], x["m"] or f'{p["name"]}. Fotografii, preț și date tehnice.', f'''{STYLE}<div class="wrap inner">{crumb}
+    B.emit(p["path"], p["name"], x["m"] or f'{p["name"]}. Fotografii, preț și date tehnice.', f'''<div class="wrap inner">{crumb}
       <div class="detail">
         {gallery}
         <div>{badge(p).replace('df-badge', 'df-badge" style="position:static;display:inline-block;margin:0 0 .6rem')}
@@ -338,7 +366,7 @@ def product_page(p):
         "@type": "Product", "name": title, "description": x["m"] or title, "sku": p["sku"],
         **({"gtin13": ean} if ean else {}),
         "image": [B.url(photo) for photo in p["images"]], "url": B.url(p["path"]),
-        **({"offers": {"@type": "Offer", "price": f'{p["cents"] / 100:.2f}', "priceCurrency": "RON",
+        **({"offers": {"@type": "Offer", "price": f'{(p.get("promo_cents") or p["cents"]) / 100:.2f}', "priceCurrency": "RON",
                        "availability": "https://schema.org/InStock" if stock["state"] == "available" else
                        "https://schema.org/PreOrder", "url": B.url(p["path"])}} if p["cents"] else {}),
     }], catalog=False, canonical_preview=True)
@@ -425,6 +453,8 @@ def main():
         return out
     B.products = products_with_paths
     B.main()
+    with (B.OUT / "store.css").open("a", encoding="utf-8") as css:
+        css.write("\n" + CATALOG_CSS + "\n")
     add_code_search(B.OUT)
     print("gata:", B.OUT, len(B.RENDERED), "pagini")
 
