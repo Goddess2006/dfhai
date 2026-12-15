@@ -46,6 +46,8 @@ CAT_ID = {
     "Baghete decorative (la bax)": "172", "Rozete": "141", "Panouri decorative 3D": "140", "Profile flexibile": "164",
     "Riflaje acustice": "221", "Adezivi și accesorii": "225", "Accesorii montaj (ADRo)": "225",
 }
+# categorii pe care nu le listăm pe decoflairhub.ro (polistirenul extrudat XPS)
+EXCLUDE_CATS = {"XPS 1,2 m (linie DIY)"}
 ST = {"bs": "Best seller", "ved": "Vedetă", "spec": "Colecția specială", "nou": "Nou"}
 ORD = {"bs": 0, "ved": 1, "bo": 2, "gama": 2, "nou": 3, "spec": 4}
 MAXIMG = 4
@@ -78,6 +80,8 @@ def our_products(site, dump_items, packs, new_photos):
         by_code.setdefault(row["cod_produs"].strip().casefold(), pid)
     out, used, paths = [], set(), {site.product_path(k) for k in site.products}
     for x in dump_items:
+        if x["cat"] in EXCLUDE_CATS:
+            continue
         pid = next((by_code[v["c"].casefold()] for v in x["V"] if v["c"].casefold() in by_code), None)
         pid = pid or by_code.get(x["c"].casefold())
         if pid in used:
@@ -89,7 +93,14 @@ def our_products(site, dump_items, packs, new_photos):
             path = path[:-1] + "-2/"
         paths.add(path)
         photos, labels = [], []
-        for f, t in x["img"][:MAXIMG]:
+        # poze noi cu tipul în nume (NA147-01-aplicare.jpg) înlocuiesc pozele vechi ale produsului
+        typed = [f for f in new_photos.get(x["c"], []) if f.stem.rsplit("-", 1)[-1] in B.PHOTO_LABELS]
+        for i, f in enumerate(typed[:MAXIMG], 1):
+            rel = f"assets/df/{x['c']}/{x['c']}-nou-{i:02d}.webp"
+            save_image(f.read_bytes(), B.OUT / rel)
+            photos.append(rel)
+            labels.append(B.PHOTO_LABELS[f.stem.rsplit("-", 1)[-1]])
+        for f, t in ([] if typed else x["img"][:MAXIMG]):
             uri = packs.get(f)
             if not uri:
                 continue
@@ -147,6 +158,8 @@ def install(dump_items, packs, new_photos):
                 old = site.products[item["id"]]["cod_produs"]
                 item = {**item, "sku": o["sku"], "cents": o["cents"] or item["cents"],
                         "name": re.sub(r"\b" + re.escape(old) + r"\b", o["sku"], item["name"])}
+                if any("-nou-" in f for f in o["images"]):  # pozele noi înlocuiesc și pozele din selecția demo
+                    item.update({k: o[k] for k in ("images", "photo_labels", "section_photo")})
                 EXTRA[item["id"]]["demo"] = True
             merged.append(item)
         missing = [o for o in ours.values() if o["images"][0].endswith(".svg")]
