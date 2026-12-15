@@ -3,6 +3,10 @@
 Ultima actualizare: 2026-12-15
 Agent: Claude Code
 
+## Deco&Flair Hub — probă de imagini crem-gri pentru NA147, NA108 și NA118 — Codex, 2026-12-15
+Set în `decoflairhub-test-nisipiu/`. Pentru fiecare cod: produs pe fond neutru, ambient de fațadă, detaliu de montaj (JPEG 1200 × 1200) și secțiunea tehnică originală. Sursa este galeria publică Deco&Flair, verificată pentru fiecare fișă, iar direcția urmărește paleta fildeș și lumina temperată din demo-ul Hub. Finisaj natural nisipiu crem-gri, țintă vizuală aproximativă #C5BEB1, fără calibrare după mostră fizică. Fotografiile de test sunt generate prin editare ghidată, cu secțiunea exactă de referință. Destinație: pachet de test pentru evaluare înainte de integrare în catalog.
+Adobe a returnat eroare internă la inițializare. Imaginile sunt realizate cu ImageGen integrat. Consultarea Claude Code a fost încercată la concept și revizie pe brief textual, cu OAuth expirat. Criteriul de validare: nuanța se compară cu o mostră de produs la lumină neutră, iar NA108 cu față plată se distinge de cele două secțiuni profilate și la dimensiunea cardului. Indicator după aprobare: fotografiile permit recunoașterea modelului și culoarea corespunde mostrei.
+
 ## Selecție exterior + listare interior, preț unic — Claude Code, 2026-12-15
 Aplicația comună are vederile noi `#selectie-exterior` și `#listare-interior`, în paleta `store.css`, cu categoriile din `CATEGORY_LABELS`. Prețul este același peste tot:
 - exterior: preț de nivel / preț special;
