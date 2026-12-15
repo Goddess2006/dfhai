@@ -3,6 +3,18 @@
 Ultima actualizare: 2026-12-15
 Agent: Claude Code
 
+## Feed special de listare eMAG — Claude Code, 2026-12-15
+`emag-feed-2026-12/`: 32 de produse pe codurile noi DF, cu imaginile noi din listare și prețurile live de pe decoflair.ro. Fișierele sunt în `out/`: HTML cu butoane de copiere, TSV pentru copy-paste și XLSX. Selecția:
+- 5 ancadramente, toate fără prefix AD: NA147, NA175, NA108, NA211, NA129;
+- termosistem: SIDDING 3 și FUGA PANEL 1;
+- vedete: NC158, NC164, NS117;
+- iluminat: IL3/4/10/11/12 și IL10/IL11 BLACK;
+- brâuri: WL11, WL12, WD5;
+- plinte: FL1/9/12/13, FB2, FD2;
+- cornișe: WT5, WT10, GL, GP, Z1220, Z17.
+
+WL11, WL12 și variantele BLACK nu sunt pe site. Iau prețul celui mai asemănător produs, conform tabelului din README. Descrierile nu mai au linkuri și secțiuni de promovare. Refacere: `python3 emag-feed-2026-12/build.py`. Rămân de stabilit categoria eMAG exactă și prețul minim/maxim.
+
 ## Deco&Flair Hub — probă de imagini crem-gri pentru NA147, NA108 și NA118 — Codex, 2026-12-15
 Set în `decoflairhub-test-nisipiu/`. Pentru fiecare cod: produs pe fond neutru, ambient de fațadă, detaliu de montaj (JPEG 1200 × 1200) și secțiunea tehnică originală. Sursa este galeria publică Deco&Flair, verificată pentru fiecare fișă, iar direcția urmărește paleta fildeș și lumina temperată din demo-ul Hub. Finisaj natural nisipiu crem-gri, țintă vizuală aproximativă #C5BEB1, fără calibrare după mostră fizică. Fotografiile de test sunt generate prin editare ghidată, cu secțiunea exactă de referință. Destinație: pachet de test pentru evaluare înainte de integrare în catalog.
 Adobe a returnat eroare internă la inițializare. Imaginile sunt realizate cu ImageGen integrat. Consultarea Claude Code a fost încercată la concept și revizie pe brief textual, cu OAuth expirat. Criteriul de validare: nuanța se compară cu o mostră de produs la lumină neutră, iar NA108 cu față plată se distinge de cele două secțiuni profilate și la dimensiunea cardului. Indicator după aprobare: fotografiile permit recunoașterea modelului și culoarea corespunde mostrei.
