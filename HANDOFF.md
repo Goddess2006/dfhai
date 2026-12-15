@@ -46,7 +46,12 @@ Catalogul este in `decoflairhub-catalog-2027/livrare/`: HTML autonom cu cuprins,
   - `vanzari.py` citește exportul DistribNet.
   - Versiunea privată se face cu `aplicatie_completa.py --intern`.
   - Vânzările și costurile stau în `date-interne/` (gitignored); artefactul publicat nu are vânzări.
-  - De lămurit cu utilizatorul: ce lanț este AD*, prefixul XXX și categoriile din „Alte game”.
+  - Lămurit pe 15.12.2026:
+    - AD* = produse vândute pe eMAG (canal, nu lanț);
+    - XXX = marcaj intern „se vinde puțin”: intră la codul de bază, cu etichetă;
+    - BG-LX = baghete polistiren din gama Dynamic, vândute doar la bax;
+    - SELIT = izolație sub parchet, nu e pe site.
+  - Rămâne de lămurit: COMFY/COMFYPAD, FLORIPAD, NOMAREFLEX (posibil tot sub parchet), T1xx, WALLFIX.
 - (rezolvat mai sus) Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
 
 ## Deco&Flair Hub — exterior mai vizibil si configuratoare revizuite — Codex, 2026-12-12
