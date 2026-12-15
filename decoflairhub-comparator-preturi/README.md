@@ -52,7 +52,17 @@ Cum se calculează:
 
 Codurile noi fără dimensiuni se completează în coloana „Gabarit”.
 
-Din vedere, prețurile trec în listare, cu nota „Nivel N”, și se exportă în CSV. Excelul `niveluri-pret/niveluri-pret-exterior-decoflairhub.xlsx` se face cu `niveluri_pret_xlsx.py`, din JSON-ul scos din pagină (nCalc/nRows).
+Best-of și colecția specială (15.12):
+- Pe decoflairhub.ro listăm tot ce se vinde, adică cel puțin 10 buc. în 2 ani (propriu + lanțuri + eMAG; pragul se poate schimba), la prețul nivelului.
+- Restul intră în colecția specială, în aceleași niveluri, cu preț special: −25%, editabil pe nivel.
+- Pragurile se calculează din best-of. Dacă o categorie are mai puțin de 6 best-of, se calculează din toată categoria.
+- Fără vânzări încărcate, toate produsele sunt tratate ca best-of.
+
+Din vedere, prețurile trec în listare cu `l=true` și nota „Nivel N” (plus „Colecția specială”). Exportul listării are coloana `colectie`.
+
+Variantele de 1,25 m de exterior nu se mai listează: nu apar în exportul listării, în statistici și în niveluri.
+
+Excelul se face cu `niveluri_pret_xlsx.py`, din JSON-ul scos din pagină (nCalc/nRows). Conține vânzări, deci se scrie în `date-interne/` (ignorat de git).
 
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
