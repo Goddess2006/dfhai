@@ -40,6 +40,20 @@ Vânzările NU intră în aplicația publicată și nici în git:
 - Versiunea privată se generează cu `python3 vanzari.py <xlsx>` (scrie `date-interne/vanzari.json`), apoi `python3 aplicatie_completa.py --intern date-interne/vanzari.json <dir_app> [alegeri.json]`, care produce `decoflairhub-listare-completa-INTERN.html`.
 - Ambele, `date-interne/` și `*INTERN*.html`, sunt ignorate de git. Fișierul INTERN conține costuri și numele lanțurilor: nu se trimite în afara firmei.
 
+## Niveluri de preț pe dimensiuni (15.12.2026)
+A cincea vedere a aplicației comune, `#niveluri`, pentru prețurile de exterior de pe decoflairhub.ro.
+
+Cum se calculează:
+- Produsele fiecărei categorii sunt ordonate după gabarit (lățime × adâncime × lungime).
+- Apoi sunt împărțite optim în cel mult N niveluri cu același preț. Implicit: ancadramente 3, solbancuri 3, cornișe 2; la celelalte categorii, numărul recomandat, cel mult 3.
+- Prețul de nivel e mediana referinței, rotunjită la …9,90 / …4,90. Nivelurile sunt crescătoare, la cel puțin +5% unul față de altul.
+- Referința poate fi prețul de pe site, ținta din comparator sau prețul ales.
+- Excepțiile (preț de peste 1,8× față de curba preț–gabarit, de exemplu Domostyl NA) rămân în afara grilei.
+
+Codurile noi fără dimensiuni se completează în coloana „Gabarit”.
+
+Din vedere, prețurile trec în listare, cu nota „Nivel N”, și se exportă în CSV. Excelul `niveluri-pret/niveluri-pret-exterior-decoflairhub.xlsx` se face cu `niveluri_pret_xlsx.py`, din JSON-ul scos din pagină (nCalc/nRows).
+
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
 `aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.
