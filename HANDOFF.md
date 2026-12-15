@@ -3,6 +3,24 @@
 Ultima actualizare: 2026-12-15
 Agent: Claude Code
 
+## Fișe de produs și categorii aerisite — Claude Code, 2026-12-15
+`previzualizare/aerisit.py` și `produs-extra.js` rearanjează, după generare, toate blocurile `.prose.rich-body`:
+- cuprins lipicios în stânga, care pe mobil devine o bandă de etichete;
+- secțiunile în carduri pe două coloane, perechi de lungimi apropiate;
+- textele lungi pe două coloane, specificațiile pe grupuri, întrebările ca acordeon.
+
+Fișa de produs mai are:
+- avantaje ca iconițe, numai din specificații;
+- total pe metri liniari la cantitate;
+- galerie pe tot ecranul, cu săgeți, Esc și swipe;
+- linkuri utile: necesar de materiale, configurator potrivit categoriei, ghiduri, livrare;
+- „Ai nevoie și de” (adezivii și sculele ADRo sau de interior) și „Din aceeași categorie”;
+- bară de cumpărare care apare după ce butonul principal iese din ecran.
+
+Idei luate de pe noel-marquet.net și decoflair.com.
+
+**Cerere pentru Codex — fotografii noi pentru restul produselor.** Claude nu are ImageGen în această sesiune. `site_complet.py` preia automat orice folder `decoflairhub-test-nisipiu/<COD>/` cu fișierele `<COD>-produs-alb.jpg`, `-ambient-nisipiu.jpg`, `-detaliu-nisipiu.jpg`, `-sectiune-originala.jpg`. Codul este cel vechi, de ex. NA102. Pornește cu best sellerii și vedetele de exterior.
+
 ## Deco&Flair Hub — listarea integrată în structura demo — Codex, 2026-12-15
 `decoflairhub-comparator-preturi/previzualizare/site_complet.py` alimentează demo-ul privat: 755 repere din 765, cu cele 10 coduri XPS verde excluse. Categoriile, căutarea după cod nou sau vechi, fișele, galeriile și coșul de test folosesc aceleași date. Imaginile de produs NA147/NA108/NA118 rămân cele pe fundal alb. Dintre repere, 155 au planșă provizorie și 125 apar cu „Preț la cerere”. Kiturile ADRo A+B de 3 kg și 6 kg au același cod sursă, dar sunt afișate distinct cu numele și prețurile variantelor.
 Refacerea pornește din aplicațiile Exterior/Interior generate cu `--hub`, unite prin `aplicatie_comuna.py`, și aplică `site_complet.py <comuna> <iesire> --poze-noi previzualizare/poze-noi`. Grila separată de prețuri și alegerile din aplicația privată Claude nu erau disponibile în workspace. Compilația folosește regulile implicite din aplicația comună, cu prețul de listă pentru interior și calculul de nivel pentru exterior. Dacă apare grila salvată, se pune în `date-interne/niveluri-grila.json` și se reconstruiește aplicația comună. Validat Chromium la 390 și 1440 px, inclusiv căutarea după cod, categoria de ancadramente, fișele, galeria și configuratorul de ferestre.

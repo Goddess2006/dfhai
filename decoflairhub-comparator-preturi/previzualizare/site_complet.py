@@ -34,6 +34,7 @@ sys.path.insert(0, str(HERE))
 
 import build as B  # noqa: E402  (modulul lui Codex, nemodificat)
 from genereaza import dump  # noqa: E402
+import aerisit as A  # noqa: E402
 
 # categoria de site (aplicația comună) → categoria din arborele demo-ului (export decoflair.ro)
 CAT_ID = {
@@ -54,6 +55,32 @@ ORD = {"bs": 0, "ved": 1, "bo": 2, "gama": 2, "nou": 3, "spec": 4}
 MAXIMG = 4
 EXTRA = {}       # id → date suplimentare (descriere, FAQ, variante, status)
 BY_SEO = {}      # slug SEO → id
+
+
+# fotografiile noi generate de Codex: decoflairhub-test-nisipiu/<cod>/<cod>-produs-alb.jpg etc., în ordinea galeriei
+STUDIO = REPO / "decoflairhub-test-nisipiu"
+STUDIO_ORDER = ("produs-alb", "ambient-nisipiu", "detaliu-nisipiu", "sectiune-originala")
+STUDIO_LABELS = {"produs-alb": "Fotografie de produs", "ambient-nisipiu": "Fereastră în contextul fațadei",
+                 "detaliu-nisipiu": "Detaliu de montaj", "sectiune-originala": "Desen de secțiune"}
+
+
+def photo_type(f):
+    """Tipul fotografiei după nume: NA147-01-aplicare.jpg sau NA147-ambient-nisipiu.jpg."""
+    last = f.stem.rsplit("-", 1)[-1]
+    if last in B.PHOTO_LABELS:
+        return last
+    return {"produs-alb": "produs", "ambient-nisipiu": "aplicare", "detaliu-nisipiu": "aplicare",
+            "sectiune-originala": "sectiune"}.get(f.stem.split("-", 1)[-1])
+
+
+def studio_photos():
+    out = {}
+    for d in sorted(STUDIO.iterdir()) if STUDIO.is_dir() else []:
+        files = [d / f"{d.name}-{n}.jpg" for n in STUDIO_ORDER]
+        files = [f for f in files if f.exists()]
+        if d.is_dir() and files:
+            out[d.name] = files
+    return out
 
 
 def save_image(data, dest):
@@ -103,13 +130,12 @@ def our_products(site, dump_items, packs, new_photos):
         photos = B.window_profile_gallery(code) if code else []
         labels = [label for _, label in B.WINDOW_GALLERY] if code else []
         # poze noi cu tipul în nume (NA147-01-aplicare.jpg) înlocuiesc pozele vechi ale produsului
-        typed = [f for f in new_photos.get(x["c"], [])
-                 if not code and f.stem.rsplit("-", 1)[-1] in B.PHOTO_LABELS]
+        typed = [f for f in new_photos.get(x["c"], []) if not code and photo_type(f)]
         for i, f in enumerate(typed[:MAXIMG], 1):
             rel = f"assets/df/{x['c']}/{x['c']}-nou-{i:02d}.webp"
             save_image(f.read_bytes(), B.OUT / rel)
             photos.append(rel)
-            labels.append(B.PHOTO_LABELS[f.stem.rsplit("-", 1)[-1]])
+            labels.append(STUDIO_LABELS.get(f.stem.split("-", 1)[-1]) or B.PHOTO_LABELS[photo_type(f)])
         for f, t in ([] if photos else x["img"][:MAXIMG]):
             uri = packs.get(f)
             local = image_roots["exterior" if x["zona"] == "ext" else "interior"] / f
@@ -186,7 +212,8 @@ def install(dump_items, packs, new_photos):
             merged.append(item)
         missing = [o for o in ours.values() if o["images"][0].endswith(".svg")]
         print(f"produse: {len(merged) + len(ours)} (fără poză: {len(missing)})")
-        return merged + list(ours.values())
+        ALL[:] = merged + list(ours.values())
+        return list(ALL)
 
     B.products = products
     B.product_page = product_page
@@ -341,13 +368,28 @@ def product_page(p):
         specs = '<h2>Specificații</h2><dl class="specs">' + "".join(
             f"<dt>{escape(a[1])}</dt><dd>{escape(a[2])}</dd>" for a in x["atr"]) + "</dl>"
     faq = ""
-    if x["faq"]:
-        faq = '<section class="df-faq"><h2>Întrebări frecvente</h2>' + "".join(
-            f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in x["faq"]) + "</section>"
+    if x["faq"] and not re.search(r"<h2>Întrebări", desc):
+        faq = "<h2>Întrebări frecvente</h2>" + "".join(f"<h3>{escape(q)}</h3><p>{escape(a)}</p>" for q, a in x["faq"])
     note = ("Preț de nivel decoflairhub.ro." if x["root"] == "exterior" and x["st"] != "spec" else
             "Colecția specială · preț special pe nivelul de gabarit." if x["root"] == "exterior" else
             "Preț de listă.")
     price = price_markup(p)
+    metres = A.piece_metres(x) if p["cents"] and x["root"] != "adezivi" else None
+    meter = (f'<p class="df-meter" data-df-meter data-metres="{metres}" data-cents="{p.get("promo_cents") or p["cents"]}"></p>'
+             if metres else "")
+    extras = A.advantages_markup(A.advantages(x["atr"], x["root"])) + A.useful_links(base, x["cat_id"], x["root"])
+    by_code = {EXTRA[o["id"]]["c"]: o for o in ALL if o["id"] in EXTRA}
+    kit = (["Adro-Fix1.5", "Adro-Quartz1.5", "Adro-Prime1", "Adro-Optim4"] if x["root"] == "exterior" else
+           ["ADROEPS1.5", "Adefix", "AD MITRE BOX", "FIERASTRAU 60CM"])
+    if x["root"] != "adezivi":
+        extras += A.related_markup(base, B.cards, "Ai nevoie și de", [by_code[c] for c in kit if c in by_code],
+                                   "Adezivii și sculele recomandate pentru montaj.")
+    same = order([o for o in ALL if o["id"] != p["id"] and o["id"] in EXTRA and EXTRA[o["id"]]["cat_id"] == x["cat_id"]
+                  and o["images"] and not o["images"][0].endswith(".svg")])[:4]
+    extras += A.related_markup(base, B.cards, "Din aceeași categorie", same)
+    buy = (f'<div class="df-buy" data-df-buy aria-hidden="true"><div class="wrap"><span><b>{escape(p["sku"])} · {escape(p["name"])}</b>'
+           f'{price}</span><button class="button" type="button" tabindex="-1">'
+           f'{"Adaugă în coș" if "data-add" in action else "Cere ofertă"}</button></div></div>')
     ean = x["V"][0]["ean"] if x["V"] else ""
     B.emit(p["path"], p["name"], x["m"] or f'{p["name"]}. Fotografii, preț și date tehnice.', f'''<div class="wrap inner">{crumb}
       <div class="detail">
@@ -357,12 +399,15 @@ def product_page(p):
           <p><span class="price">{price}</span> <small>TVA inclus</small></p>
           <p class="muted">{note}</p>
           {B.stock_line(stock)}
+          {meter}
           {action}
           {B.whatsapp(p["name"], p["sku"])}
           {f"<p>{escape(x['m'])}</p>" if x["m"] else ""}
           <a class="textlink" href="{base}informatii/index.html">Informații despre livrare și retur</a>
         </div></div>
-      <div class="prose rich-body">{var}{desc}{specs}</div>{faq}</div>''', [schema, {
+      {extras[:extras.find('<section class="df-links"')] if '<section class="df-links"' in extras else extras}
+      <div class="prose rich-body">{desc.replace("<h2>", var + "<h2>", 1) if var and "<h2>" in desc else var + desc}{specs}{faq}</div>
+      {extras[extras.find('<section class="df-links"'):] if '<section class="df-links"' in extras else ""}</div>{buy}''', [schema, {
         "@type": "Product", "name": title, "description": x["m"] or title, "sku": p["sku"],
         **({"gtin13": ean} if ean else {}),
         "image": [B.url(photo) for photo in p["images"]], "url": B.url(p["path"]),
@@ -373,6 +418,7 @@ def product_page(p):
 
 
 PATHS = {}
+ALL = []
 TRAIL = None
 ORIGINAL_PRODUCT_PAGE = B.product_page
 
@@ -414,6 +460,21 @@ def add_code_search(out):
             page.write_text(new, encoding="utf-8")
 
 
+def make_airy(out):
+    """Textele lungi devin cuprins + carduri; fișele primesc galeria mare, totalul pe metri, bara de cumpărare."""
+    shutil.copy(HERE / "produs-extra.js", out / "produs-extra.js")
+    with open(out / "store.css", "a", encoding="utf-8") as f:
+        f.write(A.CSS)
+    script = re.compile(r'(<script src="((?:\.\./)*)showroom\.js" defer></script>)')
+    for page in out.rglob("index.html"):
+        html = page.read_text(encoding="utf-8")
+        new = A.airy(html)
+        if 'data-df-' in new or "data-gallery" in new:
+            new = script.sub(lambda m: m[1] + f'\n<script src="{m[2]}produs-extra.js" defer></script>', new, count=1)
+        if new != html:
+            page.write_text(new, encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("comuna")
@@ -436,6 +497,8 @@ def main():
                 files = sorted(f for f in d.iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
                 if files:
                     new_photos[d.name] = files
+    for code, files in studio_photos().items():
+        new_photos.setdefault(code, files)
     shutil.rmtree(app)
     (dest / "_dump.json").unlink()
 
@@ -456,6 +519,7 @@ def main():
     with (B.OUT / "store.css").open("a", encoding="utf-8") as css:
         css.write("\n" + CATALOG_CSS + "\n")
     add_code_search(B.OUT)
+    make_airy(B.OUT)
     print("gata:", B.OUT, len(B.RENDERED), "pagini")
 
 
