@@ -100,6 +100,25 @@ Fiecare produs are:
 
 Generatorul nu modifică demo-ul și nici aplicația comună. Extrage datele cu `dump.js` (Chromium) din aplicația construită, fără vânzări, și publică într-un artifact privat.
 
+### Site complet (a doua variantă)
+`previzualizare/site_complet.py <comuna> <iesire> --poze-noi <dir>` importă build-ul demo-ului fără să-l modifice. Homepage-ul, configuratoarele, necesarul de materiale, ghidurile, serviciile și catalogul 2027 rămân exact ca la Codex.
+
+Scriptul înlocuiește în modulul importat doar trei funcții:
+- `products`: cele 765 de produse, cu cod nou, preț unic și poze;
+- `category_pages`: grila fiecărei categorii, cu status;
+- `product_page`: fișa în stilul demo-ului, cu SEO, FAQ, variante și Offer.
+
+`impacheteaza.py <dist> <iesire>` face varianta pentru artifact:
+- paginile sunt în `pagini/N.json`;
+- imaginile sunt în pachete `img/N.json`, încărcate pe măsură ce derulezi;
+- `runtime.js` este adaptat după `offline-demo.js`.
+
+Poze găsite pentru codurile fără fotografie:
+- 13 coduri pe nmcromania.ro, în `previzualizare/poze-noi/`, cu sursele în `surse.csv`;
+- 9 coduri `E` de pe paginile Dedeman, păstrate doar local.
+
+Restul de 157 de coduri nu au poze publice: apar cu o planșă cu codul și gabaritul.
+
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
 `aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.
