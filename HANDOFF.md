@@ -54,6 +54,10 @@ Catalogul este in `decoflairhub-catalog-2027/livrare/`: HTML autonom cu cuprins,
   - Rămâne de lămurit: COMFY/COMFYPAD, FLORIPAD, NOMAREFLEX (posibil tot sub parchet), T1xx, WALLFIX.
 - 15.12.2026, Claude Code: am adăugat vederea „Niveluri de preț” (`#niveluri`) în aplicația comună: niveluri de preț pe dimensiuni pentru exterior, pentru decoflairhub.ro. Excel în `decoflairhub-comparator-preturi/niveluri-pret/`.
   - Propunere: ancadramente 109,90 / 144,90 / 229,90; solbancuri 104,90 / 159,90 / 194,90; cornișe 189,90 / 309,90 (referință: prețul de pe site).
+  - Tot pe 15.12, la cererea utilizatorului:
+    - am scos variantele de 1,25 m de exterior din listare;
+    - best-of (≥10 buc. în 2 ani) la prețul nivelului, iar restul în „Colecția specială”, cu −25% pe același nivel;
+    - Excelul INTERN e în `date-interne/` (are vânzări), nu în git.
   - Lipsesc dimensiunile la circa 130 de coduri noi (NA16x–NA22x, NC1xx, NS1xx), care nu sunt pe niciun site.
 - (rezolvat mai sus) Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
 
