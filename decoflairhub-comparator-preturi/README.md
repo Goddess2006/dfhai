@@ -88,6 +88,18 @@ Ele se deschid din header sau din adresă:
 
 Excelul se scrie în `date-interne/selectie-finala-decoflairhub-INTERN.xlsx`, care este ignorat de git.
 
+## Previzualizare pe structura decoflairhub.ro (15.12.2026)
+`previzualizare/genereaza.py <comuna-construita> <iesire>` scrie un site separat cu toate codurile, așezat pe structura și culorile demo-ului Codex: rădăcinile Interior / Exterior / Riflaje / Adezivi, categoriile din `CATEGORY_LABELS` și `store.css`.
+
+Fiecare produs are:
+- cod nou;
+- descriere SEO și FAQ cu codurile noi;
+- preț unic (`price`) și status;
+- variante (fără 1,25 m la exterior);
+- poze sau, unde lipsesc, schița secțiunii.
+
+Generatorul nu modifică demo-ul și nici aplicația comună. Extrage datele cu `dump.js` (Chromium) din aplicația construită, fără vânzări, și publică într-un artifact privat.
+
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
 `aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.

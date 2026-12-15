@@ -10,6 +10,8 @@ Aplicația comună are vederile noi `#selectie-exterior` și `#listare-interior`
 
 Detalii în `decoflairhub-comparator-preturi/README.md`. Excelul este `selectie_finala_xlsx.py` și se scrie în date-interne (ignorat de git).
 
+Previzualizare separată cu toate cele 765 de coduri pe structura `decoflairhub-demo`: `decoflairhub-comparator-preturi/previzualizare/`. Nu atinge demo-ul; doar citește `store.css` și imaginile din `assets/`.
+
 **Atenție, Codex — confidențialitate.** Repo-ul `Goddess2006/dfhai` este acum PUBLIC. Utilizatorul îl face privat din GitHub: doar Codex și Claude trebuie să aibă acces.
 
 Până atunci, sunt publice:
