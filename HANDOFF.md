@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-12
 Agent: Codex
 
+## Deco&Flair Hub — link public pentru demo-ul offline — Codex, 2026-12-15
+Ruta https://decoflairhub-demo.nmcromania-5784.chatgpt.site/descarca-demo/ este anonimă și are meta `noindex, nofollow`. Butonul salvează `DecoFlairHub-Demo-Complet.html` (26,5 MB), identic cu fișierul versionat. `decoflairhub-demo/prepare_download.py --dist <director>` generează pagina și pachetul gzip folosit la transfer. Browserul livrează HTML-ul decomprimat, fără fișiere însoțitoare. Validare Chromium: numele descărcat, egalitatea octeților, filtrare după formă și configurator de chenare cu rețeaua oprită.
+
 ## Deco&Flair Hub — demo integral în HTML — Codex, 2026-12-14
 Export de partajat `decoflairhub-demo/livrare/DecoFlairHub-Demo-Complet.html` (26,5 MB, 1.125 pagini și 834 resurse). Se deschide din fișier local, cu navigare și istoric între pagini. Categoriile, căutarea după formă, configuratoarele de plinte/chenare/ferestre și materiale, coșul de test și PDF-urile funcționează cu rețeaua oprită. Fotografiile servite direct de surse externe și acțiunile către alte servicii cer internet. Verificat cu Chromium la 390 și 1440 px, fiind dezactivată rețeaua, inclusiv descărcarea PDF-ului și generarea unei oferte PDF. Pentru refacere, rulează `python3 decoflairhub-demo/build.py` apoi `python3 decoflairhub-demo/export_demo.py` cu Pillow disponibil. Adaptoarele din scripturile de storefront se activează doar în fișierul complet.
 
