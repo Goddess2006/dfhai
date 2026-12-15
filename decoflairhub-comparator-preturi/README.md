@@ -64,6 +64,30 @@ Variantele de 1,25 m de exterior nu se mai listează: nu apar în exportul list�
 
 Excelul se face cu `niveluri_pret_xlsx.py`, din JSON-ul scos din pagină (nCalc/nRows). Conține vânzări, deci se scrie în `date-interne/` (ignorat de git).
 
+## Selecție exterior și listare interior (15.12.2026)
+Două vederi noi în aplicația comună, cu paleta și categoriile site-ului nou al lui Codex (`decoflairhub-demo/store.css`, `CATEGORY_LABELS`).
+
+Ele se deschid din header sau din adresă:
+- `#selectie-exterior`
+- `#listare-interior`
+
+**O singură clasă de prețuri.** Funcția `price(it)` dă același preț în toate vederile (listare, comparator, vânzări, niveluri, selecție, export CSV/Excel):
+- Exterior: prețul nivelului pentru best-of, prețul special pentru colecția specială. Un preț ales anterior care diferă e înlocuit și marcat cu o notă.
+- Interior: prețul de listă de pe decoflair.ro, nemodificat, din cauza conflictului de interese cu lanțurile. Se poate da doar discount (`d`, %, maximum `dmax`, implicit 20). Sugestia vine din Dedeman, același cod, sau din ținta comparatorului, în pași de 5%. Vedetele au implicit 10%, colecția specială `dspec`.
+
+**Statusuri:** Best seller, Vedetă, Best-of (se vinde), Colecția specială, În gamă, Nou pe site, Scos din listă.
+
+**Implicit se listează tot.** Bifa scoate produsul din listă (`l=false`). Grupurile au butoane „toate în listă” și „scoate filtrate”.
+
+**Grila publică.** Fără vânzări, grila de niveluri, best sellerele și vedetele vin din `date-interne/niveluri-grila.json`, inclus de `aplicatie_comuna.py` în `data.json.grila`. Grila conține doar prețuri și coduri de status, fără volume. Astfel, versiunea publică dă aceleași prețuri ca versiunea INTERN: 0 diferențe pe 776 de rânduri.
+
+**Excelul** se face cu `selectie_finala_xlsx.py`, din JSON-ul scos din pagină cu `hRowsX('ext')`, `hRowsX('int')` și `nCalc`. Are trei sheet-uri:
+- Selecție exterior: preț țintă, preț actual, Dedeman același cod sau cel mai similar, media ADRo în lanțuri, vândut 2 ani, coloană „În listă” DA/NU;
+- Listare interior: preț de listă, discount editabil, preț promo prin formulă;
+- Niveluri de preț.
+
+Excelul se scrie în `date-interne/selectie-finala-decoflairhub-INTERN.xlsx`, care este ignorat de git.
+
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
 `aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.

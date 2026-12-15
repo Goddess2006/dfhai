@@ -114,6 +114,11 @@ for it in items:  # prețul și numele din listare au prioritate
         x[2] = v.get('pret') or x[2]
         x[3] = v.get('slug', '') or x[3]
 data['cat'] = cat
+# grila de prețuri fixată (praguri, prețuri pe nivel, colecția specială, best seller / vedetă), scoasă din versiunea cu vânzări;
+# fără volume. Stă în date-interne/ (ignorat de git), ca prețurile și statusurile să fie aceleași și fără vânzări încărcate.
+GRILA = Path(__file__).resolve().parent / 'date-interne' / 'niveluri-grila.json'
+if GRILA.exists():
+    data['grila'] = json.load(open(GRILA))
 s = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 for w in ('"marja_ok"', 'partener', 'cerere dovedita', 'private-label', 'Brico Depot', 'costul'):
     assert w not in s, w

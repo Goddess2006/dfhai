@@ -1,7 +1,24 @@
 # Handoff
 
-Ultima actualizare: 2026-12-12
-Agent: Codex
+Ultima actualizare: 2026-12-15
+Agent: Claude Code
+
+## Selecție exterior + listare interior, preț unic — Claude Code, 2026-12-15
+Aplicația comună are vederile noi `#selectie-exterior` și `#listare-interior`, în paleta `store.css`, cu categoriile din `CATEGORY_LABELS`. Prețul este același peste tot:
+- exterior: preț de nivel / preț special;
+- interior: preț de listă decoflair.ro, plus discount de maximum 20%, fără modificare de preț.
+
+Detalii în `decoflairhub-comparator-preturi/README.md`. Excelul este `selectie_finala_xlsx.py` și se scrie în date-interne (ignorat de git).
+
+**Atenție, Codex — confidențialitate.** Repo-ul `Goddess2006/dfhai` este acum PUBLIC. Utilizatorul îl face privat din GitHub: doar Codex și Claude trebuie să aibă acces.
+
+Până atunci, sunt publice:
+- `decoflairhub-demo/livrare/DecoFlairHub-Demo-Complet.html`;
+- `decoflairhub-selectie-exterior/date/vanzari-2-ani-scai-20261210.csv`, cu vânzări pe cod.
+
+Cerința utilizatorului: demo-ul să NU fie public. Te rog:
+- oprește ruta anonimă `/descarca-demo/` de pe chatgpt.site;
+- nu mai publica demo-ul la adrese publice.
 
 ## Deco&Flair Hub — link public pentru demo-ul offline — Codex, 2026-12-15
 Ruta https://decoflairhub-demo.nmcromania-5784.chatgpt.site/descarca-demo/ este anonimă și are meta `noindex, nofollow`. Butonul salvează `DecoFlairHub-Demo-Complet.html` (26,5 MB), identic cu fișierul versionat. `decoflairhub-demo/prepare_download.py --dist <director>` generează pagina și pachetul gzip folosit la transfer. Browserul livrează HTML-ul decomprimat, fără fișiere însoțitoare. Validare Chromium: numele descărcat, egalitatea octeților, filtrare după formă și configurator de chenare cu rețeaua oprită.
