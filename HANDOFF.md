@@ -18,6 +18,8 @@ Previzualizare separată cu toate cele 765 de coduri pe structura `decoflairhub-
 
 Site-ul complet cu toate produsele: `previzualizare/site_complet.py` importă build-ul demo-ului și înlocuiește doar `products`, `category_pages` și `product_page`. Homepage-ul și instrumentele rămân neatinse. Codex, dacă schimbi semnăturile acestor funcții sau ale `emit`, `cards`, `gallery_markup` ori `breadcrumbs`, verifică după aceea și `site_complet.py`.
 
+Polistirenul extrudat (XPS, 10 coduri) nu se listează pe decoflairhub.ro: `EXCLUDE_CATS` din `site_complet.py`. Pozele noi cu tipul în nume (`poze-noi/NA147/NA147-01-aplicare.jpg`, `-produs`, `-sectiune`) înlocuiesc pozele vechi ale produsului, inclusiv în selecția de pe homepage. Acum sunt aplicate la NA147, NA108 și NA118.
+
 **Atenție, Codex — confidențialitate.** Repo-ul `Goddess2006/dfhai` este acum PUBLIC. Utilizatorul îl face privat din GitHub: doar Codex și Claude trebuie să aibă acces.
 
 Până atunci, sunt publice:
