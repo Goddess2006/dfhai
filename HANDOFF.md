@@ -52,6 +52,9 @@ Catalogul este in `decoflairhub-catalog-2027/livrare/`: HTML autonom cu cuprins,
     - BG-LX = baghete polistiren din gama Dynamic, vândute doar la bax;
     - SELIT = izolație sub parchet, nu e pe site.
   - Rămâne de lămurit: COMFY/COMFYPAD, FLORIPAD, NOMAREFLEX (posibil tot sub parchet), T1xx, WALLFIX.
+- 15.12.2026, Claude Code: am adăugat vederea „Niveluri de preț” (`#niveluri`) în aplicația comună: niveluri de preț pe dimensiuni pentru exterior, pentru decoflairhub.ro. Excel în `decoflairhub-comparator-preturi/niveluri-pret/`.
+  - Propunere: ancadramente 109,90 / 144,90 / 229,90; solbancuri 104,90 / 159,90 / 194,90; cornișe 189,90 / 309,90 (referință: prețul de pe site).
+  - Lipsesc dimensiunile la circa 130 de coduri noi (NA16x–NA22x, NC1xx, NS1xx), care nu sunt pe niciun site.
 - (rezolvat mai sus) Rămase: 23 de coduri de exterior fără pagină și cu familie neclară nu au fișă. Codurile noi fără dimensiuni sunt marcate „de completat”.
 
 ## Deco&Flair Hub — exterior mai vizibil si configuratoare revizuite — Codex, 2026-12-12

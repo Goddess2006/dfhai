@@ -139,7 +139,15 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .pin input{width:120px}
 /* descrieri SEO */
 .seov{display:none;overflow:auto;min-height:0}
-.vanv{display:none;overflow:auto;min-height:0}
+.vanv,.nivv{display:none;overflow:auto;min-height:0}
+.app.niv{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
+.app.niv.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}
+.app.niv aside,.app.niv main{display:none}
+.app.niv .nivv{display:block}
+.ntiers{display:flex;flex-wrap:wrap;gap:8px}
+.ntier{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:4px;min-width:230px;background:var(--sand)}
+#nsum tr.on td{background:var(--sand)}
+.nivv select{padding:2px 4px}
 .app.van{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
 .app.van.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}
 .app.van aside,.app.van main{display:none}
@@ -185,7 +193,7 @@ td.neg{color:var(--red)}
 <body>
 <header class="top">
   <h1>decoflairhub · exterior și interior</h1>
-  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button></div>
+  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button><button data-v="niv" aria-pressed="false">Niveluri de preț</button></div>
   <div class="stat" id="stat"></div>
   <span class="sp"></span>
   <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
@@ -251,6 +259,16 @@ td.neg{color:var(--red)}
       <div class="vdet" id="vdet" hidden></div>
       <div id="vout"></div>
     </div>
+  </div></section>
+  <section class="nivv" id="nivv" aria-label="Niveluri de preț pe dimensiuni"><div class="cw">
+    <div><h2>Niveluri de preț pe dimensiuni · exterior decoflairhub.ro</h2><p class="note" style="max-width:100ch;margin:6px 0 0">Produsele fiecărei categorii sunt ordonate după gabarit (lățime × adâncime × lungime) și împărțite în cel mult atâtea niveluri câte alegi. Toate produsele dintr-un nivel au același preț, iar un nivel mai mare costă mai mult. Pragurile sunt alese astfel încât prețul de nivel să fie cât mai aproape de prețul de referință al fiecărui produs. Prețul de nivel pornește de la mediana nivelului, rotunjită, și îl poți schimba. Produsele noi, fără preț, primesc prețul nivelului după dimensiuni. Coloana „Recomandat” arată cel mai mic număr de niveluri la care cel puțin 80% din produse rămân în toleranță.</p></div>
+    <div class="tools" style="padding:0;border:0"><label class="note">Referință <select id="nref"><option value="site">prețul actual de pe decoflair.ro</option><option value="tinta">ținta din comparator (piață), altfel prețul site</option><option value="ales">prețul ales în listare</option></select></label>
+      <label class="note">Rotunjire <select id="nrot"><option value="9">…9,90 / …4,90</option><option value="i">la leu</option><option value="0">fără</option></select></label>
+      <label class="note">Toleranță ± <input id="ntol" type="number" min="0" max="100" style="width:56px">%</label>
+      <button class="btn" data-napplyall="1">→ Aplică toate nivelurile în listare</button><button class="btn" id="ncsv">Exportă sheet-ul (CSV)</button><span class="note" id="nmsg"></span></div>
+    <p class="note">Schimbarea referinței sau a rotunjirii recalculează prețurile de nivel și șterge prețurile ajustate de mână.</p>
+    <div id="nsum"></div>
+    <div id="nout" class="vcat"></div>
   </div></section>
   <section class="sheet" id="sheet" aria-label="Fișa produsului"></section>
 </div>
@@ -567,8 +585,100 @@ function vInit(){
     const sg=e.target.closest('[data-vsgo]');if(sg){e.stopPropagation();sheet('');const i=+sg.dataset.vsgo;setView('seo').then(()=>seoGo(i))}},true);
 }
 
-function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
-function refreshAll(){if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
+// ===== Niveluri de preț pe dimensiuni (exterior, decoflairhub.ro) =====
+// Produsele unei categorii sunt ordonate după gabarit (secțiune la bare, volum la piese) și împărțite în
+// cel mult N trepte; toate produsele dintr-o treaptă au același preț. Alegerile stau în st.niv (local).
+const NMAX0={'Exterior · Ancadramente':3,'Exterior · Solbancuri':3,'Exterior · Cornișe':2};
+let nCat='';
+const NS=()=>{st.niv=st.niv||{};const n=st.niv;n.set=Object.assign({ref:'site',rot:'9',tol:20},n.set||{});n.k=n.k||{};n.p=n.p||{};n.a=n.a||{};n.dim=n.dim||{};return n};
+const nFam=()=>[...new Set(D.items.filter(it=>it.zona==='ext'&&it.niv!=='ACC').map(it=>it.fam))].sort((a,b)=>nItems(b).length-nItems(a).length);
+const nItems=f=>D.items.filter(it=>it.zona==='ext'&&it.niv!=='ACC'&&it.fam===f);
+function nParse(t){t=String(t||'');let m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:mm)?\s*[xX×]\s*(\d+(?:[.,]\d+)?)\s*(?:mm)?\s*(?:L\s*=\s*|[xX×]\s*)(\d+(?:[.,]\d+)?)/);
+  if(!m)m=t.match(/(\d+)(?:\/\d+)?\s*[xX×]\s*(\d+)\s*[xX×]\s*(\d+)/);if(m)return[+m[1].replace(',','.'),+m[2].replace(',','.'),+m[3].replace(',','.')];
+  m=t.match(/(?:Ø\s*)?(\d+)\s*[xX×]\s*(\d+)/);return m?[+m[1],+m[1],+m[2]]:null}  // două cote: Ø × lungime (coloane) sau Ø × grosime (rozete)
+function nDim(it){const o=NS().dim[it.k];if(o){const d=nParse(o.replace(/^\s*(\d+)\s*[xX×]\s*(\d+)\s*$/,'$1x$2x2000'));if(d)return{W:d[0],D:d[1],L:d[2]||2000,src:'introdus de tine'}}
+  const c=it.cmp||{};if(c.W&&c.D)return{W:c.W,D:c.D,L:c.L||2000,src:'comparator'};
+  const dd=(D.dedeman||[]).find(z=>z.cod===it.cod&&z.W&&z.D);if(dd)return{W:dd.W,D:dd.D,L:dd.L||2000,src:'Dedeman (același cod)'};
+  for(const t of[it.dim,it.nume,...it.var.map(v=>v.nume)]){const d=nParse(t);if(d&&d[2])return{W:d[0],D:d[1],L:d[2],src:'nume'}}
+  return null}
+const nBar=d=>d&&d.L>=900;
+// gabarit: volumul (dm³) = lățime × adâncime × lungime; la barele de aceeași lungime ordonează exact ca secțiunea
+const nMeas=d=>!d?null:d.W*d.D*d.L/1e6;
+const nDimTxt=d=>!d?'—':nBar(d)?`${nf(d.W)}×${nf(d.D)} mm, L ${nf(d.L/1000,2)} m`:`${nf(d.W)}×${nf(d.D)}×${nf(d.L)} mm`;
+function nRef(it){const s=NS().set,c=it.cmp||{};if(s.ref==='tinta')return c.tinta||it.pret||null;if(s.ref==='ales')return S(it.k).p??it.pret??null;return it.pret||null}
+function nRound(p){if(p==null)return null;const r=NS().set.rot;if(r==='0')return Math.round(p*100)/100;if(r==='i')return Math.round(p);
+  const st_=p<50?1:p<200?5:10;return Math.max(st_-.1,Math.round((p+.1)/st_)*st_-.1)}
+// împărțire optimă în k grupe contigue după gabarit (minimizează abaterea log-preț)
+function nSplit(X,k){const n=X.length;k=Math.max(1,Math.min(k,n));if(!n)return[];const L=X.map(x=>Math.log(x.r)),P=[0],Q=[0];
+  L.forEach((v,i)=>{P.push(P[i]+v);Q.push(Q[i]+v*v)});const cost=(i,j)=>{const m=j-i,s=P[j]-P[i];return Q[j]-Q[i]-s*s/m};
+  const F=[...Array(k+1)].map(()=>Array(n+1).fill(Infinity)),B=[...Array(k+1)].map(()=>Array(n+1).fill(0));F[0][0]=0;
+  for(let g=1;g<=k;g++)for(let j=g;j<=n;j++)for(let i=g-1;i<j;i++){const v=F[g-1][i]+cost(i,j);if(v<F[g][j]){F[g][j]=v;B[g][j]=i}}
+  const cut=[];let j=n;for(let g=k;g>0;g--){const i=B[g][j];cut.unshift([i,j]);j=i}return cut}
+const med=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+// calculul complet pentru o categorie
+function nCalc(f,kForce){const N=NS(),its=nItems(f),R=its.map(it=>{const d=nDim(it);return{it,d,m:nMeas(d),r:nRef(it)}});
+  // excepțiile (alt material, preț mult în afara curbei preț–gabarit a categoriei) nu intră în calculul pragurilor
+  const X0=R.filter(x=>x.m&&x.r);if(X0.length>=6){const lx=X0.map(x=>Math.log(x.m)),ly=X0.map(x=>Math.log(x.r)),mx=lx.reduce((a,b)=>a+b)/lx.length,my=ly.reduce((a,b)=>a+b)/ly.length;
+    let sxy=0,sxx=0;lx.forEach((v,i)=>{sxy+=(v-mx)*(ly[i]-my);sxx+=(v-mx)**2});const bb=sxx?sxy/sxx:0;X0.forEach((x,i)=>{x.fit=Math.exp(my+bb*(lx[i]-mx));x.out=Math.abs(ly[i]-Math.log(x.fit))>Math.log(1.8)})}
+  const X=X0.filter(x=>!x.out).sort((a,b)=>a.m-b.m),kmax=kForce||N.k[f]||NMAX0[f]||Math.min(3,nRec(f));
+  let T;if(X.length)T=nSplit(X,kmax).map(([i,j],g)=>{const G=X.slice(i,j);return{g,lo:G[0].m,hi:G[G.length-1].m,auto:med(G.map(x=>x.r)),n0:G.length}});
+  else{// nicio referință de preț în categorie: nivelurile se fac doar după gabarit, prețurile le pui tu
+    const M=R.filter(x=>x.m).sort((a,b)=>a.m-b.m),k=Math.min(kmax,M.length);T=[];for(let g=0;g<k;g++){const G=M.slice(Math.floor(g*M.length/k),Math.floor((g+1)*M.length/k));T.push({g,lo:G[0].m,hi:G[G.length-1].m,auto:null,n0:G.length})}}
+  // prețuri pe treaptă: mediana, rotunjită, crescătoare cu gabaritul (+5% minim între trepte)
+  T.forEach((t,g)=>{let p=nRound(t.auto);if(g&&p!=null&&T[g-1].p!=null&&p<=T[g-1].p*1.05)p=nRound(T[g-1].p*1.05+.5);t.p=p;const o=(N.p[f]||{})[g];if(o!=null&&kForce==null)t.p=o,t.man=1});
+  const tierOf=x=>{const o=N.a[x.it.k];if(o!=null&&o<T.length&&kForce==null)return{g:+o,man:1};if(!x.m||!T.length)return null;
+    let g=0;for(let i=1;i<T.length;i++)if(x.m>Math.sqrt(T[i-1].hi*T[i].lo))g=i;return{g}};
+  for(const x of R){const z=x.out&&!(N.a[x.it.k]!=null&&kForce==null)?null:tierOf(x);x.g=z?z.g:null;x.man=z&&z.man;x.p=x.g!=null?T[x.g].p:null}
+  T.forEach(t=>{const G=R.filter(x=>x.g===t.g);t.n=G.length;t.dims=G.filter(x=>x.d).sort((a,b)=>a.m-b.m);
+    const dv=G.filter(x=>x.r).map(x=>Math.abs(t.p/x.r-1));t.dev=dv.length?dv.reduce((a,b)=>a+b,0)/dv.length:null});
+  const dv=R.filter(x=>x.r&&x.p&&!x.out).map(x=>Math.abs(x.p/x.r-1)),tol=N.set.tol/100;
+  return{f,R,T,k:T.length,kmax,fara:R.filter(x=>!x.d),exc:R.filter(x=>x.out&&x.g==null),dev:dv.length?dv.reduce((a,b)=>a+b,0)/dv.length:null,ok:dv.length?dv.filter(v=>v<=tol).length/dv.length:null}}
+// recomandarea: cel mai mic număr de trepte la care ≥80% din produse rămân în toleranță
+function nRec(f){const n=nItems(f).filter(it=>nMeas(nDim(it))&&nRef(it)).length;for(let k=1;k<=Math.min(5,n);k++){const c=nCalc(f,k);if(c.ok==null||c.ok>=.8)return k}return Math.min(5,n)||1}
+const nCode=it=>(typeof nou==='function'?nou(it):it.cod);
+function nVarPrice(it,x,v){if(x.p==null)return null;if(v.cod===it.cod)return x.p;const b=it.var.find(z=>z.cod===it.cod)||it.var[0];
+  const ratio=v.pret&&b&&b.pret?v.pret/b.pret:(()=>{const a=nParse(v.nume),c=nParse(b&&b.nume);return a&&c&&a[2]&&c[2]?a[2]/c[2]:null})();return ratio?nRound(x.p*ratio):null}
+function renderNiv(){const N=NS(),F=nFam();if(!nCat||!F.includes(nCat))nCat=F[0];
+  const C=Object.fromEntries(F.map(f=>[f,nCalc(f)]));
+  $('#nsum').innerHTML=`<div class="scroll"><table class="ct"><thead><tr><th>Categorie</th><th class="n">Produse</th><th class="n">Fără dimensiuni</th><th class="n">Excepții</th><th class="n">Niveluri</th><th class="n">Recomandat</th><th>Prețuri pe nivel</th><th class="n">Abatere medie</th><th class="n">În toleranță ±${N.set.tol}%</th></tr></thead><tbody>`+
+    F.map(f=>{const c=C[f];return `<tr${f===nCat?' class="on"':''}><td><button class="lk" data-ncat="${esc(f)}"><b>${esc(f.replace('Exterior · ',''))}</b></button></td><td class="n">${c.R.length}</td><td class="n">${c.fara.length||'—'}</td><td class="n">${c.exc.length||'—'}</td><td class="n"><input type="number" min="1" max="8" data-nk="${esc(f)}" value="${c.kmax}" style="width:54px" aria-label="Niveluri maxime ${esc(f)}"></td><td class="n">${nRec(f)}</td><td>${c.T.map(t=>`<span class="tag">${lei(t.p)}</span>`).join(' ')||'—'}</td><td class="n">${c.dev==null?'—':Math.round(c.dev*100)+'%'}</td><td class="n">${c.ok==null?'—':Math.round(c.ok*100)+'%'}</td></tr>`}).join('')+'</tbody></table></div>';
+  const c=C[nCat];
+  let h=`<div class="sh"><h3>${esc(nCat)}</h3><span class="note">${c.R.length} produse · ${c.k} niveluri${c.fara.length?` · ${c.fara.length} fără dimensiuni (completează gabaritul sau alege nivelul)`:''}${c.exc.length?` · ${c.exc.length} excepții în afara grilei (${c.exc.map(x=>x.it.cod).join(', ')}): rămân la prețul lor, dacă nu le alegi un nivel`:''}</span>
+    <span class="vlk"><button class="btn" data-nreset="${esc(nCat)}">Recalculează (șterge ajustările)</button><button class="btn" data-napply="${esc(nCat)}">→ Aplică prețurile în listare</button></span></div>
+  <div class="ntiers">${c.T.map(t=>{const a=t.dims[0],b=t.dims[t.dims.length-1];return `<div class="ntier"><b>Nivel ${t.g+1}</b><label>Preț <input data-np="${t.g}" value="${t.p==null?'':String(t.p).replace('.',',')}" placeholder="de stabilit" style="width:90px;text-align:right" aria-label="Preț nivel ${t.g+1}"> lei${t.man?' <span class="tag">ajustat</span>':''}</label>
+    <span class="note">${t.n} produse · gabarit ${a?esc(nDimTxt(a.d)):'—'}${b&&b!==a?' → '+esc(nDimTxt(b.d)):''}</span><span class="note">propunere: ${t.auto==null?'— (categoria nu are prețuri: pune tu prețul)':lei(nRound(t.auto))+' (mediana referinței)'} · abatere medie ${t.dev==null?'—':Math.round(t.dev*100)+'%'}</span></div>`}).join('')}</div>
+  <div class="scroll"><table class="ct"><thead><tr><th>Cod</th><th>Cod nou</th><th>Nume</th><th>Gabarit</th><th class="n">Volum gabarit dm³</th><th>Nivel</th><th class="n">Referință</th><th class="n">Preț nivel</th><th class="n">Diferență</th><th class="n">Dedeman același cod</th><th>Listat</th><th></th></tr></thead><tbody>`+
+    [...c.R].sort((a,b)=>(a.g??99)-(b.g??99)||(a.m??1e9)-(b.m??1e9)).map(x=>{const it=x.it,df=x.p&&x.r?x.p/x.r-1:null,dd=(D.dedeman||[]).find(z=>z.cod===it.cod);
+      return `<tr><td><button class="lk" data-open="${esc(it.k)}"><b>${esc(it.cod)}</b></button></td><td>${esc(nCode(it))}</td><td class="vnm">${esc(it.var[0]?.nume||it.nume)}${it.var.length>1?`<span class="note"> + ${it.var.length-1} variante</span>`:''}</td>
+      <td>${x.d?esc(nDimTxt(x.d)):''}<input data-ndim="${esc(it.k)}" value="${esc(N.dim[it.k]||'')}" placeholder="${x.d?'corectează':'L×A×Lung mm'}" style="width:110px;margin-left:4px" title="Gabarit: lățime × adâncime × lungime, în mm (sursa: ${x.d?x.d.src:'—'})"></td>
+      <td class="n">${x.m?nf(x.m,2):'—'}</td><td><select data-na="${esc(it.k)}" aria-label="Nivel ${esc(it.cod)}"><option value="">${x.g==null?'—':'auto'}</option>${c.T.map(t=>`<option value="${t.g}" ${x.man&&x.g===t.g?'selected':''}>${t.g+1}${x.man?'':x.g===t.g?' (auto)':''}</option>`).join('')}</select>${x.g!=null&&!x.man?` <b>${x.g+1}</b>`:''}</td>
+      <td class="n">${lei(x.r)}</td><td class="n"><b>${lei(x.p)}</b></td><td class="n ${df!=null&&df<0?'neg':''}">${x.out&&x.g==null?'<span class="tag" title="Prețul e de peste 1,8 ori față de curba preț–gabarit a categoriei">excepție</span>':df==null?(x.p&&!x.r?'nou':'—'):(df>0?'+':'')+Math.round(df*100)+'%'}</td><td class="n">${dd?lei(dd.pret):'—'}</td><td>${listed(it)?'da':'nu'}${S(it.k).p!=null?` <span class="note">(${lei(S(it.k).p)})</span>`:''}</td><td>${x.p?`<button class="btn" data-n1="${esc(it.k)}">→ Listare</button>`:''}</td></tr>`}).join('')+'</tbody></table></div>';
+  $('#nout').innerHTML=h;
+  for(const id of['nref','nrot','ntol'])$('#'+id).value=N.set[{nref:'ref',nrot:'rot',ntol:'tol'}[id]]}
+function nApply(f,only){const c=nCalc(f);let n=0;for(const x of c.R){if(x.p==null||(only&&x.it.k!==only))continue;const o0=S(x.it.k).o||'',tg=`Nivel ${x.g+1} ${f.replace('Exterior · ','')}`;
+  setIt(x.it.k,{p:x.p,...(o0.includes('Nivel ')?{o:o0.replace(/Nivel \d+ [^·]*/,tg).trim()}:{o:(o0?o0+' · ':'')+tg})});refreshRow(x.it.k);n++}return n}
+function nRows(){const R=[];for(const f of nFam()){const c=nCalc(f);for(const x of c.R){const it=x.it;for(const v of(it.var.length?it.var:[{cod:it.cod,nume:it.nume,pret:it.pret}]))
+  R.push([f.replace('Exterior · ',''),it.cod,v.cod,typeof nouVar==='function'?nouVar(it,v.cod):nCode(it),v.nume||it.nume,x.d?x.d.W:'',x.d?x.d.D:'',x.d?((v.cod!==it.cod&&(nParse(v.nume)||[])[2])||x.d.L):'',x.m?Math.round(x.m*10)/10:'',x.g!=null?x.g+1:'',x.g!=null?c.T[x.g].p:'',nVarPrice(it,x,v)??'',v.pret??'',x.r??'',listed(it)?'DA':'NU'])}}return R}
+const NH=['categorie','cod_baza','cod_vechi','cod_nou','nume','latime_mm','adancime_mm','lungime_mm','gabarit','nivel','pret_nivel_cu_tva','pret_decoflairhub_cu_tva','pret_actual_decoflair_cu_tva','referinta','listat'];
+function nCsv(){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  saveFile('niveluri-pret-exterior-decoflairhub.csv','﻿'+[NH,...nRows()].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+function nInit(){const box=$('#nivv');
+  box.addEventListener('click',e=>{const t=e.target;
+    const c=t.closest('[data-ncat]');if(c){nCat=c.dataset.ncat;renderNiv();return}
+    const ap=t.closest('[data-napply]');if(ap){const n=nApply(ap.dataset.napply);$('#nmsg').textContent=`Am pus prețul de nivel la ${n} produse din ${ap.dataset.napply}.`;renderNiv();return}
+    const al=t.closest('[data-napplyall]');if(al){if(!confirm('Pui prețurile de nivel în listare la toate categoriile de exterior?'))return;let n=0;for(const f of nFam())n+=nApply(f);$('#nmsg').textContent=`Am pus prețul de nivel la ${n} produse.`;renderNiv();return}
+    const o=t.closest('[data-n1]');if(o){nApply(nItems(nCat).find(it=>it.k===o.dataset.n1).fam,o.dataset.n1);renderNiv();return}
+    const r=t.closest('[data-nreset]');if(r){if(!confirm('Ștergi prețurile ajustate și nivelurile alese manual în această categorie?'))return;const N=NS();delete N.p[r.dataset.nreset];for(const it of nItems(r.dataset.nreset))delete N.a[it.k];persist([]);renderNiv();return}
+    if(t.id==='ncsv')nCsv()});
+  box.addEventListener('change',e=>{const t=e.target,N=NS();
+    if(t.matches('[data-nk]')){N.k[t.dataset.nk]=Math.max(1,Math.min(8,+t.value||1));delete N.p[t.dataset.nk];persist([]);renderNiv();return}
+    if(t.matches('[data-np]')){const v=parseFloat(t.value.replace(/\s/g,'').replace(',','.'));(N.p[nCat]=N.p[nCat]||{});if(isFinite(v)&&v>0)N.p[nCat][t.dataset.np]=v;else delete N.p[nCat][t.dataset.np];persist([]);renderNiv();return}
+    if(t.matches('[data-na]')){if(t.value==='')delete N.a[t.dataset.na];else N.a[t.dataset.na]=+t.value;persist([]);renderNiv();return}
+    if(t.matches('[data-ndim]')){if(t.value.trim())N.dim[t.dataset.ndim]=t.value.trim();else delete N.dim[t.dataset.ndim];persist([]);renderNiv();return}
+    const m={nref:'ref',nrot:'rot',ntol:'tol'}[t.id];if(m){N.set[m]=m==='tol'?(+t.value||0):t.value;N.p={};persist([]);renderNiv()}})}
+
+function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');$('#app').classList.toggle('niv',v==='niv');if(v==='niv'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#niveluri')history.replaceState(null,'','#niveluri');return renderNiv()}if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
+function refreshAll(){if(vw==='niv')renderNiv();else if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
 
 // descrierea vine din magazinul nostru, dar o curăț: doar text și etichete simple de formatare
 function safeHtml(h){const t=document.createElement('template');t.innerHTML=h||'';const ok=new Set(['P','BR','B','STRONG','I','EM','UL','OL','LI','H2','H3','H4','SPAN','DIV','TABLE','TBODY','TR','TD','TH']);
@@ -727,8 +837,8 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
   D=d;FN=d.fn||{};cFam=Object.keys(FN)[0]||'';for(const it of d.items)I[it.k]=it;$('#pref').value=st.prefix;
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
-  vInit();
-  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');$('#save').textContent='Salvat în acest browser';
+  vInit();nInit();
+  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');else if(location.hash==='#niveluri')setView('niv');$('#save').textContent='Salvat în acest browser';
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
     if(!db)return;
