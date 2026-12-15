@@ -48,9 +48,7 @@ SELECTION = {
                                                  "altex-marketplace-nmc/imagini/FD2/NMC-FD2-2.jpg"]),
     "83996": ("interior", "Cornișă pentru LED IL18", ["nmc-newsletter-decembrie-2026/assets/il18-1.jpg",
                                                    "nmc-newsletter-decembrie-2026/assets/il18-2.jpg"]),
-    "78705": ("exterior", "Ancadrament de fereastră NA147", [
-        "decoflairhub-selectie-exterior/imagini/NA147/NA147-01-produs.jpg",
-        "decoflairhub-selectie-exterior/imagini/NA147/NA147-02-sectiune.jpg"]),
+    "78705": ("exterior", "Ancadrament de fereastră NA147", []),
     "79222": ("exterior", "Cornișă de exterior NC158", [
         "decoflairhub-selectie-exterior/imagini/NC158/NC158-01-produs.jpg",
         "decoflairhub-selectie-exterior/imagini/NC158/NC158-02-sectiune.jpg"]),
@@ -64,6 +62,25 @@ SELECTION = {
 SITE_PAGES = []
 RENDERED = set()
 PHOTO_LABELS = {"produs": "Fotografie de produs", "sectiune": "Desen de secțiune", "aplicare": "Exemplu de montaj"}
+WINDOW_PROFILE_CODES = {"78705": "NA147", "76409": "NA108", "77544": "NA118"}
+WINDOW_GALLERY = (
+    ("produs-alb", "Fotografie de produs"),
+    ("ambient-nisipiu", "Fereastră în contextul fațadei"),
+    ("detaliu-nisipiu", "Detaliu de montaj"),
+    ("sectiune-originala", "Desen de secțiune"),
+)
+
+
+def window_profile_gallery(code):
+    return [f"assets/ancadramente/{code}-{name}.jpg" for name, _ in WINDOW_GALLERY]
+
+
+def copy_window_profiles():
+    (OUT / "assets/ancadramente").mkdir(parents=True, exist_ok=True)
+    for code in WINDOW_PROFILE_CODES.values():
+        for photo in window_profile_gallery(code):
+            source = REPO / "decoflairhub-test-nisipiu" / code / Path(photo).name
+            shutil.copyfile(source, OUT / photo)
 
 
 def anchor(path):
@@ -170,10 +187,11 @@ def interior_image(base, key, css="editorial-image"):
 
 
 def gallery_markup(base, photos, title, labels=None, credit=False):
+    labeled = bool(labels)
     labels = labels or ["Imagine"] * len(photos)
     thumbs = []
     for i, (photo, label) in enumerate(zip(photos, labels), 1):
-        alt = f"{label} · {title}" if credit else (title if i == 1 else f"{title} · imaginea {i}")
+        alt = f"{label} · {title}" if labeled else (title if i == 1 else f"{title} · imaginea {i}")
         thumbs.append(f'<button type="button" data-photo="{base}{photo}" data-photo-alt="{escape(alt)}" '
                       f'aria-label="{escape(label)} {i}" aria-pressed="{str(i == 1).lower()}">'
                       f'<img src="{base}{photo}" width="76" height="57" alt="" loading="lazy"></button>')
@@ -189,6 +207,8 @@ def products(site, noel):
         row = catalog[pid]
         official = noel.get(pid, [])
         photos = [photo.public for photo in official]
+        if pid in WINDOW_PROFILE_CODES:
+            photos = window_profile_gallery(WINDOW_PROFILE_CODES[pid])
         if not photos:
             for number, source in enumerate(sources, start=1):
                 photo = f"assets/produs-{pid}-{number}.jpg"
@@ -196,8 +216,10 @@ def products(site, noel):
                 photos.append(photo)
         yield {
             "id": pid, "category": category, "name": name, "images": photos,
-            "photo_labels": [PHOTO_LABELS[photo.role] for photo in official],
-            "section_photo": next((photo.public for photo in official if photo.role == "sectiune"), ""),
+            "photo_labels": ([label for _, label in WINDOW_GALLERY] if pid in WINDOW_PROFILE_CODES
+                             else [PHOTO_LABELS[photo.role] for photo in official]),
+            "section_photo": (photos[-1] if pid in WINDOW_PROFILE_CODES else
+                              next((photo.public for photo in official if photo.role == "sectiune"), "")),
             "path": f'produse/{row["slug_propus"]}/', "sku": row["cod_produs"],
             "cents": round(float(row["pret_cu_tva"]) * 100),
             "old_url": row["url_vechi"], "stock": availability(row),
@@ -205,6 +227,18 @@ def products(site, noel):
                 ("Lungime", "Lungime (mm)"), ("Înălțime", "Înălțime (mm)"),
                 ("Lățime", "Lățime (mm)"), ("Material", "Material"), ("Finisaj", "Finisaj"),
                 ("Unitate", "Unitate de masura")) if row.get(f"atr: {field}")},
+        }
+
+
+def window_profile_cards(site):
+    for pid, code in WINDOW_PROFILE_CODES.items():
+        if pid in SELECTION:
+            continue
+        row = site.products[pid]
+        yield {
+            "id": pid, "category": "exterior", "name": f"Ancadrament de fereastră {code}", "sku": code,
+            "images": window_profile_gallery(code), "path": site.product_path(pid),
+            "cents": round(float(row["pret_cu_tva"]) * 100), "stock": availability(row),
         }
 
 
@@ -370,7 +404,8 @@ def product_page(product):
         action = stock_request(stock, title, p["sku"])
     emit(p["path"], title, description, f'''<div class="wrap inner">{crumb}
       <div class="detail">
-        {gallery_markup(base, p["images"], title, p["photo_labels"], bool(p["photo_labels"]))}
+        {gallery_markup(base, p["images"], title, p["photo_labels"],
+                        credit=bool(p["photo_labels"]) and p["id"] not in WINDOW_PROFILE_CODES)}
         <div><h1>{escape(title)}</h1><p class="muted">Cod {escape(p["sku"])}</p>
           <p><span class="price">{currency(p["cents"])}</span> <small>TVA inclus</small></p>
           {stock_details(stock, p["old_url"])}
@@ -497,7 +532,8 @@ def category_pages(site, items):
                                      for child in site.children[key]]) if site.children[key] else ""
         if sections:
             sections = '<section class="page-block"><h2>Explorează gama</h2>' + sections + "</section>"
-        selection = ('<section class="page-block"><h2>Din selecția demo</h2><div class="grid products">'
+        selection_id = ' id="selectie-demo"' if path == WINDOW else ""
+        selection = (f'<section class="page-block"{selection_id}><h2>Din selecția demo</h2><div class="grid products">'
                      + cards(featured, base) + "</div></section>") if featured else ""
         source_text = editorial(row["descriere_html"], row["url_vechi"], base, site.routes, include_images=key not in CATEGORY_SECTIONS)
         reading = f'<section class="prose rich-body">{source_text}</section>' if source_text.strip() else ""
@@ -536,17 +572,23 @@ def archive_products(site, featured, noel):
         image = source_image(row["imagine_principala"])
         picture = f'<img src="{escape(image)}" width="640" height="480" alt="{escape(title)}">' if image else ""
         official = noel.get(key, [])
-        if official:
+        window_photos = window_profile_gallery(WINDOW_PROFILE_CODES[key]) if key in WINDOW_PROFILE_CODES else []
+        if window_photos:
+            picture = gallery_markup(base, window_photos, title, [label for _, label in WINDOW_GALLERY])
+        elif official:
             picture = gallery_markup(base, [photo.public for photo in official], title,
                                      [PHOTO_LABELS[photo.role] for photo in official], credit=True)
-        details = editorial(row["descriere_html"], row["url_vechi"], base, site.routes, include_images=not official)
+        details = editorial(row["descriere_html"], row["url_vechi"], base, site.routes,
+                            include_images=not (official or window_photos))
         parts = [f'<dt>{label}</dt><dd>{escape(row[field])}</dd>' for label, field in (
             ("Producător", "producator"), ("Material", "atr: Material"), ("Lungime (mm)", "atr: Lungime (mm)"),
             ("Înălțime (mm)", "atr: Înălțime (mm)"), ("Lățime (mm)", "atr: Lățime (mm)"),
             ("Aplicabilitate", "atr: Aplicabilitate")) if row[field]]
         tech = '<dl class="specs">' + "".join(parts) + "</dl>" if parts else ""
         product_data = {"@type": "Product", "name": title, "sku": row["cod_produs"], "url": url(path)}
-        if official:
+        if window_photos:
+            product_data["image"] = [url(photo) for photo in window_photos]
+        elif official:
             product_data["image"] = [url(photo.public) for photo in official]
         elif image:
             product_data["image"] = image
@@ -978,6 +1020,7 @@ def migration(site, featured):
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
+    copy_window_profiles()
     showroom_assets = OUT / "assets/showroom"
     showroom_assets.mkdir(exist_ok=True)
     for name, file in (
@@ -1007,12 +1050,14 @@ def main():
     product_data(site, OUT, noel)
     shutil.copyfile(REPO / "decoflair-film-brand/assets/logo-wide.png", OUT / "assets/logo-decoflair.png")
     items = list(products(site, noel))
-    (OUT / "catalog.js").write_text("window.catalog = " + json.dumps(items, ensure_ascii=False) + ";\n", encoding="utf-8")
+    item_ids = {item["id"] for item in items}
+    listed = items + [item for item in window_profile_cards(site) if item["id"] not in item_ids]
+    (OUT / "catalog.js").write_text("window.catalog = " + json.dumps(listed, ensure_ascii=False) + ";\n", encoding="utf-8")
     home(items, site)
-    category_pages(site, items)
+    category_pages(site, listed)
     for item in items:
         product_page(item)
-    supporting_pages(items)
+    supporting_pages(listed)
     archive_products(site, items, noel)
     service_pages(site)
     blog_pages(site)

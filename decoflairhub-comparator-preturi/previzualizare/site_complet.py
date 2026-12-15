@@ -92,15 +92,18 @@ def our_products(site, dump_items, packs, new_photos):
         while not pid and path in paths:
             path = path[:-1] + "-2/"
         paths.add(path)
-        photos, labels = [], []
+        code = B.WINDOW_PROFILE_CODES.get(pid)
+        photos = B.window_profile_gallery(code) if code else []
+        labels = [label for _, label in B.WINDOW_GALLERY] if code else []
         # poze noi cu tipul în nume (NA147-01-aplicare.jpg) înlocuiesc pozele vechi ale produsului
-        typed = [f for f in new_photos.get(x["c"], []) if f.stem.rsplit("-", 1)[-1] in B.PHOTO_LABELS]
+        typed = [f for f in new_photos.get(x["c"], [])
+                 if not code and f.stem.rsplit("-", 1)[-1] in B.PHOTO_LABELS]
         for i, f in enumerate(typed[:MAXIMG], 1):
             rel = f"assets/df/{x['c']}/{x['c']}-nou-{i:02d}.webp"
             save_image(f.read_bytes(), B.OUT / rel)
             photos.append(rel)
             labels.append(B.PHOTO_LABELS[f.stem.rsplit("-", 1)[-1]])
-        for f, t in ([] if typed else x["img"][:MAXIMG]):
+        for f, t in ([] if photos else x["img"][:MAXIMG]):
             uri = packs.get(f)
             if not uri:
                 continue
@@ -134,7 +137,8 @@ def our_products(site, dump_items, packs, new_photos):
         item = {
             "id": iid, "category": {"adezivi": "interior"}.get(x["root"], x["root"]), "name": short_name(x),
             "images": photos, "photo_labels": labels,
-            "section_photo": next((p for p, l in zip(photos, labels) if l == B.PHOTO_LABELS["sectiune"]), ""),
+            "section_photo": photos[-1] if code else
+                next((p for p, l in zip(photos, labels) if l == B.PHOTO_LABELS["sectiune"]), ""),
             "path": path, "sku": x["n"], "cents": round((x["p"] or 0) * 100),
             "old_url": site.products[pid]["url_vechi"] if pid else "", "stock": stock, "specs": {},
             "codes": list(dict.fromkeys(c for c in [x["c"]] + [v[k] for v in x["V"] for k in ("c", "n")] if c and c != x["n"])),
