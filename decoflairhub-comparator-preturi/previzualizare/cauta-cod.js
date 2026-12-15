@@ -41,7 +41,7 @@
       link.innerHTML = "<span><b></b><small></small></span><em></em>";
       link.querySelector("b").textContent = product.sku + (product.codes && product.codes[0] ? ` · ${product.codes[0]}` : "");
       link.querySelector("small").textContent = product.name;
-      link.querySelector("em").textContent = lei(product.cents);
+      link.querySelector("em").textContent = lei(product.promo_cents ?? product.cents);
       list.append(link);
     });
     if (query.length >= 2 && !found.length) list.innerHTML = '<p class="cod-nimic">Niciun produs cu acest cod.</p>';

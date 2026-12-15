@@ -31,10 +31,11 @@ function __dump(){sv.base='#/p/';const SI={};(SEO||[]).forEach((r,i)=>{if(r&&VC[
 const R=x=>sres(x,true);const out=[];
 for(const it of D.items){const sc=siteCat(it);const ext=isExt(it);
  const root=ext?'exterior':(it.niv==='ACC'||sc==='Adezivi și accesorii')?'adezivi':sc==='Riflaje acustice'?'riflaje':'interior';
- const p=price(it);const d=ext?0:(disc(it)||0);
- const V=(ext?nVars(it):(it.var||[])).map(v=>{const pp=ext?nVarPrice(it,{pf:p},v):v.pret;return{c:v.cod,n:nouVar(it,v.cod),nm:v.nume,p:pp,pr:!ext&&d&&pp?nRound(pp*(1-d/100)):null,ean:v.ean||'',stoc:/stoc/i.test(v.stoc||'')&&!/fara|epuizat/i.test(v.stoc||'')}});
+ const p=it.zona==='ext'&&it.niv==='ACC'?(S(it.k).p??it.var[0]?.pret??price(it)):price(it);
+ const d=ext?0:(disc(it)||0);
+ const V=(ext?nVars(it):(it.var||[])).map(v=>{const pp=ext?nVarPrice(it,{pf:p},v):v.pret;return{c:v.cod,n:nouVar(it,v.cod),nm:v.nume,p:pp,pr:!ext&&d&&pp?nRound(pp*(1-d/100)):null,ean:v.ean||'',slug:v.slug||'',stoc:/stoc/i.test(v.stoc||'')&&!/f[aă]r[aă]|epuizat/i.test(v.stoc||'')}});
  const i=SI[it.cod];const r=i!=null?SEO[i]:null;
- out.push({k:it.k,c:it.cod,n:nou(it),nm:it.nume,cat:sc,root,st:stat(it),l:listed(it),p,lp:it.pret,d,pr:ext?null:promo(it),img:(it.img||[]).map(x=>[x.f,x.t]),dim:it.dim||'',V,
+ out.push({k:it.k,c:it.cod,n:nou(it),nm:it.nume,cat:sc,root,zona:it.zona,st:stat(it),l:listed(it),p,lp:it.pret,d,pr:ext?null:promo(it),img:(it.img||[]).map(x=>[x.f,x.t]),dim:it.dim||'',V,
   h1:r?R(r.h1):'',t:r?R(r.t):'',m:r?R(r.m):'',s:r?R(r.s):'',b:r?r.b:'',dd:r?R(r.d):(it.var[0]&&it.var[0].desc)||'',faq:r&&r.faq?r.faq.map(q=>[R(q[0]),R(q[1])]):[],
   atr:r&&r.atr?r.atr.map(a=>[a[0],a[1],R(a[2])]):(it.var[0]&&it.var[0].atr||[]).map(a=>['',a[0],a[1]])})}
 return out}

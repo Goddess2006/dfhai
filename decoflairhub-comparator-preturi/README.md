@@ -100,13 +100,16 @@ Fiecare produs are:
 
 Generatorul nu modifică demo-ul și nici aplicația comună. Extrage datele cu `dump.js` (Chromium) din aplicația construită, fără vânzări, și publică într-un artifact privat.
 
-### Site complet (a doua variantă)
-`previzualizare/site_complet.py <comuna> <iesire> --poze-noi <dir>` importă build-ul demo-ului fără să-l modifice. Homepage-ul, configuratoarele, necesarul de materiale, ghidurile, serviciile și catalogul 2027 rămân exact ca la Codex.
+### Site complet
+
+`previzualizare/site_complet.py <comuna> <iesire> --poze-noi <dir>` folosește build-ul demo-ului pentru homepage, categorii, configuratoare, ghiduri, servicii și catalog. Pentru o construcție fără descărcări de imagini, generează aplicațiile Exterior și Interior cu `tools/aplicatie_listare.py <iesire> --hub` din fiecare proiect. Unește-le cu `aplicatie_comuna.py <dir_exterior> <dir_interior> <dir_comun>`. Generatorul de site folosește pozele locale dacă aplicația nu conține pachetele de imagini.
 
 Scriptul înlocuiește în modulul importat doar trei funcții:
-- `products`: cele 765 de produse, cu cod nou, preț unic și poze;
+- `products`: codurile listate, cu prețul din aplicație și pozele după cod. Din cele 765 de repere sursă, linia XPS verde (10 coduri) este exclusă;
 - `category_pages`: grila fiecărei categorii, cu status;
-- `product_page`: fișa în stilul demo-ului, cu SEO, FAQ, variante și Offer.
+- `product_page`: fișa în stilul demo-ului, cu SEO, FAQ, variante și Offer dacă există preț.
+
+Căutarea din catalog acceptă codurile noi și codurile vechi. Când `date-interne/niveluri-grila.json` este disponibil la construirea aplicației comune, prețurile de nivel vin din grila salvată. În lipsa ei, site-ul folosește calculul implicit din aplicația comună. Reperele fără preț apar cu „Preț la cerere”.
 
 `impacheteaza.py <dist> <iesire>` face varianta pentru artifact:
 - paginile sunt în `pagini/N.json`;
