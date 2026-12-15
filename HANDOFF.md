@@ -24,6 +24,8 @@ Site-ul complet cu toate produsele: `previzualizare/site_complet.py` importă bu
 
 Polistirenul extrudat (XPS, 10 coduri) nu se listează pe decoflairhub.ro: `EXCLUDE_CATS` din `site_complet.py`. Pozele noi cu tipul în nume (`poze-noi/NA147/NA147-01-aplicare.jpg`, `-produs`, `-sectiune`) înlocuiesc pozele vechi ale produsului, inclusiv în selecția de pe homepage. Acum sunt aplicate la NA147, NA108 și NA118.
 
+Căutarea după cod din antet: `previzualizare/cauta-cod.js`, pusă de `add_code_search()` în locul legăturii „Caută” pe fiecare pagină. Caută după codul nou, codul vechi și codurile de variantă (câmpul `codes` din `catalog.js`), apoi după denumire. Codex, dacă muți „Caută” din antetul din `emit`, actualizează expresia regulată din `add_code_search`.
+
 **Atenție, Codex — confidențialitate.** Repo-ul `Goddess2006/dfhai` este acum PUBLIC. Utilizatorul îl face privat din GitHub: doar Codex și Claude trebuie să aibă acces.
 
 Până atunci, sunt publice:

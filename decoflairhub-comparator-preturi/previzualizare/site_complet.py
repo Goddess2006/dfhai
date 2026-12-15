@@ -141,6 +141,7 @@ def our_products(site, dump_items, packs, new_photos):
                 next((p for p, l in zip(photos, labels) if l == B.PHOTO_LABELS["sectiune"]), ""),
             "path": path, "sku": x["n"], "cents": round((x["p"] or 0) * 100),
             "old_url": site.products[pid]["url_vechi"] if pid else "", "stock": stock, "specs": {},
+            "codes": list(dict.fromkeys(c for c in [x["c"]] + [v[k] for v in x["V"] for k in ("c", "n")] if c and c != x["n"])),
         }
         EXTRA[iid] = {**x, "cat_id": CAT_ID.get(x["cat"], "144" if x["root"] == "exterior" else "136")}
         if x["s"]:
@@ -164,6 +165,7 @@ def install(dump_items, packs, new_photos):
                         "name": re.sub(r"\b" + re.escape(old) + r"\b", o["sku"], item["name"])}
                 if any("-nou-" in f for f in o["images"]):  # pozele noi înlocuiesc și pozele din selecția demo
                     item.update({k: o[k] for k in ("images", "photo_labels", "section_photo")})
+                item["codes"] = o["codes"]
                 EXTRA[item["id"]]["demo"] = True
             merged.append(item)
         missing = [o for o in ours.values() if o["images"][0].endswith(".svg")]
@@ -347,6 +349,43 @@ TRAIL = None
 ORIGINAL_PRODUCT_PAGE = B.product_page
 
 
+SEARCH_CSS = """
+.df-cauta{position:relative}
+.df-cauta input{width:15rem;max-width:42vw;padding:.45rem .7rem;border:1px solid #c9c6b8;border-radius:999px;background:#fff;font:inherit;font-size:.9rem}
+.df-cauta input:focus{outline:2px solid #3f4a35;outline-offset:1px}
+.df-cauta [data-cod-results]{position:absolute;right:0;top:calc(100% + .4rem);z-index:50;width:min(26rem,92vw);background:#fff;
+  border:1px solid #d9d6c8;border-radius:.5rem;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:.3rem;max-height:70vh;overflow:auto}
+.df-cauta [data-cod-results] a{display:flex;gap:.8rem;justify-content:space-between;align-items:center;padding:.55rem .6rem;border-radius:.35rem;
+  color:inherit;text-decoration:none}
+.df-cauta [data-cod-results] a:hover,.df-cauta [data-cod-results] a[aria-selected=true]{background:#f1efe6}
+.df-cauta [data-cod-results] span{display:flex;flex-direction:column;min-width:0}
+.df-cauta [data-cod-results] small{color:#565a50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df-cauta [data-cod-results] em{font-style:normal;font-weight:600;white-space:nowrap}
+.df-cauta .cod-nimic{margin:.5rem .6rem;color:#565a50}
+@media (max-width:760px){.df-cauta input{width:9.5rem}
+  .df-cauta [data-cod-results]{position:fixed;left:.5rem;right:.5rem;width:auto;top:var(--cod-top,7rem)}}
+"""
+
+
+def add_code_search(out):
+    """Bara de căutare după cod în antetul fiecărei pagini (în locul legăturii „Caută”)."""
+    shutil.copy(HERE / "cauta-cod.js", out / "cauta-cod.js")
+    with open(out / "store.css", "a", encoding="utf-8") as f:
+        f.write(SEARCH_CSS)
+    link = re.compile(r'<a href="((?:\.\./)*)catalog/index\.html">Caută</a>')
+    script = re.compile(r'(<script src="((?:\.\./)*)showroom\.js" defer></script>)')
+    for page in out.rglob("index.html"):
+        html = page.read_text(encoding="utf-8")
+        new = link.sub(lambda m: (
+            f'<form class="df-cauta" role="search" data-cod-search action="{m[1]}catalog/index.html">'
+            '<input type="search" name="q" placeholder="Caută după cod, ex. DFA147" aria-label="Caută produsul după cod" '
+            'autocomplete="off" role="combobox" aria-expanded="false" aria-controls="df-cod-rezultate">'
+            '<div id="df-cod-rezultate" role="listbox" data-cod-results hidden></div></form>'), html, count=1)
+        new = script.sub(lambda m: m[1] + f'\n<script src="{m[2]}cauta-cod.js" defer></script>', new, count=1)
+        if new != html:
+            page.write_text(new, encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("comuna")
@@ -386,6 +425,7 @@ def main():
         return out
     B.products = products_with_paths
     B.main()
+    add_code_search(B.OUT)
     print("gata:", B.OUT, len(B.RENDERED), "pagini")
 
 
