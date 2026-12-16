@@ -1,0 +1,481 @@
+/* Foaia „Decizie decoflairhub.ro” din aplicația comună de listare.
+   Ce punem pe site: vânzări, prezența în lanțurile DIY, marjă, roluri (vedetă / best-seller / nou / scos), prețuri,
+   kituri fereastră 3+1 cu kit de montaj și reguli. Datele (decizie.json, decizie-poze.json) au vânzări și costuri:
+   există doar în aplicația privată din Claude, nu în repo și nu în varianta HTML de trimis.
+   Salvare: colecțiile decizii, decizie-kituri și documentul stare/decizie din baza aplicației. */
+(() => {
+const $ = s => document.querySelector(s);
+const box = () => document.getElementById('decv');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const lei = v => v == null ? '—' : Number(v).toLocaleString('ro-RO', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const kLei = v => v >= 1e6 ? (v / 1e6).toLocaleString('ro-RO', {maximumFractionDigits: 2}) + ' mil.' : v >= 1e3 ? Math.round(v / 1e3).toLocaleString('ro-RO') + ' mii' : Math.round(v).toLocaleString('ro-RO');
+// terminație ,90 cu pas de 1 leu (62,09 → 61,90): prețul rămâne lângă reper, nu 2 lei sub el
+const p90 = x => x > 10 ? Math.round((Math.floor(x + 0.1) - 0.1) * 100) / 100 : Math.round(x * 100) / 100;
+const ROLES = {vedeta: 'Vedetă', bs: 'Best-seller', gama: 'În gamă', nou: 'Nou', scoate: 'Scoate'};
+const DEF = {ved: 2, diy: 0, disc: 10, kdisc: 12, marj: 2, quota: {}};
+// kitul de montaj exterior (exclusiv exterior): lipire ADRo-Fix, îmbinare ADRo-Kit A+B, finisare ADRo-Quartz
+const MONTAJ = [['Adro-Fix1.5', 'lipire'], ['ADRo-Kit A+B', 'îmbinare'], ['Adro-Quartz1.5', 'finisare']];
+const id = k => k.replace(/[^A-Za-z0-9_-]/g, '_');
+
+const NFX = {};
+let rows = [], pics = {}, dec = {}, kits = {}, set = structuredClone(DEF), lant = {}, byK = {};
+let tab = 'analiza', limit = 120, sort = {k: 's', d: -1}, loaded = null, db = null, dbTried = false, downloads = null, desktop = null;
+const F = {q: '', z: '', f: '', r: '', d: false, o: false, lz: ''};
+
+const sales = r => r.s[2] + r.s[3];
+const quota = r => set.quota[r.fam] ?? r.q;
+function rec(r) {
+  if (r.nou) return 'nou';
+  if (r.use) return r.fx || sales(r) > 0 ? 'bs' : 'scoate';  // adezivi și scule: în gamă, fără rol de vedetă
+  if (r.fx) return sales(r) > 0 && r.rk <= set.ved ? 'vedeta' : 'bs';
+  if (sales(r) <= 0) return 'scoate';
+  if (r.rk <= set.ved) return 'vedeta';
+  return r.rk2 <= quota(r) - (NFX[r.z + r.fam] || 0) ? 'bs' : 'scoate';  // codurile cerute ocupă locuri din cotă
+}
+const role = r => dec[r.k]?.r || rec(r);
+const kept = r => role(r) !== 'scoate';
+function target(r) {
+  if (!r.p || r.z !== 'Exterior' || role(r) !== 'vedeta') return r.p;
+  const ref = [r.p];
+  if (r.ded) ref.push(r.ded[0] * (1 + set.diy / 100));
+  if (r.tg && r.tg[0]) ref.push(r.tg[0]);
+  const floor = r.cost ? r.cost * 1.21 * set.marj : r.p * 0.8;
+  const t = p90(Math.min(...ref));
+  return t >= floor ? t : p90(floor + 5);
+}
+// interior: prețul de listă rămâne; Noël & Marquet nu se atinge deloc, celelalte vedete au doar discount (max. 20%)
+const disc = r => r.z !== 'Interior' || r.nmc ? 0 : Math.min(20, dec[r.k]?.disc ?? (role(r) === 'vedeta' ? set.disc : 0));
+function price(r) {
+  if (!r) return null;
+  if (r.z === 'Interior') return r.p ? Math.round(r.p * (1 - disc(r) / 100) * 100) / 100 : null;
+  return dec[r.k]?.p ?? target(r);
+}
+const diyTxt = r => {
+  const parts = [];
+  if (r.ded) parts.push('Dedeman ' + lei(r.ded[0]));
+  for (const [k, v] of Object.entries(r.ch || {})) parts.push((lant[k] || k) + ' ' + Math.round(v[0] + v[1]).toLocaleString('ro-RO') + ' buc.');
+  return parts;
+};
+const pic = r => r && pics[r.img] ? `<img class="dz-pic" src="${pics[r.img]}" alt="" loading="lazy">` : '<span class="dz-pic"></span>';
+const toast = t => { const e = $('#dzToast'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1900); };
+
+const CSS = `
+.decv{--dz-acc:light-dark(#b54708,#ffa45c);--dz-accbg:light-dark(#fff1e6,#3a2414);--dz-card:var(--bg);background:var(--panel)}
+.decv .dz-wrap{max-width:1400px;margin:0 auto;padding:16px max(2vw,14px) 60px}
+.decv h2{font-size:clamp(22px,2.6vw,30px)}
+.decv .dz-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end}
+.decv .dz-head p{margin:6px 0 0;color:var(--mute);max-width:90ch}
+.decv .dz-btns{display:flex;gap:8px;flex-wrap:wrap}
+.decv .dz-btn{min-height:38px;padding:7px 13px;border:1px solid var(--line);background:var(--dz-card);border-radius:6px;font-weight:600;font-size:14px}
+.decv .dz-btn.pri{background:var(--pick);border-color:var(--pick);color:var(--bg)}
+.decv .dz-scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 0}
+.decv .dz-scale div{background:var(--dz-card);padding:10px 14px}
+.decv .dz-scale b{display:block;font:700 clamp(20px,2.2vw,26px)/1.1 Archivo,Inter;font-variant-numeric:tabular-nums}
+.decv .dz-scale span{color:var(--mute);font-size:13px}
+.decv .dz-scale .hot b{color:var(--dz-acc)}
+.decv .dz-meter{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.decv .dz-meter i{display:block;height:100%;background:var(--dz-acc)}
+.decv .dz-tabs{display:flex;gap:4px;margin:16px 0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.decv .dz-tabs button{flex:none;border:0;background:none;padding:9px 14px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.decv .dz-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--dz-acc)}
+.decv .dz-status{font-size:13px;color:var(--mute)}
+.decv .dz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.decv .dz-bar input,.decv .dz-bar select{min-height:38px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--dz-card);font-size:15px}
+.decv .dz-bar input[type=search]{flex:1 1 220px}
+.decv .dz-bar label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.decv .dz-note{color:var(--mute);font-size:13px;margin:0 0 10px}
+.decv .dz-scroll{overflow-x:auto}
+.decv table{width:100%;border-collapse:collapse;background:var(--dz-card);border:1px solid var(--line)}
+.decv th,.decv td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:14px}
+.decv th{font-size:12px;color:var(--mute);font-weight:600;background:var(--sand);white-space:nowrap}
+.decv th button{all:unset;cursor:pointer}.decv th button:hover{color:var(--ink)}
+.decv .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.decv .dz-pic{width:46px;height:46px;border-radius:4px;background:var(--sand);object-fit:cover;display:block}
+.decv .dz-code b{display:block;font-family:Archivo,Inter}.decv .dz-code small{color:var(--mute)}
+.decv .dz-nm{max-width:32ch;line-height:1.3}.decv .dz-nm small{display:block;color:var(--mute)}
+.decv .dz-chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--sand);white-space:nowrap;margin:1px 0}
+.decv .dz-chip.diy{background:var(--dz-accbg);color:var(--dz-acc)}
+.decv .dz-chip.nmc{background:var(--pickbg);color:var(--pick)}
+.decv .dz-chip.ved{background:var(--dz-acc);color:var(--bg)}
+.decv .dz-rel{display:inline-block;height:6px;border-radius:3px;background:var(--dz-acc);vertical-align:middle;margin-right:6px}
+.decv select.dz-role{min-height:34px;border-radius:6px;border:1px solid var(--line);padding:3px 6px;background:var(--dz-card);font-size:14px}
+.decv select.dz-role[data-r=vedeta]{border-color:var(--dz-acc);color:var(--dz-acc);font-weight:600}
+.decv select.dz-role[data-r=scoate]{color:var(--mute);text-decoration:line-through}
+.decv select.dz-role[data-ovr]{box-shadow:inset 3px 0 0 var(--pick)}
+.decv input.dz-price{width:90px;min-height:34px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;background:var(--dz-card);font-size:15px}
+.decv input.dz-price[data-ovr]{border-color:var(--pick);box-shadow:inset 3px 0 0 var(--pick)}
+.decv tr.out td{opacity:.5}
+.decv .dz-why{font-size:12px;color:var(--mute);max-width:28ch}
+.decv .dz-more{display:block;margin:12px auto}
+.decv .dz-fam{margin:20px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.decv .dz-fam h3{font-size:19px}.decv .dz-fam span{color:var(--mute);font-size:13px}.decv .dz-fam .over{color:var(--dz-acc);font-weight:600}
+.decv .dz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.decv .dz-kit{background:var(--dz-card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:9px;align-content:start}
+.decv .dz-kit.montaj{border-color:var(--dz-acc)}
+.decv .dz-kit h3{font-size:17px}
+.decv .dz-pair{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center}
+.decv .dz-kit select,.decv .dz-kit input[type=number]{min-height:36px;border:1px solid var(--line);border-radius:6px;padding:3px 7px;background:var(--dz-card);font-size:15px;width:100%}
+.decv .dz-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.decv .dz-nums label{font-size:12px;color:var(--mute);display:grid;gap:2px}
+.decv .dz-kit .dz-chk{display:flex;gap:7px;align-items:center;font-size:14px}
+.decv .dz-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:9px}
+.decv .dz-tot b{font:700 24px Archivo,Inter;color:var(--dz-acc);white-space:nowrap}
+.decv .dz-tot del,.decv .dz-tot small{color:var(--mute)}
+.decv .dz-x{justify-self:end;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
+.decv .dz-mlist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.decv .dz-mlist li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
+.decv .dz-mlist input{width:56px}
+.decv .dz-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.decv .dz-rules label{background:var(--dz-card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.decv .dz-rules input{width:84px;min-height:36px;border:1px solid var(--line);border-radius:6px;padding:3px 7px;background:var(--panel);font-size:15px;text-align:right}
+.decv .dz-panel{background:var(--dz-card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.decv .dz-panel ul{margin:6px 0 0;padding-left:18px}.decv .dz-panel li{margin:3px 0}
+.decv .dz-new{background:var(--pickbg);border-radius:6px;padding:6px 9px;font-size:12px;color:var(--ink);margin-top:4px;max-width:34ch}
+.dz-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 15px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.dz-toast.on{opacity:1}
+.decv dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:min(580px,94vw)}
+.decv dialog textarea{width:100%;min-height:220px;font:12px/1.4 ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px}
+@media(max-width:700px){.decv .dz-stack thead{display:none}.decv .dz-stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.decv .dz-stack td{display:flow-root;border:0;padding:3px 9px;padding-inline-start:8.5em;text-align:start}.decv .dz-stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.decv .dz-stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){.dz-toast{transition:none}}`;
+
+function shell() {
+  if (box().dataset.ready) return;
+  box().dataset.ready = '1';
+  const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
+  const t = document.createElement('div'); t.className = 'dz-toast'; t.id = 'dzToast'; t.setAttribute('role', 'status'); document.body.append(t);
+  box().innerHTML = `<div class="dz-wrap">
+    <div class="dz-head"><div><h2>Ce punem pe decoflairhub.ro</h2>
+      <p>Site curat, pentru prima alegere a clientului: din fiecare familie, ce se vinde. Alegi rolul și prețul fiecărui cod; listarea finală, kiturile și cifrele de sus se refac pe loc. Exteriorul se vinde cu kitul de montaj ADRo, interiorul Noël & Marquet păstrează prețul de listă.</p></div>
+      <div class="dz-btns"><button class="dz-btn" id="dzInstall" hidden type="button">Instalează pe desktop</button><button class="dz-btn" id="dzExport" type="button">Exportă pentru Codex</button></div></div>
+    <div class="dz-scale" id="dzScale"></div><div class="dz-meter" title="Vânzări acoperite de codurile listate"><i id="dzCover"></i></div>
+    <div class="dz-tabs" role="group" aria-label="Foaia de decizie">${[['analiza', 'Analiză'], ['listare', 'Listare finală'], ['kituri', 'Kituri'], ['reguli', 'Reguli']].map(([k, v]) => `<button type="button" data-dzt="${k}" aria-pressed="${k === tab}">${v}</button>`).join('')}<span style="flex:1"></span><span class="dz-status" id="dzStatus">Se încarcă…</span></div>
+    <div id="dzBody"></div></div>
+    <dialog id="dzDlg"><h3 style="margin-top:0">Deciziile, pentru Codex</h3><p class="dz-note">Codex le vede în repo, în <code>decoflairhub-comparator-preturi/decizie-listare/decizii.json</code> (fără vânzări și costuri). Spune-i lui Claude „sincronizează deciziile” sau salvează fișierul de mai jos.</p><textarea id="dzDlgT" readonly></textarea><p class="dz-bar"><button class="dz-btn pri" id="dzDlgSave" type="button">Salvează fișierul</button><button class="dz-btn" id="dzDlgCopy" type="button">Copiază</button><button class="dz-btn" id="dzDlgX" type="button">Închide</button></p></dialog>`;
+  box().addEventListener('click', onClick);
+  box().addEventListener('change', onChange);
+  box().addEventListener('input', onInput);
+}
+
+/* —— cifrele de sus —— */
+function scale() {
+  const K = rows.filter(kept), tot = rows.reduce((a, r) => a + sales(r), 0) || 1, cov = K.reduce((a, r) => a + sales(r), 0) / tot;
+  const ext = K.filter(r => r.z === 'Exterior').length;
+  const cells = [[K.length + ' / ' + rows.length, 'coduri listate', 1], [ext, 'exterior'], [K.length - ext, 'interior'], [K.filter(r => role(r) === 'vedeta').length, 'vedete'],
+    [K.filter(r => role(r) === 'nou').length, 'produse noi'], [Math.round(cov * 100) + '%', 'din vânzări acoperite', 1], [Object.keys(kits).length, 'kituri fereastră'], [Object.keys(dec).length, 'alegeri ale tale']];
+  $('#dzScale').innerHTML = cells.map(([b, s, h]) => `<div class="${h ? 'hot' : ''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#dzCover').style.width = (cov * 100).toFixed(1) + '%';
+}
+
+/* —— analiză —— */
+function filtered() {
+  const q = F.q.trim().toLowerCase();
+  return rows.filter(r => (!F.z || r.z === F.z) && (!F.f || r.z + '|' + r.fam === F.f) && (!F.r || role(r) === F.r) &&
+    (!F.d || r.ded || Object.keys(r.ch || {}).length) && (!F.o || dec[r.k]) && (!q || (r.c + ' ' + r.n + ' ' + r.nm).toLowerCase().includes(q)));
+}
+function sorted(list) {
+  const key = {c: r => r.n, s: r => sales(r), rk: r => r.z + r.fam + String(r.rk).padStart(4, '0')}[sort.k];
+  return list.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * sort.d; });
+}
+function whyTxt(r) {
+  if (r.nou) return 'Produs nou. ' + (r.calc || '');
+  if (r.use) return 'Montaj: ' + r.use + (r.fx ? '. Se listează mereu, ca produsele să se poată monta.' : '.');
+  const s = sales(r), share = r.sh + '% din familie';
+  if (r.fx && s <= 0) return 'Cerut pe site.';
+  if (s <= 0) return 'Fără vânzări în 2025 și 2026.';
+  if (r.rk <= set.ved) return `Locul ${r.rk} în familie, ${share}.` + (r.ded ? ' E și la Dedeman: preț aliniat, câștigul vine din kit.' : '') + (r.fx ? ' Cerut pe site.' : '');
+  if (r.fx) return `Cerut pe site (locul ${r.rk}, ${share}).`;
+  if (rec(r) !== 'scoate') return `Locul ${r.rk}, în cota de ${quota(r)}; ${share}.`;
+  return `Locul ${r.rk}, peste cota de ${quota(r)}` + (NFX[r.z + r.fam] ? ` (${NFX[r.z + r.fam]} locuri sunt ale codurilor cerute).` : '.');
+}
+const FAMTOP = {};
+function rowHtml(r) {
+  const ro = role(r), pr = price(r), d = dec[r.k] || {};
+  const top = FAMTOP[r.z + r.fam] ||= Math.max(...rows.filter(x => x.z === r.z && x.fam === r.fam).map(sales), 1);
+  const marg = r.cost && pr ? (pr / 1.21 / r.cost).toFixed(1) + '×' : '';
+  const why = d.note || (ro === rec(r) ? whyTxt(r) : 'Ales de tine (recomandat: ' + ROLES[rec(r)] + ')');
+  let pc;
+  if (r.z === 'Interior' && r.nmc) pc = `${lei(r.p)}<br><span class="dz-chip nmc">Noël & Marquet · fix</span>`;
+  else if (r.z === 'Interior') pc = `${lei(r.p)}<br><label class="dz-note" style="margin:0">discount <input class="dz-price" style="width:54px" type="number" min="0" max="20" step="1" data-dzdisc="${esc(r.k)}" value="${disc(r)}" ${d.disc != null ? 'data-ovr' : ''}>%</label>`;
+  else pc = `<input class="dz-price" type="number" step="0.1" min="0" data-dzprice="${esc(r.k)}" value="${pr ?? ''}" ${d.p != null ? 'data-ovr' : ''} aria-label="Preț ${esc(r.n)}">${r.p && pr && Math.abs(pr - r.p) > .005 ? `<br><small class="dz-note">nivel ${lei(r.p)}</small>` : ''}`;
+  return `<tr class="${ro === 'scoate' ? 'out' : ''}" data-k="${esc(r.k)}">
+    <td>${pic(r)}</td>
+    <td class="dz-code"><b>${esc(r.n)}</b><small>${esc(r.c)}</small></td>
+    <td class="dz-nm">${esc(r.nm)}<small>${esc(r.z)} · ${esc(r.fam)}${r.dim ? ' · ' + esc(r.dim) : ''}${r.b ? ' · ' + esc(r.b) : ''}</small>${r.nou ? `<div class="dz-new">${esc(r.ref || '')}</div>` : ''}</td>
+    <td class="num"><span class="dz-rel" style="width:${Math.max(2, 44 * sales(r) / top).toFixed(0)}px"></span>${kLei(sales(r))}<br><small class="dz-note">${r.s[0] + r.s[1] ? Math.round(r.s[0] + r.s[1]).toLocaleString('ro-RO') + ' buc.' : ''}</small></td>
+    <td class="num">${sales(r) > 0 ? r.rk + ' / ' + quota(r) : '—'}</td>
+    <td>${diyTxt(r).map(t => `<span class="dz-chip diy">${esc(t)}</span>`).join(' ')}</td>
+    <td class="num">${r.cost ? lei(r.cost) + '<br><small class="dz-note">' + marg + '</small>' : ''}</td>
+    <td class="num">${pc}</td>
+    <td style="font-size:12px;max-width:16ch">${esc(r.mt || r.use || '')}</td>
+    <td><select class="dz-role" data-dzrole="${esc(r.k)}" data-r="${ro}" ${d.r ? 'data-ovr' : ''} aria-label="Rol ${esc(r.n)}">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${k === ro ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+    <td class="dz-why">${esc(why)}</td></tr>`;
+}
+function renderAnaliza() {
+  const fams = [...new Set(rows.map(r => r.z + '|' + r.fam))].sort();
+  $('#dzBody').innerHTML = `<div class="dz-bar">
+      <input type="search" id="dzQ" placeholder="Caută cod nou, cod vechi sau denumire" aria-label="Caută" value="${esc(F.q)}">
+      <select id="dzZ" aria-label="Zonă"><option value="">Exterior și interior</option>${['Exterior', 'Interior'].map(z => `<option ${F.z === z ? 'selected' : ''}>${z}</option>`).join('')}</select>
+      <select id="dzF" aria-label="Familie"><option value="">Toate familiile</option>${fams.map(f => `<option value="${esc(f)}" ${F.f === f ? 'selected' : ''}>${esc(f.replace('|', ' · '))}</option>`).join('')}</select>
+      <select id="dzR" aria-label="Rol"><option value="">Toate rolurile</option>${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${F.r === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <label><input type="checkbox" id="dzD" ${F.d ? 'checked' : ''}> doar în DIY</label><label><input type="checkbox" id="dzO" ${F.o ? 'checked' : ''}> doar modificate de mine</label></div>
+    <p class="dz-note">Vânzări = lei fără TVA, toate canalele (2025 întreg + 2026 la zi). „Rol” pornește de la recomandare; o schimbare a ta are bară albastră și rămâne salvată. „Montaj” = cu ce se montează pe site.</p>
+    <div class="dz-scroll"><table class="dz-stack" id="dzTab"><thead><tr><th></th><th><button type="button" data-dzs="c">Cod</button></th><th>Produs</th><th class="num"><button type="button" data-dzs="s">Vânzări</button></th>
+      <th class="num"><button type="button" data-dzs="rk">Loc</button></th><th>Lanțuri DIY</th><th class="num">Cost · marjă</th><th class="num">Preț site</th><th>Montaj</th><th>Rol</th><th>De ce</th></tr></thead><tbody></tbody></table></div>
+    <button class="dz-btn dz-more" id="dzMore" type="button"></button>`;
+  rowsAnaliza();
+}
+function rowsAnaliza() {
+  const list = sorted(filtered());
+  $('#dzTab tbody').innerHTML = list.slice(0, limit).map(rowHtml).join('') || '<tr><td colspan="11" class="dz-note">Nimic pentru filtrele alese.</td></tr>';
+  $('#dzMore').hidden = list.length <= limit;
+  $('#dzMore').textContent = `Arată mai multe (${list.length - limit} rămase)`;
+}
+
+/* —— listarea finală —— */
+const sheetRows = () => rows.filter(r => kept(r) && (!F.lz || r.z === F.lz));
+function renderListare() {
+  const groups = {};
+  for (const r of sheetRows()) (groups[r.z + ' · ' + r.fam] ||= []).push(r);
+  $('#dzBody').innerHTML = `<div class="dz-bar"><select id="dzLZ" aria-label="Zonă"><option value="">Exterior și interior</option>${['Exterior', 'Interior'].map(z => `<option ${F.lz === z ? 'selected' : ''}>${z}</option>`).join('')}</select>
+      <button class="dz-btn" id="dzCsv" type="button">Descarcă foaia (CSV)</button><button class="dz-btn" id="dzCopy" type="button">Copiază foaia pentru Excel</button></div>
+    <p class="dz-note">Doar codurile păstrate, pe familii, cu prețul final și cu ce se montează. Peste cotă apare cu portocaliu. Interiorul Noël & Marquet păstrează prețul de listă.</p>` +
+    (Object.keys(groups).sort().map(g => {
+      const list = groups[g].sort((a, b) => (a.nou || 0) - (b.nou || 0) || a.rk - b.rk), q = quota(list[0]), over = list.length > q;
+      return `<div class="dz-fam"><h3>${esc(g)}</h3><span class="${over ? 'over' : ''}">${list.length} coduri${over ? ' · peste cota de ' + q : ' din cota de ' + q}</span><span>${kLei(list.reduce((a, r) => a + sales(r), 0))} lei vânzări</span></div>
+      <div class="dz-scroll"><table class="dz-stack"><thead><tr><th></th><th>Cod</th><th>Produs</th><th>Rol</th><th class="num">Preț final</th><th>Montaj</th><th>DIY</th><th>În kit</th></tr></thead><tbody>${list.map(r => {
+        const nk = Object.values(kits).filter(k => k.a === r.k || k.s === r.k).length, pr = price(r);
+        return `<tr><td>${pic(r)}</td><td class="dz-code"><b>${esc(r.n)}</b><small>${esc(r.c)}</small></td><td class="dz-nm">${esc(r.nm)}</td>
+          <td><span class="dz-chip ${role(r) === 'vedeta' ? 'ved' : ''}">${ROLES[role(r)]}</span>${r.nmc ? ' <span class="dz-chip nmc">N&M</span>' : ''}</td>
+          <td class="num"><b>${lei(pr)}</b>${r.p && pr && Math.abs(r.p - pr) > .01 ? `<br><small class="dz-note"><del>${lei(r.p)}</del></small>` : ''}</td>
+          <td style="font-size:12px">${esc(r.mt || r.use || '')}</td><td>${r.ded ? `<span class="dz-chip diy">Dedeman ${lei(r.ded[0])}</span>` : ''}</td><td>${nk ? nk + (nk > 1 ? ' kituri' : ' kit') : ''}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
+    }).join('') || '<p class="dz-note">Niciun cod păstrat.</p>');
+}
+function sheetCsv(sep) {
+  const head = ['zona', 'familie', 'cod_nou', 'cod_vechi', 'denumire', 'rol', 'pret_final', 'pret_nivel_sau_lista', 'discount_%', 'montaj', 'dedeman', 'nota'];
+  const q = v => sep === '\t' ? String(v ?? '').replace(/\s+/g, ' ') : `"${String(v ?? '').replace(/"/g, '""')}"`;
+  return [head.join(sep), ...sheetRows().sort((a, b) => (a.z + a.fam).localeCompare(b.z + b.fam) || a.rk - b.rk).map(r =>
+    [r.z, r.fam, r.n, r.c, r.nm, ROLES[role(r)], price(r) ?? '', r.p ?? '', disc(r) || '', r.mt || r.use || '', r.ded ? r.ded[0] : '', dec[r.k]?.note || (r.nou ? r.calc : '')].map(q).join(sep))].join('\n');
+}
+
+/* —— kituri —— */
+const ancs = () => rows.filter(r => r.fam === 'Ancadramente' && kept(r));
+const sols = () => rows.filter(r => r.fam === 'Solbancuri' && kept(r));
+const mont = () => kits.montaj || {q: {}, disc: 10};
+function montajPrice() {
+  const m = mont();
+  const full = MONTAJ.reduce((a, [k]) => a + (m.q?.[k] ?? 1) * (price(byK[k]) || 0), 0);
+  return [full, p90(full * (1 - (m.disc ?? 10) / 100))];
+}
+function kitPrice(k) {
+  const a = byK[k.a], s = byK[k.s];
+  if (!a || !s) return [0, 0, 0];
+  const full = (k.qa ?? 3) * (price(a) || 0) + (k.qs ?? 1) * (price(s) || 0);
+  const [mf, mp] = k.m === false ? [0, 0] : montajPrice();
+  return [full + mf, p90(full * (1 - (k.disc ?? set.kdisc) / 100) + mp), mp];
+}
+function pairFor(a) {
+  const c = sols().filter(s => s.w && a.w && s.w >= a.w + 10).sort((x, y) => x.w - y.w || sales(y) - sales(x));
+  return (c.length ? c.filter(s => s.w - c[0].w <= 15).sort((x, y) => sales(y) - sales(x))[0] : null) || sols().sort((x, y) => sales(y) - sales(x))[0];
+}
+function renderKituri() {
+  const opt = (list, sel) => list.sort((x, y) => sales(y) - sales(x)).map(r => `<option value="${esc(r.k)}" ${r.k === sel ? 'selected' : ''}>${esc(r.n)} · ${esc((r.dim || '').replace(/\s*L = .*$/, ''))} · ${lei(price(r))}</option>`).join('');
+  const m = mont(), [mf, mp] = montajPrice();
+  const win = Object.entries(kits).filter(([kid]) => kid !== 'montaj').sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
+  $('#dzBody').innerHTML = `<div class="dz-panel"><h3>Kit fereastră: 3 ancadramente + 1 solbanc, cu kit de montaj</h3>
+      <p class="dz-note" style="margin:4px 0 0">Trei bare de ancadrament îmbracă fereastra pe trei laturi, solbancul o închide jos. Pachetul are preț promo, ca să câștige comparația cu raftul DIY fără să coborâm prețul pe bucată. La exterior se adaugă kitul de montaj ADRo: Fix (lipire), Kit A+B (îmbinare), Quartz (finisare); kitul e doar pentru exterior.</p></div>
+    <div class="dz-bar"><button class="dz-btn pri" id="dzSuggest" type="button">Propune kituri pentru vedete și best-selleri</button><button class="dz-btn" id="dzAddKit" type="button">Kit nou</button></div>
+    <div class="dz-grid">
+      <article class="dz-kit montaj"><h3>Kit montaj exterior ADRo</h3><ul class="dz-mlist">${MONTAJ.map(([k, u]) => { const r = byK[k]; return `<li>${pic(r)}<span><b>${esc(r ? r.nm : k)}</b><br><small class="dz-note">${u} · ${lei(price(r))} lei</small></span><input type="number" min="0" max="10" data-dzmq="${esc(k)}" value="${m.q?.[k] ?? 1}" aria-label="Bucăți ${esc(k)}"></li>`; }).join('')}</ul>
+        <div class="dz-nums" style="grid-template-columns:1fr"><label>Reducere kit montaj %<input type="number" min="0" max="40" data-dzmd="1" value="${m.disc ?? 10}"></label></div>
+        <div class="dz-tot"><span>Kit montaj<br><del>${lei(mf)} lei</del></span><b>${lei(mp)} lei</b></div></article>
+      ${win.map(([kid, k]) => {
+        const [full, promo] = kitPrice(k), a = byK[k.a], s = byK[k.s];
+        return `<article class="dz-kit" data-dzkit="${esc(kid)}">
+          <div class="dz-pair">${pic(a)}<select data-f="a" aria-label="Ancadrament">${opt(ancs(), k.a)}</select>${pic(s)}<select data-f="s" aria-label="Solbanc">${opt(sols(), k.s)}</select></div>
+          <div class="dz-nums"><label>Ancadramente<input type="number" min="1" max="12" data-f="qa" value="${k.qa ?? 3}"></label><label>Solbancuri<input type="number" min="1" max="4" data-f="qs" value="${k.qs ?? 1}"></label><label>Reducere %<input type="number" min="0" max="40" data-f="disc" value="${k.disc ?? set.kdisc}"></label></div>
+          <label class="dz-chk"><input type="checkbox" data-f="m" ${k.m === false ? '' : 'checked'}> cu kit de montaj exterior (${lei(mp)} lei)</label>
+          <div class="dz-tot"><span>Kit ${esc(a?.n || '')} + ${esc(s?.n || '')}<br><del>${lei(full)} lei</del></span><b>${lei(promo)} lei</b></div>
+          <button class="dz-x" type="button" data-dzdel="${esc(kid)}">Șterge kitul</button></article>`;
+      }).join('')}</div>
+    ${win.length ? '' : '<p class="dz-note">Niciun kit fereastră încă. „Propune kituri” face câte unul pentru fiecare ancadrament vedetă sau best-seller.</p>'}`;
+}
+
+/* —— reguli —— */
+function renderReguli() {
+  const r1 = [['ved', 'Vedete pe familie', 0, 5, 1], ['diy', 'Vedete față de Dedeman (%)', -10, 10, 1], ['marj', 'Prag de marjă (× cost)', 1.2, 4, 0.1],
+    ['disc', 'Discount vedete interior, fără N&M (%)', 0, 20, 1], ['kdisc', 'Reducere kit fereastră implicită (%)', 0, 40, 1]];
+  const fams = [...new Map(rows.map(r => [r.z + ' · ' + r.fam, r])).values()].sort((a, b) => (a.z + a.fam).localeCompare(b.z + b.fam));
+  $('#dzBody').innerHTML = `<div class="dz-panel"><h3>Cum recomandă foaia</h3><ul>
+      <li>În fiecare familie, codurile se ordonează după vânzări (2025 + 2026 la zi, toate canalele; codurile se potrivesc și cu spații sau liniuțe diferite, ex. FUGA PANEL 1).</li>
+      <li>Primele ${set.ved} devin vedete, apoi best-selleri până la cota familiei; restul și tot ce n-a vândut nimic se scot.</li>
+      <li>Se listează mereu: NCL113, NCL114 (colțare, la prețul clasei NCL106 / NCL107), FUGA PANEL 1 de 4 cm, produsele noi FUGA PANEL 1 și SIDING PANEL 1 de 3 cm, kitul de montaj exterior și adezivii de interior.</li>
+      <li>Montaj: exteriorul ADRo cu ADRo-Fix + ADRo-Kit A+B + ADRo-Quartz (doar exterior); ADRo-EPS doar la baghetele LX (Dynamic); restul interiorului cu Adefix (lipire) + Adefix Plus (îmbinare).</li>
+      <li>Vedetele de exterior: aliniate la Dedeman cu terminație ,90, nu sub reper, cu prag de marjă. Interiorul păstrează prețul de listă; Noël & Marquet nu se modifică deloc, celelalte vedete de interior au doar discount (max. 20%).</li>
+      <li>Produsele noi de 3 cm au preț calculat din FUGA PANEL 1 de 4 cm (rășina rămâne, polistirenul scade la 3/4); se verifică la fabricadeprofile.ro și se corectează în Analiză.</li></ul></div>
+    <div class="dz-rules">${r1.map(([k, t, mn, mx, st]) => `<label>${esc(t)}<input type="number" data-dzset="${k}" min="${mn}" max="${mx}" step="${st}" value="${set[k]}"></label>`).join('')}</div>
+    <h3 style="margin:20px 0 8px">Câte coduri păstrăm în fiecare familie</h3>
+    <div class="dz-rules">${fams.map(r => `<label>${esc(r.z)} · ${esc(r.fam)}<input type="number" min="0" max="200" data-dzquota="${esc(r.fam)}" value="${quota(r)}"></label>`).join('')}</div>
+    <p class="dz-bar" style="margin-top:16px"><button class="dz-btn" id="dzReset" type="button">Șterge toate alegerile mele și revino la recomandare</button></p>`;
+}
+
+function render() {
+  if (!rows.length) return;
+  for (const k in FAMTOP) delete FAMTOP[k];
+  scale();
+  box().querySelectorAll('[data-dzt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dzt === tab));
+  ({analiza: renderAnaliza, listare: renderListare, kituri: renderKituri, reguli: renderReguli})[tab]();
+}
+
+/* —— salvare —— */
+const pending = new Map();
+function save(path, data) { pending.set(path, data); clearTimeout(save.t); save.t = setTimeout(flush, 500); status(); }
+async function flush() {
+  if (!db) return status();
+  for (const [path, data] of [...pending]) {
+    pending.delete(path);
+    try { if (data === null) await db.doc(path).delete(); else await db.doc(path).set(data); }
+    catch (e) { pending.set(path, data); return status('Nu s-a putut salva: ' + (e.message || e)); }
+  }
+  status();
+}
+function status(err) {
+  const e = $('#dzStatus'); if (!e) return;
+  e.textContent = err || (!db ? (dbTried ? 'Fără salvare aici: alegerile rămân doar în această fereastră.' : 'Se conectează salvarea…') : pending.size ? 'Se salvează…' : 'Salvat în cont · Codex le vede după sincronizare');
+}
+const kitPath = kid => 'decizie-kituri/' + kid;
+
+/* —— evenimente —— */
+function onInput(e) {
+  const t = e.target;
+  if (t.id === 'dzQ') { F.q = t.value; limit = 120; rowsAnaliza(); }
+}
+function onChange(e) {
+  const t = e.target;
+  if (['dzZ', 'dzF', 'dzR', 'dzD', 'dzO'].includes(t.id)) {
+    F[{dzZ: 'z', dzF: 'f', dzR: 'r', dzD: 'd', dzO: 'o'}[t.id]] = t.type === 'checkbox' ? t.checked : t.value; limit = 120; return rowsAnaliza();
+  }
+  if (t.id === 'dzLZ') { F.lz = t.value; return renderListare(); }
+  const k = t.dataset.dzrole || t.dataset.dzprice || t.dataset.dzdisc;
+  if (k) {
+    const r = byK[k], d = {...(dec[k] || {}), k};
+    if (t.dataset.dzrole) { if (t.value === rec(r)) delete d.r; else d.r = t.value; }
+    if (t.dataset.dzprice) { const v = parseFloat(t.value); if (isNaN(v) || Math.abs(v - (target(r) ?? -1)) < .005) delete d.p; else d.p = Math.round(v * 100) / 100; }
+    if (t.dataset.dzdisc) { const v = Math.max(0, Math.min(20, parseFloat(t.value) || 0)); if (v === (role(r) === 'vedeta' ? set.disc : 0)) delete d.disc; else d.disc = v; }
+    const keep = d.r || d.p != null || d.disc != null || d.note;
+    if (keep) dec[k] = d; else delete dec[k];
+    save('decizii/' + id(k), keep ? d : null);
+    t.closest('tr').outerHTML = rowHtml(r); return scale();
+  }
+  const card = t.closest('[data-dzkit]');
+  if (card) {
+    const kid = card.dataset.dzkit, f = t.dataset.f, kk = {...kits[kid]};
+    kk[f] = f === 'm' ? t.checked : ['qa', 'qs', 'disc'].includes(f) ? Number(t.value) : t.value;
+    kits[kid] = kk; save(kitPath(kid), kk); renderKituri(); return scale();
+  }
+  if (t.dataset.dzmq || t.dataset.dzmd) {
+    const m = structuredClone(mont()); m.q ||= {};
+    if (t.dataset.dzmq) m.q[t.dataset.dzmq] = Math.max(0, Number(t.value) || 0); else m.disc = Math.max(0, Math.min(40, Number(t.value) || 0));
+    kits.montaj = m; save(kitPath('montaj'), m); return renderKituri();
+  }
+  if (t.dataset.dzset) { set[t.dataset.dzset] = Number(t.value); save('stare/decizie', set); return render(); }
+  if (t.dataset.dzquota) { set.quota[t.dataset.dzquota] = Number(t.value); save('stare/decizie', set); return render(); }
+}
+const newKit = (a, s, kid) => { kid ||= id('kit-' + a.c + '-' + s.c); if (kits[kid]) return 0; kits[kid] = {a: a.k, s: s.k, qa: 3, qs: 1, disc: set.kdisc, m: true, t: Date.now()}; save(kitPath(kid), kits[kid]); return 1; };
+async function saveFile(name, text, type) {
+  try { if (!downloads) throw 0; await downloads.save({filename: name, data: new Blob([text], {type})}); toast('Fișier salvat'); }
+  catch { try { await navigator.clipboard.writeText(text); toast('Nu se poate salva aici; l-am copiat'); } catch { toast('Salvarea a fost refuzată'); } }
+}
+function onClick(e) {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.dzt) { tab = t.dataset.dzt; return render(); }
+  if (t.dataset.dzs) { sort = {k: t.dataset.dzs, d: sort.k === t.dataset.dzs ? -sort.d : (t.dataset.dzs === 's' ? -1 : 1)}; return rowsAnaliza(); }
+  if (t.id === 'dzMore') { limit += 200; return rowsAnaliza(); }
+  if (t.id === 'dzCsv') return saveFile('listare-decoflairhub.csv', '﻿' + sheetCsv(','), 'text/csv');
+  if (t.id === 'dzCopy') return navigator.clipboard.writeText(sheetCsv('\t')).then(() => toast('Foaia e copiată, se lipește în Excel'), () => toast('Copierea a fost refuzată'));
+  if (t.id === 'dzSuggest') {
+    let n = 0;
+    for (const a of ancs().filter(r => ['vedeta', 'bs'].includes(role(r))).sort((x, y) => sales(y) - sales(x)).slice(0, 8)) { const s = pairFor(a); if (s) n += newKit(a, s); }
+    renderKituri(); scale(); return toast(n ? `${n} kituri propuse` : 'Kiturile propuse există deja');
+  }
+  if (t.id === 'dzAddKit') {
+    const a = ancs().sort((x, y) => sales(y) - sales(x))[0], s = a && pairFor(a);
+    if (!a || !s) return toast('Păstrează întâi un ancadrament și un solbanc');
+    newKit(a, s, id('kit-' + Date.now())); renderKituri(); return scale();
+  }
+  if (t.dataset.dzdel) { delete kits[t.dataset.dzdel]; save(kitPath(t.dataset.dzdel), null); renderKituri(); return scale(); }
+  if (t.id === 'dzReset') {
+    if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = 'Sigur? Apasă din nou ca să ștergi ' + Object.keys(dec).length + ' alegeri'; return; }
+    for (const k of Object.keys(dec)) save('decizii/' + id(k), null);
+    dec = {}; render(); return toast('Alegerile au fost șterse');
+  }
+  if (t.id === 'dzExport') { $('#dzDlgT').value = exportJson(); return $('#dzDlg').showModal(); }
+  if (t.id === 'dzDlgX') return $('#dzDlg').close();
+  if (t.id === 'dzDlgCopy') return navigator.clipboard.writeText($('#dzDlgT').value).then(() => toast('Copiat'), () => { $('#dzDlgT').select(); toast('Selectează și copiază'); });
+  if (t.id === 'dzDlgSave') return saveFile('decizii.json', $('#dzDlgT').value, 'application/json');
+}
+
+/* —— export pentru Codex: fără vânzări și costuri —— */
+function exportJson() {
+  const [mf, mp] = montajPrice();
+  return JSON.stringify({
+    generat: new Date().toLocaleString('ro-RO'), reguli: set,
+    listare: sheetRows().map(r => ({zona: r.z, familie: r.fam, cod_nou: r.n, cod_vechi: r.c, rol: ROLES[role(r)], pret_final: price(r), pret_nivel_sau_lista: r.p, discount_procent: disc(r),
+      montaj: r.mt || r.use || '', noel_marquet: !!r.nmc, produs_nou: !!r.nou, ales_manual: !!dec[r.k]})),
+    scoase: rows.filter(r => !kept(r)).map(r => r.n),
+    kit_montaj_exterior: {componente: MONTAJ.map(([k, u]) => ({cod: k, rol: u, buc: mont().q?.[k] ?? 1, pret: price(byK[k])})), reducere_procent: mont().disc ?? 10, pret_intreg: Math.round(mf * 100) / 100, pret_kit: mp},
+    kituri_fereastra: Object.entries(kits).filter(([kid]) => kid !== 'montaj').map(([, k]) => { const a = byK[k.a], s = byK[k.s], [full, promo] = kitPrice(k); return {ancadrament: a?.n, solbanc: s?.n, buc_ancadrament: k.qa ?? 3, buc_solbanc: k.qs ?? 1, reducere_procent: k.disc ?? set.kdisc, cu_kit_montaj: k.m !== false, pret_intreg: Math.round(full * 100) / 100, pret_kit: promo}; }),
+  }, null, 1);
+}
+
+/* —— pornire: la prima deschidere a foii —— */
+async function connect() {
+  if (!window.claude?.use) { dbTried = true; return status(); }
+  claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+  claude.use('desktop').then(async d => {
+    desktop = d;
+    try {
+      const s = await d?.install?.state(), b = $('#dzInstall');
+      if (s === 'available') { b.hidden = false; b.onclick = () => d.install.request(); }
+      else if (s === 'installed' && d.install.open) { b.hidden = false; b.textContent = 'Deschide aplicația de pe desktop'; b.onclick = () => d.install.open(); }
+    } catch {}
+  }).catch(() => {});
+  try {
+    db = await Promise.race([claude.use('db'), new Promise(r => setTimeout(() => r(null), 10000))]);
+  } catch { db = null; }
+  dbTried = true;
+  if (!db) return status();
+  db.collection('decizii').onSnapshot(s => {
+    if (s.metadata?.fromCache && !s.docs.length) return;
+    const next = {};
+    for (const doc of s.docs) { const v = doc.data(); if (v?.k) next[v.k] = {...v}; }
+    for (const [path, v] of pending) if (path.startsWith('decizii/')) { const k = Object.keys(dec).find(x => 'decizii/' + id(x) === path); if (k) next[k] = dec[k]; else if (v?.k) next[v.k] = v; }
+    dec = next; if (vis()) render();
+  }, () => status('Deciziile nu s-au putut citi'));
+  db.collection('decizie-kituri').onSnapshot(s => {
+    if (s.metadata?.fromCache && !s.docs.length) return;
+    const next = {};
+    for (const doc of s.docs) next[doc.id] = {...doc.data()};
+    for (const [path, v] of pending) if (path.startsWith('decizie-kituri/')) { const kid = path.slice(15); if (v) next[kid] = v; else delete next[kid]; }
+    kits = next; if (vis()) render();
+  }, () => {});
+  db.doc('stare/decizie').onSnapshot(s => { if (s.exists && !pending.has('stare/decizie')) { const d = s.data(); set = {...structuredClone(DEF), ...d, quota: {...(d.quota || {})}}; if (vis()) render(); } }, () => {});
+  status();
+}
+const vis = () => document.getElementById('app')?.classList.contains('dec');
+function load() {
+  return loaded ||= Promise.all([fetch('decizie.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), fetch('decizie-poze.json').then(r => r.json()).catch(() => ({}))])
+    .then(([d, p]) => {
+      rows = d.rows; lant = d.lant || {}; pics = p;
+      const seen = {};
+      for (const r of [...rows].sort((a, b) => a.rk - b.rk)) { byK[r.k] = r; const f = r.z + r.fam; if (r.fx) NFX[f] = (NFX[f] || 0) + 1; else r.rk2 = seen[f] = (seen[f] || 0) + 1; }
+      connect();
+    })
+    .catch(() => { $('#dzBody').innerHTML = '<p class="dz-note">Foaia de decizie are vânzări și costuri, așa că se deschide doar în aplicația privată din Claude, nu în varianta HTML de trimis.</p>'; status(' '); });
+}
+window.decizie = {
+  show() { shell(); status(); load().then(() => { if (rows.length) render(); }); },
+  render() { if (rows.length) render(); },
+};
+if (vis()) window.decizie.show();
+})();

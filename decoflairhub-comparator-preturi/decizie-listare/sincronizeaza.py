@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Aduce deciziile din aplicația „Decizie listare decoflairhub.ro” în repo, pentru Codex.
+"""Aduce deciziile din foaia „Decizie decoflairhub.ro” (aplicația comună de listare) în repo, pentru Codex.
 
-Claude citește baza aplicației (colecțiile decizii, kituri și documentul setari/app)
+Claude citește baza aplicației comune (colecțiile decizii, decizie-kituri și documentul stare/decizie)
 și o salvează ca JSON: {"decizii": [...], "kituri": {id: {...}}, "setari": {...}}.
 Scriptul refă aceeași logică de recomandare ca pagina și scrie decizii.json
 doar cu coduri, roluri și prețuri: fără vânzări, costuri sau date interne.
 
-Utilizare: python3 decizie-listare/sincronizeaza.py <date.json> <baza.json> <decizii.json>
+Utilizare: python3 decizie-listare/sincronizeaza.py <decizie.json> <baza.json> <decizii.json>
+Aceeași logică de recomandare ca aplicatie-comuna/decizie.js: schimbările de reguli se fac în ambele.
 """
 import json
 import math
@@ -38,12 +39,27 @@ def quota(r):
     return SET["quota"].get(r["fam"], r["q"])
 
 
+NFX, RK2 = {}, {}
+for r in sorted(rows, key=lambda r: r["rk"]):
+    f = r["z"] + r["fam"]
+    if r.get("fx"):
+        NFX[f] = NFX.get(f, 0) + 1
+    else:
+        RK2[r["k"]] = sum(1 for x in rows if x["z"] + x["fam"] == f and not x.get("fx") and x["rk"] <= r["rk"])
+
+
 def rec(r):
+    if r.get("nou"):
+        return "nou"
+    if r.get("use"):
+        return "bs" if r.get("fx") or sales(r) > 0 else "scoate"
+    if r.get("fx"):
+        return "vedeta" if sales(r) > 0 and r["rk"] <= SET["ved"] else "bs"
     if sales(r) <= 0:
         return "scoate"
     if r["rk"] <= SET["ved"]:
         return "vedeta"
-    return "bs" if r["rk"] <= quota(r) else "scoate"
+    return "bs" if RK2[r["k"]] <= quota(r) - NFX.get(r["z"] + r["fam"], 0) else "scoate"
 
 
 def role(r):
@@ -64,13 +80,15 @@ def target(r):
 
 
 def disc(r):
-    if r["z"] != "Interior":
-        return 0
+    if r["z"] != "Interior" or r.get("nmc"):
+        return 0  # Noël & Marquet: prețul de listă nu se modifică
     d = DEC.get(r["k"], {}).get("disc")
     return min(20, d if d is not None else (SET["disc"] if role(r) == "vedeta" else 0))
 
 
 def price(r):
+    if not r:
+        return None
     if r["z"] == "Interior":
         return round(r["p"] * (1 - disc(r) / 100), 2) if r["p"] else None
     p = DEC.get(r["k"], {}).get("p")
@@ -79,19 +97,24 @@ def price(r):
 
 listare = [r for r in rows if role(r) != "scoate"]
 listare.sort(key=lambda r: (r["z"], r["fam"], r["rk"]))
+MONTAJ = [("Adro-Fix1.5", "lipire"), ("ADRo-Kit A+B", "îmbinare"), ("Adro-Quartz1.5", "finisare")]
+m = KITS.get("montaj", {})
+m_full = sum(m.get("q", {}).get(k, 1) * (price(BY_K.get(k)) or 0) for k, _ in MONTAJ)
+m_kit = p90(m_full * (1 - m.get("disc", 10) / 100))
 kituri = []
-for k in sorted(KITS.values(), key=lambda k: k.get("t", 0)):
+for kid, k in sorted(KITS.items(), key=lambda kv: kv[1].get("t", 0)):
     a, s = BY_K.get(k.get("a")), BY_K.get(k.get("s"))
-    if not a or not s:
+    if kid == "montaj" or not a or not s:
         continue
-    qa, qs, kd = k.get("qa", 3), k.get("qs", 1), k.get("disc", SET["kdisc"])
+    qa, qs, kd, cu = k.get("qa", 3), k.get("qs", 1), k.get("disc", SET["kdisc"]), k.get("m", True) is not False
     full = qa * (price(a) or 0) + qs * (price(s) or 0)
     kituri.append({"ancadrament": a["n"], "ancadrament_vechi": a["c"], "solbanc": s["n"], "solbanc_vechi": s["c"],
-                   "buc_ancadrament": qa, "buc_solbanc": qs, "reducere_procent": kd,
-                   "pret_intreg": round(full, 2), "pret_kit": p90(full * (1 - kd / 100))})
+                   "buc_ancadrament": qa, "buc_solbanc": qs, "reducere_procent": kd, "cu_kit_montaj": cu,
+                   "pret_intreg": round(full + (m_full if cu else 0), 2),
+                   "pret_kit": p90(full * (1 - kd / 100) + (m_kit if cu else 0))})
 
 out = {
-    "sursa": "Aplicația „Decizie listare decoflairhub.ro” (artifact privat); regenerat de sincronizeaza.py",
+    "sursa": "Foaia „Decizie decoflairhub.ro” din aplicația comună de listare (privată); regenerat de sincronizeaza.py",
     "actualizat": date.today().isoformat(),
     "reguli": {"vedete_pe_familie": SET["ved"], "vedete_fata_de_dedeman_procent": SET["diy"],
                "discount_vedete_interior": SET["disc"], "reducere_kit_implicita": SET["kdisc"],
@@ -102,10 +125,15 @@ out = {
                 "alegeri_manuale": len(DEC)},
     "listare": [{"zona": r["z"], "familie": r["fam"], "cod_nou": r["n"], "cod_vechi": r["c"], "denumire": r["h1"] or r["nm"],
                  "rol": ROLES[role(r)], "pret_final": price(r), "pret_nivel_sau_lista": r["p"],
-                 "discount_procent": disc(r), "ales_manual": r["k"] in DEC,
+                 "discount_procent": disc(r), "montaj": r.get("mt") or r.get("use") or "",
+                 "noel_marquet": bool(r.get("nmc")), "produs_nou": bool(r.get("nou")),
+                 "nota_pret": r.get("calc") or "", "ales_manual": r["k"] in DEC,
                  "nota": DEC.get(r["k"], {}).get("note", "")} for r in listare],
     "scoase": sorted(r["n"] for r in rows if role(r) == "scoate"),
-    "kituri": kituri,
+    "kit_montaj_exterior": {"componente": [{"cod": k, "rol": u, "buc": m.get("q", {}).get(k, 1), "pret": price(BY_K.get(k))} for k, u in MONTAJ],
+                            "reducere_procent": m.get("disc", 10), "pret_intreg": round(m_full, 2), "pret_kit": m_kit,
+                            "regula": "doar pentru exterior; ADRo-EPS doar baghete LX (Dynamic); interior N&M: Adefix + Adefix Plus"},
+    "kituri_fereastra": kituri,
 }
 OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 print(f"{len(listare)} listate, {len(out['scoase'])} scoase, {len(kituri)} kituri, {len(DEC)} alegeri manuale → {OUT}")

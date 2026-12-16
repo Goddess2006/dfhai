@@ -138,4 +138,5 @@ for src, off in ((EXT, 0), (INT, OFF)):
         chei |= set(o)
         shutil.copy(p, OUT / 'img' / f'p{n}.json')
 shutil.copy(Path(__file__).parent / 'aplicatie-comuna' / 'index.html', OUT / 'index.html')
+shutil.copy(Path(__file__).parent / 'aplicatie-comuna' / 'decizie.js', OUT / 'decizie.js')  # foaia de decizie; datele ei vin din decizie-listare/genereaza.py
 print('seo', len(folosite), 'fișe,', sum(1 for it in items if it['si'] is not None), 'produse cu descriere;', 'items', len(items), 'ext', len(e['items']), 'int', len(i['items']), 'ded', len(ded), 'imagini', len(chei))

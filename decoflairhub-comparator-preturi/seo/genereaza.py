@@ -407,7 +407,9 @@ def construieste():
         x['cdf'] = cod_df(x['c'], x['acc'])
         x['av'] = avantaje(nmp)
         x['st'] = stiluri(nmp)
-        if x['fam'] == 'termosistem' or x['brand'] == 'ADRo':
+        if x['acc'] and re.search(r'eps', x['c'] + ' ' + x['n'], re.I):
+            x['zona'] = 'int'  # ADRo-EPS: doar interior, doar pentru baghetele LX (Dynamic)
+        elif x['fam'] == 'termosistem' or x['brand'] == 'ADRo':
             x['zona'] = 'ext'
         elif x['brand'] == 'Domostyl':
             x['zona'] = 'ext'
@@ -435,12 +437,12 @@ def sistem(x, L):
         return [('lipire', g('Super Heavy', '5 kg') or g('Super Heavy'), 'adeziv pentru tapet vinil greu Wallfix Super Heavy')]
     if x['acc']:
         return []
-    if b == 'ADRo':
+    if b == 'ADRo':  # kitul de montaj exterior: lipire + îmbinare + finisare (exclusiv pentru exterior)
         return [('lipire', g('Adro-Fix4'), 'adeziv de lipire ADRo-Fix'),
                 ('îmbinare', g('ADRo-Kit A+B', '3kg'), 'ADRo-Kit A+B pentru îmbinări'),
-                ('chituire', g('Adro-Quartz1.5'), 'rășină de chituire ADRo-Quartz'),
-                ('amorsă', g('Adro-Prime4'), 'amorsă ADRo-Prime'),
-                ('vopsea', g('Adro-Optim4'), 'vopsea de fațadă ADRo-Optim')]
+                ('finisare', g('Adro-Quartz1.5'), 'rășină de finisare ADRo-Quartz, pentru rosturi și suprafață'),
+                ('amorsă (opțional)', g('Adro-Prime4'), 'amorsă ADRo-Prime, dacă urmează vopsirea'),
+                ('vopsea (opțional)', g('Adro-Optim4'), 'vopsea de fațadă ADRo-Optim')]
     if b == 'XPS':
         return [('lipire', g('Adro-Fix4'), 'adeziv de lipire pentru fațadă ADRo-Fix'),
                 ('chituire', g('Adro-Quartz1.5'), 'rășină de chituire ADRo-Quartz, pentru rosturi'),
@@ -450,12 +452,9 @@ def sistem(x, L):
         return [('lipire', None, 'adezivul hibrid recomandat de producător (Domostyl Hybrid)'),
                 ('amorsă', g('Adro-Prime4'), 'amorsă pentru fațadă ADRo-Prime'),
                 ('vopsea', g('Adro-Optim4'), 'vopsea de fațadă pe bază de apă, de exemplu ADRo-Optim')]
-    if b in ('Nomastyl', 'Dynamic'):
-        r = [('lipire', g('ADROEPS1.5'), 'adeziv pentru profile din polistiren ADRo-EPS'),
-             ('chituire', g('Adro-EpsTub'), 'ADRo-EPS în tub, pentru rosturi și finisare')]
-        if b == 'Nomastyl':
-            r.append(('alternativă', g('Adefix'), 'Adefix, adezivul indicat de Noël & Marquet'))
-        return r
+    if b == 'Dynamic':  # ADRo-EPS se folosește doar la baghetele LX (Dynamic)
+        return [('lipire', g('ADROEPS1.5'), 'adeziv pentru profile din polistiren ADRo-EPS'),
+                ('chituire', g('Adro-EpsTub'), 'ADRo-EPS în tub, pentru rosturi și finisare')]
     if f == 'riflaj':
         return [('lipire', None, 'adeziv de montaj pentru panouri, aplicat în benzi verticale')]
     return [('lipire', g('Adefix'), 'adeziv de lipire Adefix'),
@@ -512,11 +511,11 @@ def adezive_pentru(x, L):
     if 'tapet' in s:
         fams, br = ('tapet',), None
     elif 'adro-eps' in s or 'adroeps' in low(x['c']):
-        fams, br = None, ('Nomastyl', 'Dynamic')
+        fams, br = None, ('Dynamic',)
     elif 'adro' in s:
         fams, br = None, ('ADRo',)
     elif 'adefix' in s or 'akfix' in s:
-        fams, br = None, ('Arstyl', 'Wallstyl')
+        fams, br = None, ('Arstyl', 'Wallstyl', 'Nomastyl')
     else:
         fams, br = None, ('Arstyl', 'Wallstyl', 'Nomastyl')
     r = [y for y in L if not y['acc'] and (fams and y['fam'] in fams or br and y['brand'] in br)]
