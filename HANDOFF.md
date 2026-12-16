@@ -1,7 +1,10 @@
 # Handoff
 
-Ultima actualizare: 2026-12-15
+Ultima actualizare: 2026-12-16
 Agent: Claude Code
+
+## Reclamă TikTok termosistem decorativ — Claude Code, 2026-12-16
+`decoflair-reel-termosistem/reel_termosistem.py` transformă filmarea de montaj (WhatsApp, 480 × 848, 40 s) în `reel/reel_termosistem.mp4`: 1080 × 1920, 30,6 s, cu color grading, accelerare, zoom, 4 pași de montaj animați, avantaje, end card cu „Comandă pe decoflair.ro” și muzica originală din `decoflair-reels-2027/render.py`. Descrierea TikTok, hashtagurile, textul pentru site și ce trebuie verificat sunt în `TEXTE-TIKTOK.md`. Pașii 01–03 sunt formulați după imagini și trebuie confirmați de echipă.
 
 ## Fișe de produs și categorii aerisite — Claude Code, 2026-12-15
 `previzualizare/aerisit.py` și `produs-extra.js` rearanjează, după generare, toate blocurile `.prose.rich-body`:
