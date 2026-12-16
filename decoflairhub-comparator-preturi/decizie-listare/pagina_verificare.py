@@ -40,7 +40,8 @@ def why(x, r):
     if r.get("fx"):
         t += " Cerut explicit pe site."
     if x["rol"] == "Vedetă" and r.get("ded"):
-        t += " E și la Dedeman: preț aliniat, avantajul vine din kit."
+        t += (" E și la Dedeman: preț aliniat, avantajul vine din kit." if (x["pret_final"] or 0) <= r["ded"][0] + .01
+              else f" E și la Dedeman ({lei(r['ded'][0])}); prețul nu coboară sub pragul de marjă.")
     return t
 
 
