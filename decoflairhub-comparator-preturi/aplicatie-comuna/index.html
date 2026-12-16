@@ -106,6 +106,7 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .views{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
 .views button{min-height:40px;padding:4px 14px;border:0;background:var(--bg);font-weight:600;font-size:14px}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views{max-width:100%;overflow-x:auto;scrollbar-width:thin}.views button{flex:none;white-space:nowrap}
 .cmpv{display:none;overflow:auto;min-height:0}
 .app.cmp{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
 .app.cmp.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}
@@ -139,10 +140,10 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .pin input{width:120px}
 /* descrieri SEO */
 .seov{display:none;overflow:auto;min-height:0}
-.vanv,.nivv,.hubv,.decv{display:none;overflow:auto;min-height:0}
-.app.dec{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
-.app.dec aside,.app.dec main{display:none}
-.app.dec .decv{display:block}
+.vanv,.nivv,.hubv,.decv,.propv{display:none;overflow:auto;min-height:0}
+.app.dec,.app.prop{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
+.app.dec aside,.app.dec main,.app.prop aside,.app.prop main{display:none}
+.app.dec .decv,.app.prop .propv{display:block}
 .app.hub{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
 .app.hub.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}
 .app.hub aside,.app.hub main{display:none}
@@ -218,7 +219,7 @@ td.neg{color:var(--red)}
 <body>
 <header class="top">
   <h1>decoflairhub · exterior și interior</h1>
-  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button><button data-v="niv" aria-pressed="false">Niveluri de preț</button><button data-v="sel" aria-pressed="false">Selecție exterior</button><button data-v="int" aria-pressed="false">Listare interior</button><button data-v="dec" aria-pressed="false">Decizie decoflairhub.ro</button></div>
+  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button><button data-v="niv" aria-pressed="false">Niveluri de preț</button><button data-v="sel" aria-pressed="false">Selecție exterior</button><button data-v="int" aria-pressed="false">Listare interior</button><button data-v="dec" aria-pressed="false">Decizie decoflairhub.ro</button><button data-v="prop" aria-pressed="false">Propunere de verificat</button></div>
   <div class="stat" id="stat"></div>
   <span class="sp"></span>
   <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
@@ -304,6 +305,7 @@ td.neg{color:var(--red)}
     <div id="hout"></div>
   </div></section>
   <section class="decv" id="decv" aria-label="Decizie decoflairhub.ro"><p class="note" style="padding:20px">Foaia de decizie se încarcă…</p></section>
+  <section class="propv" id="propv" aria-label="Propunere de verificat"></section>
   <section class="sheet" id="sheet" aria-label="Fișa produsului"></section>
 </div>
 <script>
@@ -831,8 +833,8 @@ function hInit(){const box=$('#hubv');
     if(t.id==='hcat'){hF.cat=t.value;renderHub();return}if(t.id==='hex'){hF.ex=t.checked;renderHub();return}});
   box.addEventListener('input',e=>{if(e.target.id==='hq'){hF.q=e.target.value;clearTimeout(hInit.t);hInit.t=setTimeout(renderHub,200)}})}
 
-function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');$('#app').classList.toggle('niv',v==='niv');$('#app').classList.toggle('hub',v==='sel'||v==='int');$('#app').classList.toggle('dec',v==='dec');if(v==='dec'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#decizie')history.replaceState(null,'','#decizie');return window.decizie?window.decizie.show():void($('#decv').innerHTML='<p class="note" style="padding:20px">Foaia de decizie are vânzări și costuri: se deschide doar în aplicația privată din Claude.</p>')}if(v==='sel'||v==='int'){hMode=v==='sel'?'ext':'int';hF.cat='';hF.st='';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const hh=v==='sel'?'#selectie-exterior':'#listare-interior';if(location.hash!==hh)history.replaceState(null,'',hh);return renderHub()}if(v==='niv'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#niveluri')history.replaceState(null,'','#niveluri');return renderNiv()}if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
-function refreshAll(){if(vw==='dec')return window.decizie?.render();if(vw==='sel'||vw==='int')renderHub();else if(vw==='niv')renderNiv();else if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
+function setView(v){vw=v;$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');$('#app').classList.toggle('niv',v==='niv');$('#app').classList.toggle('hub',v==='sel'||v==='int');$('#app').classList.toggle('dec',v==='dec');$('#app').classList.toggle('prop',v==='prop');if(v==='prop'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#propunere')history.replaceState(null,'','#propunere');return window.decizie?window.decizie.showProp():void($('#propv').innerHTML='<p class="note" style="padding:20px">Propunerea se deschide doar în aplicația privată din Claude.</p>')}if(v==='dec'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#decizie')history.replaceState(null,'','#decizie');return window.decizie?window.decizie.show():void($('#decv').innerHTML='<p class="note" style="padding:20px">Foaia de decizie are vânzări și costuri: se deschide doar în aplicația privată din Claude.</p>')}if(v==='sel'||v==='int'){hMode=v==='sel'?'ext':'int';hF.cat='';hF.st='';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const hh=v==='sel'?'#selectie-exterior':'#listare-interior';if(location.hash!==hh)history.replaceState(null,'',hh);return renderHub()}if(v==='niv'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#niveluri')history.replaceState(null,'','#niveluri');return renderNiv()}if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
+function refreshAll(){if(vw==='dec'||vw==='prop')return window.decizie?.render();if(vw==='sel'||vw==='int')renderHub();else if(vw==='niv')renderNiv();else if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
 
 // descrierea vine din magazinul nostru, dar o curăț: doar text și etichete simple de formatare
 function safeHtml(h){const t=document.createElement('template');t.innerHTML=h||'';const ok=new Set(['P','BR','B','STRONG','I','EM','UL','OL','LI','H2','H3','H4','SPAN','DIV','TABLE','TBODY','TR','TD','TH']);
@@ -992,7 +994,7 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
   vInit();nInit();hInit();
-  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');else if(location.hash==='#niveluri')setView('niv');else if(location.hash==='#selectie-exterior')setView('sel');else if(location.hash==='#listare-interior')setView('int');else if(location.hash==='#decizie')setView('dec');$('#save').textContent='Salvat în acest browser';
+  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');else if(location.hash==='#niveluri')setView('niv');else if(location.hash==='#selectie-exterior')setView('sel');else if(location.hash==='#listare-interior')setView('int');else if(location.hash==='#decizie')setView('dec');else if(location.hash==='#propunere')setView('prop');$('#save').textContent='Salvat în acest browser';
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
     if(!db)return;
