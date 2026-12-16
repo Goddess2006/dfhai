@@ -44,7 +44,7 @@
   "adeziv": 0,
   "blocMc": 2.4,
   "mpAdj": 0,
-  "period": "2025",
+  "period": "2027",
   "driver": "kg",
   "pools": {
    "2025": {
@@ -70,13 +70,26 @@
     "sales": 5000000,
     "kg": 200000,
     "months": 5
+   },
+   "2027": {
+    "n": "Buget 2027 (bază: anul 2025)",
+    "sal": 1000000,
+    "labRes": 250000,
+    "labAd": 50000,
+    "indTot": 3000000,
+    "adShare": 0.1,
+    "mp": 800000,
+    "sales": 5000000,
+    "kg": 200000,
+    "months": 12
    }
   },
   "sc26": {
    "on": true,
    "lab": 0.1,
    "ts": 0.15,
-   "ti": 0.3
+   "ti": 0.3,
+   "ind": 0.0
   },
   "price": {
    "ac": 0.2,

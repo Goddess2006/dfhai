@@ -3,6 +3,11 @@
 Ultima actualizare: 2026-12-16
 Agent: Claude Code
 
+## Calculator Cost ADRO — prețuri NIR 2027 — Claude Code, 2026-12-16
+Platforma are acum anul de calcul „Buget 2027”, implicit, pornit de la anul complet 2025, și tab-ul „Prețuri NIR 2027” (fost „Catalog”). Acesta listează 5.910 produse cu NIR, NIR fără rășină, preț NNN, prețuri de listă Dedeman, Hornbach și Altex, diferența față de Dedeman 2025 și export CSV. În Calculator, „Salvează normă 2027” păstrează consumurile modificate pe produs (colecția `normative/` din baza de date; doar editorii o pot scrie). Parametrii au o creștere separată pentru costurile indirecte fără transport. Republicat la https://claude.ai/artifact/Sa9sZNJWYiKbGe9sJxjqNC.
+
+`scripts/excel_nir_2027.py` adaugă la machetă foile „PARAMETRI 2027” și „NIR 2027”, cu formule (INDEX/MATCH, fără XLOOKUP). Pe datele reale, NA102 dă 24,955 lei, la fel ca platforma. Erorile din machetă (#DIV/0! în REEVALUARE, #REF!/#VALUE! în RETETE) existau deja. XLOOKUP din „clasificare produse” se recalculează doar în Excel. Utilizatorul va trimite vânzările ADRO până la sfârșitul lui 2026; atunci se actualizează bugetul 2027 (salarii, indirecte, MP, vânzări, kg) și cantitățile pe produs.
+
 ## Calculator Cost ADRO — cost de NIR și necesar materii prime — Claude Code, 2026-12-16
 Pachetul este în `calculator-cost-adro/`, construit din `MACHETA_CALCUL_PRETURI_ADRO_2026.xlsx`. Pagina are șase secțiuni: calculator produs (din rețete sau produs nou cu formulele din „formula calcul”), necesar materii prime pe comandă, catalog cu cost recalculat, structura costurilor cu simulator de scumpiri, parametri și mijloace fixe. Versiunea cu date reale este publicată privat: https://claude.ai/artifact/Sa9sZNJWYiKbGe9sJxjqNC.
 

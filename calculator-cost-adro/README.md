@@ -13,6 +13,7 @@ Salariile, costurile indirecte, prețurile de la furnizori și vânzările pe pr
 | `template.html` | da | pagina (HTML, CSS, JS), fără date |
 | `scripts/extract.py` | da | citește macheta Excel și scrie `date-interne/*.json` |
 | `build.py` | da | pune datele în template și scrie pagina finală |
+| `scripts/excel_nir_2027.py` | da | adaugă la machetă foile „PARAMETRI 2027” și „NIR 2027”, cu formule |
 | `exemplu/` | da (fără `.html`) | date **fictive** pentru dezvoltare și teste |
 | `tests/test_calculator.js` | da | test Playwright: formulele de consum față de Excel |
 | `date-interne/` | **nu** | `produse.json`, `parametri.json`, pagina finală cu date reale |
@@ -31,6 +32,12 @@ node tests/test_calculator.js exemplu/calculator-exemplu.html
 
 Necesită `openpyxl` (pentru extract) și `playwright` (pentru test).
 
+## Prețuri NIR 2027
+
+- **Online:** tab-ul „Prețuri NIR 2027” listează toate produsele cu consum în rețetă: MP, manoperă, indirecte, NIR, NIR fără rășină, preț NNN și prețuri de listă, plus comparația cu prețul Dedeman 2025. Are export CSV. Perioada implicită este „Buget 2027”: pornește de la anul complet 2025 și se înlocuiește în Parametri cu cifrele 2026 complete.
+- **Norme 2027 pe produs:** în Calculator, „Salvează normă 2027” păstrează consumurile modificate (mc, kg, cutii, adeziv, preț de referință) în colecția `normative/` a bazei de date. Lista de prețuri le folosește automat. Doar editorii pot salva; local, fără bază de date, normele stau în `localStorage`.
+- **Excel:** `scripts/excel_nir_2027.py` adaugă foaia `PARAMETRI 2027` (intrări cu albastru, ipoteze principale pe galben) și foaia `NIR 2027`, unde fiecare produs are formule legate de parametri. Consumurile pe produs (coloanele D–K) se pot modifica direct.
+
 ## Modelul de cost
 
 **Cost NIR = materii prime + manoperă + costuri indirecte (inclusiv amortizarea mijloacelor fixe).**
@@ -40,7 +47,7 @@ Necesită `openpyxl` (pentru extract) și `playwright` (pentru test).
 - **Manoperă:** manoperă rășină (lei/kg pe tip, din `cost rasini si adezivi`) + manoperă fasonare profile = salarii − manoperă rășini − manoperă adezivi, alocată pe produs.
 - **Costuri indirecte:** (indirecte totale − salarii) × (1 − cota adezivilor din vânzări) + amortizarea anuală a mijloacelor fixe (proporțional cu lunile perioadei), alocate pe produs.
 - **Baza de alocare:** per kg de produs finit (implicit), pe valoarea vânzării (metoda din `REEVALUARE PRET`) sau proporțional cu materiile prime. Kilogramele vândute se estimează din kg/buc din rețetă × cantitatea vândută, scalate la totalul vânzărilor de profile.
-- **Scenariu 2026:** manoperă +10%; indirecte = 85% + 15% transport × 1,3.
+- **Ajustări pentru anul de calcul:** manoperă +10%; indirecte = indirecte × (1 − 15%) × (1 + creștere indirecte, implicit 0) + indirecte × 15% × 1,3.
 - **Preț:** NNN = NIR × 1,20 × 1,10; preț de listă pe lanț = NNN / (1 − taxe): Dedeman 7%, Hornbach 15%, Altex 21%.
 
 ## Persistență în pagina publicată

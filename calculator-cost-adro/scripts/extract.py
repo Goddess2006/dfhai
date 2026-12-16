@@ -175,7 +175,7 @@ def extract_params(wv, wb, products):
             "P": {"p": res.get("RASINAP", 0), "lab": r["F19"].value, "n": "Rășină P (pistol)"},
         },
         "liq": 0.65, "cutie": 0, "adeziv": 0, "blocMc": 2.4, "mpAdj": 0,
-        "period": "2025", "driver": "kg",
+        "period": "2027", "driver": "kg",
         "pools": {
             "2025": {"n": "2025 (an complet)", "sal": c["K8"].value, "labRes": c["K9"].value, "labAd": c["K10"].value,
                      "indTot": c["K12"].value, "adShare": c["L5"].value, "mp": c["K4"].value, "sales": sales25,
@@ -184,10 +184,12 @@ def extract_params(wv, wb, products):
                      "indTot": c["E12"].value, "adShare": c["F5"].value, "mp": c["E4"].value, "sales": sales26,
                      "kg": sold_kg(products, "q26", "v26", sales26), "months": 5},
         },
-        "sc26": {"on": True, "lab": 0.10, "ts": 0.15, "ti": 0.30},
+        "sc26": {"on": True, "lab": 0.10, "ind": 0.0, "ts": 0.15, "ti": 0.30},
         "price": {"ac": 0.20, "infl": 0.10, "dd": 0.07, "hb": 0.15, "ax": 0.21},
         "assets": [], "assetsIncl": False,
     }
+    # Buget 2027: pornește de la anul complet 2025; se înlocuiește cu cifrele 2026 complete când există
+    defaults["pools"]["2027"] = dict(defaults["pools"]["2025"], n="Buget 2027 (bază: anul 2025)")
     analiza = {
         "2025": {"n": "2025 · an complet", "sales": sales25, "mp": c["K4"].value, "lab": c["K11"].value, "ind": c["K15"].value},
         "2026": {"n": "Ianuarie–mai 2026", "sales": sales26, "mp": c["E4"].value, "lab": c["E11"].value, "ind": c["E15"].value},
