@@ -75,3 +75,40 @@ Toate sunt profile decorative de exterior Deco&Flair.
 - Datele de contact și „Consultanță gratuită” trebuie să fie încă valabile.
 - În filmare și în câteva fotografii apar membri ai echipei. Cere-le acordul pentru reclama plătită.
 - Fotografiile 17 → 4 și 12 → 18 sunt făcute din unghiuri apropiate, dar nu identice, așa că glisorul arată transformarea, nu o suprapunere exactă.
+
+---
+
+## C. „Asta e piatră? NU.” (fațade pentru afaceri) · `reel/reel-c-horeca-piatra.mp4` · 31,7 s
+
+Sursă: filmările hotelului-restaurant din 18.11.2024 (13.23.51 și 13.23.52; clipul 13.24.54 este identic cu 13.23.51) și fotografia aceluiași proiect (`assets/foto/horeca-20.jpg`). Stilul e diferit de A și B: tipografie cinetică, cu cuvinte care sar pe rând, și ștampila „NU.”.
+
+```bash
+python3 reel_c_horeca.py --v1 FILMARE_13.23.51.mp4 --v2 FILMARE_13.23.52.mp4
+```
+
+| Timp | Imagine | Ce se întâmplă |
+|---|---|---|
+| 0–2,5 s | plăcile de aproape | **Hook:** „Asta e piatră?” → ștampilă roșie **NU.** |
+| 2,5–6,5 s | colțul clădirii | „E fațadă decorativă cu aspect de piatră.” + plăci cu bosaje · ancadramente · cornișă · solbancuri |
+| 6,5–10,9 s | fațada lungă, cu munții în spate | „O fațadă care vinde înainte să intre clientul.” |
+| 10,9–15,4 s | parterul | „De ce o aleg afacerile:” 4 motive numerotate |
+| 15,4–19,4 s | fotografia proiectului | PROIECT REAL · HORECA, cu puncte pe cornișă, ancadrament, plăci cu bosaje și solbanc |
+| 19,4–23,4 s | intrarea | „Ideală pentru:” hoteluri, restaurante, pensiuni, clădiri de birouri, showroom-uri |
+| 23,4–25,7 s | fațada | „Proiectul tău poate fi următorul.” |
+| 25,7–31,7 s | end card | „Fațade pentru afaceri care impresionează” · site, telefon, email · „Ofertă pentru proiecte comerciale” |
+
+**Descriere TikTok:**
+Asta e piatră? NU. 😮 E fațadă decorativă Deco&Flair cu plăci cu bosaje, ancadramente și cornișă.
+Pentru hoteluri, restaurante, pensiuni și clădiri de birouri care vor să impresioneze de la prima privire.
+📞 Ofertă pentru proiecte comerciale: 0765 740 280 (WhatsApp) · ✉️ office@decoflair.ro
+🔗 decoflair.ro
+#horeca #hotel #restaurant #pensiune #fatada #arhitectura #constructii #bosaje #piatradecorativa #decoflair #romania #fyp
+
+**Comentariu fixat:** „Ai un hotel, un restaurant sau o pensiune? Trimite-ne o poză cu fațada și îți facem o propunere 📐”
+**Link reclamă:** `https://decoflair.ro/?utm_source=tiktok&utm_medium=paid&utm_campaign=exterior-2027&utm_content=reel-horeca-piatra`. Pentru reclame plătite, țintește proprietari de afaceri și administratori (HoReCa, imobiliare).
+**Copertă:** `reel/coperta-c.jpg`
+
+**De verificat:**
+- Clădirea din filmări trebuie să fie un proiect cu profile Deco&Flair, pentru că textul spune „Proiect real” și „profil decorativ Deco&Flair”.
+- „Mult mai ușoară decât piatra” și „se integrează în termosistem” trebuie să corespundă fișei tehnice.
+- În fotografie apare numărul de înmatriculare al mașinii roșii. Se vede mic, dar poate fi estompat la cerere.

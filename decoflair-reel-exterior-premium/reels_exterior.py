@@ -261,7 +261,8 @@ def punch(t, cuts, amount=0.08, dur=0.4):
 # ---------------------------------------------------------------- end card comun
 
 
-def end_card(bg, local, title=("Profile decorative", "de exterior")):
+def end_card(bg, local, title=("Profile decorative", "de exterior"),
+             cta=("Consultanță gratuită", "Trimite-ne o poză cu fațada ta pe WhatsApp")):
     k = ease(local / 0.6)
     img = bg.filter(ImageFilter.GaussianBlur(22 * k)).convert("RGBA")
     img.alpha_composite(Image.new("RGBA", (W, H), rgba(INK, 0.84 * k)))
@@ -291,8 +292,8 @@ def end_card(bg, local, title=("Profile decorative", "de exterior")):
         d.text((190 + dx, y + 56), val, font=font("bold", 46), fill=rgba(IVORY, a))
     a = f(2.0)
     pulse = 1 + 0.04 * math.sin(max(0, local - 2.0) * 6)
-    d.text((W / 2, 1300), "Consultanță gratuită", font=font("bold", int(44 * pulse)), fill=rgba(GOLD, a), anchor="ma")
-    d.text((W / 2, 1362), "Trimite-ne o poză cu fațada ta pe WhatsApp", font=font("sans", 34), fill=rgba(IVORY, f(2.3)), anchor="ma")
+    d.text((W / 2, 1300), cta[0], font=font("bold", int(44 * pulse)), fill=rgba(GOLD, a), anchor="ma")
+    d.text((W / 2, 1362), cta[1], font=font("sans", 34), fill=rgba(IVORY, f(2.3)), anchor="ma")
     img.alpha_composite(layer)
     return img
 
