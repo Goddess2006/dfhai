@@ -1,0 +1,19 @@
+# Cercetare SEO pentru România
+
+**Decizia editorială.** Expresia principală este „perete accent living”, formulată natural în titlu și text ca „perete accent în living”. Rezultatele românești pentru această interogare tratează alegerea peretelui, culoarea, mobilierul și finisajul. Unghiul ales este decorarea cu baghete vopsibile, demonstrată în trei camere și completată de o estimare de debitare. Intenția de montaj în profunzime este acoperită de articolul existent, iar intenția comercială de categoria și fișele magazinului. [Ghidul existent](https://decoflair.ro/blog/chenare-decorative-perete-modele-dimensiuni-proportii) · [Categoria comercială](https://decoflair.ro/chenare-decorative-perete)
+
+| Expresie | Semnal verificat | Utilizare |
+|---|---|---|
+| perete accent living | Confirmată în sugestiile publice Google pentru RO și în verificarea rezultatelor. Volum și KD indisponibile. | Interogare principală, H1, introducere și URL |
+| decorare perete living / idei decorare perete living | Ambele în sugestii. Volum și KD indisponibile. | H3 despre peretele canapelei |
+| chenare decorative perete / chenare decorative perete living | Ambele în sugestii. În cercetarea Semrush arhivată, prima are 320 căutări/lună și KD 7. A doua nu are volum verificat. | Termeni de sprijin, în contextul camerei. Categoria și ghidul existent acoperă termenul generic. |
+| perete accent dormitor | Confirmată în sugestii. Volum și KD indisponibile. | Scenariu secundar |
+| amenajare living / amenajare dormitor / amenajare hol | Semrush arhivat, 1.000 / 880 / 320 căutări/lună. | Context editorial, fără repetare artificială |
+| culori living 2027 | Sugestiile verificate nu au întors rezultate pentru acest prefix. Volum și KD indisponibile. | Temă sezonieră în H2, susținută de prognoza publică de culoare |
+| câte baghete îmi trebuie pentru chenare | Întrebare editorială rezultată din sarcina de cumpărare. Volum indisponibil. | Răspuns direct, instrument și exemplu de debitare |
+
+**Metodă și limite.** Sugestiile au fost verificate pe 16 decembrie 2026 cu `hl=ro` și `gl=ro`. Ele arată formulări sugerate și nu oferă volum sau sezonalitate. Cifrele Semrush sunt cele din documentația repo pentru România, noiembrie 2026. Exportul brut și istoricul lunar nu au fost disponibile. Nu însumăm variantele apropiate. OpenSEO nu avea proiect pentru domeniu, iar endpointul public Trends a răspuns HTTP 429. Selecția pentru decembrie 2026–ianuarie 2027 este o ipoteză editorială pentru începutul anului. Pe 16 decembrie, luna curentă este incompletă, iar datele din ianuarie sunt încă viitoare. [Cercetarea Semrush arhivată](../decoflair-blog-tendinte-2027/SETARI-OPENCART.md) · [Cum funcționează Google Trends](https://support.google.com/trends/answer/4365533?hl=ro)
+
+**Validarea după ianuarie.** În Search Console → Performanță → Rezultate ale căutării, filtrează pe URL și România. Exportă separat interogările pentru 1–31 decembrie 2026 și 1–31 ianuarie 2027. Pentru comparația sezonalității la nivel național, folosește aceleași interogări în Keyword Planner cu locație România și datele lunare disponibile. Afișările paginii din Search Console măsoară vizibilitatea paginii, în timp ce istoricul Keyword Planner estimează cererea mai largă.
+
+**Google și răspunsurile AI.** Pagina oferă răspunsul în introducere, imagini cu text alternativ contextual, linkuri HTML, un exemplu de calcul verificabil și date de produs cu sursă. Informația esențială există în HTML și rămâne disponibilă pentru cititori fără JavaScript. Respectarea ghidului Google sprijină eligibilitatea pentru căutare și funcțiile generative, cu clasarea și includerea determinate de sistemele de căutare. [Ghidul Google pentru funcții AI](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [SEO pentru imagini](https://developers.google.com/search/docs/appearance/google-images)

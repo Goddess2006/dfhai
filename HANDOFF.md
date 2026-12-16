@@ -1,7 +1,14 @@
 # Handoff
 
-Ultima actualizare: 2026-12-15
-Agent: Claude Code
+Ultima actualizare: 2026-12-16
+Agent: Codex
+
+## Deco&Flair — ghid perete accent pentru Journal 3 — Codex, 2026-12-16
+Pachetul este în `decoflair-blog-perete-accent/`: corp HTML, CSS și JS pentru Journal, câmpuri de publicare, metodologie SEO, previzualizare și nouă JPEG-uri pentru încărcare. Patru ambianțe ImageGen (living, hol, dormitor, îmbinare), un cadru din `biblioteca-comuna/decoflair-inspiratie-50/imagini/interior/01-living-ivoriu.png`, copertă și trei fotografii publice de catalog. Destinație propusă: `https://decoflair.ro/blog/perete-accent-living-chenare-decorative`. Date publice de produs verificate direct: WD5 55,44 lei, SP3 68,15 lei și WL3 61,37 lei pe bucată, TVA inclus.
+
+Ghidul nou vizează alegerea peretelui accent și paleta caldă, cu trimitere la ghidul de montaj existent. Cuvintele cheie se bazează pe sugestii Google RO, verificarea rezultatelor și cercetarea Semrush arhivată în noiembrie. Sezonul decembrie–ianuarie rămâne ipoteză editorială până la disponibilitatea datelor complete. Consultarea Claude Code a fost încercată pe concept și pe versiunea redactată, cu OAuth expirat la ambele apeluri. Brief-ul: proprietar de apartament, idei pe camere, demonstrație cu baghete de 2 m, navigare spre trei produse și consultanță cu dimensiunile peretelui.
+
+Validat Chromium la 320, 390, 768 și 1440 px, inclusiv ancorele, secțiunile expandabile cu tastatura și cu JS dezactivat, calculatorul și toate imaginile. Copia locală a șablonului Journal confirmă ascunderea datei și a copertei duplicate. Indicator principal: cereri de consultanță trimise în primele 45 de zile din sesiuni cu articolul. Previzualizare regenerabilă cu `python3 decoflair-blog-perete-accent/previzualizare.py`. Pachet pregătit pentru încărcare în magazin.
 
 ## Fișe de produs și categorii aerisite — Claude Code, 2026-12-15
 `previzualizare/aerisit.py` și `produs-extra.js` rearanjează, după generare, toate blocurile `.prose.rich-body`:
