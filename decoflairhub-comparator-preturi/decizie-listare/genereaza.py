@@ -40,8 +40,8 @@ FAMILY = {
     "Baze pilastru": ("Coloane și pilaștri", 6), "Capiteluri": ("Coloane și pilaștri", 6), "Capiteluri pilastru": ("Coloane și pilaștri", 6),
     "Ornamente 3D": ("Ornamente fațadă", 5), "Ornamente": ("Ornamente fațadă", 5), "Console / decor": ("Ornamente fațadă", 5),
     "Rozete exterior": ("Ornamente fațadă", 5),
-    "Cornișe decorative": ("Cornișe interior", 20), "Plinte": ("Plinte", 14), "Brâuri decorative": ("Brâuri interior", 10),
-    "Chenare de perete": ("Chenare", 6), "Kituri pentru o cameră": ("Chenare", 6), "Scafe de tavan": ("Scafe", 8),
+    "Cornișe decorative": ("Cornișe interior", 20), "Plinte": ("Plinte", 14), "Brâuri decorative": ("Brâuri interior", 12),
+    "Chenare de perete": ("Chenare", 9), "Kituri pentru o cameră": ("Chenare", 9), "Scafe de tavan": ("Scafe", 8),
     "Rozete": ("Rozete interior", 8), "Panouri decorative 3D": ("Panouri 3D", 8), "Profile flexibile": ("Profile flexibile", 6),
     "Baghete decorative (la bax)": ("Baghete", 6), "Profile pentru bandă LED": ("Profile LED", 6), "Riflaje acustice": ("Riflaje", 3),
 }
@@ -75,7 +75,14 @@ def montage(zone, brand, fam):
 
 norm = lambda c: re.sub(r"[\s\-_.]", "", str(c or "").upper())
 # coduri care intră obligatoriu pe site (cerute explicit), cu prețul clasei de dimensiune a geamănului
-FORCE = {"NCL113": "NCL106", "NCL114": "NCL107", "FUGA PANEL1": None}
+FORCE = {"NCL113": "NCL106", "NCL114": "NCL107", "FUGA PANEL1": None,
+         # chenare: bagheta Z10 se montează cu seturile de colțare Z101–Z104, deci se listează împreună
+         "Z10": None, "Z101": None, "Z102": None, "Z103": None, "Z104": None,
+         "Z13": None, "WD5": None, "WL11": None, "WL12": None}
+MOVE = {"Z10": "Chenare"}  # Z10 apare la chenare, lângă colțarele cu care se vinde
+# coduri din catalogul decoflair.ro care lipsesc din baza de listare: se adaugă cu prețul de listă N&M
+CATALOG = ROOT.parent / "nmc-calculator-oferta" / "data" / "catalog.json"
+EXTRA = {"WL11": "WL10", "WL12": "WL10"}  # cod → produs geamăn din aceeași gamă (familie, zonă, montaj)
 # produse noi: preț calculat din FUGA PANEL 1 de 4 cm (stratul de rășină rămâne, polistirenul scade la 3/4)
 NEW = [("FUGA PANEL1 3CM", "DFFUGA-PANEL1-30", "Termosistem decorativ FUGA PANEL 1 pentru fațadă, 500 × 30 × 2000 mm (3 cm)"),
        ("SIDING PANEL1 3CM", "DFSIDING-PANEL1-30", "Termosistem decorativ SIDING PANEL 1 pentru fațadă, grosime 3 cm")]
@@ -164,6 +171,38 @@ for code, twin in FORCE.items():
         r["dim"] = r["dim"] or tw["dim"]
         r["w"], r["d"] = r["w"] or tw["w"], r["d"] or tw["d"]
         r["img"] = r["img"] or tw["img"]
+cat_items = json.loads(CATALOG.read_text())
+cat_items = cat_items if isinstance(cat_items, list) else next(v for v in cat_items.values() if isinstance(v, list))
+cat_by = {x["c"]: x for x in cat_items}
+for code, twin in EXTRA.items():
+    if code in by_code or twin not in by_code or code not in cat_by:
+        continue
+    tw, cx = by_code[twin], cat_by[code]
+    m = re.search(r"([\d.]+)x([\d.]+)x(\d+)", cx["n"])
+    s = [round(v) for v in own.get(norm(code), [0] * 4)]
+    pics = sorted((ROOT.parent / "altex-marketplace-nmc" / "imagini" / code).glob("*.jpg"))
+    img = ""
+    if pics:
+        im = Image.open(pics[0]).convert("RGB")
+        im.thumbnail((112, 112))
+        buf = io.BytesIO()
+        im.save(buf, "WEBP", quality=62)
+        img = "x-" + code
+        thumbs[img] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    nm = cx["n"]
+    rows.append({**{k: v for k, v in tw.items() if k in ("cat", "fam", "q", "z", "root", "b", "mt", "nmc", "use")},
+                 "k": code, "c": code, "n": "DF" + code, "nm": nm, "h1": nm, "st": "bs", "p": cx["p"], "lp": None,
+                 "spec": None, "w": float(m[1]) if m else None, "d": float(m[2]) if m else None,
+                 "dim": f"{m[1]} x {m[2]} x {m[3]} mm" if m else "", "s": s, "ch": {}, "ded": None,
+                 "cost": cost.get(norm(code)), "tg": None, "img": img, "url": "https://decoflair.ro/" + cx.get("l", "")})
+    by_code[code] = rows[-1]
+for code in FORCE:  # codurile adăugate acum primesc și ele marcajul de listare obligatorie
+    if code in by_code:
+        by_code[code]["fx"] = 1
+for code, fam in MOVE.items():
+    if code in by_code:
+        by_code[code]["fam"] = fam
+        by_code[code]["q"] = next(q for f, q in FAMILY.values() if f == fam)
 base = by_code.get("FUGA PANEL1")
 for key, new_code, name in NEW:
     p4, c4 = (base["p"], base["cost"]) if base else (164.9, None)
