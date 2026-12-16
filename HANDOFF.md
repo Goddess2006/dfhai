@@ -922,3 +922,11 @@ Claude Code a fost consultat la concept și la revizie. Am aplicat retragerea di
 Sursa HeyGen verificată rămâne 768 × 1344, cu watermark în imagine. Integrarea disponibilă nu expune un control pentru watermark. S-a adăugat opțiunea `--native` în renderer, care refuză dimensiuni diferite de 1080 × 1920 și păstrează rezoluția sursei acceptate. Verificarea a respins clipul existent și a produs un export tehnic de test de 15,00 s dintr-un clip sintetic 1080 × 1920. Exportul de test nu este un material publicitar.
 
 Claude Code a fost consultat de două ori. Criterii rămase pentru clipul final: sursă nativă verificată vizual și fără watermark, mișcare continuă de la colțar la casa la amurg, final lizibil „Comandă NCL107” și destinație UTM directă în fișa produsului. Clipul final curat rămâne în așteptarea unei surse conforme sau a conectării unei integrări compatibile. Cererea nu a înlocuit MP4-ul anterior.
+
+## Aplicația „Decizie listare decoflairhub.ro” — Claude Code, 2026-12-16
+
+- Artifact privat (owner), instalabil pe desktop: https://claude.ai/artifact/NCiTyLgXS2H2BzkWrQY1bU (slug abb2a5a5-a026-46a0-8e2a-9612bd8c8c77). Are baza proprie (colecțiile `decizii`, `kituri`, documentul `setari/app`).
+- Tab-uri: Analiză (vânzări 2025+2026 la zi, Dedeman, cost/marjă, rol și preț editabil), Listare finală (pe familii, cu cote, export CSV), Kituri (3 ancadramente + 1 solbanc, preț promo de pachet; primul: NA102 + NS111, −12%), Reguli (vedete pe familie, poziționare față de Dedeman, prag de marjă, discount interior ≤20%, cote).
+- Recomandarea: în fiecare familie, după vânzări; primele 2 = vedete, apoi best-seller până la cota familiei, restul scos. Vedetele de exterior: aliniate la Dedeman cu terminație ,90 (nu sub reper), cu prag de marjă; interiorul păstrează prețul de listă, doar discount.
+- **Pentru Codex:** sursa de adevăr pentru ce intră pe decoflairhub.ro e `decoflairhub-comparator-preturi/decizie-listare/decizii.json` (coduri, rol, preț final, kituri; fără vânzări/costuri). Claude îl regenerează din baza aplicației cu `sincronizeaza.py` când utilizatorul spune „sincronizează deciziile”. Nu edita manual: schimbările se fac în aplicație.
+- `genereaza.py` construiește datele aplicației (date.json/poze.json conțin vânzări și costuri: NU se comit, stau doar în artifact).
