@@ -391,7 +391,7 @@ Este produs de Noël & Marquet (Belgia), gama Wallstyl. Îl vinde Deco&Flair Hub
 - **Meta:** Ancadrament fereastră ADRo DFA108, 120 x 30 mm, 2 m. Ușor, se lipește direct pe fațadă. Comercializat de Deco&Flair Hub, cu adezivii potriviți. (143 caractere)
 - **Slug:** ancadrament-fereastra-adro-dfa108-120x30-mm
 - **Cuvinte-cheie:** ancadrament fereastra, ancadramente exterior, profile decorative exterior, profile decorative fatada, ancadramente polistiren
-- **Cuvinte în descriere:** 1088
+- **Cuvinte în descriere:** 1071
 
 Ancadrament decorativ fereastră exterior ADRo DFA108, EPS cu rășină și cuarț, 120 x 30 mm, 2 m, gri nisipiu completează termoizolația cu un element care ține la vreme. Face parte din gama ADRo, sistemul de fațadă care include adezivii, rășina de chituire, amorsa și vopseaua și este un ancadrament decorativ pentru fereastră, la exterior: miezul din polistiren expandat este protejat de un strat de rășină cu nisip cuarțos, care ține la ploaie, soare și îngheț.
 
@@ -479,9 +479,9 @@ Fațada este prima impresie a casei; profilele decorative o fac să pară gândi
 | Suport | Tencuială, beton, BCA, cărămidă |
 | Adeziv de lipire | adeziv de lipire ADRo-Fix |
 | Adeziv de îmbinare | ADRo-Kit A+B pentru îmbinări |
-| Chituire rosturi | rășină de chituire ADRo-Quartz |
-| Amorsă | amorsă ADRo-Prime |
-| Vopsea recomandată | vopsea de fațadă ADRo-Optim |
+| Finisare | rășină de finisare ADRo-Quartz, pentru rosturi și suprafață |
+| Amorsă (opțional) | amorsă ADRo-Prime, dacă urmează vopsirea |
+| Vopsea (opțional) | vopsea de fațadă ADRo-Optim |
 | Scule recomandate | Fierastrau dur si PU 55cm |
 | Condiții de aplicare | 5–25 °C, umiditate sub 60% (ADRo-Fix) |
 | Tăiere la colțuri | la 45°, cu cutie de tăiere |
@@ -520,9 +520,6 @@ Exemplu: pentru o fereastră de 1,8 x 1,5 m ancadrată pe trei laturi (sus și p
 - Taie la lungime cu [Fierastrau dur si PU 55cm](https://decoflair.ro/fierastrau-dur-si-pu-55cm-fierastrau-60cm), iar colțurile la 45°.
 - Lipește cu [adeziv de lipire ADRo-Fix](https://decoflair.ro/adeziv-profiluri-decorative-exterior-adro-fix-4kg-adro-fix4).
 - Pune [ADRo-Kit A+B pentru îmbinări](https://decoflair.ro/adro-kit-a-b-ext-3kg) pe capetele barelor, ca îmbinarea să rămână închisă.
-- Chituiește rosturile și colțurile cu [rășină de chituire ADRo-Quartz](https://decoflair.ro/rasina-chituire-profiluri-decorative-exterioare-adro-quartz-1-5kg-adro-quartz1-5) și netezește.
-- Unde suportul o cere, folosește [amorsă ADRo-Prime](https://decoflair.ro/amorsa-fatada-sau-interior-adro-prime-4l-adro-prime4).
-- Vopsește cu [vopsea de fațadă ADRo-Optim](https://decoflair.ro/vopsea-lavabila-fatada-exterior-adro-optim-4kg-adro-optim4).
 
 ### Profile care se potrivesc
 
@@ -540,9 +537,9 @@ Exemplu: pentru o fereastră de 1,8 x 1,5 m ancadrată pe trei laturi (sus și p
 
 - [Adeziv profiluri decorative exterior ADRO-FIX 4KG](https://decoflair.ro/adeziv-profiluri-decorative-exterior-adro-fix-4kg-adro-fix4) – lipire
 - [Adro-Kit A+B Ext 3kg](https://decoflair.ro/adro-kit-a-b-ext-3kg) – îmbinare
-- [Rasina chituire profiluri decorative exterioare ADRO-QUARTZ 1.5KG](https://decoflair.ro/rasina-chituire-profiluri-decorative-exterioare-adro-quartz-1-5kg-adro-quartz1-5) – chituire
-- [Amorsa fatada sau interior ADRO-PRIME 4L](https://decoflair.ro/amorsa-fatada-sau-interior-adro-prime-4l-adro-prime4) – amorsă
-- [Vopsea lavabila fatada exterior ADRO-OPTIM 4KG](https://decoflair.ro/vopsea-lavabila-fatada-exterior-adro-optim-4kg-adro-optim4) – vopsea
+- [Rasina chituire profiluri decorative exterioare ADRO-QUARTZ 1.5KG](https://decoflair.ro/rasina-chituire-profiluri-decorative-exterioare-adro-quartz-1-5kg-adro-quartz1-5) – finisare
+- [Amorsa fatada sau interior ADRO-PRIME 4L](https://decoflair.ro/amorsa-fatada-sau-interior-adro-prime-4l-adro-prime4) – amorsă (opțional)
+- [Vopsea lavabila fatada exterior ADRO-OPTIM 4KG](https://decoflair.ro/vopsea-lavabila-fatada-exterior-adro-optim-4kg-adro-optim4) – vopsea (opțional)
 - [Fierastrau dur si PU 55cm](https://decoflair.ro/fierastrau-dur-si-pu-55cm-fierastrau-60cm) – sculă de tăiere
 
 ### Ce primești de la Deco&Flair Hub

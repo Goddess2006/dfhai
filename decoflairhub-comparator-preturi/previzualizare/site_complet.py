@@ -379,11 +379,14 @@ def product_page(p):
              if metres else "")
     extras = A.advantages_markup(A.advantages(x["atr"], x["root"])) + A.useful_links(base, x["cat_id"], x["root"])
     by_code = {EXTRA[o["id"]]["c"]: o for o in ALL if o["id"] in EXTRA}
-    kit = (["Adro-Fix1.5", "Adro-Quartz1.5", "Adro-Prime1", "Adro-Optim4"] if x["root"] == "exterior" else
-           ["ADROEPS1.5", "Adefix", "AD MITRE BOX", "FIERASTRAU 60CM"])
+    # kitul de montaj: exterior = ADRo-Fix (lipire) + ADRo-Quartz (finisare) + ADRo-Kit A+B (îmbinare), doar la exterior;
+    # ADRo-EPS doar la baghetele LX (Dynamic); restul interiorului (Noël & Marquet) = Adefix (lipire) + Adefix Plus (îmbinare)
+    kit = (["Adro-Fix1.5", "Adro-Quartz1.5", "ADRo-Kit A+B", "FIERASTRAU 60CM"] if x["root"] == "exterior" else
+           ["ADROEPS1.5", "AD MITRE BOX", "FIERASTRAU 60CM"] if x.get("b") == "Dynamic" else
+           ["Adefix", "Adefix+", "AD MITRE BOX", "FIERASTRAU 60CM"])
     if x["root"] != "adezivi":
         extras += A.related_markup(base, B.cards, "Ai nevoie și de", [by_code[c] for c in kit if c in by_code],
-                                   "Adezivii și sculele recomandate pentru montaj.")
+                                   "Kitul de montaj și sculele recomandate.")
     same = order([o for o in ALL if o["id"] != p["id"] and o["id"] in EXTRA and EXTRA[o["id"]]["cat_id"] == x["cat_id"]
                   and o["images"] and not o["images"][0].endswith(".svg")])[:4]
     extras += A.related_markup(base, B.cards, "Din aceeași categorie", same)
