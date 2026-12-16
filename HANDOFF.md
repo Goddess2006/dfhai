@@ -3,6 +3,13 @@
 Ultima actualizare: 2026-12-16
 Agent: Claude Code
 
+## Două reclame TikTok pentru profilele de exterior — Claude Code, 2026-12-16
+`decoflair-reel-exterior-premium/reels_exterior.py` generează din fotografiile de șantier (`assets/foto/`) și din filmarea din 21.11.2024 două clipuri 1080 × 1920:
+- `reel/reel-a-transformarea.mp4`, 31 s: hook „Fațada asta era gri.”, două glisoare înainte/după, timelapse, lista produselor;
+- `reel/reel-b-anatomia-fatadei.mp4`, 34,5 s: hook „5 detalii care fac o casă să arate ca o VILĂ”, puncte interactive pe fațadă, 5 produse în detaliu.
+
+Ambele se încheie cu end card: decoflair.ro, 0765 740 280 (telefon / WhatsApp), office@decoflair.ro și „Consultanță gratuită”. Descrierile, hashtagurile, linkurile UTM și verificările sunt în `TEXTE-TIKTOK.md`.
+
 ## Reclamă TikTok termosistem decorativ — Claude Code, 2026-12-16
 `decoflair-reel-termosistem/reel_termosistem.py` transformă filmarea de montaj (WhatsApp, 480 × 848, 40 s) în `reel/reel_termosistem.mp4`: 1080 × 1920, 30,6 s, cu color grading, accelerare, zoom, 4 pași de montaj animați, avantaje, end card cu „Comandă pe decoflair.ro” și muzica originală din `decoflair-reels-2027/render.py`. Descrierea TikTok, hashtagurile, textul pentru site și ce trebuie verificat sunt în `TEXTE-TIKTOK.md`. Pașii 01–03 sunt formulați după imagini și trebuie confirmați de echipă.
 
