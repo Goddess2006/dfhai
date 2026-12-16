@@ -112,3 +112,39 @@ Pentru hoteluri, restaurante, pensiuni și clădiri de birouri care vor să impr
 - Clădirea din filmări trebuie să fie un proiect cu profile Deco&Flair, pentru că textul spune „Proiect real” și „profil decorativ Deco&Flair”.
 - „Mult mai ușoară decât piatra” și „se integrează în termosistem” trebuie să corespundă fișei tehnice.
 - În fotografie apare numărul de înmatriculare al mașinii roșii. Se vede mic, dar poate fi estompat la cerere.
+
+---
+
+## D. „Asta va fi casa asta.” (de la profile montate la fațada finală) · `reel/reel-d-fatada-finala.mp4` · 34,3 s
+
+Sursă: 6 fotografii ale casei cu balcon, aflată în lucru (`assets/foto/casa-21…26.jpg`): profilele sunt montate, pereții încă netencuiți. **Fațada finală este o vizualizare digitală** făcută pe fotografia 25 de `fatada_finala.py`: pereți cu tencuială decorativă greige, profile alb-fildeș cu relieful păstrat, cantul balconului alb, plus o variantă de seară cu felinarele și ferestrele aprinse. În clip apare eticheta „Vizualizare digitală · finisaj propus”.
+Fișiere: `assets/foto/fatada-finala-zi.jpg` și `assets/foto/fatada-finala-seara.jpg`.
+
+```bash
+python3 fatada_finala.py && python3 reel_d_casa.py
+```
+
+| Timp | Imagine | Ce se întâmplă |
+|---|---|---|
+| 0–1,9 s | fațada finală, seara | **Hook:** ÎN CURÂND · „Asta va fi casa asta.” |
+| 1,9–3,9 s | aceeași încadrare, fotografia de azi | AZI · ÎN LUCRU · „Asta e acum.” · „Hai să vedem ce urmează ↓” |
+| 3,9–16,3 s | 4 fotografii de șantier | ETAPA 1 · PROFILE MONTATE: colțare cu bosaje, solbancuri, ancadramente, portal, brâu de soclu, marcate cu puncte și etichete |
+| 16,3–19,5 s | linie aurie care scanează fațada de sus în jos | ETAPA 2 · TENCUIALA DECORATIVĂ · „Fațada finală” |
+| 19,5–24,1 s | glisor AZI / FINAL, cu deget animat | „Aceeași casă. Altă poveste.” |
+| 24,1–28,3 s | ziua trece în seară, se aprind felinarele | „Iar seara, devine casa pe care o visai.” |
+| 28,3–34,3 s | end card | „De la profil la fațada finală” · site, telefon, email · Consultanță gratuită |
+
+**Descriere TikTok:**
+Asta va fi casa asta ✨ Profilele Deco&Flair sunt deja montate: colțare cu bosaje, ancadramente, solbancuri, brâu de soclu. Urmează tencuiala, iar seara... uită-te până la final 🏡🌙
+Vrei să vezi cum ar arăta și casa ta? Trimite-ne o poză pe WhatsApp.
+📞 0765 740 280 · 🔗 decoflair.ro
+#inaintesidupa #renovare #fatada #casa #constructii #ancadramente #bosaje #solbanc #decoflair #vizualizare #romania #fyp
+
+**Comentariu fixat:** „Ce culoare ai alege pentru pereți? 1 alb, 2 greige, 3 gri antracit 👇”
+**Link reclamă:** `https://decoflair.ro/?utm_source=tiktok&utm_medium=paid&utm_campaign=exterior-2027&utm_content=reel-fatada-finala`
+**Copertă:** `reel/coperta-d.jpg`
+
+**De verificat:**
+- Fațada finală este o propunere de finisaj, nu fotografia lucrării terminate. Eticheta din clip spune asta; păstreaz-o și în reclamele plătite.
+- Culorile propuse (pereți greige, profile alb-fildeș) se pot schimba din `WALL` și `PROFILE` în `fatada_finala.py`, de exemplu după culoarea aleasă de proprietar. Clipul se reface în 2–3 minute.
+- Fotografiile arată curtea proprietarului: mașina acoperită, obiecte personale. Cere-i acordul înainte de publicare.
