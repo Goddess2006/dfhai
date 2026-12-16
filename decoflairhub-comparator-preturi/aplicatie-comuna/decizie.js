@@ -329,7 +329,9 @@ function render() {
 
 /* —— salvare —— */
 const pending = new Map();
-function save(path, data) { pending.set(path, data); clearTimeout(save.t); save.t = setTimeout(flush, 500); status(); }
+const LK = 'decoflairhub-decizie';  // copie locală: în varianta HTML de trimis (fără cont) alegerile rămân în browser
+function saveLocal() { try { localStorage.setItem(LK, JSON.stringify({dec, kits, set})); } catch {} }
+function save(path, data) { pending.set(path, data); saveLocal(); clearTimeout(save.t); save.t = setTimeout(flush, 500); status(); }
 async function flush() {
   if (!db) return status();
   for (const [path, data] of [...pending]) {
@@ -341,7 +343,7 @@ async function flush() {
 }
 function status(err) {
   const e = $('#dzStatus'); if (!e) return;
-  e.textContent = err || (!db ? (dbTried ? 'Fără salvare aici: alegerile rămân doar în această fereastră.' : 'Se conectează salvarea…') : pending.size ? 'Se salvează…' : 'Salvat în cont · Codex le vede după sincronizare');
+  e.textContent = err || (!db ? (dbTried ? 'Salvat doar în acest browser (fără cont).' : 'Se conectează salvarea…') : pending.size ? 'Se salvează…' : 'Salvat în cont · Codex le vede după sincronizare');
 }
 const kitPath = kid => 'decizie-kituri/' + kid;
 
@@ -450,14 +452,14 @@ async function connect() {
     const next = {};
     for (const doc of s.docs) { const v = doc.data(); if (v?.k) next[v.k] = {...v}; }
     for (const [path, v] of pending) if (path.startsWith('decizii/')) { const k = Object.keys(dec).find(x => 'decizii/' + id(x) === path); if (k) next[k] = dec[k]; else if (v?.k) next[v.k] = v; }
-    dec = next; rerender();
+    dec = next; saveLocal(); rerender();
   }, () => status('Deciziile nu s-au putut citi'));
   db.collection('decizie-kituri').onSnapshot(s => {
     if (s.metadata?.fromCache && !s.docs.length) return;
     const next = {};
     for (const doc of s.docs) next[doc.id] = {...doc.data()};
     for (const [path, v] of pending) if (path.startsWith('decizie-kituri/')) { const kid = path.slice(15); if (v) next[kid] = v; else delete next[kid]; }
-    kits = next; rerender();
+    kits = next; saveLocal(); rerender();
   }, () => {});
   db.doc('stare/decizie').onSnapshot(s => { if (s.exists && !pending.has('stare/decizie')) { const d = s.data(); set = {...structuredClone(DEF), ...d, quota: {...(d.quota || {})}}; rerender(); } }, () => {});
   status();
@@ -574,6 +576,8 @@ function load() {
       rows = d.rows; lant = d.lant || {}; pics = p;
       const seen = {};
       for (const r of [...rows].sort((a, b) => a.rk - b.rk)) { byK[r.k] = r; const f = r.z + r.fam; if (r.fx) NFX[f] = (NFX[f] || 0) + 1; else r.rk2 = seen[f] = (seen[f] || 0) + 1; }
+      try { const L = JSON.parse(localStorage.getItem(LK) || 'null'); if (L) { dec = L.dec || {}; kits = L.kits || {}; set = {...structuredClone(DEF), ...(L.set || {}), quota: {...(L.set?.quota || {})}}; } } catch {}
+      if (window.__DECIZIE_KITURI && !Object.keys(kits).length) kits = structuredClone(window.__DECIZIE_KITURI);
       connect();
     })
     .catch(() => { $('#dzBody').innerHTML = '<p class="dz-note">Foaia de decizie are vânzări și costuri, așa că se deschide doar în aplicația privată din Claude, nu în varianta HTML de trimis.</p>'; status(' '); });

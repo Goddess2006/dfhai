@@ -6,7 +6,7 @@ Utilizare: python3 aplicatie_completa.py <dir_aplicatie_comuna> [alegeri.json] [
   --intern date-interne/vanzari.json: versiune PRIVATĂ cu vânzările în pagină (-> ...-INTERN.html, ignorat de git; nu se trimite în afara firmei)
   alegeri.json: alegerile de pornire {cod: {l: listat, p: preț, c: clasă, n: cod nou}} (colecția `alegeri` din aplicația publicată)
 """
-import base64, gzip, io, json, sys
+import base64, gzip, io, json, os, sys
 from pathlib import Path
 from PIL import Image
 
@@ -39,6 +39,10 @@ def bloc(nume, text, gz=False):
 
 
 blocuri = [bloc('data.json', (APP / 'data.json').read_text(), True), bloc('seo.json', (APP / 'seo.json').read_text(), True)]
+# foaia „Decizie decoflairhub.ro” și „Propunere de verificat”: datele lor au vânzări și costuri, deci intră doar în versiunea privată
+DECIZIE = INTERN is not None and (APP / 'decizie.json').exists()
+if DECIZIE:
+    blocuri += [bloc('decizie.json', (APP / 'decizie.json').read_text(), True), bloc('decizie-poze.json', (APP / 'decizie-poze.json').read_text())]
 for p in sorted((APP / 'img').glob('p*.json'), key=lambda p: int(p.stem[1:])):
     o = json.load(open(p))
     blocuri.append(bloc('img/' + p.name, json.dumps({k: mic(v) for k, v in o.items()}, separators=(',', ':'))))
@@ -59,5 +63,8 @@ html = (Path(__file__).parent / 'aplicatie-comuna' / 'index.html').read_text()
 html = html.replace('<title>decoflairhub — listare și prețuri</title>', '<title>decoflairhub — listare, prețuri și descrieri SEO</title>')
 i = html.index('<script>\n{')
 html = html[:i] + ''.join(blocuri) + shim + html[i:]
+KIT = json.loads(ARG_KIT) if (ARG_KIT := os.environ.get('DECIZIE_KITURI')) else None  # kiturile din baza aplicației, ca punct de pornire
+js = (Path(__file__).parent / 'aplicatie-comuna' / 'decizie.js').read_text().replace('</script', '<\\/script')
+html = html.replace('<script src="decizie.js"></script>', ('<script>window.__DECIZIE_KITURI=%s;</script>\n' % json.dumps(KIT) if KIT and DECIZIE else '') + '<script>\n' + js + '\n</script>')
 OUT.write_text(html)
 print(OUT, round(len(html) / 1e6, 1), 'MB;', len(blocuri) - 2, 'pachete de poze;', len(alegeri), 'alegeri')
