@@ -1,0 +1,95 @@
+[
+ {
+  "c": "NA102",
+  "d": "EXEMPLU · ancadrament 95x30x2000",
+  "pt": "POLIA150",
+  "mc": 0.005,
+  "rt": "NMC",
+  "kr": 1.2,
+  "cb": 0.056,
+  "ct": "CUTIIANCADRAMENTE",
+  "sd": "ANCADRAMENTE STOC",
+  "tr": 1,
+  "dim": [
+   95,
+   30,
+   2000
+  ],
+  "q25": 1000,
+  "v25": 32000
+ },
+ {
+  "c": "DEMO-AN1",
+  "d": "EXEMPLU · ancadrament 120x40x2000",
+  "pt": "POLIA120",
+  "mc": 0.01,
+  "rt": "NMC",
+  "kr": 2.0,
+  "cb": 0.1,
+  "sd": "ANCADRAMENTE CATALOG",
+  "tr": 1,
+  "dim": [
+   120,
+   40,
+   2000
+  ],
+  "q25": 400,
+  "v25": 18000
+ },
+ {
+  "c": "DEMO-AR1",
+  "d": "EXEMPLU · arcadă 1600x800",
+  "pt": "POLIA150",
+  "mc": 0.07,
+  "rt": "P",
+  "kr": 3.6,
+  "sd": "ARCADE"
+ },
+ {
+  "c": "DEMO-CO1",
+  "d": "EXEMPLU · coloană D200 H2000",
+  "pt": "POLIA120",
+  "mc": 0.25,
+  "rt": "P",
+  "kr": 6.0
+ },
+ {
+  "c": "DEMO-AC1",
+  "d": "EXEMPLU · accent 3D 600x550",
+  "pt": "POLIA150",
+  "mc": 0.1,
+  "rt": "P",
+  "kr": 4.0,
+  "sd": "ACCENT",
+  "q26": 20,
+  "v26": 2400
+ },
+ {
+  "c": "NA103",
+  "d": "EXEMPLU · ancadrament 80x40x2000",
+  "pt": "POLIA150",
+  "mc": 0.005,
+  "rt": "NMC",
+  "kr": 1.3,
+  "cb": 0.048,
+  "q25": 500,
+  "v25": 17000
+ },
+ {
+  "c": "HNA201",
+  "d": "EXEMPLU · ancadrament 95x30x2000",
+  "pt": "POLIA120",
+  "mc": 0.007,
+  "rt": "NMC",
+  "kr": 1.6,
+  "cb": 0.056
+ },
+ {
+  "c": "A101",
+  "d": "EXEMPLU · accent 3D lis",
+  "pt": "POLIA120",
+  "mc": 0.04,
+  "rt": "P",
+  "kr": 0.6
+ }
+]
