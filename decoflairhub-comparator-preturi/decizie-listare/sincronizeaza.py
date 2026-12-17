@@ -16,6 +16,7 @@ from datetime import date
 from pathlib import Path
 
 DATE, BAZA, OUT = (Path(a) for a in sys.argv[1:4])
+P2 = "--p2" in sys.argv[4:]  # propunerea 2: codurile din lanțuri se înlocuiesc cu geamănul lor (câmpurile lc / alt din decizie.json)
 rows = json.loads(DATE.read_text())["rows"]
 baza = json.loads(BAZA.read_text()) if BAZA.exists() else {}
 DEF = {"ved": 2, "diy": 0, "disc": 10, "kdisc": 12, "marj": 2, "quota": {}}
@@ -73,8 +74,30 @@ def rec(r):
     return "bs" if RK2[r["k"]] <= quota(r) - NFX.get(r["z"] + r["fam"], 0) else "scoate"
 
 
-def role(r):
+def role1(r):
     return DEC.get(r["k"], {}).get("r") or rec(r)
+
+
+ALTOF = {r["alt"]: r["k"] for r in rows if r.get("alt")}
+
+
+def role(r):
+    b = role1(r)
+    if not P2 or r["z"] != "Exterior":
+        return b
+    if r.get("lc") and r.get("alt") in BY_K:
+        return "scoate"
+    src = BY_K.get(ALTOF.get(r["k"]))
+    if src and role1(src) != "scoate":
+        return "vedeta" if "vedeta" in (b, role1(src)) else (b if b != "scoate" else "bs")
+    if r.get("lc") and b == "vedeta":
+        return "bs"
+    return b
+
+
+def sub(k):
+    r = BY_K.get(k)
+    return r["alt"] if P2 and r and r.get("lc") and r.get("alt") in BY_K else k
 
 
 def target(r):
@@ -103,6 +126,8 @@ def price(r):
     if r["z"] == "Interior":
         return round(r["p"] * (1 - disc(r) / 100), 2) if r["p"] else None
     p = DEC.get(r["k"], {}).get("p")
+    if P2:
+        return p if p is not None else r["p"]
     return p if p is not None else target(r)
 
 
@@ -114,7 +139,7 @@ m_full = sum(m.get("q", {}).get(k, 1) * (price(BY_K.get(k)) or 0) for k, _ in MO
 m_kit = p90(m_full * (1 - m.get("disc", 10) / 100))
 kituri = []
 for kid, k in sorted(KITS.items(), key=lambda kv: kv[1].get("t", 0)):
-    a, s = BY_K.get(k.get("a")), BY_K.get(k.get("s"))
+    a, s = BY_K.get(sub(k.get("a"))), BY_K.get(sub(k.get("s")))
     if kid == "montaj" or not a or not s:
         continue
     qa, qs, kd, cu = k.get("qa", 3), k.get("qs", 1), k.get("disc", SET["kdisc"]), k.get("m", True) is not False
@@ -140,12 +165,19 @@ out = {
                  "noel_marquet": bool(r.get("nmc")), "produs_nou": bool(r.get("nou")),
                  "nota_pret": r.get("calc") or "", "ales_manual": r["k"] in DEC,
                  "nota": DEC.get(r["k"], {}).get("note", "") or r.get("nota_adaugare", ""),
-                 "inlocuieste": r.get("inlocuieste", "")} for r in listare],
+                 "inlocuieste": r.get("inlocuieste", "") or (BY_K[ALTOF[r["k"]]]["c"] if P2 and r["k"] in ALTOF else ""),
+                 "la_lanturi": r.get("lc", [])} for r in listare],
     "scoase": sorted(r["n"] for r in rows if role(r) == "scoate"),
     "kit_montaj_exterior": {"componente": [{"cod": k, "rol": u, "buc": m.get("q", {}).get(k, 1), "pret": price(BY_K.get(k))} for k, u in MONTAJ],
                             "reducere_procent": m.get("disc", 10), "pret_intreg": round(m_full, 2), "pret_kit": m_kit,
                             "regula": "doar pentru exterior; ADRo-EPS doar baghete LX (Dynamic); interior N&M: Adefix + Adefix Plus"},
     "kituri_fereastra": kituri,
 }
+if P2:
+    out["sursa"] = "Propunerea 2 (fără codurile din lanțuri) din aplicația comună de listare; regenerat de sincronizeaza.py --p2"
+    out["inlocuiri"] = [{"scos": r["c"], "la_lanturi": r["lc"], "inlocuit_cu": BY_K[r["alt"]]["c"], "cod_nou": BY_K[r["alt"]]["n"],
+                         "dimensiuni": [f"{r['w']}x{r['d']}", f"{BY_K[r['alt']]['w']}x{BY_K[r['alt']]['d']}"], "pret": price(BY_K[r["alt"]])}
+                        for r in rows if r.get("lc") and r.get("alt") in BY_K and role1(r) != "scoate" and not r.get("use")]
+    out["raman_fara_geaman"] = [{"cod": r["c"], "la_lanturi": r["lc"]} for r in listare if r.get("lc")]
 OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 print(f"{len(listare)} listate, {len(out['scoase'])} scoase, {len(kituri)} kituri, {len(DEC)} alegeri manuale → {OUT}")
