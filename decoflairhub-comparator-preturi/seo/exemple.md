@@ -525,10 +525,10 @@ Exemplu: pentru o fereastră de 1,8 x 1,5 m ancadrată pe trei laturi (sus și p
 
 
 - [Ancadrament decorativ fereastră exterior ADRo DFA104, EPS cu rășină și cuarț, 120 x 30 mm, 2 m, gri nisipiu](https://decoflair.ro/ancadrament-fereastra-adro-dfa104-120x30-mm) – alternativă din aceeași gamă
-- [Cornișă decorativă fațadă exterior ADRo DFC109, EPS cu rășină și cuarț, 135 x 100 mm, 2 m, gri nisipiu](https://decoflair.ro/cornisa-exterior-adro-dfc109-135x100-mm) – cornișă decorativă fațadă exterior
 - [Cheie de boltă fereastră ADRo DFCB116, EPS cu rășină și cuarț, 120 x 120 mm, gri nisipiu](https://decoflair.ro/cheie-de-bolta-adro-dfcb116-120x120-mm) – cheie de boltă fereastră
 - [Brâu decorativ fațadă exterior ADRo DFREMA16, EPS cu rășină și cuarț, 100 x 30 mm, 2 m, gri nisipiu](https://decoflair.ro/brau-fatada-adro-dfrema16-100x30-mm) – brâu decorativ fațadă exterior
 - [Ancadrament decorativ fereastră exterior ADRo DFA104 1.25, EPS cu rășină și cuarț, 120 x 30 mm, 1,25 m, gri nisipiu](https://decoflair.ro/ancadrament-fereastra-adro-dfa104-1-25-120x30-mm) – din aceeași gamă, alt profil
+- [Cornișă decorativă fațadă exterior ADRo DFC135, EPS cu rășină și cuarț, 100 x 125 mm, 2 m, gri nisipiu](https://decoflair.ro/cornisa-exterior-adro-dfc135-100x125-mm) – cornișă decorativă fațadă exterior
 - [Solbanc decorativ fereastră exterior ADRo DFA197, EPS cu rășină și cuarț, 100 x 80 mm, 2 m, gri nisipiu](https://decoflair.ro/solbanc-exterior-adro-dfa197-100x80-mm) – solbanc decorativ fereastră exterior
 - [Ancadrament decorativ fereastră exterior ADRo DFA107, EPS cu rășină și cuarț, 120 x 40 mm, 2 m, gri nisipiu](https://decoflair.ro/ancadrament-fereastra-adro-dfa107-120x40-mm) – alternativă din aceeași gamă
 

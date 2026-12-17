@@ -98,6 +98,11 @@ for code, _line, q25, q26, v25, v26 in sales["r"]:
     if m:
         chain.setdefault(norm(m.group(2)), {})[m.group(1)] = row
 cost = {norm(k): v for k, v in sales.get("cost", {}).items()}
+# costurile din centralizatorul de matrițe (matrite/importa.py → date-interne/costuri-matrite.json) completează codurile fără cost
+CM = ROOT / "date-interne" / "costuri-matrite.json"
+if CM.exists():
+    for k, v in json.loads(CM.read_text()).items():
+        cost.setdefault(norm(k), [v])
 dedeman = {x["cod"]: x for x in comp["dedeman"]}
 target = {x["cod"]: x for x in comp["produse"]}
 

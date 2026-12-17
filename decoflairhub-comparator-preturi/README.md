@@ -125,3 +125,10 @@ Restul de 157 de coduri nu au poze publice: apar cu o planșă cu codul și gaba
 ## Aplicația completă într-un singur fișier (WhatsApp)
 
 `aplicatie_completa.py <iesirea aplicatie_comuna.py> [alegeri.json]` pune toată aplicația comună într-un singur HTML, `decoflairhub-listare-completa.html` (~22 MB, nu se comite). Conține pozele (max. 420 px), listarea da/nu, clasele, prețurile, comparatorul cu Dedeman, descrierile SEO și toate exporturile. Merge fără internet și fără cont, iar alegerile fiecăruia rămân în browserul lui. `alegeri.json` aduce alegerile din aplicația publicată (colecția `alegeri`) ca punct de pornire. Fișierele (data.json, seo.json, pachetele de poze) stau în pagină, iar `fetch` le citește de acolo.
+
+## Centralizatorul de matrițe (17.12.2026)
+`matrite/importa.py <Centralizator_matrite.xlsx>` citește foile „Matrite” și „MAGAOAIE” (desenele secțiunilor, inclusiv cele puse direct în celulă, și dimensiunile H × G, L) și scrie `matrite/sectiuni.json`. Costurile din foaia „Costuri” merg în `date-interne/costuri-matrite.json` (ignorat de git).
+- `aplicatie_comuna.py` completează dimensiunile și pune secțiunea ca poză acolo unde produsul de exterior nu are dimensiuni sau poze. Pozele stau în pachetul `img/p<N>.json`, după celelalte pachete. Codurile din centralizator care lipsesc din aplicație (fără codurile lanțurilor) intră ca poziții noi, cu statusul „Nou pe site”.
+- Prețul codurilor care au primit dimensiuni vine din grila pe dimensiuni (Niveluri). Codurile vechi fără vânzări primesc prețul colecției speciale; pozițiile noi primesc prețul nivelului.
+- `seo/genereaza.py` ia dimensiunile din centralizator când numele și fișele nu le au. `decizie-listare/genereaza.py` folosește costurile din centralizator pentru codurile fără cost.
+- Listare → „+ Poziție nouă”: cod, zonă, categorie, dimensiuni, preț opțional. Fără preț, la exterior prețul vine din dimensiuni. Pozițiile se salvează în cont (colecția `pozitii-noi`) și în browser, apar în toate foile aplicației și în CSV, și se pot șterge din rândul lor.

@@ -122,6 +122,65 @@ for it in items:  # prețul și numele din listare au prioritate
         x[2] = v.get('pret') or x[2]
         x[3] = v.get('slug', '') or x[3]
 data['cat'] = cat
+# centralizatorul de matrițe (matrite/sectiuni.json, din matrite/importa.py): dimensiunile și desenul secțiunii intră acolo
+# unde produsul nu are dimensiuni sau poze; codurile din centralizator care lipsesc din aplicație intră ca poziții noi.
+# Prețul lor vine din grila pe dimensiuni (vederea Niveluri), ca la orice produs nou fără preț.
+MAT = Path(__file__).resolve().parent / 'matrite' / 'sectiuni.json'
+PKM = len(list((EXT / 'img').glob('p*.json'))) + len(list((INT / 'img').glob('p*.json')))
+mat_pack, mat_log = {}, {'dim': [], 'img': [], 'nou': []}
+if MAT.exists():
+    mat = json.load(open(MAT))
+    mk = lambda c: re.sub(r'^SIDDINGPANEL', 'SIDDING', re.sub(r'\s+', '', str(c or '')).upper())
+    fnum = lambda x: str(int(x)) if float(x).is_integer() else str(x).replace('.', ',')
+
+    def mat_of(it):
+        for c in [it['cod']] + [v['cod'] for v in it['var']]:
+            for k in (mk(c), mk(re.sub(r'(?i)[-\s]*\d+\s*cm.*$', '', c))):
+                if k in mat:
+                    return k, mat[k]
+        return None, None
+
+    def mat_img(k, me, it):
+        f = 'MATRITE/' + re.sub(r'[^A-Z0-9_-]', '_', k) + '.png'
+        mat_pack[f] = me['img']
+        it['img'] = [{'f': f, 't': 'sectiune'}]
+        it['pk'] = PKM
+
+    seen = set()
+    for it in items:
+        if it['zona'] != 'ext':
+            continue
+        k, me = mat_of(it)
+        if not me:
+            continue
+        seen.add(k)
+        if not it.get('dim') and me.get('w'):
+            it['dim'] = f"{fnum(me['w'])} x {fnum(me['d'])} mm L = {me.get('L') or 2000} mm"
+            it['mat'] = 1
+            mat_log['dim'].append(it['cod'])
+        if not it.get('img') and me.get('img'):
+            mat_img(k, me, it)
+            mat_log['img'].append(it['cod'])
+    FAMP = [(r'^(NA|REMA)\d', 'Exterior · Ancadramente', 'Ancadrament decorativ fereastră'), (r'^(NS|REFA)\d', 'Exterior · Solbancuri', 'Solbanc decorativ'),
+            (r'^NC\d', 'Exterior · Cornișe', 'Cornișă decorativă exterior'), (r'^NP\d', 'Exterior · Panouri / plăci', 'Panou decorativ exterior'),
+            (r'^ST\d', 'Exterior · Capace gard', 'Capac gard'), (r'^NCO\d', 'Exterior · Coloane', 'Coloană decorativă')]
+    known = {mk(c) for it in items for c in [it['cod']] + [v['cod'] for v in it['var']]}
+    for k, me in mat.items():
+        fam = next(((f, n) for rx, f, n in FAMP if re.match(rx, k)), None)
+        if k in known or k in seen or not fam or me.get('alias_din') or not (me.get('w') or me.get('img')):
+            continue  # codurile lanțurilor (H*, BD*) și aliasurile nu intră
+        dimt = f"{fnum(me['w'])} x {fnum(me['d'])} mm L = {me.get('L') or 2000} mm" if me.get('w') else ''
+        nm = f"{fam[1]} {me['cod']}" + (f" {fnum(me['w'])}X{fnum(me['d'])}X{me.get('L') or 2000}" if me.get('w') else '')
+        it = {'k': me['cod'], 'cod': me['cod'], 'nume': nm, 'fam': fam[0], 'zona': 'ext', 'niv': 'C', 'img': [], 'pk': None, 'dim': dimt,
+              'pret': None, 'vanz': 0, 'pl': 0, 'marja': '', 'motiv': 'Cod nou din centralizatorul de matrițe' + (f" (matrița {me['matrita']})" if me.get('matrita') else ''),
+              'conf': [], 'kit': [], 'cmp': None, 'si': None, 'ved': '', 'mat': 1, 'nou_mat': 1,
+              'var': [{'cod': me['cod'], 'nume': nm, 'pret': None, 'pspec': None, 'atr': [], 'cat': '', 'desc': '', 'md': '', 'mt': '', 'ean': '', 'gr': '',
+                       'img': '', 'imp': [], 'si': None, 'sim': [], 'slug': '', 'stoc': '', 'url': ''}]}
+        if me.get('img'):
+            mat_img(k, me, it)
+        items.append(it)
+        cat.setdefault(nc(me['cod']), [fam[0], nm, None, ''])
+        mat_log['nou'].append(me['cod'])
 # grila de prețuri fixată (praguri, prețuri pe nivel, colecția specială, best seller / vedetă), scoasă din versiunea cu vânzări;
 # fără volume. Stă în date-interne/ (ignorat de git), ca prețurile și statusurile să fie aceleași și fără vânzări încărcate.
 GRILA = Path(__file__).resolve().parent / 'date-interne' / 'niveluri-grila.json'
@@ -145,6 +204,9 @@ for src, off in ((EXT, 0), (INT, OFF)):
         assert not dup, list(dup)[:5]
         chei |= set(o)
         shutil.copy(p, OUT / 'img' / f'p{n}.json')
+if mat_pack:  # pachetul cu desenele secțiunilor din centralizator, după pachetele exteriorului și interiorului
+    (OUT / 'img' / f'p{PKM}.json').write_text(json.dumps(mat_pack, separators=(',', ':')))
+    print(f"matrițe: {len(mat_log['dim'])} dimensiuni, {len(mat_log['img'])} secțiuni adăugate; poziții noi: {', '.join(mat_log['nou']) or '—'}")
 shutil.copy(Path(__file__).parent / 'aplicatie-comuna' / 'index.html', OUT / 'index.html')
 shutil.copy(Path(__file__).parent / 'aplicatie-comuna' / 'decizie.js', OUT / 'decizie.js')  # foaia de decizie; datele ei vin din decizie-listare/genereaza.py
 print('seo', len(folosite), 'fișe,', sum(1 for it in items if it['si'] is not None), 'produse cu descriere;', 'items', len(items), 'ext', len(e['items']), 'int', len(i['items']), 'ded', len(ded), 'imagini', len(chei))
