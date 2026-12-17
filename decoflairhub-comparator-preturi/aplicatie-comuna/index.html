@@ -160,6 +160,7 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .lmv td small{display:block;color:var(--mute);font-size:11px;margin-top:2px}.lmv input[type=search]{min-width:200px}
 .lmv .zl{margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.lmv .zl summary{cursor:pointer;font-weight:600}.lmv .zg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.lmv .zg h4{margin:10px 0 4px;font:700 15px Archivo,Inter,sans-serif}.lmv .zg ul{margin:0;padding-left:18px;font-size:14px}.lmv .nw{background:var(--pickbg);color:var(--pick);font-size:11px;border-radius:99px;padding:1px 7px}
 .lmv .svd{color:var(--pick);font-size:14px}
+.mvx{background:var(--pickbg);color:var(--pick);font-size:11px;border-radius:99px;padding:1px 7px}.tfb{border:2px solid var(--pick);border-radius:10px;padding:10px 14px;margin:10px 0 16px}
 .fdd{width:min(880px,96vw);max-height:92vh}.fdd .sf label{flex-direction:row;align-items:center;margin-top:0}.fdd .fdh{display:flex;justify-content:space-between;align-items:center;gap:10px}.fdd h4{margin:16px 0 6px;font:700 16px Archivo,Inter,sans-serif}.fdd h4 .note{font:400 13px Inter,sans-serif}.fdd .tf{border-collapse:collapse;width:100%;font-size:14px}.fdd .tf th{text-align:left;color:var(--mute);font-weight:600;padding:4px 10px 4px 0;width:38%;vertical-align:top}.fdd .tf td{padding:4px 0}
 .fdd .prev{border:1px solid var(--line);border-radius:6px;padding:10px 14px;max-height:340px;overflow:auto;font-size:14px}.fdd .prev h2{font:700 17px Archivo,Inter,sans-serif;margin:14px 0 4px}.fdd .prev h3{font:600 15px Inter,sans-serif;margin:10px 0 2px}.fdd .prev table{border-collapse:collapse}.fdd .prev td,.fdd .prev th{border-bottom:1px solid var(--line);padding:2px 8px;text-align:left}
 .mdlg fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0 0;padding:6px 12px 10px;display:flex;flex-wrap:wrap;gap:2px 16px}.mdlg legend{font-weight:700;font-size:13px}.mdlg label.ck{flex-direction:row;align-items:center;gap:6px;font-weight:400;font-size:14px}.mdlg label.ck input{min-height:0}#fdPErr{min-height:1em}
@@ -297,6 +298,7 @@ td.neg{color:var(--red)}
     <div class="tools" style="padding:0;border:0">
       <input type="search" id="sq" placeholder="Caută cod sau nume" aria-label="Caută în descrieri">
       <select id="sz" aria-label="Zona"><option value="">Exterior și interior</option><option value="ext">Exterior</option><option value="int">Interior</option></select>
+      <select id="scat" aria-label="Categoria"><option value="">Toate categoriile</option></select>
       <label class="note"><input type="checkbox" id="sonly" checked> doar ce listez</label>
       <label class="note"><input type="checkbox" id="sdf" checked> coduri cu prefix <b id="spx">DF</b></label>
       <label class="note" for="sbase">Adresa magazinului</label><input id="sbase" value="https://decoflair.ro/" style="width:210px" aria-label="Adresa magazinului">
@@ -360,7 +362,8 @@ const CLS=['A','B','C','X'],TABS=['Toate','A','B','ACC','C','X'];
 const TIP={produs:'produs',aplicare:'aplicare',sectiune:'secțiune'};
 const LKEY='dfh-listare-comun-v1';
 let D,I={},st={prefix:'DF',it:{}},sel=new Set(),fG='',fT='Toate',cur='',db=null;
-try{const ls=localStorage.getItem(LKEY);Object.assign(st,ls?JSON.parse(ls):(window.__ALEGERI?{it:window.__ALEGERI}:{}))}catch(e){}  // __ALEGERI: alegerile de pornire din versiunea fișier unic
+try{const ls=localStorage.getItem(LKEY);Object.assign(st,ls?JSON.parse(ls):(window.__ALEGERI?{it:window.__ALEGERI}:{}))}catch(e){}
+try{const Z=window.__SEED;if(Z&&(st.seedT||0)<Z.t){for(const c of ['man','ml','fd']){st[c]=st[c]||{};for(const k in Z[c]||{})if(!st[c][k])st[c][k]=Z[c][k]}st.seedT=Z.t;localStorage.setItem(LKEY,JSON.stringify(st))}}catch(e){}  // __SEED: Listare manuală, poziții noi și Decizie finală din cont  // __ALEGERI: alegerile de pornire din versiunea fișier unic
 const PK={},IMG={};
 const pack=n=>PK[n]||(PK[n]=fetch(`img/p${n}.json`).then(r=>r.json()).then(o=>{Object.assign(IMG,o);return o}).catch(()=>({})));
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}},{rootMargin:'400px'});
@@ -563,7 +566,14 @@ function mlSave(){const keys=Object.keys(ML()).filter(k=>I[k]);let n=0,u=0;
 
 // —— SEO transformat: categoria inițială → textele din Descrieri SEO; categorie nouă → titlu și descriere refăcute pe categoria nouă
 function seoOf(it){if(!SEO)return null;const i=it.si??it.var.find(v=>v.cod===it.cod)?.si??it.var[0]?.si;return i!=null&&SEO[i]?SEO[i]:null}
-function fdSeo(it){const cat=fdCat(it),moved=cat!==siteCat(it),code=fdCode(it),r=seoOf(it),ov=FD()[it.k]?.nume;
+const fdSeo=it=>seoFor(it,fdCat(it),fdCode(it),FD()[it.k]?.nume);
+// categoria efectivă: Decizie finală, apoi Listare manuală, apoi categoria din catalog
+const effCat=it=>it&&it.k?(FD()[it.k]?.cat||ML()[it.k]?.cat||siteCat(it)):'';
+const effCode=it=>FD()[it.k]?fdCode(it):ML()[it.k]?mlCode(it):nou(it);
+const effMoved=it=>!!(it&&it.k&&I[it.k]&&effCat(it)!==siteCat(it));
+const effSeo=it=>FD()[it.k]?fdSeo(it):seoFor(it,effCat(it),effCode(it),ML()[it.k]?.nume);
+const rowMoved=row=>row&&row.it&&row.cod===row.it.cod&&effMoved(row.it);
+function seoFor(it,cat,code,ov){const moved=cat!==siteCat(it),r=seoOf(it);
   const rs=x=>{if(!r)return String(x??'');const own=scode(r.i,true);return sres(x,true).split(slugify(own)).join(slugify(code)).split(own).join(code)};
   if(r&&!moved)return{src:'textele din Descrieri SEO, cu codul din decizie',si:r.i,h1:ov||rs(r.h1),t:rs(r.t),m:rs(r.m),s:rs(r.s),kw:r.kw||[],d:rs(r.d)};
   const T=ctOf(cat),d=nDim(it),b=r?.b||'',dm=d?`${nf(d.W)} x ${nf(d.D)} mm`:'',L=d?nf(d.L/1000,d.L%1000?2:0)+' m':'',mat=r?.ldx?.material||'';
@@ -585,6 +595,30 @@ ${T.nota?`<p><em>${esc(T.nota)}</em></p>`:''}
 ${faq.length?`<h2>Întrebări frecvente</h2>\n${faq.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`:''}`;
   return{src:moved?`refăcut automat pentru „${cat}” (mutat din „${siteCat(it)}”)`:'generat din datele produsului (nu are încă descriere)',si:r?.i,h1,t,m,s,kw:T.kw,d:html}}
 
+const CPAGE={'Cornișe LED fațadă':{h1:'Cornișe LED pentru fațadă',t:'Cornișe LED fațadă, iluminat indirect | Deco&Flair',m:'Cornișe LED pentru fațadă: profile decorative de exterior cu banda LED ascunsă, pentru iluminat indirect. Dimensiuni, prețuri și adezivii potriviți.',
+    intro:'Cornișele LED pentru fațadă sunt profile decorative de exterior în spatele cărora se montează o bandă LED. Pe fațadă se vede lumina, nu sursa: casa capătă contur seara, iar ziua profilul arată ca o cornișă obișnuită.',
+    cum:['Alege înălțimea după etajul casei: 120–150 mm pentru parter, 170 mm și peste pentru parter și etaj.','Lasă spațiu pentru bandă și pentru cablu în spatele profilului, la montaj.','Folosește bandă LED de exterior, minimum IP65, cu sursa de alimentare montată la adăpost.'],
+    nota:'Banda LED și sursa de alimentare nu sunt incluse. Profilele se lipesc cu adezivul de fațadă recomandat la fiecare produs.'},
+  'Profile pentru soclu':{h1:'Profile decorative pentru soclu',t:'Profile decorative pentru soclu, exterior | Deco&Flair',m:'Profile decorative pentru soclu: linia curată dintre soclu și fațadă, din EPS cu rășină și cuarț. Dimensiuni, prețuri și adezivii potriviți.',
+    intro:'Profilele pentru soclu marchează trecerea dintre soclu și fațadă și acoperă muchia termoizolației. Sunt ușoare, se lipesc direct pe fațadă și rezistă la umiditate și îngheț.',
+    cum:['Alege înălțimea după înălțimea soclului și a casei.','Montează profilul pe o linie trasată cu nivela, de-a lungul întregii fațade.','La colțuri, taie la 45° și lipește îmbinările cu adezivul de îmbinare.']}};
+function catPage(cat){const z=catZone(cat),T=ctOf(cat),C=CPAGE[cat]||{},its=D.items.filter(it=>effCat(it)===cat).sort((a,b)=>effCode(a).localeCompare(effCode(b),'ro',{numeric:true}));
+  const h1=C.h1||cat,t=C.t||(`${cat} | Deco&Flair`),m=C.m||(`${cat}${z==='ext'?' pentru fațadă':''}: ${T.ben[0]?T.ben[0].toLowerCase()+'. ':''}Prețuri, dimensiuni și adezivii potriviți, de la Deco&Flair Hub.`).slice(0,155);
+  const sl=slugify(cat),intro=C.intro||`${cat}: ${T.art.replace(/^(un|o) /,'')} pentru montaj ${T.loc||'pe perete'}.`;
+  const d=`<p>${esc(intro)}</p>
+${T.ben.length?`<h2>La ce te ajută</h2>\n<ul>${T.ben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+${C.cum?`<h2>Cum alegi și cum montezi</h2>\n<ul>${C.cum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+${C.nota||T.nota?`<p><em>${esc(C.nota||T.nota)}</em></p>`:''}
+${its.length?`<h2>Produse din categorie</h2>\n<ul>${its.map(it=>`<li>${esc(effCode(it))} – ${esc(mlDims(it)||'')}</li>`).join('')}</ul>`:''}`;
+  return{h1,t,m,s:sl,kw:T.kw,d,its,z}}
+function seoCatDet(cat){sCur='cat:'+cat;const P=catPage(cat);document.querySelectorAll('#slist [data-srow],#slist [data-scatp]').forEach(b=>b.setAttribute('aria-current',b.dataset.scatp===cat));
+  const fld=(id,lab,val,lim)=>`<div class="sf"><label>${lab}${lim?` <span class="cnt${val.length>lim?' bad':''}">${val.length}/${lim} caractere</span>`:''} <button class="btn" data-copy="${id}">Copiază</button></label><output id="${id}">${esc(val)}</output></div>`;
+  $('#sdet').innerHTML=`<h3 style="font-size:22px;margin-bottom:4px">Pagina categoriei · ${esc(cat)} <span class="note">${ZL[P.z]} · ${P.its.length} produse${cat==='Cornișe LED fațadă'||cat==='Profile pentru soclu'?' · categorie nouă':''}</span></h3>
+    ${P.its.length?'':'<p class="warn">Categoria nu are încă produse: mută produse în ea din Listare manuală sau din Decizie finală.</p>'}
+    ${fld('c_h1','Titlu pagină (H1)',P.h1,70)}${fld('c_t','Titlu SEO',P.t,60)}${fld('c_m','Meta descriere',P.m,155)}${fld('c_s','Slug sugerat',P.s)}${fld('c_u','URL sugerat',sv.base+P.s)}
+    <div class="sf"><label>Cuvinte-cheie țintă (Semrush, Google România)</label><output>${esc(P.kw.join(', ')||'—')}</output></div>
+    <div class="sf"><label>Text categorie <button class="btn" data-copy="c_html">Copiază HTML</button></label></div><div class="prev" id="c_prev"></div><textarea id="c_html" hidden></textarea>`;
+  $('#c_prev').innerHTML=P.d;$('#c_html').value=P.d}
 function fdImg(it){const m=(it.img||[]).find(x=>x.t==='sectiune')||(it.img||[])[0];return m?`<img data-f="${esc(m.f)}" data-pk="${it.pk}" src="${BL}" alt="Secțiune ${esc(it.cod)}">`:'<span></span>'}
 function renderFD(){const box=$('#fdBox');if(!box)return;const g=catGroups(),A=fdRows(),R=fdShown(),G={};for(const it of R)(G[fdCat(it)]=G[fdCat(it)]||[]).push(it);
   const cnt=z=>A.filter(it=>catZone(fdCat(it))===z).length,cc=c=>A.filter(it=>fdCat(it)===c).length;
@@ -704,7 +738,7 @@ function fdCsv(){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.rep
   const R=fdRows().map(it=>{const v=FD()[it.k]||{};return[ZL[catZone(fdCat(it))],fdCat(it),fdCode(it),it.cod,fdName(it),mlDims(it),fdPrice(it)??'',siteCat(it),ZL[catZone(siteCat(it))],fdCat(it)!==siteCat(it)?'da':'',v.cod?'da':'',v.src==='lm'?'Listare manuală':it.man?'poziție nouă':'adăugat în decizie']});
   saveFile('decizie-finala-decoflairhub.csv','\ufeff'+[H.join(','),...R.map(r=>r.map(q).join(','))].join('\r\n'),'text/csv')}
 
-function fdInit(){const box=$('#fdBox');document.body.append($('#fdDlg'),$('#fdPDlg'));document.addEventListener('click',e=>{const b=e.target.closest('[data-fdseo]');if(b&&!b.closest('#fdBox'))fdSeoOpen(b.dataset.fdseo)});
+function fdInit(){const box=$('#fdBox');document.body.append($('#fdDlg'),$('#fdPDlg'));document.addEventListener('click',e=>{const b=e.target.closest('[data-fdseo]');if(b&&!b.closest('#fdBox'))fdSeoOpen(b.dataset.fdseo);const cp=e.target.closest('[data-scatp]');if(cp)seoCatDet(cp.dataset.scatp)});
   box.addEventListener('click',e=>{const t=e.target;
     if(t.id==='fdQb'){const v=$('#fdQ').value.trim().toUpperCase();const it=D.items.find(x=>x.cod.toUpperCase()===v||x.var.some(y=>String(y.cod).toUpperCase()===v));if(!it){$('#fdQ').setCustomValidity('Codul nu e în catalog: folosește „+ Produs nou”');$('#fdQ').reportValidity();return}fdAdd([it.k]);renderFD();return}
     if(t.id==='fdNew'){fdMan=true;manOpen();return}
@@ -1267,7 +1301,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='gsel'){fG=t.value;sel.clear();render();return}
 });
 ['#q','#fl','#so'].forEach(s=>$(s).addEventListener('input',render));
-['#sq','#sz'].forEach(s=>$(s).addEventListener('input',()=>renderSeo()));
+['#sq','#sz'].forEach(s=>$(s).addEventListener('input',()=>renderSeo()));$('#scat').addEventListener('input',()=>{const c=$('#scat').value;if(c)sCur='cat:'+c;renderSeo()});
 $('#pref').addEventListener('change',e=>{st.prefix=(e.target.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'')||'DF');e.target.value=st.prefix;persist(['__setari']);if(vw==='seo')renderSeo();else render();if(cur)sheet(cur)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)sheet('')});
 
@@ -1323,19 +1357,20 @@ async function renderSeo(){
   $('#spx').textContent=st.prefix;$('#sdf').checked=sv.df;$('#sonly').checked=sv.only;$('#sbase').value=sv.base;$('#sdfx').textContent=sv.df?'cu prefix '+st.prefix:'fără prefix';
   if(!SEO){$('#slist').innerHTML='<p class="empty">Se încarcă descrierile…</p>';await loadSeo()}
   if(!SEO.length){$('#slist').innerHTML='<p class="empty warn">Descrierile nu s-au putut încărca.</p>';return}
-  const q=snorm($('#sq').value),z=$('#sz').value;
-  sRows=seoRows().filter(r=>(!sv.only||listed(r.it))&&(!z||r.it.zona===z)&&(!q||snorm(r.cod+' '+scode(r.si,true)+' '+sres(SEO[r.si].h1,sv.df)).includes(q)));
+  const q=snorm($('#sq').value),z=$('#sz').value,sg=catGroups(),cz=$('#scat').value;
+  $('#scat').innerHTML='<option value="">Toate categoriile</option>'+ZO.filter(x=>!z||x===z||(x==='alt'&&z==='int')).map(x=>`<optgroup label="${ZL[x]}">${sg[x].map(c=>`<option${c===cz?' selected':''}>${esc(c)}</option>`).join('')}</optgroup>`).join('');const cat=$('#scat').value;
+  sRows=seoRows().filter(r=>(!sv.only||listed(r.it)||FD()[r.k]||ML()[r.k])&&(!z||r.it.zona===z||catZone(effCat(r.it))===z)&&(!cat||effCat(r.it)===cat)&&(!q||snorm(r.cod+' '+scode(r.si,true)+' '+(rowMoved(r)?effCode(r.it):'')+' '+sres(SEO[r.si].h1,sv.df)).includes(q)));
   $('#scount').textContent=sRows.length+' produse';
-  $('#slist').innerHTML=sRows.length?sRows.map((r,j)=>`<button role="option" data-srow="${j}" aria-current="${rid(r)===sCur}"><b>${esc(scode(r.si,sv.df))}</b><span>${SEO[r.si].inc?'<span class="warn">de completat</span> · ':''}${SEO[r.si].w} cuvinte</span><span style="grid-column:1/-1">${esc(sres(SEO[r.si].h1,sv.df))}</span></button>`).join(''):'<p class="empty">Niciun produs pentru filtrul ales.</p>';
-  const c=sRows.find(r=>rid(r)===sCur)||sRows[0];if(c)seoDet(c);else $('#sdet').innerHTML='';
+  $('#slist').innerHTML=(cat?`<button role="option" data-scatp="${esc(cat)}" aria-current="${sCur==='cat:'+cat}"><b>Pagina categoriei</b><span>${sRows.length} produse</span><span style="grid-column:1/-1">${esc(cat)}</span></button>`:'')+(sRows.length?sRows.map((r,j)=>`<button role="option" data-srow="${j}" aria-current="${rid(r)===sCur}"><b>${esc(rowMoved(r)?effCode(r.it):scode(r.si,sv.df))}</b><span>${SEO[r.si].inc?'<span class="warn">de completat</span> · ':''}${SEO[r.si].w} cuvinte</span><span style="grid-column:1/-1">${rowMoved(r)?'<span class="mvx">'+esc(effCat(r.it))+'</span> ':''}${esc(rowMoved(r)?effSeo(r.it).h1:sres(SEO[r.si].h1,sv.df))}</span></button>`).join(''):(cat?'':'<p class="empty">Niciun produs pentru filtrul ales.</p>'));
+  if(cat&&(sCur==='cat:'+cat||!sRows.some(r=>rid(r)===sCur)))return seoCatDet(cat);const c=sRows.find(r=>rid(r)===sCur)||sRows[0];if(c)seoDet(c);else $('#sdet').innerHTML='';
 }
 function seoGo(i){const all=SEO?seoRows():[];const r=sRows.find(x=>x.si===i)||all.find(x=>x.si===i)||{k:'',it:{fam:'nu e în listare',zona:SEO[i].z},v:null,si:i,cod:SEO[i].c,pret:null};seoDet(r);$('#sdet').scrollIntoView({block:'start'})}
-function seoDet(row){sCur=rid(row);const r=SEO[row.si],df=sv.df,sl=sres(r.s,df);
-  document.querySelectorAll('#slist [data-srow]').forEach(b=>b.setAttribute('aria-current',sRows[+b.dataset.srow]===row));
+function seoDet(row){sCur=rid(row);const r=SEO[row.si],df=sv.df,sl=sres(r.s,df),MX=rowMoved(row)?effSeo(row.it):null;
+  document.querySelectorAll('#slist [data-srow],#slist [data-scatp]').forEach(b=>b.setAttribute('aria-current',sRows[+b.dataset.srow]===row));
   const fld=(id,lab,val,lim)=>`<div class="sf"><label>${lab}${lim?` <span class="cnt${val.length>lim?' bad':''}">${val.length}/${lim} caractere</span>`:''} <button class="btn" data-copy="${id}">Copiază</button></label><output id="${id}">${esc(val)}</output></div>`;
   const lnk=a=>a.filter(i=>SEO[i]).map(i=>`<li><button class="lk" data-sgo="${i}">${esc(scode(i,df))}</button> ${esc(sres(SEO[i].h1,df))}</li>`).join('');
   $('#sdet').innerHTML=`<h3 style="font-size:22px;margin-bottom:4px">${esc(scode(r.i,df))} <span class="note">${esc(r.b||'')} · ${esc(row.it.fam)}${row.pret?' · '+lei(row.pret)+' lei':''}</span></h3>
-    ${row.k&&FD()[row.k]&&fdCat(row.it)!==siteCat(row.it)?`<p class="warn">În Decizie finală produsul e mutat în „${esc(fdCat(row.it))}”, cu codul ${esc(fdCode(row.it))}. <button class="lk" data-fdseo="${esc(row.k)}">Vezi titlul și descrierea refăcute</button></p>`:''}
+    ${MX?`<div class="tfb"><p class="warn">Mutat în „${esc(effCat(row.it))}” (din „${esc(siteCat(row.it))}”), cod ${esc(effCode(row.it))}${FD()[row.k]?' în Decizie finală':' în Listare manuală'}. Textele de mai jos sunt refăcute automat pentru categoria nouă. <button class="lk" data-fdseo="${esc(row.k)}">Transformarea completă</button></p>${fld('t_h1','Nume produs (H1), categoria nouă',MX.h1,120)}${fld('t_t','Titlu SEO, categoria nouă',MX.t,60)}${fld('t_m','Meta descriere, categoria nouă',MX.m,155)}${fld('t_s','Slug, categoria nouă',MX.s)}<div class="sf"><label>Cuvinte-cheie țintă</label><output>${esc(MX.kw.join(', '))}</output></div><div class="sf"><label>Descriere, categoria nouă <button class="btn" data-copy="t_html">Copiază HTML</button></label></div><div class="prev" id="t_prev"></div><textarea id="t_html" hidden></textarea><h3 style="margin-top:26px">Textul inițial (${esc(siteCat(row.it))})</h3></div>`:''}
     ${r.inc?'<p class="warn">Produsul nu are încă pagină pe decoflair.ro: completează dimensiunile în nume, titlu și tabelul tehnic înainte de publicare.</p>':''}
     ${fld('s_h1','Nume produs (H1)',sres(r.h1,df),120)}${fld('s_t','Titlu SEO',sres(r.t,df),60)}${fld('s_m','Meta descriere',sres(r.m,df),155)}
     ${fld('s_s','Slug sugerat',sl)}${fld('s_u','URL sugerat',sv.base+sl)}
@@ -1347,6 +1382,7 @@ function seoDet(row){sCur=rid(row);const r=SEO[row.si],df=sv.df,sl=sres(r.s,df);
     <details><summary>JSON-LD (Product, FAQPage, BreadcrumbList)</summary><p><button class="btn" data-copy="s_ld">Copiază</button></p><textarea id="s_ld" rows="12" readonly style="width:100%"></textarea></details>
     <textarea id="s_txt" hidden></textarea>`;
   const h=sres(r.d,df),pv=$('#s_prev');pv.innerHTML=h;pv.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+  if(MX){$('#t_prev').innerHTML=MX.d;$('#t_html').value=MX.d}
   $('#s_html').value=h;$('#s_txt').value=strip(h);$('#s_ld').value='<script type="application/ld+json">\n'+JSON.stringify(sld(row,df),null,1)+'\n<\/script>';
 }
 async function copyFrom(id,btn){const e=$('#'+id);const x=e.value!==undefined&&e.tagName!=='OUTPUT'?e.value:e.textContent;let ok=false;
@@ -1359,7 +1395,7 @@ async function saveFile(name,data,type){
 function seoExport(){if(!SEO)return;saveSv();const fmt=$('#sfmt').value,sc=$('#ssc').value,df=sv.df,cols=[...document.querySelectorAll('[data-scol]:checked')].map(x=>x.dataset.scol);
   if(!cols.length){$('#save').textContent='Alege cel puțin o coloană';return}
   const all=seoRows(),rows=sc==='cur'?all.filter(r=>rid(r)===sCur):sc==='shown'?sRows:sc==='listed'?all.filter(r=>listed(r.it)):all;
-  const val=(row,c)=>{const r=SEO[row.si];switch(c){
+  const val=(row,c)=>{const r=SEO[row.si],X=rowMoved(row)?effSeo(row.it):null;if(X){const o={cod:effCode(row.it),gama:effCat(row.it),nume_h1:X.h1,titlu_seo:X.t,meta_descriere:X.m,slug:X.s,url:sv.base+X.s,cuvinte_cheie:X.kw.join(', '),descriere_html:X.d,descriere_text:strip(X.d)};if(c in o)return o[c]}switch(c){
     case 'cod':return scode(r.i,df);case 'cod_producator':return r.c;case 'brand':return r.b;case 'gama':return row.it.fam;
     case 'nume_h1':return sres(r.h1,df);case 'titlu_seo':return sres(r.t,df);case 'meta_descriere':return sres(r.m,df);case 'slug':return sres(r.s,df);case 'url':return sv.base+sres(r.s,df);
     case 'cuvinte_cheie':return r.kw.join(', ');case 'atribute':return (r.atr||[]).map(([g,n,v])=>n+': '+strip(sres(v,df))).join('; ');case 'atribute_json':return JSON.stringify(Object.fromEntries((r.atr||[]).map(([g,n,v])=>[n,strip(sres(v,df))])));case 'descriere_html':return sres(r.d,df);case 'descriere_text':return strip(sres(r.d,df));
