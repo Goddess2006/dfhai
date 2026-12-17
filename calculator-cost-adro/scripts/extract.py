@@ -1,7 +1,10 @@
 """Extrage datele calculatorului din macheta Excel ADRO.
 
 Utilizare:
-    python3 -I scripts/extract.py CALE/MACHETA_CALCUL_PRETURI_ADRO_2026.xlsx
+    python3 -I scripts/extract.py CALE/MACHETA_CALCUL_PRETURI_ADRO_2026.xlsx [CALE/Retete_si_grupe_ADRO_2025_2026.xlsx]
+
+Al doilea fișier (opțional) adaugă dimensiunile, metoda, rețeta (R1–R11), buc/cutie, grupa
+și cantitățile 2026 până la 14.12 pentru fiecare produs.
 
 Scrie în date-interne/ (folder ignorat de git):
     produse.json    rețete, clasificare, vânzări 2025 și ian–mai 2026, prețuri pe lanțuri
@@ -157,6 +160,75 @@ def sold_kg(products, qty_key, val_key, profile_sales):
     return round(kg * profile_sales / val) if val else 0
 
 
+RET_MAP = {"R1": "R1", "R1 (XPS)": "X", "R2": "R2", "R5": "R5", "R7": "R7", "R8": "R8", "R9": "R9", "R10": "R10", "R11": "R11"}
+
+
+def merge_recipes(products, path):
+    """Adaugă datele din „Retete si grupe” la produse. Întoarce lista de verificări."""
+    wv = openpyxl.load_workbook(path, data_only=True)
+    ws = wv["Produse și rețete"]
+    head = [c.value for c in ws[5]]
+    by = {p["c"].upper(): p for p in products}
+    for r in ws.iter_rows(min_row=6, values_only=True):
+        if not r[0]:
+            continue
+        d = dict(zip(head, r))
+        k = s(d["Cod"]).upper()
+        o = by.get(k)
+        if o is None:
+            o = {"c": s(d["Cod"]), "nou": 1}
+            by[k] = o
+            products.append(o)
+        if s(d["Denumire"]) and not o.get("d"):
+            o["d"] = s(d["Denumire"])
+        if s(d["Sortiment"]) and not o.get("sd"):
+            o["sd"] = s(d["Sortiment"])
+        f = {}
+        for key, col in (("H", "H mm"), ("G", "G mm"), ("L", "L mm"), ("D", "Ø mm"), ("W", "W mm"), ("R", "R mm")):
+            v = num(d[col])
+            if v:
+                f[key] = v
+        ret = RET_MAP.get(s(d["Rețeta"]))
+        tip = s(d["Tip produs"])
+        if ret:
+            # setul de colț are rășina după R9 chiar dacă e notat R1 (vezi NS102CFC)
+            if tip == "Set colț":
+                ret = "R9"
+            f["t"] = ret
+        if f:
+            o["f"] = f
+        if tip:
+            o["tpn"] = tip
+        me = {"mașină": "NMC", "pistol": "P"}.get(s(d["Metodă"]))
+        if me:
+            o["me"] = me
+        ptf = s(d["Tip polistiren"]).upper().replace(" ", "")
+        if ptf in ("POLIA120", "POLIA100", "POLIA150", "POLIA200", "POLIEXTR"):
+            o["ptf"] = ptf
+        elif ptf:
+            o["ptbad"] = s(d["Tip polistiren"])
+        bpc = num(d["Buc/cutie"])
+        if bpc:
+            o["bpc"] = bpc
+        if s(d["Tip cutie"]):
+            o["ctf"] = s(d["Tip cutie"])
+        q25 = num(d["Cant. 2025"])
+        if q25 is not None and (o.get("q25") is None or o.get("q25", 0) < 0):
+            o["q25"] = q25
+        q26 = num(d["Cant. 2026 (până la 14.12)"])
+        if q26:
+            o["q26f"] = q26
+        g = s(d["GRUPA"])
+        if g and not g.startswith("fără"):
+            o["grp"] = g
+        if s(d["Observații"]):
+            o["obs"] = s(d["Observații"])
+    for o in products:
+        for k2, v in list(o.items()):
+            if isinstance(v, float):
+                o[k2] = round(v, 5)
+
+
 def extract_params(wv, wb, products):
     c = wv["concluzii mai 2026"]
     r = wv["cost rasini si adezivi"]
@@ -185,6 +257,10 @@ def extract_params(wv, wb, products):
                      "kg": sold_kg(products, "q26", "v26", sales26), "months": 5},
         },
         "sc26": {"on": True, "lab": 0.10, "ind": 0.0, "ts": 0.15, "ti": 0.30},
+        "src": "norma",
+        "cal": {k: {"p": 1, "r": 1} for k in ("R1", "R2", "R5", "R7", "R8", "R9", "R10", "R11")},
+        "cutiiTip": {"CUTIE MICĂ": 0, "CUTIE MARE": 0, "CUTIE ADRO NMC": 0},
+        "grpSrc": "mixt",
         "price": {"ac": 0.20, "infl": 0.10, "dd": 0.07, "hb": 0.15, "ax": 0.21},
         "assets": [], "assetsIncl": False,
     }
@@ -198,12 +274,14 @@ def extract_params(wv, wb, products):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     path = sys.argv[1]
     wb = openpyxl.load_workbook(path)
     wv = openpyxl.load_workbook(path, data_only=True)
     products = extract_products(wv)
+    if len(sys.argv) == 3:
+        merge_recipes(products, sys.argv[2])
     params = extract_params(wv, wb, products)
     for p in products:
         p.pop("_kb", None)

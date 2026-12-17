@@ -142,6 +142,7 @@ details summary{cursor:pointer;color:var(--gold-ink);font-size:13.5px}
       <a href="#calculator">Calculator produs</a>
       <a href="#necesar">Necesar materii prime</a>
       <a href="#catalog">Prețuri NIR 2027</a>
+      <a href="#retete">Rețete</a>
       <a href="#categorii">Categorii de preț</a>
       <a href="#analiza">Structura costurilor</a>
       <a href="#parametri">Parametri &amp; prețuri</a>
@@ -262,6 +263,34 @@ details summary{cursor:pointer;color:var(--gold-ink);font-size:13.5px}
 </section>
 
 <!-- ============ ANALIZA ============ -->
+<section class="view" id="v-retete" hidden>
+  <h2>Rețete și verificări</h2>
+  <p class="lead">Rețetele din fișierul „Rețete și grupe ADRO 2025–2026”: dimensiunile, metoda, formula R1–R11 și grupa fiecărui produs, comparate cu rețetele de producție din macheta Excel. Alege de unde vin consumurile, corectează formulele cu un factor pe rețetă și vezi produsele cu probleme.</p>
+  <div class="cards2" style="margin-bottom:18px">
+    <div class="panel stack"><h3>De unde vin consumurile</h3>
+      <label class="f">Sursa consumurilor pe produs<select id="srcSel"><option value="norma">Rețeta de producție (RETETE PRODUCTIE); formula din dimensiuni doar unde lipsește rețeta</option><option value="formula">Formula din dimensiuni peste tot unde există dimensiuni</option></select></label>
+      <div class="small muted">Normele 2027 salvate în Calculator au întotdeauna prioritate. Tipul de polistiren vine din rețeta de producție; cel din fișier se folosește doar pentru produsele fără rețetă.</div>
+      <dl class="mini" id="srcStats"></dl>
+    </div>
+    <div class="panel stack"><h3>Verificări față de macheta anterioară</h3><div id="chkList" class="stack" style="gap:8px"></div></div>
+  </div>
+  <div class="panel stack" style="margin-bottom:18px">
+    <h3>Factori de corecție pe rețetă</h3>
+    <div class="small muted">Raportul arată cât consumă produsul în rețeta de producție față de formulă (mediana pe produsele care au ambele). Un factor de 0,52 la rășina R1 înseamnă că formula calculează aproape dublu față de producție. Factorii se aplică doar consumurilor calculate cu formula.</div>
+    <div class="tw" style="border:none"><table id="calT"></table></div>
+    <div class="toolbar"><button class="gold" id="calApply">Aplică factorii sugerați</button><button id="calReset">Revino la factor 1 (formula exactă)</button></div>
+  </div>
+  <div class="toolbar" style="margin-bottom:12px">
+    <input id="rQ" class="grow" placeholder="Caută cod sau denumire…">
+    <select id="rRet" style="flex:0 1 200px"></select>
+    <select id="rGrp" style="flex:0 1 160px"></select>
+    <select id="rIss" style="flex:0 1 260px"></select>
+  </div>
+  <div id="rSum" class="small muted" style="margin-bottom:8px"></div>
+  <div class="tw"><table id="rT"></table></div>
+  <div class="pager" id="rPager"></div>
+</section>
+
 <section class="view" id="v-categorii" hidden>
   <h2>Categorii de preț pe game</h2>
   <p class="lead">Fiecare gamă este împărțită în câteva categorii largi, după costul din rețetă (consum de polistiren și rășină). Fiecare categorie are un singur preț. Când un furnizor scumpește o materie primă, schimbi prețul sau procentul în tabelul de scumpiri: costurile, ponderile și prețurile categoriilor se recalculează imediat.</p>
@@ -274,7 +303,7 @@ details summary{cursor:pointer;color:var(--gold-ink);font-size:13.5px}
   <div class="panel stack" style="margin-bottom:18px">
     <h3>Cum se formează categoriile</h3>
     <div class="row" id="tierCfg"></div>
-    <div class="small muted">Produsele unei game sunt ordonate după costul de NIR calculat din rețetă (cu normele 2027 salvate) la prețurile din macheta Excel. Limitele categoriilor sunt alese astfel încât diferența dintre costul fiecărui produs și prețul categoriei să fie cât mai mică, ponderat cu cantitățile vândute în 2025 și ian–mai 2026. Astfel, împărțirea nu se schimbă când se scumpește o materie primă; se schimbă doar costurile și prețurile.</div>
+    <div class="small muted">Implicit, ancadramentele, solbancurile și cornișele sunt împărțite automat din costul real (rețeta de producție), iar celelalte familii (colțare, extrudate, arcade, coloane etc.) folosesc grupele din fișierul „Rețete și grupe”. Grupele ANC/SOL/COR din fișier se pot alege și ele, dar au fost făcute din formule, nu din rețetele de producție, și se suprapun mult ca preț. Varianta automată ordonează ancadramentele, solbancurile și cornișele după costul de NIR din rețetă, la prețurile din Excel, și alege limitele care apropie cel mai mult prețul categoriei de costul fiecărui produs, ponderat cu cantitățile vândute în 2025 și 2026. În ambele variante, o scumpire schimbă costurile și prețurile, dar nu mută produsele dintre categorii.</div>
   </div>
   <div id="tierOut" class="stack"></div>
   <div class="toolbar" style="margin-top:12px"><button id="tierCsv">Export categorii și produse CSV</button></div>
@@ -406,7 +435,7 @@ function compute(spec, driverOverride){
   const res=(spec.res||[]).filter(r=>r.t&&r.kg>0);
   const mpPoly=mc*polyPrice(pt)*adj;
   const mpRes=res.reduce((s,r)=>s+r.kg*PRM.res[r.t].p,0)*adj;
-  const mpCut=(+spec.cb||0)*(+PRM.cutie||0)*adj;
+  const mpCut=(+spec.cb||0)*boxPrice(spec.ct)*adj;
   const mpAd=(+spec.gr||0)/1000*(+PRM.adeziv||0)*adj;
   const mpEx=(+spec.extra||0);
   const mp=mpPoly+mpRes+mpCut+mpAd+mpEx;
@@ -427,11 +456,48 @@ function prices(nir){
   return {nnn, dd:nnn/(1-p.dd), hb:nnn/(1-p.hb), ax:nnn/(1-p.ax)};
 }
 let NORM={};
+/* Rețete din dimensiuni (fișierul „Rețete și grupe”), în metri. Fiecare întoarce {mc, NMC, P}. */
+const RF={
+  R1:d=>{const a=d.L*d.H+2*d.G*d.L;return {mc:(d.L+.002)*(d.H+.002)*(d.G+.002)*1.05,NMC:a*0.005*1.5*1000,P:1.25*a*0.002*1.5*1000};},
+  X:d=>({mc:(d.L+.002)*(d.H+.002)*(d.G+.002)*1.05,NMC:0,P:0}),
+  R2:(d,p)=>{const k=p.tpn==='Semicoloană'?0.5:1,c=3.14*(1.5*d.D)*d.L*2;return {mc:(d.L+.002+d.L*.01)*Math.pow(d.D+.122,2)*1.05*k,NMC:c*0.005*1.5*1000*k,P:1.4*c*0.002*1.5*1000*2*k};},
+  R5:d=>{const r=4*(d.L*2*d.D+Math.pow(d.D,3))*0.002*1.5*1000;return {mc:(d.L+.002)*Math.pow(d.D+.222,2)*1.05,NMC:r,P:r};},
+  R7:d=>{const a=d.L*d.H+2*d.G*d.L;return {mc:(d.L+.002)*(d.H+.002)*(d.G+.002)*1.05,NMC:a*0.005*1.5*1000,P:1.25*a*0.002*1.5*1000};},
+  R8:d=>{const r=2*(d.L*d.H+4*d.G*2*d.L)*0.002*1.5*1000;return {mc:(d.L+.002)*(d.H+.002)*(d.G+.152)*1.05,NMC:r,P:r};},
+  R9:d=>{const r=2*(d.L*d.H+4*d.G*2*d.L)*0.002*1.5*1000;return {mc:(d.L+.002)*(d.H+.002)*(d.G+.002)*1.05,NMC:r,P:r};},
+  R10:d=>{const r=(d.W+.002+2*d.H)*1.57*0.002*1.5*1000;return {mc:(d.W+.002+2*d.H)*(d.R+.002+d.H)*(d.G+.017)*1.05,NMC:r,P:r};},
+  R11:d=>{const h=d.H/2,r=1.25*((2*h*d.L+2*d.G*d.L+4*h*d.G)*0.002*1000*1.5*1.05);return {mc:2.4/(Math.max(1,Math.floor(2/(h*Math.SQRT2)))*21),NMC:r,P:r};}
+};
+const RF_NEED={R1:'HGL',X:'HGL',R2:'DL',R5:'DL',R7:'HGL',R8:'HGL',R9:'HGL',R10:'HGWR',R11:'HGL'};
+const RF_NAME={R1:'R1 profil liniar',X:'R1 extrudat (fără rășină)',R2:'R2 coloană',R5:'R5 bază / capitel',R7:'R7 pilastru',R8:'R8 accent 3D',R9:'R9 cheie boltă, set colț, consolă, piese 3D',R10:'R10 arcadă',R11:'R11 colțar'};
+function formulaRaw(p){
+  const f=p.f; if(!f||!f.t||!RF[f.t]) return null;
+  if(![...RF_NEED[f.t]].every(k=>+f[k]>0)) return null;
+  const d={}; for(const k of 'HGLDWR') d[k]=(+f[k]||0)/1000;
+  const r=RF[f.t](d,p); const t=p.me||p.rt||'NMC';
+  if(!isFinite(r.mc)||!isFinite(r[t])) return null;
+  return {t:f.t,mc:r.mc,rt:f.t==='X'?'':t,kg:f.t==='X'?0:r[t]};
+}
+function formulaCons(p){
+  const r=formulaRaw(p); if(!r) return null;
+  const c=(PRM.cal&&PRM.cal[r.t==='X'?'R1':r.t])||{p:1,r:1};
+  return {...r,mc:r.mc*(+c.p||1),kg:r.kg*(+c.r||1)};
+}
+function hasNorm(p){return (+p.mc||0)>0||(+p.kr||0)>0;}
+function boxPrice(ct){const m=PRM.cutiiTip||{}; return (ct&&+m[ct]>0)?+m[ct]:(+PRM.cutie||0);}
 function specFromProduct(p){
-  const avg = p.q25? p.v25/p.q25 : (p.q26&&p.v26? p.v26/p.q26 : null);
-  const s={key:p.c,name:p.c+(p.d?' · '+p.d:''),pt:p.pt||'POLIA120',mc:p.mc||0,res:p.rt?[{t:p.rt,kg:p.kr||0}]:[],cb:p.cb||0,gr:p.gr||0,extra:0,price:avg?Math.round(avg*100)/100:null};
+  const avg = p.q25&&p.v25? p.v25/p.q25 : (p.q26&&p.v26? p.v26/p.q26 : null);
+  const s={key:p.c,name:p.c+(p.d?' · '+p.d:''),pt:p.pt||p.ptf||'POLIA120',mc:0,res:[],cb:0,ct:'',gr:p.gr||0,extra:0,price:avg?Math.round(avg*100)/100:null,src:'fără consum'};
+  const fc=formulaCons(p);
+  if(hasNorm(p)&&!(PRM.src==='formula'&&fc)){
+    s.mc=p.mc||0; s.res=p.rt?[{t:p.rt,kg:p.kr||0}]:[]; s.src='normă producție';
+    if(p.cb){s.cb=p.cb;s.ct=p.ctf||'';} else if(p.bpc){s.cb=1/p.bpc;s.ct=p.ctf||'';}
+  } else if(fc){
+    s.mc=fc.mc; s.res=fc.rt&&fc.kg>0?[{t:fc.rt,kg:fc.kg}]:[]; s.src='formulă '+fc.t.replace('X','R1 XPS'); if(p.ptf) s.pt=p.pt||p.ptf;
+    if(p.bpc){s.cb=1/p.bpc;s.ct=p.ctf||'';} else if(p.cb){s.cb=p.cb;s.ct=p.ctf||'';}
+  }
   const n=NORM[p.c.toUpperCase()];
-  if(n){s.pt=n.pt||s.pt; s.mc=+n.mc||0; s.res=n.rt?[{t:n.rt,kg:+n.kr||0}]:[]; s.cb=+n.cb||0; s.gr=+n.gr||0; s.extra=+n.extra||0; if(n.price!=null&&n.price!=='') s.price=+n.price; s.norm=true;}
+  if(n){s.pt=n.pt||s.pt; s.mc=+n.mc||0; s.res=n.rt?[{t:n.rt,kg:+n.kr||0}]:[]; s.cb=+n.cb||0; s.gr=+n.gr||0; s.extra=+n.extra||0; if(n.price!=null&&n.price!=='') s.price=+n.price; s.norm=true; s.src='normă 2027';}
   return s;
 }
 function recipeSpec(p){const n=NORM[p.c.toUpperCase()]; delete NORM[p.c.toUpperCase()]; const s=specFromProduct(p); if(n) NORM[p.c.toUpperCase()]=n; return s;}
@@ -485,7 +551,7 @@ function setInputsFromSpec(s){
 function specFromInputs(){
   const rt=$('#iRt').value, kr=+$('#iKr').value||0;
   const base=C.spec||{};
-  return {key:base.key,name:base.name||($('#fName').value||'Produs nou'),def:base.def,pt:$('#iPt').value,mc:+$('#iMc').value||0,res:rt?[{t:rt,kg:kr}]:[],cb:+$('#iCb').value||0,gr:+$('#iGr').value||0,extra:+$('#iEx').value||0,price:$('#iPrice').value===''?null:+$('#iPrice').value};
+  return {key:base.key,name:base.name||($('#fName').value||'Produs nou'),def:base.def,ct:base.ct||'',pt:$('#iPt').value,mc:+$('#iMc').value||0,res:rt?[{t:rt,kg:kr}]:[],cb:+$('#iCb').value||0,gr:+$('#iGr').value||0,extra:+$('#iEx').value||0,price:$('#iPrice').value===''?null:+$('#iPrice').value};
 }
 function pickProduct(p){
   if(!p) return;
@@ -500,7 +566,7 @@ function renderNormBar(){
 }
 function normId(code){return 'n'+Array.from(new TextEncoder().encode(code.toUpperCase())).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function saveLocalNorm(){try{localStorage.setItem('adro_norm',JSON.stringify(NORM));}catch(e){}}
-function normsChanged(){CAT.ver++; if(C.prod&&C.mode==='db'){renderProdInfo();renderNormBar();} renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-categorii').hidden) renderTiers();}
+function normsChanged(){CAT.ver++; if(C.prod&&C.mode==='db'){renderProdInfo();renderNormBar();} renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-categorii').hidden) renderTiers(); if(!$('#v-retete').hidden) renderRecipes();}
 $('#btnSaveNorm').onclick=async()=>{
   if(!C.prod) return; const s=specFromInputs(); const r=(s.res||[])[0];
   const n={code:C.prod.c,pt:s.pt,mc:s.mc,rt:r?r.t:'',kr:r?r.kg:0,cb:s.cb,gr:s.gr,extra:s.extra,price:s.price,at:Date.now()};
@@ -520,14 +586,15 @@ function renderProdInfo(){
   if(p.tr) chips.push(`<span class="chip">Rețeta ${p.tr}</span>`);
   if(NORM[p.c.toUpperCase()]) chips.push(`<span class="chip gold">normă 2027 modificată</span>`);
   if(p.q25) chips.push(`<span class="chip ok">${fmt(p.q25,0)} buc vândute 2025</span>`);
-  if(p.q26) chips.push(`<span class="chip ok">${fmt(p.q26,0)} buc ian–mai 2026</span>`);
+  if(p.q26f) chips.push(`<span class="chip ok">${fmt(p.q26f,0)} buc 2026 (până la 14.12)</span>`); else if(p.q26) chips.push(`<span class="chip ok">${fmt(p.q26,0)} buc ian–mai 2026</span>`);
+  if(p.grp) chips.push(`<span class="chip gold">grupa ${esc(p.grp)}</span>`);
+  if(C.spec&&C.spec.src) chips.push(`<span class="chip">consum: ${esc(C.spec.src)}</span>`);
   $('#pInfo').innerHTML=`<div style="color:var(--fg);font-weight:500;margin-bottom:4px">${esc(p.c)} ${p.d?'· '+esc(p.d):''}</div><div class="row" style="gap:6px">${chips.join(' ')}</div>`+(p.dim?`<div style="margin-top:6px">Dimensiuni: ${p.dim.join(' × ')} mm</div>`:'')+(p.w25?`<div>Cost materiale înregistrat 2025: <span class="num">${lei(p.w25)}</span>/buc</div>`:'');
-  // formula alternative for linear profiles with dims
-  if(p.dim && (p.tr===1||!p.tr) && /ANCADRAMENT|PROFIL|CORNIS|SOLBANC/i.test((p.sd||'')+(p.tp||'')+(p.sc||''))){
-    const [h,w,l]=p.dim.map(x=>x/1000); const d={L:l,W:h,G:w};
-    const mc=F.r1.poly(d), kg=F.r1.NMC(d);
-    $('#formulaAlt').innerHTML=`<div class="note info">Consum teoretic cu formula Rețetei 1: <b class="num">${fmt(mc,4)} mc</b> polistiren și <b class="num">${fmt(kg,2)} kg</b> rășină NMC (rețeta de producție: ${fmt(p.mc||0,4)} mc, ${fmt(p.kr||0,2)} kg). <button class="link" id="useF">Folosește formula</button></div>`;
-    $('#useF').onclick=()=>{$('#iMc').value=+mc.toFixed(5);$('#iRt').value='NMC';$('#iKr').value=+kg.toFixed(3);renderCalc();};
+  const fc=formulaCons(p), f=p.f;
+  if(fc){
+    const dims=[...RF_NEED[f.t]].map(k=>({H:'H',G:'G',L:'L',D:'Ø',W:'W',R:'R'})[k]+' '+fmt(+f[k],0)).join(' · ');
+    $('#formulaAlt').innerHTML=`<div class="note info">Cu formula ${esc(RF_NAME[fc.t])} din dimensiunile ${dims} mm: <b class="num">${fmt(fc.mc,4)} mc</b> polistiren${fc.kg?` și <b class="num">${fmt(fc.kg,2)} kg</b> rășină ${esc(fc.rt)}`:''}.${hasNorm(p)?` Rețeta de producție: ${fmt(p.mc||0,4)} mc, ${fmt(p.kr||0,2)} kg.`:' Produsul nu are rețetă de producție în macheta Excel.'} <button class="link" id="useF">Folosește formula</button></div>`;
+    $('#useF').onclick=()=>{$('#iMc').value=+fc.mc.toFixed(5);$('#iRt').value=fc.rt||'';$('#iKr').value=+fc.kg.toFixed(3);renderCalc();};
   } else $('#formulaAlt').innerHTML='';
 }
 function renderFDims(){
@@ -762,8 +829,8 @@ function renderCatalog(){
 }
 $('#cCsv').onclick=async()=>{
   const rows=catRows(); const n=(v,d=2)=>(v==null||!isFinite(v))?'':(+v).toFixed(d).replace('.',',');
-  const out=[['Cod','Denumire','Categorie','Tip polistiren','mc/buc','Tip rasina','kg rasina/buc','Cutii/buc','MP','Manopera','Indirecte','NIR 2027','NIR fara rasina','Pret NNN','Lista Dedeman','Lista Hornbach','Lista Altex','Pret Dedeman 2025','Diferenta %','Pret mediu 2025','Marja la pretul 2025 %','Cant. 2025','Norma modificata']];
-  for(const p of rows){const r=p._r,pr=p._pr;out.push([p.c,p.d||'',category(p),r.pt,n(r.mc,5),r.res.map(x=>x.t).join('+'),n(r.kgRes,3),n(+specFromProduct(p).cb||0,3),n(r.mp),n(r.lab),n(r.ind),n(r.nir),n(p._nr.nir),n(pr.nnn),n(pr.dd),n(pr.hb),n(pr.ax),n(p.pDD),p._dif==null?'':n(p._dif*100,1),n(p._price),p._m==null?'':n(p._m*100,1),p.q25||'',NORM[p.c.toUpperCase()]?'da':'']);}
+  const out=[['Cod','Denumire','Categorie','Tip polistiren','mc/buc','Tip rasina','kg rasina/buc','Cutii/buc','MP','Manopera','Indirecte','NIR 2027','NIR fara rasina','Pret NNN','Lista Dedeman','Lista Hornbach','Lista Altex','Pret Dedeman 2025','Diferenta %','Pret mediu 2025','Marja la pretul 2025 %','Cant. 2025','Cant. 2026 (pana la 14.12)','Grupa','Consum din','Norma modificata']];
+  for(const p of rows){const r=p._r,pr=p._pr;out.push([p.c,p.d||'',category(p),r.pt,n(r.mc,5),r.res.map(x=>x.t).join('+'),n(r.kgRes,3),n(+specFromProduct(p).cb||0,3),n(r.mp),n(r.lab),n(r.ind),n(r.nir),n(p._nr.nir),n(pr.nnn),n(pr.dd),n(pr.hb),n(pr.ax),n(p.pDD),p._dif==null?'':n(p._dif*100,1),n(p._price),p._m==null?'':n(p._m*100,1),p.q25||'',p.q26f||'',p.grp||'',specFromProduct(p).src,NORM[p.c.toUpperCase()]?'da':'']);}
   const csv='﻿'+out.map(r=>r.map(csvCell).join(';')).join('\r\n');
   const dl=await CAP.downloads;
   if(!dl){toast('Descărcarea nu este disponibilă în această vizualizare.');return;}
@@ -771,13 +838,85 @@ $('#cCsv').onclick=async()=>{
 };
 CAT.ver=1;
 
+/* ================= REȚETE ȘI VERIFICĂRI ================= */
+const RECIPE_KEYS=['R1','R2','R5','R7','R8','R9','R10','R11'];
+const ISS={pt:'Tip polistiren diferit de rețeta de producție',r1p:'R1 pistol calculat în fișier cu stratul de mașină (5 mm)',met:'Metoda (mașină/pistol) diferită de rășina din rețeta de producție',ptbad:'Tip polistiren invalid în fișier',dim:'Lipsesc dimensiunile sau tipul produsului',nou:'Fără rețetă de producție în machetă (consum din formulă)',dev:'Formula diferă cu peste 50% de rețeta de producție',cut:'Buc/cutie lipsă'};
+const RP=DATA.filter(p=>p.f||p.tpn||p.grp||p.obs);
+function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function quant(a,q){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return s[Math.floor(q*(s.length-1))];}
+function calStats(){
+  const out={};
+  for(const k of RECIPE_KEYS){const po=[],rs=[];
+    for(const p of RP){const r=formulaRaw(p); if(!r||r.t!==k||!hasNorm(p)) continue;
+      if(p.mc>0&&r.mc>0) po.push(p.mc/r.mc); if(p.kr>0&&r.kg>0&&p.rt===r.rt) rs.push(p.kr/r.kg);}
+    out[k]={n:Math.max(po.length,rs.length),pm:median(po),rm:median(rs),p10:quant(po,.1),p90:quant(po,.9),r10:quant(rs,.1),r90:quant(rs,.9),cnt:RP.filter(p=>p.f&&p.f.t===k).length};}
+  return out;
+}
+const CAL=calStats();
+function prodIssues(p){
+  const a=[];
+  if(p.ptf&&p.pt&&p.ptf!==p.pt) a.push('pt');
+  if(p.f&&p.f.t==='R1'&&p.me==='P') a.push('r1p');
+  if(p.me&&p.rt&&hasNorm(p)&&p.me!==p.rt) a.push('met');
+  if(p.ptbad) a.push('ptbad');
+  if((p.obs&&/dimensiuni|necunoscut/.test(p.obs))||(p.tpn&&!formulaRaw(p)&&!hasNorm(p))) a.push('dim');
+  if(p.nou&&!hasNorm(p)) a.push('nou');
+  if(hasNorm(p)){const r=formulaCons(p); if(r&&((p.kr>0&&r.kg>0&&p.rt===r.rt&&Math.abs(r.kg/p.kr-1)>0.5)||(p.mc>0&&r.mc>0&&Math.abs(r.mc/p.mc-1)>0.5))) a.push('dev');}
+  if(p.obs&&/buc\/cutie/.test(p.obs)) a.push('cut');
+  return a;
+}
+const RST={page:0,size:60};
+(function(){
+  fillSelect($('#rRet'),[['','Toate rețetele'],...Object.entries(RF_NAME).map(([k,v])=>[k,v])]);
+  const g=[...new Set(RP.map(p=>p.grp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  fillSelect($('#rGrp'),[['','Toate grupele'],['-','Fără grupă'],...g.map(x=>[x,x])]);
+  fillSelect($('#rIss'),[['','Toate produsele'],['any','Doar cu probleme'],...Object.entries(ISS).map(([k,v])=>[k,v])]);
+})();
+['rQ','rRet','rGrp','rIss'].forEach(id=>$('#'+id).addEventListener('input',()=>{RST.page=0;renderRecipes();}));
+$('#srcSel').onchange=()=>{PRM.src=$('#srcSel').value;paramsChanged();};
+$('#calApply').onclick=()=>{PRM.cal=PRM.cal||{};for(const k of RECIPE_KEYS){const c=CAL[k];PRM.cal[k]={p:c.pm?Math.round(c.pm*100)/100:1,r:c.rm?Math.round(c.rm*100)/100:1};}paramsChanged();toast('Factorii sugerați au fost aplicați formulelor.');};
+$('#calReset').onclick=()=>{PRM.cal={};for(const k of RECIPE_KEYS)PRM.cal[k]={p:1,r:1};paramsChanged();toast('Formulele calculează din nou exact ca în fișier.');};
+function renderRecipes(){
+  $('#srcSel').value=PRM.src||'norma';
+  // sursa
+  const cnt={}; for(const p of RP){const s=specFromProduct(p).src.replace(/formulă.*/,'formulă din dimensiuni');cnt[s]=(cnt[s]||0)+1;}
+  $('#srcStats').innerHTML=Object.entries(cnt).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${fmt(v,0)} produse</dd>`).join('')+`<dt>Total în fișier</dt><dd>${fmt(RP.length,0)}</dd>`;
+  // verificări
+  const all={}; for(const p of RP) for(const k of prodIssues(p)) (all[k]=all[k]||[]).push(p);
+  const sev={pt:'bad',r1p:'bad',met:'warn',ptbad:'bad',dim:'warn',nou:'warn',dev:'warn',cut:''};
+  $('#chkList').innerHTML=Object.keys(ISS).filter(k=>all[k]).map(k=>`<div class="toolbar" style="justify-content:space-between;gap:8px"><span><span class="chip ${sev[k]}">${fmt(all[k].length,0)}</span> ${esc(ISS[k])}</span><button class="link" data-iss="${k}">Vezi produsele</button></div>`).join('')+
+   `<div class="small muted">Corecții aplicate automat aici: la R1 cu pistol se folosește formula de pistol (1,25 × suprafață × 2 mm); setul de colț NS102CFC, notat R1, folosește R9, ca formula lui de rășină; cantitățile negative din 2025 au fost puse pe 0.</div>`;
+  $('#chkList').querySelectorAll('[data-iss]').forEach(b=>b.onclick=()=>{$('#rIss').value=b.dataset.iss;RST.page=0;renderRecipes();$('#rT').scrollIntoView({behavior:'smooth'});});
+  // factori
+  const cal=PRM.cal||{};
+  $('#calT').innerHTML=`<thead><tr><th>Rețetă</th><th class="r">Produse</th><th class="r">Cu rețetă de producție</th><th class="r">Poli: producție / formulă</th><th class="r">Rășină: producție / formulă</th><th class="r">Factor poli</th><th class="r">Factor rășină</th></tr></thead><tbody>${
+    RECIPE_KEYS.map(k=>{const c=CAL[k],f=cal[k]||{p:1,r:1};const rg=(m,a,b)=>m==null?'–':`<b>${fmt(m,2)}</b> <span class="muted small">(${fmt(a,2)}–${fmt(b,2)})</span>`;
+      return `<tr><td>${esc(RF_NAME[k])}</td><td class="r num">${fmt(c.cnt,0)}</td><td class="r num">${fmt(c.n,0)}</td><td class="r num">${rg(c.pm,c.p10,c.p90)}</td><td class="r num">${rg(c.rm,c.r10,c.r90)}</td><td class="r"><input type="number" step="0.01" min="0" style="width:84px" data-cal="${k}" data-ck="p" value="${+f.p}" aria-label="Factor poli ${k}"></td><td class="r"><input type="number" step="0.01" min="0" style="width:84px" data-cal="${k}" data-ck="r" value="${+f.r}" aria-label="Factor rășină ${k}"></td></tr>`;}).join('')}</tbody>`;
+  $('#calT').querySelectorAll('[data-cal]').forEach(i=>i.addEventListener('change',()=>{PRM.cal=PRM.cal||{};PRM.cal[i.dataset.cal]=PRM.cal[i.dataset.cal]||{p:1,r:1};PRM.cal[i.dataset.cal][i.dataset.ck]=Math.max(0,+i.value||0);paramsChanged();}));
+  // tabel produse
+  const q=$('#rQ').value.trim().toUpperCase(), rr=$('#rRet').value, gg=$('#rGrp').value, ii=$('#rIss').value;
+  const rows=RP.filter(p=>{ if(q&&!(p.c.toUpperCase().includes(q)||(p.d||'').toUpperCase().includes(q))) return false;
+    if(rr&&!(p.f&&p.f.t===rr)) return false; if(gg==='-'&&p.grp) return false; if(gg&&gg!=='-'&&p.grp!==gg) return false;
+    if(ii){const is=prodIssues(p); if(ii==='any'?!is.length:!is.includes(ii)) return false;} return true;})
+    .sort((a,b)=>((+b.q25||0)+(+b.q26f||0))-((+a.q25||0)+(+a.q26f||0)));
+  const pages=Math.max(1,Math.ceil(rows.length/RST.size)); RST.page=Math.min(RST.page,pages-1);
+  $('#rSum').textContent=`${fmt(rows.length,0)} produse`;
+  const dimTxt=p=>p.f?[...(RF_NEED[p.f.t]||'HGL')].map(k=>(+p.f[k]||'?')).join('×'):'–';
+  $('#rT').innerHTML=`<thead><tr><th>Cod</th><th>Denumire</th><th>Tip</th><th>Rețetă</th><th class="r">Dimensiuni mm</th><th>Metodă</th><th>Poli producție / fișier</th><th class="r">mc producție</th><th class="r">mc formulă</th><th class="r">kg producție</th><th class="r">kg formulă</th><th>Folosit</th><th>Grupă</th><th>Probleme</th></tr></thead><tbody>${
+    rows.slice(RST.page*RST.size,(RST.page+1)*RST.size).map(p=>{const fc=formulaCons(p),s=specFromProduct(p),is=prodIssues(p);
+      return `<tr class="click" data-c="${esc(p.c)}" tabindex="0"><td class="num">${esc(p.c)}</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(p.d||'')}">${esc(p.d||'')}</td><td>${esc(p.tpn||'')}</td><td>${p.f&&p.f.t?esc(p.f.t.replace('X','R1 XPS')):'–'}</td><td class="r num">${dimTxt(p)}</td><td>${p.me==='NMC'?'mașină':p.me==='P'?'pistol':'–'}</td><td>${esc((p.pt||'–').replace('POLI',''))} / ${esc((p.ptf||p.ptbad||'–').replace('POLI',''))}</td><td class="r num">${hasNorm(p)?fmt(p.mc||0,4):'–'}</td><td class="r num">${fc?fmt(fc.mc,4):'–'}</td><td class="r num">${hasNorm(p)?fmt(p.kr||0,2)+' '+(p.rt||''):'–'}</td><td class="r num">${fc?fmt(fc.kg,2)+' '+(fc.rt||''):'–'}</td><td><span class="chip ${s.src.startsWith('formul')?'warn':s.norm?'gold':''}">${esc(s.src)}</span></td><td>${esc(p.grp||'–')}</td><td>${is.map(k=>`<span class="chip ${({pt:'bad',r1p:'bad',ptbad:'bad'})[k]||'warn'}" title="${esc(ISS[k])}">${esc(k==='pt'?'poli':k==='r1p'?'R1 pistol':k==='met'?'metodă':k==='ptbad'?'poli invalid':k==='dim'?'dimensiuni':k==='nou'?'fără rețetă':k==='dev'?'abatere':k==='cut'?'cutie':k)}</span>`).join(' ')}</td></tr>`;}).join('')||`<tr><td colspan="14" class="empty">Niciun produs nu corespunde filtrelor.</td></tr>`}</tbody>`;
+  $('#rT').querySelectorAll('tr.click').forEach(tr=>{const go=()=>{pickProduct(BYCODE.get(tr.dataset.c.toUpperCase()));setMode('db');location.hash='calculator';};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go();};});
+  $('#rPager').innerHTML=`<button id="rPrev" ${RST.page<=0?'disabled':''}>‹ Înapoi</button><span>Pagina ${RST.page+1} din ${pages}</span><button id="rNext" ${RST.page>=pages-1?'disabled':''}>Înainte ›</button>`;
+  $('#rPrev').onclick=()=>{RST.page--;renderRecipes();}; $('#rNext').onclick=()=>{RST.page++;renderRecipes();};
+}
+
 /* ================= CATEGORII DE PREȚ ================= */
 const GAME=[{k:'ancadramente',n:'Ancadramente',max:4},{k:'solbanc',n:'Solbancuri',max:4},{k:'cornisa',n:'Cornișe',max:4}];
 const TIER_DEF={ancadramente:4,solbanc:3,cornisa:3};
 const RULES={medie:'media ponderată a costurilor',p75:'percentila 75 (acoperă 3 din 4 bucăți vândute)',max:'costul maxim din categorie'};
 function tierCfg(){PRM.game=PRM.game||{};for(const g of GAME){if(!PRM.game[g.k])PRM.game[g.k]=TIER_DEF[g.k];}PRM.tierRule=PRM.tierRule||'medie';return PRM.game;}
 function withParams(prm,fn){const sp=PRM,sr=R;PRM=prm;R=rates();try{return fn();}finally{PRM=sp;R=sr;}}
-function volume(p){return Math.max(1,+p.q25||0)+(+p.q26||0)*2.4;}
+function volume(p){return Math.max(1,+p.q25||0)+(p.q26f!=null?+p.q26f:(+p.q26||0)*2.4);}
 // împărțire optimă 1D (programare dinamică), ponderată cu volumele
 function splitOptimal(xs,ws,k){
   const n=xs.length; k=Math.min(k,n); if(!n) return [];
@@ -789,20 +928,48 @@ function splitOptimal(xs,ws,k){
   const cuts=[]; let j=n; for(let m=k;m>0;m--){const i=B[m][j]; cuts.unshift([i,j]); j=i;} return cuts;
 }
 let TIERS_CACHE=null;
-function buildTiers(){
-  const cfg=tierCfg(); const key=JSON.stringify(cfg)+'|'+JSON.stringify(NORM);
-  if(TIERS_CACHE&&TIERS_CACHE.key===key) return TIERS_CACHE.data;
-  const base=mergeParams({}); // prețurile din macheta Excel
-  const data={};
+const FAM={ANC:'Ancadramente',SOL:'Solbancuri',COR:'Cornișe',COL:'Colțare',EXT:'Extrudate',FUG:'Fugi / panouri',CUS:'Profile custom',PIL:'Pilaștri',CPG:'Capace gard',CPS:'Capace stâlp',CHB:'Chei de boltă',ACC:'Accente 3D',SCO:'Seturi colț',CON:'Console',P3D:'Piese 3D',ARC:'Arcade',CLN:'Coloane',SCL:'Semicoloane',BAZ:'Baze / capiteluri'};
+const FAM_MAIN=['ANC','SOL','COR'];
+const GAME_PREFIX={ancadramente:'ANC',solbanc:'SOL',cornisa:'COR'};
+function fileFams(base){
+  const by={};
+  for(const p of DATA){ if(!p.grp) continue; const m=/^(\S+)/.exec(p.grp); const k=m[1]; (by[k]=by[k]||{}); (by[k][p.grp]=by[k][p.grp]||[]).push(p); }
+  const order=[...FAM_MAIN,...Object.keys(by).filter(k=>!FAM_MAIN.includes(k)).sort((a,b)=>(FAM[a]||a).localeCompare(FAM[b]||b))];
+  const fams=[];
+  for(const k of order){ if(!by[k]) continue;
+    const tiers=[], none=[], items=[];
+    for(const g of Object.keys(by[k]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))){
+      const list=[];
+      withParams(base,()=>{for(const p of by[k][g]){const r=compute(specFromProduct(p)); if(!r.mc&&!r.kgRes) none.push(p); else {const x={p,ref:r.nir,w:volume(p)}; list.push(x); items.push(x);}}});
+      if(list.length) tiers.push({name:g,items:list.sort((a,b)=>a.ref-b.ref)});
+    }
+    fams.push({k,n:FAM[k]||k,main:FAM_MAIN.includes(k),tiers,none,items,origin:'fișier'});
+  }
+  return fams;
+}
+function autoFams(base){
+  const cfg=tierCfg(); const fams=[];
   for(const g of GAME){
     const all=DATA.filter(p=>(p.sc||'').toLowerCase()===g.k);
     const items=[], none=[];
-    withParams(base,()=>{for(const p of all){const s=specFromProduct(p); const r=compute(s); if(!r.mc&&!r.kgRes) none.push(p); else items.push({p,ref:r.nir,w:volume(p)});}});
+    withParams(base,()=>{for(const p of all){const r=compute(specFromProduct(p)); if(!r.mc&&!r.kgRes) none.push(p); else items.push({p,ref:r.nir,w:volume(p)});}});
     items.sort((a,b)=>a.ref-b.ref);
-    const mk=k=>splitOptimal(items.map(x=>x.ref),items.map(x=>x.w),k).map(([i,j])=>items.slice(i,j));
-    data[g.k]={tiers:mk(cfg[g.k]),none,items,alt:{3:mk(3),4:mk(4)}};
+    const mk=k=>splitOptimal(items.map(x=>x.ref),items.map(x=>x.w),k).map(([i,j],n)=>({name:GAME_PREFIX[g.k]+' '+(n+1),items:items.slice(i,j)}));
+    fams.push({k:GAME_PREFIX[g.k],gk:g.k,n:g.n,main:true,auto:true,tiers:mk(cfg[g.k]),none,items,alt:{3:mk(3),4:mk(4)},origin:'automat'});
   }
-  TIERS_CACHE={key,data}; return data;
+  return fams;
+}
+function buildTiers(){
+  const cfg=tierCfg(); const src=PRM.grpSrc||'mixt';
+  const key=src+'|'+JSON.stringify(cfg)+'|'+JSON.stringify(NORM)+'|'+PRM.src+'|'+JSON.stringify(PRM.cal||{});
+  if(TIERS_CACHE&&TIERS_CACHE.key===key) return TIERS_CACHE.data;
+  const base=mergeParams({src:PRM.src,cal:PRM.cal});
+  const ff=fileFams(base), af=autoFams(base);
+  // eroarea variantei celeilalte, pentru comparație
+  for(const f of af){const o=ff.find(x=>x.k===f.k); f.otherErr=o?tierError(o.tiers):null; f.otherName='grupele din fișier';}
+  for(const f of ff){const o=af.find(x=>x.k===f.k); if(o){f.otherErr=tierError(o.tiers); f.otherName='împărțirea automată';}}
+  const fams=src==='fisier'?ff:src==='auto'?af:[...af,...ff.filter(f=>!f.main)];
+  TIERS_CACHE={key,data:fams}; return fams;
 }
 function weightedQuantile(vals,ws,q){const a=vals.map((v,i)=>[v,ws[i]]).sort((x,y)=>x[0]-y[0]);const tot=a.reduce((s,x)=>s+x[1],0);let c=0;for(const [v,w] of a){c+=w;if(c>=q*tot)return v;}return a.length?a[a.length-1][0]:0;}
 function tierStats(list){
@@ -828,7 +995,8 @@ function renderSuppliers(){
   const base=mergeParams({}); const sc=PRM.sc26;
   const rows=[...Object.keys(PRM.poly).map(k=>({id:'poly.'+k+'.p',n:PRM.poly[k].n,u:'lei/mc',cur:PRM.poly[k].p,b:base.poly[k].p})),
     ...Object.keys(PRM.res).map(k=>({id:'res.'+k+'.p',n:PRM.res[k].n,u:'lei/kg',cur:PRM.res[k].p,b:base.res[k].p})),
-    {id:'cutie',n:'Cutie ambalaj',u:'lei/buc',cur:PRM.cutie,b:base.cutie},{id:'adeziv',n:'Adeziv',u:'lei/kg',cur:PRM.adeziv,b:base.adeziv}];
+    ...Object.keys(PRM.cutiiTip||{}).map(k=>({id:'cutiiTip.'+k,n:k.charAt(0)+k.slice(1).toLowerCase(),u:'lei/buc',cur:PRM.cutiiTip[k],b:(base.cutiiTip||{})[k]||0})),
+    {id:'cutie',n:'Cutie ambalaj (alte tipuri)',u:'lei/buc',cur:PRM.cutie,b:base.cutie},{id:'adeziv',n:'Adeziv',u:'lei/kg',cur:PRM.adeziv,b:base.adeziv}];
   $('#supT').innerHTML=`<thead><tr><th>Materie primă / cost</th><th class="r">Preț în Excel</th><th class="r">Preț nou</th><th class="r">Creștere</th></tr></thead><tbody>${
     rows.map(r=>`<tr><td>${esc(r.n)} <span class="muted small">${esc(r.u)}</span></td><td class="r num">${fmt(r.b,r.b<10?4:2)}</td><td class="r"><input type="number" step="0.0001" min="0" style="width:120px" data-sp="${r.id}" value="${+(+r.cur).toFixed(4)}" aria-label="Preț nou ${esc(r.n)}"></td><td class="r">${r.b>0?`<input type="number" step="0.1" style="width:90px" data-sg="${r.id}" data-b="${r.b}" value="${+((r.cur/r.b-1)*100).toFixed(2)}" aria-label="Creștere % ${esc(r.n)}"> %`:'<span class="muted small">completează prețul</span>'}</td></tr>`).join('')}
     <tr><td>Manoperă directă <span class="muted small">față de anul de referință</span></td><td class="r muted">–</td><td class="r muted">–</td><td class="r"><input type="number" step="0.1" style="width:90px" data-sc="lab" value="${+((+sc.lab||0)*100).toFixed(2)}" aria-label="Creștere manoperă"> %</td></tr>
@@ -839,49 +1007,50 @@ function renderSuppliers(){
   $('#supT').querySelectorAll('[data-sc]').forEach(i=>i.addEventListener('change',()=>{PRM.sc26[i.dataset.sc]=(+i.value||0)/100; if(!PRM.sc26.on) PRM.sc26.on=true; paramsChanged();}));
   $('#supNote').textContent=PRM.sc26.on?'':'Ajustările de manoperă și indirecte sunt oprite în Parametri; o modificare aici le pornește.';
 }
-$('#supReset').onclick=()=>{const b=mergeParams({}); for(const k in PRM.poly) PRM.poly[k].p=b.poly[k].p; for(const k in PRM.res) PRM.res[k].p=b.res[k].p; PRM.cutie=b.cutie; PRM.adeziv=b.adeziv; paramsChanged(); toast('Prețurile materiilor prime au revenit la cele din Excel.');};
+$('#supReset').onclick=()=>{const b=mergeParams({}); for(const k in PRM.poly) PRM.poly[k].p=b.poly[k].p; for(const k in PRM.res) PRM.res[k].p=b.res[k].p; PRM.cutie=b.cutie; PRM.adeziv=b.adeziv; PRM.cutiiTip=clone(b.cutiiTip||{}); paramsChanged(); toast('Prețurile materiilor prime au revenit la cele din Excel.');};
 
+function tierError(tiers){let e=0,w=0;for(const tr of tiers){const s=tierStats(tr.items);for(const y of s.rows){e+=Math.abs(y.r.nir-s.price)*y.w;w+=y.w;}}return w?e/w:0;}
 function renderTiers(){
   renderSuppliers();
-  const cfg=tierCfg();
-  $('#tierCfg').innerHTML=GAME.map(g=>`<label class="f">${esc(g.n)}: număr de categorii<select data-tk="${g.k}">${[2,3,4].map(n=>`<option value="${n}" ${cfg[g.k]===n?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')+
+  const cfg=tierCfg(); const src=PRM.grpSrc||'mixt';
+  $('#tierCfg').innerHTML=`<label class="f">Împărțirea pe categorii<select id="grpSrc"><option value="mixt" ${src==='mixt'?'selected':''}>Ancadramente, solbancuri, cornișe automat; restul din fișier</option><option value="fisier" ${src==='fisier'?'selected':''}>Toate din fișierul „Rețete și grupe” (coloana GRUPA)</option><option value="auto" ${src==='auto'?'selected':''}>Doar ancadramente, solbancuri, cornișe, automat</option></select></label>`+
+    (src!=='fisier'?GAME.map(g=>`<label class="f">${esc(g.n)}: număr de categorii<select data-tk="${g.k}">${[2,3,4].map(n=>`<option value="${n}" ${cfg[g.k]===n?'selected':''}>${n}</option>`).join('')}</select></label>`).join(''):'')+
     `<label class="f">Prețul categoriei<select id="tierRule">${Object.entries(RULES).map(([k,v])=>`<option value="${k}" ${PRM.tierRule===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+  $('#grpSrc').onchange=()=>{PRM.grpSrc=$('#grpSrc').value;paramsChanged();};
   $('#tierCfg').querySelectorAll('[data-tk]').forEach(s=>s.onchange=()=>{PRM.game[s.dataset.tk]=+s.value;paramsChanged();});
   $('#tierRule').onchange=()=>{PRM.tierRule=$('#tierRule').value;paramsChanged();};
-  const data=buildTiers(); let h='';
-  for(const g of GAME){
-    const d=data[g.k]; const st=d.tiers.map(tierStats);
-    const err=(tiers)=>{let e=0,w=0;for(const l of tiers){const s=tierStats(l);for(const y of s.rows){e+=Math.abs(y.r.nir-s.price)*y.w;w+=y.w;}}return w?e/w:0;};
-    const e3=err(d.alt[3]), e4=err(d.alt[4]);
-    h+=`<div class="panel stack"><div class="toolbar" style="justify-content:space-between"><h3 style="margin:0">${esc(g.n)} · ${st.length} categorii</h3><span class="small muted">${fmt(d.items.length,0)} produse cu rețetă${d.none.length?` · ${d.none.length} fără consum în rețetă`:''}</span></div>`;
-    if(g.k==='solbanc') h+=`<div class="note ${cfg[g.k]===3?'info':''}">Cu 3 categorii, diferența medie dintre costul produsului și prețul categoriei este ${lei(e3)}/buc; cu 4 categorii scade la ${lei(e4)}/buc. ${e3<=e4*5&&e3<5?'Împărțirea în 3 categorii este posibilă.':'Pentru solbancuri, 4 categorii dau prețuri mult mai apropiate de cost.'}</div>`;
-    // tabel prețuri pe categorii
-    h+=`<div class="tw" style="border:none"><table><thead><tr><th>Categorie</th><th class="r">Produse</th><th class="r">Cost NIR min – max</th><th class="r">NIR categorie</th><th class="r">Preț NNN</th><th class="r">Listă Dedeman</th><th class="r">Listă Hornbach</th><th class="r">Listă Altex</th><th class="r">Dedeman 2025 mediu</th><th class="r">Dif.</th><th class="r">Vândut 2025</th></tr></thead><tbody>`;
-    st.forEach((s,i)=>{const pr=prices(s.price); const dif=s.dd25?pr.dd/s.dd25-1:null;
-      h+=`<tr><td style="white-space:nowrap"><b>Categoria ${i+1}</b></td><td class="r num">${s.rows.length}</td><td class="r num">${fmt(s.min)} – ${fmt(s.max)}</td><td class="r num"><b>${fmt(s.price)}</b></td><td class="r num">${fmt(pr.nnn)}</td><td class="r num">${fmt(pr.dd)}</td><td class="r num">${fmt(pr.hb)}</td><td class="r num">${fmt(pr.ax)}</td><td class="r num">${s.dd25?fmt(s.dd25):'–'}</td><td class="r num">${dif==null?'–':(dif>=0?'+':'')+pct(dif,0)}</td><td class="r num">${fmt(s.q25,0)}</td></tr>`;});
-    h+=`</tbody></table></div>`;
-    // ponderi
+  const fams=buildTiers(); let h='';
+  for(const g of fams){
+    const st=g.tiers.map(tr=>({...tierStats(tr.items),name:tr.name}));
+    let body='';
+    body+=`<div class="toolbar" style="justify-content:space-between"><h3 style="margin:0">${esc(g.n)} · ${st.length} categorii</h3><span class="small muted">${fmt(g.items.length,0)} produse cu consum${g.none.length?` · ${g.none.length} fără consum`:''} · eroare medie față de preț ${lei(tierError(g.tiers))}/buc</span></div>`;
+    if(g.otherErr!=null) body+=`<div class="note ${tierError(g.tiers)<=g.otherErr?'info':''}">Împărțirea afișată (${esc(g.origin)}) are o diferență medie de ${lei(tierError(g.tiers))}/buc între costul produsului și prețul categoriei; cu ${esc(g.otherName)} diferența ar fi ${lei(g.otherErr)}/buc.</div>`;
+    if(g.auto&&g.gk==='solbanc'){const e3=tierError(g.alt[3]),e4=tierError(g.alt[4]); body+=`<div class="note ${cfg[g.gk]===3?'info':''}">Cu 3 categorii, diferența medie dintre costul produsului și prețul categoriei este ${lei(e3)}/buc; cu 4 categorii scade la ${lei(e4)}/buc. ${e3<5?'Împărțirea în 3 categorii este posibilă.':'Pentru solbancuri, 4 categorii dau prețuri mult mai apropiate de cost.'}</div>`;}
+    body+=`<div class="tw" style="border:none"><table><thead><tr><th>Categorie</th><th class="r">Produse</th><th class="r">Cost NIR min – max</th><th class="r">NIR categorie</th><th class="r">Preț NNN</th><th class="r">Listă Dedeman</th><th class="r">Listă Hornbach</th><th class="r">Listă Altex</th><th class="r">Dedeman 2025 mediu</th><th class="r">Dif.</th><th class="r">Vândut 2025</th><th class="r">Vândut 2026</th></tr></thead><tbody>`;
+    st.forEach(s=>{const pr=prices(s.price); const dif=s.dd25?pr.dd/s.dd25-1:null; const q26=s.rows.reduce((a,y)=>a+(+y.p.q26f||0),0);
+      body+=`<tr><td style="white-space:nowrap"><b>${esc(s.name)}</b></td><td class="r num">${s.rows.length}</td><td class="r num">${fmt(s.min)} – ${fmt(s.max)}</td><td class="r num"><b>${fmt(s.price)}</b></td><td class="r num">${fmt(pr.nnn)}</td><td class="r num">${fmt(pr.dd)}</td><td class="r num">${fmt(pr.hb)}</td><td class="r num">${fmt(pr.ax)}</td><td class="r num">${s.dd25?fmt(s.dd25):'–'}</td><td class="r num">${dif==null?'–':(dif>=0?'+':'')+pct(dif,0)}</td><td class="r num">${fmt(s.q25,0)}</td><td class="r num">${fmt(q26,0)}</td></tr>`;});
+    body+=`</tbody></table></div>`;
     const keys=[...new Set(st.flatMap(s=>Object.keys(s.comp)))].filter(k=>st.some(s=>(s.comp[k]||0)/(Object.values(s.comp).reduce((x,y)=>x+y,0)||1)>0.001)).sort((a,b)=>COMP_ORDER(a)-COMP_ORDER(b)||a.localeCompare(b));
-    h+=`<h3 style="margin-top:6px">Ponderea fiecărui element în costul categoriei</h3>`;
-    st.forEach((s,i)=>{const tot=keys.reduce((a,k)=>a+(s.comp[k]||0),0)||1;
-      h+=`<div class="hbar" style="grid-template-columns:120px minmax(0,1fr)"><span class="small">${esc(g.n)} ${i+1}</span><div class="bar" style="height:20px">${keys.map(k=>`<div style="width:${((s.comp[k]||0)/tot*100).toFixed(2)}%;background:var(${COMP_COLOR(k)})" title="${esc(COMP_LABEL(k))}: ${pct((s.comp[k]||0)/tot)}"></div>`).join('')}</div></div>`;});
-    h+=`<div class="tw" style="border:none"><table><thead><tr><th>Element de cost</th>${st.map((s,i)=>`<th class="r">Cat. ${i+1}<br><span class="small">lei/buc · pondere</span></th>`).join('')}<th class="r">La +10% preț,<br>costul crește cu</th></tr></thead><tbody>${
+    body+=`<h3 style="margin-top:6px">Ponderea fiecărui element în costul categoriei</h3>`;
+    st.forEach(s=>{const tot=keys.reduce((a,k)=>a+(s.comp[k]||0),0)||1;
+      body+=`<div class="hbar" style="grid-template-columns:120px minmax(0,1fr)"><span class="small">${esc(s.name)}</span><div class="bar" style="height:20px">${keys.map(k=>`<div style="width:${((s.comp[k]||0)/tot*100).toFixed(2)}%;background:var(${COMP_COLOR(k)})" title="${esc(COMP_LABEL(k))}: ${pct((s.comp[k]||0)/tot)}"></div>`).join('')}</div></div>`;});
+    body+=`<div class="tw" style="border:none"><table><thead><tr><th>Element de cost</th>${st.map(s=>`<th class="r">${esc(s.name)}<br><span class="small">lei/buc · pondere</span></th>`).join('')}<th class="r">La +10% preț,<br>costul crește cu</th></tr></thead><tbody>${
       keys.map(k=>`<tr><td><span class="sw" style="background:var(${COMP_COLOR(k)})"></span>${esc(COMP_LABEL(k))}</td>${st.map(s=>{const tot=Object.values(s.comp).reduce((a,b)=>a+b,0)||1;return `<td class="r num">${fmt(s.comp[k]||0)} · ${pct((s.comp[k]||0)/tot)}</td>`;}).join('')}<td class="r num">${st.map(s=>{const tot=Object.values(s.comp).reduce((a,b)=>a+b,0)||1;return '+'+pct((s.comp[k]||0)/tot*0.1);}).join(' / ')}</td></tr>`).join('')}
       <tr class="tot"><td>Cost NIR mediu ponderat</td>${st.map(s=>`<td class="r num">${fmt(s.avg)}</td>`).join('')}<td></td></tr></tbody></table></div>`;
-    // produse pe categorii
-    h+=`<details><summary>Produsele din fiecare categorie (${fmt(d.items.length,0)})</summary>`;
-    st.forEach((s,i)=>{ h+=`<h3 style="margin-top:12px">${esc(g.n)} ${i+1} · preț NIR ${lei(s.price)}</h3><div class="tw"><table><thead><tr><th>Cod</th><th>Descriere</th><th class="r">Dimensiuni</th><th class="r">Poli mc</th><th class="r">Rășină kg</th><th class="r">NIR produs</th><th class="r">Față de categorie</th><th class="r">Vândut 2025</th></tr></thead><tbody>${
-      s.rows.map(y=>{const dv=s.price?y.r.nir/s.price-1:0;return `<tr class="click" data-c="${esc(y.p.c)}"><td class="num">${esc(y.p.c)}${NORM[y.p.c.toUpperCase()]?' <span class="chip gold">normă</span>':''}</td><td>${esc(y.p.d||'')}</td><td class="r num">${y.p.dim?y.p.dim.join('×'):''}</td><td class="r num">${fmt(y.r.mc,4)}</td><td class="r num">${fmt(y.r.kgRes,2)}</td><td class="r num">${fmt(y.r.nir)}</td><td class="r"><span class="chip ${dv>0.15?'bad':dv>0.05?'warn':dv<-0.15?'warn':'ok'}">${dv>=0?'+':''}${pct(dv,0)}</span></td><td class="r num">${y.p.q25?fmt(y.p.q25,0):'–'}</td></tr>`;}).join('')}</tbody></table></div>`;});
-    if(d.none.length) h+=`<div class="note" style="margin-top:12px">Fără consum în rețetă (nu intră în categorii până nu salvezi o normă 2027 în Calculator): ${d.none.map(p=>esc(p.c)).join(', ')}.</div>`;
-    h+=`</details></div>`;
+    body+=`<details><summary>Produsele din fiecare categorie (${fmt(g.items.length,0)})</summary>`;
+    st.forEach(s=>{ body+=`<h3 style="margin-top:12px">${esc(s.name)} · preț NIR ${lei(s.price)}</h3><div class="tw"><table><thead><tr><th>Cod</th><th>Descriere</th><th>Consum din</th><th class="r">Poli mc</th><th class="r">Rășină kg</th><th class="r">NIR produs</th><th class="r">Față de categorie</th><th class="r">Vândut 2025</th><th class="r">Vândut 2026</th></tr></thead><tbody>${
+      s.rows.map(y=>{const dv=s.price?y.r.nir/s.price-1:0;const sp=specFromProduct(y.p);return `<tr class="click" data-c="${esc(y.p.c)}"><td class="num">${esc(y.p.c)}</td><td>${esc(y.p.d||'')}</td><td><span class="chip ${sp.src.startsWith('formul')?'warn':sp.norm?'gold':''}">${esc(sp.src)}</span></td><td class="r num">${fmt(y.r.mc,4)}</td><td class="r num">${fmt(y.r.kgRes,2)}</td><td class="r num">${fmt(y.r.nir)}</td><td class="r"><span class="chip ${dv>0.15?'bad':dv>0.05?'warn':dv<-0.15?'warn':'ok'}">${dv>=0?'+':''}${pct(dv,0)}</span></td><td class="r num">${y.p.q25?fmt(y.p.q25,0):'–'}</td><td class="r num">${y.p.q26f?fmt(y.p.q26f,0):'–'}</td></tr>`;}).join('')}</tbody></table></div>`;});
+    if(g.none.length) body+=`<div class="note" style="margin-top:12px">Fără consum (lipsesc rețeta de producție și dimensiunile): ${g.none.map(p=>esc(p.c)).join(', ')}. Completează consumul în Calculator și salvează o normă 2027.</div>`;
+    body+=`</details>`;
+    h+=g.main?`<div class="panel stack">${body}</div>`:`<details class="panel"><summary><b>${esc(g.n)}</b> · ${st.length} categorii · ${fmt(g.items.length,0)} produse</summary><div class="stack" style="margin-top:12px">${body}</div></details>`;
   }
   $('#tierOut').innerHTML=h;
   $('#tierOut').querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>{pickProduct(BYCODE.get(tr.dataset.c.toUpperCase()));setMode('db');location.hash='calculator';});
 }
 $('#tierCsv').onclick=async()=>{
-  const data=buildTiers(); const n=(v,d=2)=>(v==null||!isFinite(v))?'':(+v).toFixed(d).replace('.',',');
-  const out=[['Gama','Categorie','Pret NIR categorie','Pret NNN','Lista Dedeman','Lista Hornbach','Lista Altex','Cod','Descriere','Dimensiuni','Poli mc','Rasina kg','NIR produs','Abatere fata de categorie %','Vandut 2025']];
-  for(const g of GAME){ data[g.k].tiers.forEach((l,i)=>{const s=tierStats(l),pr=prices(s.price); for(const y of s.rows) out.push([g.n,g.n+' '+(i+1),n(s.price),n(pr.nnn),n(pr.dd),n(pr.hb),n(pr.ax),y.p.c,y.p.d||'',y.p.dim?y.p.dim.join('x'):'',n(y.r.mc,4),n(y.r.kgRes,3),n(y.r.nir),n((y.r.nir/s.price-1)*100,1),y.p.q25||'']);});}
+  const fams=buildTiers(); const n=(v,d=2)=>(v==null||!isFinite(v))?'':(+v).toFixed(d).replace('.',',');
+  const out=[['Gama','Categorie','Pret NIR categorie','Pret NNN','Lista Dedeman','Lista Hornbach','Lista Altex','Cod','Descriere','Consum din','Poli mc','Rasina kg','NIR produs','Abatere fata de categorie %','Vandut 2025','Vandut 2026 (pana la 14.12)']];
+  for(const g of fams){ g.tiers.forEach(tr=>{const s=tierStats(tr.items),pr=prices(s.price); for(const y of s.rows) out.push([g.n,tr.name,n(s.price),n(pr.nnn),n(pr.dd),n(pr.hb),n(pr.ax),y.p.c,y.p.d||'',specFromProduct(y.p).src,n(y.r.mc,4),n(y.r.kgRes,3),n(y.r.nir),n((y.r.nir/s.price-1)*100,1),y.p.q25||'',y.p.q26f||'']);});}
   const csv='\ufeff'+out.map(r=>r.map(csvCell).join(';')).join('\r\n');
   const dl=await CAP.downloads; if(!dl){toast('Descărcarea nu este disponibilă în această vizualizare.');return;}
   try{await dl.save({filename:'categorii-pret-2027.csv',data:new Blob([csv],{type:'text/csv'})});}catch(e){toast('Descărcarea a fost anulată.');}
@@ -941,7 +1110,8 @@ function renderParams(){
     <div class="tw" style="border:none"><table><thead><tr><th>Rășină</th><th class="r">lei / kg</th><th class="r">manoperă lei / kg</th></tr></thead><tbody>
     ${Object.entries(PRM.res).map(([k,v])=>`<tr><td>${esc(v.n)}</td><td class="r"><input type="number" step="0.01" data-p="res.${k}.p" value="${v.p}" style="width:100px"></td><td class="r"><input type="number" step="0.0001" data-p="res.${k}.lab" value="${v.lab}" style="width:100px"></td></tr>`).join('')}
     </tbody></table></div>
-    <div class="row">${pctIn('liq','Rășină lichidă în rășină','Folosit la necesarul de rășină lichidă (RL1)')}${numIn('cutie','Preț cutie ambalaj','0.01','lei/buc')}${numIn('adeziv','Preț adeziv','0.01','lei/kg')}</div>
+    <div class="row">${pctIn('liq','Rășină lichidă în rășină','Folosit la necesarul de rășină lichidă (RL1)')}${numIn('adeziv','Preț adeziv','0.01','lei/kg')}</div>
+    <div class="row">${Object.keys(PRM.cutiiTip||{}).map(k=>numIn('cutiiTip.'+k,'Preț '+k.toLowerCase(),'0.01','lei/buc')).join('')}${numIn('cutie','Preț cutie (alte tipuri)','0.01','lei/buc')}</div>
     <div class="row">${numIn('blocMc','Volum bloc polistiren','0.01','mc')}${pctIn('mpAdj','Ajustare suplimentară MP','ex. 12% ca în reevaluarea 2026; 0 dacă prețurile sunt deja actuale')}</div>
     ${(+PRM.cutie===0||+PRM.adeziv===0)?'<div class="note">Prețul cutiei și al adezivului nu există în macheta Excel. Completează-le ca să intre în costul de materii prime.</div>':''}
   </div>
@@ -975,7 +1145,7 @@ function paramsChanged(rerenderParams=true){
   R=rates(); CAT.ver++; dirty=true; try{localStorage.setItem('adro_prm',JSON.stringify(PRM));}catch(e){}
   updateState();
   if(rerenderParams&&!$('#v-parametri').hidden) renderParams();
-  renderCalc(); renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-categorii').hidden) renderTiers(); if(!$('#v-mijloace-fixe').hidden) renderMF();
+  renderCalc(); renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-categorii').hidden) renderTiers(); if(!$('#v-retete').hidden) renderRecipes(); if(!$('#v-mijloace-fixe').hidden) renderMF();
 }
 $('#pReset').onclick=()=>{const keep=PRM.assets;PRM=clone(DEFAULTS);PRM.assets=keep;paramsChanged();toast('Parametrii au revenit la valorile din Excel.');};
 
@@ -1041,7 +1211,7 @@ function injectCalcs(){
     if(!snap.exists) return; const d=snap.data(); if(!d||!d.params) return;
     if(dirty&&remoteMeta&&d.at===remoteMeta.at) return;
     PRM=mergeParams(d.params); remoteMeta={at:d.at}; dirty=false; R=rates(); CAT.ver++;
-    updateState(); if(!$('#v-parametri').hidden) renderParams(); if(!$('#v-mijloace-fixe').hidden) renderMF(); renderCalc(); renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-categorii').hidden) renderTiers();
+    updateState(); if(!$('#v-parametri').hidden) renderParams(); if(!$('#v-mijloace-fixe').hidden) renderMF(); renderCalc(); renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-categorii').hidden) renderTiers(); if(!$('#v-retete').hidden) renderRecipes();
   },()=>{});
   DB.collection('comenzi').onSnapshot(qs=>{ORDERS=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);renderOrders();},()=>{});
   DB.collection('normative').onSnapshot(qs=>{const m={};qs.docs.forEach(d=>{const x=d.data();if(x&&x.code)m[String(x.code).toUpperCase()]=x;});NORM=m;normsChanged();},()=>{});
@@ -1049,12 +1219,12 @@ function injectCalcs(){
 })();
 
 /* ================= routing & boot ================= */
-const VIEWS=['calculator','necesar','catalog','categorii','analiza','parametri','mijloace-fixe'];
+const VIEWS=['calculator','necesar','catalog','retete','categorii','analiza','parametri','mijloace-fixe'];
 function route(){
   let v=(location.hash||'#calculator').slice(1); if(!VIEWS.includes(v)) v='calculator';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(v==='catalog') renderCatalog(); if(v==='categorii') renderTiers(); if(v==='analiza') renderAnaliza(); if(v==='parametri') renderParams(); if(v==='mijloace-fixe') renderMF(); if(v==='necesar') renderNec();
+  if(v==='catalog') renderCatalog(); if(v==='categorii') renderTiers(); if(v==='retete') renderRecipes(); if(v==='analiza') renderAnaliza(); if(v==='parametri') renderParams(); if(v==='mijloace-fixe') renderMF(); if(v==='necesar') renderNec();
   try{localStorage.setItem('adro_tab',v);}catch(e){}
 }
 window.addEventListener('hashchange',route);
