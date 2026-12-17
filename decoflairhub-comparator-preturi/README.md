@@ -132,3 +132,8 @@ Restul de 157 de coduri nu au poze publice: apar cu o planșă cu codul și gaba
 - Prețul codurilor care au primit dimensiuni vine din grila pe dimensiuni (Niveluri). Codurile vechi fără vânzări primesc prețul colecției speciale; pozițiile noi primesc prețul nivelului.
 - `seo/genereaza.py` ia dimensiunile din centralizator când numele și fișele nu le au. `decizie-listare/genereaza.py` folosește costurile din centralizator pentru codurile fără cost.
 - Listare → „+ Poziție nouă”: cod, zonă, categorie, dimensiuni, preț opțional. Fără preț, la exterior prețul vine din dimensiuni. Pozițiile se salvează în cont (colecția `pozitii-noi`) și în browser, apar în toate foile aplicației și în CSV, și se pot șterge din rândul lor.
+- Foaia „Listare manuală” (`#listare-manuala`) conține doar produsele alese de mână: bifate în Listare și trimise cu „→ Listare manuală”, adăugate după cod sau create cu „+ Poziție nouă”. Pentru fiecare rând se alege categoria de pe site-ul nou, individual sau în bloc cu „Mută”. Există categoria nouă „Profile pentru soclu”.
+  - Codul decoflairhub.ro se schimbă după categorie: DF + prefixul categoriei + cifrele codului NMC (NA177 în Profile pentru soclu devine DFSC177, NA108 în Solbancuri devine DFS108). Prefixe: A, S, C, SC, CL, CB.
+  - Codul se poate rescrie de mână în căsuța lui; căsuța golită revine la codul automat. Codul NMC rămâne neschimbat, iar pe el se dă comanda la furnizor și în producție.
+  - Denumirea și prețul se pot edita. Secțiunea și dimensiunile vin din centralizatorul de matrițe.
+  - Datele se salvează în colecția `listare-manuala`. CSV-ul are coloanele `cod_decoflairhub` și `cod_nmc_productie`, plus categoria inițială și marcajele de mutare și de cod rescris.
