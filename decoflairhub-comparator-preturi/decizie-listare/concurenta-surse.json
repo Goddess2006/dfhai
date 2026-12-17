@@ -1,0 +1,1828 @@
+{
+ "freshouse": {
+  "nume": "Freshouse",
+  "site": "https://www.freshouse.ro",
+  "data": "2026-12-17",
+  "metoda": "citit de pe paginile de categorie (prețuri cu TVA); oprit la protecția anti-robot, fără ocolire",
+  "p": [
+   {
+    "c": "LA18",
+    "nm": "Ancadrament decorativ de exterior LA18 H 141 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 141,
+    "d": 28,
+    "L": 2000,
+    "p": 76.36,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA19",
+    "nm": "Ancadrament decorativ de exterior LA19 H 100 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 100,
+    "d": 28,
+    "L": 2000,
+    "p": 51.63,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA20",
+    "nm": "Ancadrament decorativ de exterior LA20 H 116 x G 43 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 116,
+    "d": 43,
+    "L": 2000,
+    "p": 65.89,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA21",
+    "nm": "Ancadrament decorativ de exterior LA21 H 90 x G 55 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 90,
+    "d": 55,
+    "L": 2000,
+    "p": 67.45,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA22",
+    "nm": "Ancadrament decorativ de exterior LA22 H 116 x G 53 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 116,
+    "d": 53,
+    "L": 2000,
+    "p": 77.97,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA23",
+    "nm": "Ancadrament decorativ de exterior LA23 H 166 x G 43 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 166,
+    "d": 43,
+    "L": 2000,
+    "p": 95.67,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA24",
+    "nm": "Ancadrament decorativ de exterior LA24 H 186 x G 48 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 186,
+    "d": 48,
+    "L": 2000,
+    "p": 111.3,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA25",
+    "nm": "Ancadrament decorativ de exterior LA25 H 191 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 191,
+    "d": 28,
+    "L": 2000,
+    "p": 96.02,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA26",
+    "nm": "Ancadrament decorativ de exterior LA26 H 126 x G 53 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 126,
+    "d": 53,
+    "L": 2000,
+    "p": 82.07,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA27",
+    "nm": "Ancadrament decorativ de exterior LA27 H 91 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 91,
+    "d": 28,
+    "L": 2000,
+    "p": 46.07,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA28",
+    "nm": "Ancadrament decorativ de exterior LA28 H 126 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 126,
+    "d": 28,
+    "L": 2000,
+    "p": 57.57,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA29",
+    "nm": "Ancadrament decorativ de exterior LA29 H 76 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 76,
+    "d": 38,
+    "L": 2000,
+    "p": 45.57,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA30",
+    "nm": "Ancadrament decorativ de exterior LA30 H 116 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 116,
+    "d": 28,
+    "L": 2000,
+    "p": 57.1,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA31",
+    "nm": "Ancadrament decorativ de exterior LA31 H 166 x G 43 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 166,
+    "d": 43,
+    "L": 2000,
+    "p": 92.96,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA32",
+    "nm": "Ancadrament decorativ de exterior LA32 H 116 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 116,
+    "d": 28,
+    "L": 2000,
+    "p": 53.33,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA33",
+    "nm": "Ancadrament decorativ de exterior LA33 H 106 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 106,
+    "d": 28,
+    "L": 2000,
+    "p": 55.13,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA34",
+    "nm": "Ancadrament decorativ de exterior LA34 H 106 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 106,
+    "d": 38,
+    "L": 2000,
+    "p": 58.33,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA35",
+    "nm": "Ancadrament decorativ de exterior LA35 H 66 x G 28 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 66,
+    "d": 28,
+    "L": 2000,
+    "p": 33.36,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA36",
+    "nm": "Ancadrament decorativ de exterior LA36 H 111 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 111,
+    "d": 38,
+    "L": 2000,
+    "p": 58.5,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA37",
+    "nm": "Ancadrament decorativ de exterior LA37 H 116 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 116,
+    "d": 38,
+    "L": 2000,
+    "p": 63.57,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA38",
+    "nm": "Ancadrament decorativ de exterior LA38 H 116 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 116,
+    "d": 38,
+    "L": 2000,
+    "p": 68.82,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA39",
+    "nm": "Ancadrament decorativ de exterior LA39 H 96 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 96,
+    "d": 38,
+    "L": 2000,
+    "p": 51.14,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA40",
+    "nm": "Ancadrament decorativ de exterior LA40 H 130 x G 56 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 56,
+    "L": 2000,
+    "p": 82.01,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA41",
+    "nm": "Ancadrament decorativ de exterior LA41 H 122 x G 67 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 122,
+    "d": 67,
+    "L": 2000,
+    "p": 88.47,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA42",
+    "nm": "Ancadrament decorativ de exterior LA42 H 102 x G 37 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 102,
+    "d": 37,
+    "L": 2000,
+    "p": 61.17,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA43",
+    "nm": "Ancadrament decorativ de exterior LA43 H 130 x G 30 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 30,
+    "L": 2000,
+    "p": 70.47,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA44",
+    "nm": "Ancadrament decorativ de exterior LA44 H 80 x G 50 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 80,
+    "d": 50,
+    "L": 2000,
+    "p": 66.28,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA45",
+    "nm": "Ancadrament decorativ de exterior LA45 H 75 x G 60 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 75,
+    "d": 60,
+    "L": 2000,
+    "p": 68.2,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA46",
+    "nm": "Ancadrament decorativ de exterior LA46 H 125 x G 100 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 125,
+    "d": 100,
+    "L": 2000,
+    "p": 126.19,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA47",
+    "nm": "Ancadrament decorativ de exterior LA47 H 150 x G 64 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 150,
+    "d": 64,
+    "L": 2000,
+    "p": 103.82,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA48",
+    "nm": "Ancadrament decorativ de exterior LA48 H 140 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 140,
+    "d": 40,
+    "L": 2000,
+    "p": 70.14,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA49",
+    "nm": "Ancadrament decorativ de exterior LA49 H 147 x G 55 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 147,
+    "d": 55,
+    "L": 2000,
+    "p": 96.58,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA50",
+    "nm": "Ancadrament decorativ de exterior LA50 H 170 x G 30 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 170,
+    "d": 30,
+    "L": 2000,
+    "p": 83.49,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA51",
+    "nm": "Ancadrament decorativ de exterior LA51 H 178 x G 35 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 178,
+    "d": 35,
+    "L": 2000,
+    "p": 96.71,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA52",
+    "nm": "Ancadrament decorativ de exterior LA52 H 100 x G 30 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 100,
+    "d": 30,
+    "L": 2000,
+    "p": 53.43,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA53",
+    "nm": "Ancadrament decorativ de exterior LA53 H 130 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 40,
+    "L": 2000,
+    "p": 71.75,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA54",
+    "nm": "Ancadrament decorativ de exterior LA54 H 100 x G 70 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 100,
+    "d": 70,
+    "L": 2000,
+    "p": 74.33,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA55",
+    "nm": "Ancadrament decorativ de exterior LA55 H 93 x G 50 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 93,
+    "d": 50,
+    "L": 2000,
+    "p": 64.64,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA56",
+    "nm": "Ancadrament decorativ de exterior LA56 H 70 x G 30 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 70,
+    "d": 30,
+    "L": 2000,
+    "p": 36.12,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA57",
+    "nm": "Ancadrament decorativ de exterior LA57 H 80 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 80,
+    "d": 40,
+    "L": 2000,
+    "p": 46.32,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA58",
+    "nm": "Ancadrament decorativ de exterior LA58 H 120 x G 30 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 30,
+    "L": 2000,
+    "p": 57.87,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA59",
+    "nm": "Ancadrament decorativ de exterior LA59 H 120 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 40,
+    "L": 2000,
+    "p": 70.88,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA60",
+    "nm": "Ancadrament decorativ de exterior LA60 H 130 x G 55 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 55,
+    "L": 2000,
+    "p": 87.24,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA61",
+    "nm": "Ancadrament decorativ de exterior LA61 H 120 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 40,
+    "L": 2000,
+    "p": 66.4,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA62",
+    "nm": "Ancadrament decorativ de exterior LA62 H 120 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 40,
+    "L": 2000,
+    "p": 68.55,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA63",
+    "nm": "Ancadrament decorativ de exterior LA63 H 120 x G 43 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 43,
+    "L": 2000,
+    "p": 72.06,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA64",
+    "nm": "Ancadrament decorativ de exterior LA64 H 92 x G 38 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 92,
+    "d": 38,
+    "L": 2000,
+    "p": 57.35,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA65",
+    "nm": "Ancadrament decorativ de exterior LA65 H 130 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 40,
+    "L": 2000,
+    "p": 79.7,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA66",
+    "nm": "Ancadrament decorativ de exterior LA66 H 120 x G 80 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 80,
+    "L": 2000,
+    "p": 114.39,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA67",
+    "nm": "Ancadrament decorativ de exterior LA67 H 130 x G 45 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 45,
+    "L": 2000,
+    "p": 69.53,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA68",
+    "nm": "Ancadrament decorativ de exterior LA68 H 150 x G 35 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 150,
+    "d": 35,
+    "L": 2000,
+    "p": 72.72,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA69",
+    "nm": "Ancadrament decorativ de exterior LA69 H 115 x G 30 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 115,
+    "d": 30,
+    "L": 2000,
+    "p": 58.91,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA70",
+    "nm": "Ancadrament decorativ de exterior LA70 H 155 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 155,
+    "d": 40,
+    "L": 2000,
+    "p": 77.81,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA71",
+    "nm": "Ancadrament decorativ de exterior LA71 H 145 x G 40 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 145,
+    "d": 40,
+    "L": 2000,
+    "p": 69.73,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA72",
+    "nm": "Ancadrament decorativ de exterior LA72 H 200 x G 57 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 200,
+    "d": 57,
+    "L": 2000,
+    "p": 118.89,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LA73",
+    "nm": "Ancadrament decorativ de exterior LA73 H 160 x G 60 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 160,
+    "d": 60,
+    "L": 2000,
+    "p": 112.44,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LPF02",
+    "nm": "Panou decorativ de exterior tip FUGA LPF02 500 x 40 x 2000 mm",
+    "fam": "Ancadramente",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 165.17,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "",
+    "nm": "Cornișă 1.50.123 Poliuretan Gaudi 30 x 30 x 2000 mm",
+    "fam": "Ancadramente",
+    "w": 30,
+    "d": 30,
+    "L": 2000,
+    "p": 98.67,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "",
+    "nm": "Cornișă 1.50.121 Poliuretan Gaudi 100 x 50 x 2000 mm",
+    "fam": "Ancadramente",
+    "w": 100,
+    "d": 50,
+    "L": 2000,
+    "p": 206.44,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LBN02",
+    "nm": "Brâu decorativ de exterior LBN02 – 280 x 35 x 2000 mm",
+    "fam": "Ancadramente",
+    "w": 280,
+    "d": 35,
+    "L": 2000,
+    "p": 122.94,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "",
+    "nm": "Arbore coloană 1.16.061 Poliuretan Gaudi 2475 x 161 x 81 mm",
+    "fam": "Ancadramente",
+    "w": 2475,
+    "d": 161,
+    "L": 81,
+    "p": 821.52,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LC31",
+    "nm": "Cornișă decorativă de exterior LC31 H 171 x G 80 x L 2000 mm",
+    "fam": "Ancadramente",
+    "w": 171,
+    "d": 80,
+    "L": 2000,
+    "p": 108.75,
+    "url": "https://www.freshouse.ro/ancadramente-fereastra-de-exterior"
+   },
+   {
+    "c": "LS27",
+    "nm": "Solbanc decorativ de exterior LS27 H 115 x G 85 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 115,
+    "d": 85,
+    "L": 2000,
+    "p": 130.86,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS28",
+    "nm": "Solbanc decorativ de exterior LS28 H 100 x G 80 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 100,
+    "d": 80,
+    "L": 2000,
+    "p": 111.83,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS29",
+    "nm": "Solbanc decorativ de exterior LS29 H 111 x G 70 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 111,
+    "d": 70,
+    "L": 2000,
+    "p": 93.16,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS30",
+    "nm": "Solbanc decorativ de exterior LS30 H 140 x G 120 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 140,
+    "d": 120,
+    "L": 2000,
+    "p": 147.08,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS31",
+    "nm": "Solbanc decorativ de exterior LS31 H 155 x G 80 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 155,
+    "d": 80,
+    "L": 2000,
+    "p": 137.83,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS32",
+    "nm": "Solbanc decorativ de exterior LS32 H 120 x G 115 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 115,
+    "L": 2000,
+    "p": 147.56,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS33",
+    "nm": "Solbanc decorativ de exterior LS33 H 160 x G 70 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 160,
+    "d": 70,
+    "L": 2000,
+    "p": 110.68,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS34",
+    "nm": "Solbanc decorativ de exterior LS34 H 180 x G 60 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 180,
+    "d": 60,
+    "L": 2000,
+    "p": 130.69,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS35",
+    "nm": "Solbanc decorativ de exterior LS35 H 130 x G 80 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 130,
+    "d": 80,
+    "L": 2000,
+    "p": 112.42,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS36",
+    "nm": "Solbanc decorativ de exterior LS36 H 130 x G 80 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 130,
+    "d": 80,
+    "L": 2000,
+    "p": 108.37,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS37",
+    "nm": "Solbanc decorativ de exterior LS37 H 120 x G 65 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 65,
+    "L": 2000,
+    "p": 87.95,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS38",
+    "nm": "Solbanc decorativ de exterior LS38 H 150 x G 80 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 150,
+    "d": 80,
+    "L": 2000,
+    "p": 119.44,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS39",
+    "nm": "Solbanc decorativ de exterior LS39 H 200 x G 130 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 200,
+    "d": 130,
+    "L": 2000,
+    "p": 202.52,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS40",
+    "nm": "Solbanc decorativ de exterior LS40 H 150 x G 116 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 150,
+    "d": 116,
+    "L": 2000,
+    "p": 134.43,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS41",
+    "nm": "Solbanc decorativ de exterior LS41 H 185 x G 100 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 185,
+    "d": 100,
+    "L": 2000,
+    "p": 183.41,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS43",
+    "nm": "Solbanc decorativ de exterior LS43 H 80 x G 55 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 80,
+    "d": 55,
+    "L": 2000,
+    "p": 59.75,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS44",
+    "nm": "Solbanc decorativ de exterior LS44 H 90 x G 61 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 90,
+    "d": 61,
+    "L": 2000,
+    "p": 69.48,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS45",
+    "nm": "Solbanc decorativ de exterior LS45 H 95 x G 53 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 95,
+    "d": 53,
+    "L": 2000,
+    "p": 66.62,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS46",
+    "nm": "Solbanc decorativ de exterior LS46 H 100 x G 40 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 100,
+    "d": 40,
+    "L": 2000,
+    "p": 58.27,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS47",
+    "nm": "Solbanc decorativ de exterior LS47 H 100 x G 100 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 100,
+    "d": 100,
+    "L": 2000,
+    "p": 132.66,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS48",
+    "nm": "Solbanc decorativ de exterior LS48 H 106 x G 83 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 106,
+    "d": 83,
+    "L": 2000,
+    "p": 96.79,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS49",
+    "nm": "Solbanc decorativ de exterior LS49 H 115 x G 75 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 115,
+    "d": 75,
+    "L": 2000,
+    "p": 94.07,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS50",
+    "nm": "Solbanc decorativ de exterior LS50 H 120 x G 60 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 60,
+    "L": 2000,
+    "p": 86.13,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LS51",
+    "nm": "Solbanc decorativ de exterior LS51 H 120 x G 70 x L 2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 70,
+    "L": 2000,
+    "p": 92.09,
+    "url": "https://www.freshouse.ro/solbancuri-de-exterior"
+   },
+   {
+    "c": "LC01",
+    "nm": "Cornișă decorativă de exterior LC01 H 216 x G 78 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 216,
+    "d": 78,
+    "L": 2000,
+    "p": 127.51,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC02",
+    "nm": "Cornișă decorativă de exterior LC02 H 316 x G 158 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 316,
+    "d": 158,
+    "L": 2000,
+    "p": 288.56,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC03",
+    "nm": "Cornișă decorativă de exterior LC03 H 500 x G 290 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 500,
+    "d": 290,
+    "L": 2000,
+    "p": 586.04,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC04",
+    "nm": "Cornișă decorativă de exterior LC04 H 166 x G 88 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 166,
+    "d": 88,
+    "L": 2000,
+    "p": 109.54,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC05",
+    "nm": "Cornișă decorativă de exterior LC05 H 401 x G 128 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 401,
+    "d": 128,
+    "L": 2000,
+    "p": 274.32,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC06",
+    "nm": "Cornișă decorativă de exterior LC06 H 396 x G 198 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 396,
+    "d": 198,
+    "L": 2000,
+    "p": 361.77,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC07",
+    "nm": "Cornișă decorativă de exterior LC07 H 131 x G 98 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 131,
+    "d": 98,
+    "L": 2000,
+    "p": 100.89,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC08",
+    "nm": "Cornișă decorativă de exterior LC08 H 200 x G 85 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 200,
+    "d": 85,
+    "L": 2000,
+    "p": 120.72,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC09",
+    "nm": "Cornișă decorativă de exterior LC09 H 200 x G 300 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 200,
+    "d": 300,
+    "L": 2000,
+    "p": 197.92,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC10",
+    "nm": "Cornișă decorativă de exterior LC10 H 180 x G 130 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 180,
+    "d": 130,
+    "L": 2000,
+    "p": 155.06,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC11",
+    "nm": "Cornișă decorativă de exterior LC11 H 250 x G 105 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 250,
+    "d": 105,
+    "L": 2000,
+    "p": 154.0,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC12",
+    "nm": "Cornișă decorativă de exterior LC12 H 200 x G 160 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 200,
+    "d": 160,
+    "L": 2000,
+    "p": 219.75,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC13",
+    "nm": "Cornișă decorativă de exterior LC13 H 245 x G 85 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 245,
+    "d": 85,
+    "L": 2000,
+    "p": 138.69,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC14",
+    "nm": "Cornișă decorativă de exterior LC14 H 300 x G 95 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 300,
+    "d": 95,
+    "L": 2000,
+    "p": 195.79,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC15",
+    "nm": "Cornișă decorativă de exterior LC15 H 345 x G 186 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 345,
+    "d": 186,
+    "L": 2000,
+    "p": 322.5,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC16",
+    "nm": "Cornișă decorativă de exterior LC16 H 360 x G 112 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 360,
+    "d": 112,
+    "L": 2000,
+    "p": 216.29,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC17",
+    "nm": "Cornișă decorativă de exterior LC17 H 200 x G 77 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 200,
+    "d": 77,
+    "L": 2000,
+    "p": 120.19,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC18",
+    "nm": "Cornișă decorativă de exterior LC18 H 285 x G 130 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 285,
+    "d": 130,
+    "L": 2000,
+    "p": 235.45,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC19",
+    "nm": "Cornișă decorativă de exterior LC19 H 195 x G 98 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 195,
+    "d": 98,
+    "L": 2000,
+    "p": 147.08,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC20",
+    "nm": "Cornișă decorativă de exterior LC20 H 250 x G 120 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 250,
+    "d": 120,
+    "L": 2000,
+    "p": 188.2,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC21",
+    "nm": "Cornișă decorativă de exterior LC21 H 250 x G 250 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 250,
+    "d": 250,
+    "L": 2000,
+    "p": 310.92,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC22",
+    "nm": "Cornișă decorativă de exterior LC22 H 300 x G 232 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 300,
+    "d": 232,
+    "L": 2000,
+    "p": 313.85,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC23",
+    "nm": "Cornișă decorativă de exterior LC23 H 220 x G 80 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 220,
+    "d": 80,
+    "L": 2000,
+    "p": 129.91,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LC24",
+    "nm": "Cornișă decorativă de exterior LC24 H 310 x G 140 x L 2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 310,
+    "d": 140,
+    "L": 2000,
+    "p": 242.38,
+    "url": "https://www.freshouse.ro/cornise-de-exterior"
+   },
+   {
+    "c": "LCL01",
+    "nm": "Element decorativ Colțar de exterior LCL01 200x200x30 mm",
+    "fam": "Colțare și bosaje",
+    "w": 200,
+    "d": 30,
+    "L": 200,
+    "p": 33.88,
+    "url": "https://www.freshouse.ro/coltare-de-exterior"
+   },
+   {
+    "c": "LCL02",
+    "nm": "Element decorativ Colțar de exterior LCL02 250x250x30 mm",
+    "fam": "Colțare și bosaje",
+    "w": 250,
+    "d": 30,
+    "L": 250,
+    "p": 38.72,
+    "url": "https://www.freshouse.ro/coltare-de-exterior"
+   },
+   {
+    "c": "LCL03",
+    "nm": "Element decorativ Colțar de exterior LCL03 200x300x30 mm",
+    "fam": "Colțare și bosaje",
+    "w": 300,
+    "d": 30,
+    "L": 200,
+    "p": 38.72,
+    "url": "https://www.freshouse.ro/coltare-de-exterior"
+   },
+   {
+    "c": "LCL05",
+    "nm": "Element decorativ Colțar de exterior LCL05 1000x200x300 mm",
+    "fam": "Colțare și bosaje",
+    "w": 200,
+    "d": 300,
+    "L": 1000,
+    "p": 193.6,
+    "url": "https://www.freshouse.ro/coltare-de-exterior"
+   },
+   {
+    "c": "LCL06",
+    "nm": "Element decorativ Colțar de exterior LCL06 1000x250x300 mm",
+    "fam": "Colțare și bosaje",
+    "w": 250,
+    "d": 300,
+    "L": 1000,
+    "p": 193.6,
+    "url": "https://www.freshouse.ro/coltare-de-exterior"
+   },
+   {
+    "c": "LCO01",
+    "nm": "Element decorativ Consolă de exterior LCO01 500x350x120 mm",
+    "fam": "Ornamente fațadă",
+    "w": 500,
+    "d": 350,
+    "L": 120,
+    "p": 111.32,
+    "url": "https://www.freshouse.ro/console-de-exterior"
+   },
+   {
+    "c": "LCO02",
+    "nm": "Element decorativ Consolă de exterior LCO02 500x350x120 mm",
+    "fam": "Ornamente fațadă",
+    "w": 500,
+    "d": 350,
+    "L": 120,
+    "p": 111.32,
+    "url": "https://www.freshouse.ro/console-de-exterior"
+   },
+   {
+    "c": "LCO03",
+    "nm": "Element decorativ Consolă de exterior LCO03 1200x400x120 mm",
+    "fam": "Ornamente fațadă",
+    "w": 1200,
+    "d": 400,
+    "L": 120,
+    "p": 285.56,
+    "url": "https://www.freshouse.ro/console-de-exterior"
+   },
+   {
+    "c": "LCO04",
+    "nm": "Element decorativ Consolă de exterior LCO04 700x400x120 mm",
+    "fam": "Ornamente fațadă",
+    "w": 700,
+    "d": 400,
+    "L": 120,
+    "p": 159.72,
+    "url": "https://www.freshouse.ro/console-de-exterior"
+   },
+   {
+    "c": "LCO05",
+    "nm": "Element decorativ Consolă de exterior LCO05 240x180x100 mm",
+    "fam": "Ornamente fațadă",
+    "w": 240,
+    "d": 180,
+    "L": 100,
+    "p": 78.65,
+    "url": "https://www.freshouse.ro/console-de-exterior"
+   },
+   {
+    "c": "LCO06",
+    "nm": "Element decorativ Consolă de exterior LCO06 350x200x100 mm",
+    "fam": "Ornamente fațadă",
+    "w": 350,
+    "d": 200,
+    "L": 100,
+    "p": 79.86,
+    "url": "https://www.freshouse.ro/console-de-exterior"
+   },
+   {
+    "c": "LPF01",
+    "nm": "Panou decorativ de exterior tip FUGA LPF01 500 x 35 x 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 35,
+    "L": 2000,
+    "p": 150.28,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF03",
+    "nm": "Panou decorativ de exterior tip FUGA LPF03 500 x 40 x 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 162.26,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF04",
+    "nm": "Panou decorativ de exterior tip FUGA LPF04 500 x 40 x 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 162.26,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF05",
+    "nm": "Panou decorativ de exterior FUGA LPF05 – 500 × 50 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 50,
+    "L": 2000,
+    "p": 193.12,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF06",
+    "nm": "Panou decorativ de exterior tip FUGA LPF06 500 x 40 x 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 162.24,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF07",
+    "nm": "Panou decorativ de exterior FUGA LPF07 – 440 × 40 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 440,
+    "d": 40,
+    "L": 2000,
+    "p": 137.9,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF08",
+    "nm": "Panou decorativ de exterior FUGA LPF08 – 500 × 40 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 156.69,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF09",
+    "nm": "Panou decorativ de exterior FUGA LPF09 – 500 × 40 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 156.69,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF10",
+    "nm": "Panou decorativ de exterior FUGA LPF10 – 500 × 30 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 30,
+    "L": 2000,
+    "p": 150.45,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF11",
+    "nm": "Panou decorativ de exterior FUGA LPF11 – 500 × 40 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 176.28,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF12",
+    "nm": "Panou decorativ de exterior FUGA LPF12 – 500 × 40 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 196.82,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF13",
+    "nm": "Panou decorativ de exterior FUGA LPF13 – 450 × 50 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 450,
+    "d": 50,
+    "L": 2000,
+    "p": 169.51,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF14",
+    "nm": "Panou decorativ de exterior FUGA LPF14 – 400 × 30 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 400,
+    "d": 30,
+    "L": 2000,
+    "p": 137.82,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF15",
+    "nm": "Panou decorativ de exterior FUGA LPF15 – 500 × 40 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": 2000,
+    "p": 182.97,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   },
+   {
+    "c": "LPF16",
+    "nm": "Panou decorativ de exterior FUGA LPF16 – 500 × 100 × 2000 mm",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 100,
+    "L": 2000,
+    "p": 301.19,
+    "url": "https://www.freshouse.ro/panouri-decorative-de-exterior-157"
+   }
+  ]
+ },
+ "fabricadeprofile": {
+  "nume": "Fabrica de Profile",
+  "site": "https://www.fabricadeprofile.ro",
+  "data": "2026-12-17",
+  "metoda": "site-ul blochează accesul automat; prețuri din paginile indexate de motorul de căutare (cu TVA, pot fi vechi de 6–12 luni)",
+  "p": [
+   {
+    "c": "FP140",
+    "nm": "FP140 80x31x2000 mm",
+    "fam": "Ancadramente",
+    "w": 80,
+    "d": 31,
+    "L": 2000,
+    "p": 46.58,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP144",
+    "nm": "FP144 70x50x2000 mm",
+    "fam": "Ancadramente",
+    "w": 70,
+    "d": 50,
+    "L": 2000,
+    "p": 49.43,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP145",
+    "nm": "FP145 120x95x2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 95,
+    "L": 2000,
+    "p": 81.66,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP101",
+    "nm": "FP101 120x80x2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 80,
+    "L": 2000,
+    "p": 96.69,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP102",
+    "nm": "FP102 100x55x2000 mm",
+    "fam": "Ancadramente",
+    "w": 100,
+    "d": 55,
+    "L": 2000,
+    "p": 73.38,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP103",
+    "nm": "FP103 120x80x2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 80,
+    "L": 2000,
+    "p": 94.58,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP104",
+    "nm": "FP104 110x50x2000 mm",
+    "fam": "Ancadramente",
+    "w": 110,
+    "d": 50,
+    "L": 2000,
+    "p": 74.31,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP105",
+    "nm": "FP105 130x55x2000 mm",
+    "fam": "Ancadramente",
+    "w": 130,
+    "d": 55,
+    "L": 2000,
+    "p": 87.85,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP106",
+    "nm": "FP106 140x62x2000 mm",
+    "fam": "Ancadramente",
+    "w": 140,
+    "d": 62,
+    "L": 2000,
+    "p": 98.91,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP107",
+    "nm": "FP107 150x60x2000 mm",
+    "fam": "Ancadramente",
+    "w": 150,
+    "d": 60,
+    "L": 2000,
+    "p": 99.65,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP110",
+    "nm": "FP110 150x25x2000 mm",
+    "fam": "Ancadramente",
+    "w": 150,
+    "d": 25,
+    "L": 2000,
+    "p": 85.68,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP113",
+    "nm": "FP113 120x40x2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 40,
+    "L": 2000,
+    "p": 83.22,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP115",
+    "nm": "FP115 120x50x2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 50,
+    "L": 2000,
+    "p": 71.44,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP116",
+    "nm": "FP116 120x40x2000 mm",
+    "fam": "Ancadramente",
+    "w": 120,
+    "d": 40,
+    "L": 2000,
+    "p": 73.84,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP141",
+    "nm": "FP141 98x30x2000 mm",
+    "fam": "Ancadramente",
+    "w": 98,
+    "d": 30,
+    "L": 2000,
+    "p": 58.36,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/ancadramente"
+   },
+   {
+    "c": "FP201",
+    "nm": "FP201 120x105x2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 105,
+    "L": 2000,
+    "p": 106.4,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP203",
+    "nm": "FP203 120x68x2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 68,
+    "L": 2000,
+    "p": 92.7,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP205D",
+    "nm": "FP205D 100x70x2000 mm",
+    "fam": "Solbancuri",
+    "w": 100,
+    "d": 70,
+    "L": 2000,
+    "p": 80.4,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP206",
+    "nm": "FP206 120x81x2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 81,
+    "L": 2000,
+    "p": 94.58,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP210D",
+    "nm": "FP210D 130x60x2000 mm",
+    "fam": "Solbancuri",
+    "w": 130,
+    "d": 60,
+    "L": 2000,
+    "p": 87.11,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP211",
+    "nm": "FP211 120x65x2000 mm",
+    "fam": "Solbancuri",
+    "w": 120,
+    "d": 65,
+    "L": 2000,
+    "p": 85.72,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP212D",
+    "nm": "FP212D 150x72x2000 mm",
+    "fam": "Solbancuri",
+    "w": 150,
+    "d": 72,
+    "L": 2000,
+    "p": 104.42,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP223",
+    "nm": "FP223 200x105x2000 mm",
+    "fam": "Solbancuri",
+    "w": 200,
+    "d": 105,
+    "L": 2000,
+    "p": 180.37,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/solbanc"
+   },
+   {
+    "c": "FP401",
+    "nm": "FP401 140x120x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 140,
+    "d": 120,
+    "L": 2000,
+    "p": 124.44,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP403",
+    "nm": "FP403 120x120x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 120,
+    "d": 120,
+    "L": 2000,
+    "p": 116.37,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP405",
+    "nm": "FP405 150x140x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 150,
+    "d": 140,
+    "L": 2000,
+    "p": 144.89,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP407",
+    "nm": "FP407 160x100x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 160,
+    "d": 100,
+    "L": 2000,
+    "p": 136.23,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP410",
+    "nm": "FP410 220x105x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 220,
+    "d": 105,
+    "L": 2000,
+    "p": 163.25,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP415",
+    "nm": "FP415 140x100x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 140,
+    "d": 100,
+    "L": 2000,
+    "p": 112.94,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP421",
+    "nm": "FP421 200x105x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 200,
+    "d": 105,
+    "L": 2000,
+    "p": 236.95,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FP422",
+    "nm": "FP422 200x105x2000 mm",
+    "fam": "Cornișe de fațadă",
+    "w": 200,
+    "d": 105,
+    "L": 2000,
+    "p": 251.77,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/cornise"
+   },
+   {
+    "c": "FPTD01",
+    "nm": "FPTD01 500x40 mm (lungime neconfirmată)",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": null,
+    "p": 122.65,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/termosistem-decorativ"
+   },
+   {
+    "c": "FPTD02",
+    "nm": "FPTD02 500x40 mm (lungime neconfirmată)",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": null,
+    "p": 148.49,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/termosistem-decorativ"
+   },
+   {
+    "c": "FPTD03",
+    "nm": "FPTD03 500x50 mm (lungime neconfirmată)",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 50,
+    "L": null,
+    "p": 136.95,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/termosistem-decorativ"
+   },
+   {
+    "c": "FPTD07",
+    "nm": "FPTD07 557x40 mm (lungime neconfirmată)",
+    "fam": "Panouri și plăci",
+    "w": 557,
+    "d": 40,
+    "L": null,
+    "p": 155.86,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/termosistem-decorativ"
+   },
+   {
+    "c": "FPTD11",
+    "nm": "FPTD11 500x40 mm (lungime neconfirmată)",
+    "fam": "Panouri și plăci",
+    "w": 500,
+    "d": 40,
+    "L": null,
+    "p": 173.43,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/termosistem-decorativ"
+   },
+   {
+    "c": "FPCB01",
+    "nm": "Cheie de boltă FPCB01 200x100 mm",
+    "fam": "Chei de boltă",
+    "w": 200,
+    "d": 100,
+    "L": null,
+    "p": 60.13,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/chei-de-bolta-decorative"
+   },
+   {
+    "c": "FPCB02",
+    "nm": "Cheie de boltă FPCB02 200x100 mm",
+    "fam": "Chei de boltă",
+    "w": 200,
+    "d": 100,
+    "L": null,
+    "p": 62.46,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/chei-de-bolta-decorative"
+   },
+   {
+    "c": "FPCB05",
+    "nm": "Cheie de boltă FPCB05 200x100 mm",
+    "fam": "Chei de boltă",
+    "w": 200,
+    "d": 100,
+    "L": null,
+    "p": 61.19,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/chei-de-bolta-decorative"
+   },
+   {
+    "c": "FPCB09",
+    "nm": "Cheie de boltă FPCB09 195x115 mm",
+    "fam": "Chei de boltă",
+    "w": 195,
+    "d": 115,
+    "L": null,
+    "p": 37.14,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/chei-de-bolta-decorative"
+   },
+   {
+    "c": "FPCL01-1M",
+    "nm": "Colțar FPCL01-1M 250x35x1000 mm",
+    "fam": "Colțare și bosaje",
+    "w": 250,
+    "d": 35,
+    "L": 1000,
+    "p": 85.34,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/coltare-decorative"
+   },
+   {
+    "c": "FPCL02-1M",
+    "nm": "Colțar FPCL02-1M 350x33x1000 mm",
+    "fam": "Colțare și bosaje",
+    "w": 350,
+    "d": 33,
+    "L": 1000,
+    "p": 111.72,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/coltare-decorative"
+   },
+   {
+    "c": "FPCL03-1M",
+    "nm": "Colțar FPCL03-1M 250x35x1000 mm",
+    "fam": "Colțare și bosaje",
+    "w": 250,
+    "d": 35,
+    "L": 1000,
+    "p": 85.34,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/coltare-decorative"
+   },
+   {
+    "c": "FPCL04-1M",
+    "nm": "Colțar FPCL04-1M 350x35x1000 mm",
+    "fam": "Colțare și bosaje",
+    "w": 350,
+    "d": 35,
+    "L": 1000,
+    "p": 113.27,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/coltare-decorative"
+   },
+   {
+    "c": "FPCL10",
+    "nm": "Colțar FPCL10 250x30x500 mm",
+    "fam": "Colțare și bosaje",
+    "w": 250,
+    "d": 30,
+    "L": 500,
+    "p": 93.63,
+    "url": "https://www.fabricadeprofile.ro/produse-exterior/coltare-decorative"
+   }
+  ]
+ }
+}
