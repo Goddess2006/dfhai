@@ -146,7 +146,7 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 /* descrieri SEO */
 .seov{display:none;overflow:auto;min-height:0}
 .vanv,.nivv,.hubv,.decv,.propv,.lmv{display:none;overflow:auto;min-height:0}
-.app.lm{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}.app.lm.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}.app.lm aside,.app.lm main{display:none}.app.lm .lmv{display:block}
+.app.lm,.app.fd{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}.app.lm.open,.app.fd.open{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}.app.lm aside,.app.lm main,.app.fd aside,.app.fd main{display:none}.app.lm #lmv,.app.fd #fdv{display:block}
 .lmv .cw{padding:18px max(2vw,14px) 40px}.lmv h2{margin:0}.lmv .lt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .lmv .lt input,.lmv .lt select,.lmv td input,.lmv td select{font:14px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:36px}
 .lmv .lt input[list]{min-width:260px}.lmv .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.lmv .chips span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px}
@@ -155,6 +155,16 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .lmv .im{width:64px}.lmv .im img,.lmv .im span{width:56px;height:56px;object-fit:contain;background:var(--panel);border-radius:5px;display:block}.lmv .nmc b{font:700 15px Archivo,Inter}.lmv .nmc small{display:block;color:var(--mute);font-size:12px}
 .lmv td input.cd{width:150px;font-weight:700}.lmv td input.nm{width:100%;min-width:240px}.lmv td input.pr{width:96px;text-align:right}.lmv td select{max-width:210px}.lmv .mv{color:var(--pick);font-size:12px;display:block}
 .lmv .ov{border-color:var(--pick)!important;background:var(--pickbg)!important}.lmv .x{border:1px solid var(--line);background:var(--bg);border-radius:6px;min-height:34px;padding:2px 10px;color:var(--ink)}
+.lmv .seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}.lmv .seg button{border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;min-height:36px;font:14px Inter,sans-serif;cursor:pointer}.lmv .seg button:last-child{border-right:0}.lmv .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lmv h2.zh{margin:30px 0 0;font:700 24px Archivo,Inter,sans-serif;border-bottom:2px solid var(--ink);padding-bottom:4px}.lmv h2.zh span{font:400 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
+.lmv td small{display:block;color:var(--mute);font-size:11px;margin-top:2px}.lmv input[type=search]{min-width:200px}
+.lmv .zl{margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.lmv .zl summary{cursor:pointer;font-weight:600}.lmv .zg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.lmv .zg h4{margin:10px 0 4px;font:700 15px Archivo,Inter,sans-serif}.lmv .zg ul{margin:0;padding-left:18px;font-size:14px}.lmv .nw{background:var(--pickbg);color:var(--pick);font-size:11px;border-radius:99px;padding:1px 7px}
+.lmv .svd{color:var(--pick);font-size:14px}
+.fdd{width:min(880px,96vw);max-height:92vh}.fdd .sf label{flex-direction:row;align-items:center;margin-top:0}.fdd .fdh{display:flex;justify-content:space-between;align-items:center;gap:10px}.fdd h4{margin:16px 0 6px;font:700 16px Archivo,Inter,sans-serif}.fdd h4 .note{font:400 13px Inter,sans-serif}.fdd .tf{border-collapse:collapse;width:100%;font-size:14px}.fdd .tf th{text-align:left;color:var(--mute);font-weight:600;padding:4px 10px 4px 0;width:38%;vertical-align:top}.fdd .tf td{padding:4px 0}
+.fdd .prev{border:1px solid var(--line);border-radius:6px;padding:10px 14px;max-height:340px;overflow:auto;font-size:14px}.fdd .prev h2{font:700 17px Archivo,Inter,sans-serif;margin:14px 0 4px}.fdd .prev h3{font:600 15px Inter,sans-serif;margin:10px 0 2px}.fdd .prev table{border-collapse:collapse}.fdd .prev td,.fdd .prev th{border-bottom:1px solid var(--line);padding:2px 8px;text-align:left}
+.mdlg fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0 0;padding:6px 12px 10px;display:flex;flex-wrap:wrap;gap:2px 16px}.mdlg legend{font-weight:700;font-size:13px}.mdlg label.ck{flex-direction:row;align-items:center;gap:6px;font-weight:400;font-size:14px}.mdlg label.ck input{min-height:0}#fdPErr{min-height:1em}
+#fdPrint{display:none}
+@media print{body.fdprint>*:not(#fdPrint){display:none!important}body.fdprint #fdPrint{display:block;color:#000;background:#fff;font:9.5pt/1.35 Inter,Arial,sans-serif}#fdPrint h1{font:700 16pt Archivo,Arial,sans-serif;margin:0}#fdPrint .pm{color:#555;margin:2pt 0 8pt}#fdPrint h2{font:700 13pt Archivo,Arial,sans-serif;margin:12pt 0 2pt;border-bottom:1.5pt solid #000}#fdPrint h3{font:700 11pt Archivo,Arial,sans-serif;margin:8pt 0 3pt;break-after:avoid}#fdPrint h3 small{font-weight:400;color:#555}#fdPrint table{width:100%;border-collapse:collapse}#fdPrint th{background:#efe4cf;text-align:left;font-size:8.5pt;padding:3pt}#fdPrint td{border-bottom:.5pt solid #ccc;padding:3pt;vertical-align:middle}#fdPrint tr{break-inside:avoid}#fdPrint td.img img{width:42pt;height:42pt;object-fit:contain}#fdPrint td.cod,#fdPrint td.pret{font-weight:700;white-space:nowrap}@page{size:A4 landscape;margin:12mm}}
 @media(max-width:800px){.lmv thead{display:none}.lmv tr{display:grid;grid-template-columns:28px 64px 1fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}.lmv td{border:0;padding:2px 0}.lmv td.im{grid-row:span 2}.lmv td:nth-child(n+4){grid-column:3}.lmv td input.nm{min-width:0}}
 .app.dec,.app.prop{grid-template-columns:minmax(0,1fr) minmax(0,0fr)}
 .app.dec aside,.app.dec main,.app.prop aside,.app.prop main{display:none}
@@ -234,7 +244,7 @@ td.neg{color:var(--red)}
 <body>
 <header class="top">
   <h1>decoflairhub · exterior și interior</h1>
-  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="lm" aria-pressed="false">Listare manuală</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button><button data-v="niv" aria-pressed="false">Niveluri de preț</button><button data-v="sel" aria-pressed="false">Selecție exterior</button><button data-v="int" aria-pressed="false">Listare interior</button><button data-v="dec" aria-pressed="false">Decizie decoflairhub.ro</button><button data-v="prop" aria-pressed="false">Propunere de verificat</button><button data-v="prop2" aria-pressed="false">Propunere 2 (fără lanțuri)</button><button data-v="prop3" aria-pressed="false">Propunere 3 (prețuri concurență)</button><button data-v="conc" aria-pressed="false">Concurență exterior</button></div>
+  <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="lm" aria-pressed="false">Listare manuală</button><button data-v="fin" aria-pressed="false">Decizie finală decoflairhub.ro</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button><button data-v="niv" aria-pressed="false">Niveluri de preț</button><button data-v="sel" aria-pressed="false">Selecție exterior</button><button data-v="int" aria-pressed="false">Listare interior</button><button data-v="dec" aria-pressed="false">Analiză decizie (vânzări)</button><button data-v="prop" aria-pressed="false">Propunere de verificat</button><button data-v="prop2" aria-pressed="false">Propunere 2 (fără lanțuri)</button><button data-v="prop3" aria-pressed="false">Propunere 3 (prețuri concurență)</button><button data-v="conc" aria-pressed="false">Concurență exterior</button></div>
   <div class="stat" id="stat"></div>
   <span class="sp"></span>
   <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
@@ -318,6 +328,7 @@ td.neg{color:var(--red)}
     </div>
   </div></section>
   <section class="lmv" id="lmv" aria-label="Listare manuală"><div class="cw" id="lmBox"></div></section>
+  <section class="lmv" id="fdv" aria-label="Decizie finală decoflairhub.ro"><div class="cw" id="fdBox"></div><dialog id="fdDlg" class="mdlg fdd" aria-label="SEO și transformare"></dialog><dialog id="fdPDlg" class="mdlg" aria-label="Printare și PDF"></dialog></section>
   <section class="nivv" id="nivv" aria-label="Niveluri de preț pe dimensiuni"><div class="cw">
     <div><h2>Niveluri de preț pe dimensiuni · exterior decoflairhub.ro</h2><p class="note" style="max-width:100ch;margin:6px 0 0">Produsele fiecărei categorii sunt ordonate după gabarit (lățime × adâncime × lungime) și împărțite în cel mult atâtea niveluri câte alegi. Toate produsele dintr-un nivel au același preț, iar un nivel mai mare costă mai mult. Pragurile sunt alese astfel încât prețul de nivel să fie cât mai aproape de prețul de referință al fiecărui produs. Prețul de nivel pornește de la mediana nivelului, rotunjită, și îl poți schimba. Produsele noi, fără preț, primesc prețul nivelului după dimensiuni. Coloana „Recomandat” arată cel mai mic număr de niveluri la care cel puțin 80% din produse rămân în toleranță.</p><p class="note" style="max-width:100ch;margin:6px 0 0"><b>Best-of și colecția specială:</b> pe decoflairhub.ro listăm tot ce se vinde (de pe nmcromania.ro și decoflair.ro), la prețul nivelului. Restul profilelor intră în <b>colecția specială</b>, în aceleași niveluri, dar cu un preț special mai mic: poate nu s-au vândut din cauza prețului. Împărțirea se face după vânzările încărcate în „Vânzări și vedete” și o poți schimba pe fiecare produs. Variantele de 1,25 m nu se listează.</p></div>
     <div class="tools" style="padding:0;border:0"><label class="note">Referință <select id="nref"><option value="site">prețul actual de pe decoflair.ro</option><option value="tinta">ținta din comparator (piață), altfel prețul site</option><option value="ales">prețul ales în listare</option></select></label>
@@ -382,6 +393,7 @@ async function flush(){const ks=Object.keys(pend);for(const k of ks)delete pend[
   try{for(const k of ks){const id=k==='__setari'?'setari':docId(k);
       if(k==='__setari')await db.collection('stare').doc('setari').set({prefix:st.prefix,t:Date.now()});
       else if(k.startsWith('__ml_')){const mk=k.slice(5),v=ML()[mk];if(v)await db.collection('listare-manuala').doc(docId(mk)).set({...v,k:mk,t:v.t||Date.now()});else await db.collection('listare-manuala').doc(docId(mk)).delete()}
+      else if(k.startsWith('__fd_')){const fk=k.slice(5),v=FD()[fk];if(v)await db.collection('decizie-finala').doc(docId(fk)).set({...v,k:fk,t:v.t||Date.now()});else await db.collection('decizie-finala').doc(docId(fk)).delete()}
       else if(k.startsWith('__man_')){const mid=k.slice(6),v=(st.man||{})[mid];if(v)await db.collection('pozitii-noi').doc(docId(mid)).set({...v,id:mid,t:v.t||Date.now()});else await db.collection('pozitii-noi').doc(docId(mid)).delete()}
       else{const v=st.it[k];if(v&&Object.keys(v).length)await db.collection('alegeri').doc(id).set({...v,k,t:Date.now()});else await db.collection('alegeri').doc(id).delete()}}
     $('#save').textContent='Salvat';}catch(e){$('#save').textContent='Salvat doar în acest browser'}finally{saving--}}
@@ -404,39 +416,38 @@ function manSave(){const f=$('#manF'),v=Object.fromEntries(new FormData(f));v.co
   if(D.items.some(it=>it.cod.toUpperCase()===v.cod||it.var.some(x=>String(x.cod).toUpperCase()===v.cod)))return $('#manErr').textContent=`Codul ${v.cod} există deja în listare.`;
   if(v.zona==='ext'&&!(+v.w&&+v.d)&&!(+v.p>0))return $('#manErr').textContent='La exterior pune dimensiunile (ca să calculez prețul) sau prețul.';
   const id=docId(v.cod)+'-'+Date.now().toString(36);st.man=st.man||{};st.man[id]={cod:v.cod,nume:String(v.nume||'').trim(),zona:v.zona,fam:v.fam,w:+v.w||null,d:+v.d||null,L:+v.L||2000,p:v.p===''?null:+v.p,o:String(v.o||'').trim(),t:Date.now()};
-  manApply();persist(['__man_'+id]);$('#manDlg').close();if(mlMan){mlMan=false;mlAdd(['man-'+id]);if(vw==='lm'){renderLM();return}}fT='Toate';$('#q').value=v.cod;render();refreshAll();const it=I['man-'+id];if(it)sheet(it.k);
+  manApply();persist(['__man_'+id]);$('#manDlg').close();if(mlMan){mlMan=false;mlAdd(['man-'+id]);if(vw==='lm'){renderLM();return}}if(fdMan){fdMan=false;fdAdd(['man-'+id]);if(vw==='fin'){renderFD();return}}fT='Toate';$('#q').value=v.cod;render();refreshAll();const it=I['man-'+id];if(it)sheet(it.k);
   $('#save').textContent=`${v.cod} adăugat: ${price(it)!=null?lei(price(it))+' lei':'fără preț (completează dimensiunile)'}`}
 function manDel(id){const v=(st.man||{})[id];if(!v||!confirm(`Ștergi poziția ${v.cod} adăugată manual?`))return;delete st.man[id];manApply();persist(['__man_'+id]);if(cur==='man-'+id)sheet('');render();refreshAll()}
 /* —— Listare manuală: produsele alese din Listare sau poziții noi, cu categoria de pe decoflairhub.ro, codul nou și codul NMC (producție) —— */
 const ML=()=>(st.ml=st.ml||{});
 const ML_SOCLU='Profile pentru soclu';
-const ML_PFX={'Ancadramente ferestre':'A','Solbancuri':'S','Cornișe de fațadă':'C','Profile pentru soclu':'SC','Colțare / bosaje':'CL','Chei de boltă':'CB'};
-const ML_SG={'Ancadramente ferestre':'Ancadrament decorativ fereastră','Solbancuri':'Solbanc decorativ','Cornișe de fațadă':'Cornișă decorativă de fațadă','Profile pentru soclu':'Profil decorativ pentru soclu','Colțare / bosaje':'Colțar decorativ','Chei de boltă':'Cheie de boltă decorativă'};
+const ML_PFX={'Ancadramente ferestre':'A','Solbancuri':'S','Cornișe de fațadă':'C','Profile pentru soclu':'SC','Cornișe LED fațadă':'CLD','Colțare / bosaje':'CL','Chei de boltă':'CB'};
+const ML_SG={'Ancadramente ferestre':'Ancadrament decorativ fereastră','Solbancuri':'Solbanc decorativ','Cornișe de fațadă':'Cornișă decorativă de fațadă','Profile pentru soclu':'Profil decorativ pentru soclu','Cornișe LED fațadă':'Cornișă LED pentru fațadă','Colțare / bosaje':'Colțar decorativ','Chei de boltă':'Cheie de boltă decorativă'};
 let mlSel=new Set(),mlF='',mlMan=false;
-function mlCats(){const ext=[],int=[];for(const it of D.items){const c=siteCat(it);(it.zona==='ext'?ext:int).includes(c)||(it.zona==='ext'?ext:int).push(c)}
-  const top=['Ancadramente ferestre','Solbancuri','Cornișe de fațadă',ML_SOCLU];return[...top,...ext.filter(c=>!top.includes(c)).sort((a,b)=>a.localeCompare(b,'ro')),...H_ORD_INT.filter(c=>int.includes(c)),...int.filter(c=>!H_ORD_INT.includes(c))]}
+function mlCats(){const g=catGroups();return[...g.ext,...g.int,...g.alt]}
 const mlCat=it=>ML()[it.k]?.cat||siteCat(it);
-function mlCodeAuto(it){const c=mlCat(it),x=ML_PFX[c];if(c===siteCat(it)||!x)return nou(it);const m=String(it.cod).toUpperCase().replace(/\s+/g,'').match(/^([A-Z]+)(\d+)(.*)$/);return m?(st.prefix||'DF')+x+m[2]+m[3]:nou(it)}
+const mlCodeAuto=it=>codeFor(it,mlCat(it));
 const mlCode=it=>ML()[it.k]?.cod||mlCodeAuto(it);
 function mlDims(it){const d=nParse(it.dim||'')||nParse(it.nume||'');return d?`${nf(d[0])} × ${nf(d[1])} mm${d[2]?`, L ${nf(d[2]/1000,d[2]%1000?2:0)} m`:''}`:''}
-function mlNameAuto(it){const c=mlCat(it),code=mlCode(it);if(c!==siteCat(it)&&ML_SG[c]){const dm=mlDims(it);return `${ML_SG[c]} ${code}${dm?', '+dm:''}`}
-  return String(it.var[0]?.nume||it.nume||it.cod).split(it.cod).join(code)}
+const mlNameAuto=it=>nameFor(it,mlCat(it),mlCode(it));
 const mlName=it=>ML()[it.k]?.nume||mlNameAuto(it);
-const mlPrice=it=>ML()[it.k]?.p??price(it);
+const mlPrice=it=>ML()[it.k]?.p??catPrice(it,mlCat(it))[0];
 function mlSet(k,patch){const v={...(ML()[k]||{}),...patch,t:Date.now()};for(const x in v)if(v[x]==null||v[x]==='')delete v[x];ML()[k]=v;persist(['__ml_'+k])}
 function mlAdd(keys){let n=0;for(const k of keys){if(!I[k]||ML()[k])continue;ML()[k]={t:Date.now()};persist(['__ml_'+k]);n++}return n}
 function mlDel(keys){for(const k of keys){delete ML()[k];mlSel.delete(k);persist(['__ml_'+k])}}
 function mlImg(it){const m=(it.img||[]).find(x=>x.t==='sectiune')||(it.img||[])[0];return m?`<img data-f="${esc(m.f)}" data-pk="${it.pk}" src="${BL}" alt="Secțiune ${esc(it.cod)}">`:'<span></span>'}
 function mlRows(){const C=mlCats();return Object.keys(ML()).map(k=>I[k]).filter(Boolean).sort((a,b)=>C.indexOf(mlCat(a))-C.indexOf(mlCat(b))||mlCode(a).localeCompare(mlCode(b),'ro',{numeric:true}))}
 function renderLM(){const box=$('#lmBox'),C=mlCats(),R=mlRows(),G={};for(const it of R)(G[mlCat(it)]=G[mlCat(it)]||[]).push(it);
-  const opts=sel=>C.map(c=>`<option${c===sel?' selected':''}>${esc(c)}</option>`).join('');
+  const opts=catOpts;
   const shown=Object.keys(G).filter(c=>!mlF||c===mlF);
   box.innerHTML=`<h2>Listare manuală · decoflairhub.ro</h2>
   <p class="note" style="max-width:100ch;margin:6px 0 0">Aici intră doar produsele alese de tine: din <b>Listare</b> (bifezi și apeși „→ Listare manuală”), cu „+ Poziție nouă” sau cu căutarea de mai jos. Pentru fiecare alegi <b>categoria de pe site-ul nou</b>, de exemplu un ancadrament listat ca solbanc sau ca profil pentru soclu. Codul decoflairhub.ro se schimbă după categorie (NA177 în „Profile pentru soclu” devine ${esc((st.prefix||'DF')+'SC177')}) și îl poți rescrie de mână. <b>Codul NMC rămâne neschimbat:</b> pe el se dă comanda la furnizor și în producție. Secțiunea și dimensiunile vin din centralizatorul de matrițe.</p>
   <div class="lt"><input id="mlQ" list="mlDl" placeholder="Adaugă după cod NMC sau nume" aria-label="Adaugă produs în listarea manuală"><datalist id="mlDl">${D.items.filter(it=>!ML()[it.k]).map(it=>`<option value="${esc(it.cod)}">${esc(it.nume||'')}</option>`).join('')}</datalist><button class="btn" id="mlQb">Adaugă</button>
     <button class="btn pri" id="mlNew">+ Poziție nouă</button><span class="sp"></span>
     <select id="mlF" aria-label="Filtru categorie"><option value="">Toate categoriile (${R.length})</option>${Object.keys(G).map(c=>`<option value="${esc(c)}"${c===mlF?' selected':''}>${esc(c)} (${G[c].length})</option>`).join('')}</select>
-    <button class="btn" id="mlCsv"${R.length?'':' disabled'}>Descarcă listarea manuală (CSV)</button></div>
+    <button class="btn" id="mlCsv"${R.length?'':' disabled'}>Descarcă listarea manuală (CSV)</button><button class="btn pri" id="mlSave"${R.length?'':' disabled'}>Salvează în Decizie finală</button></div>
+  <p class="svd" id="mlSv">${st.mlSaved?`Ultima salvare în Decizie finală: ${esc(new Date(st.mlSaved).toLocaleString('ro-RO',{dateStyle:'short',timeStyle:'short'}))}. <button class="lk" data-v="fin">Deschide Decizie finală</button>`:'Modificările se păstrează automat aici; „Salvează în Decizie finală” le trimite în foaia de decizie.'}</p>
   <div class="lt" ${mlSel.size?'':'hidden'}><b>${mlSel.size} selectate</b><span>Mută în categoria</span><select id="mlMv" aria-label="Categoria nouă">${opts(ML_SOCLU)}</select><button class="btn pri" id="mlMvb">Mută</button><button class="btn" id="mlRm">Scoate din listarea manuală</button><button class="btn" id="mlSx">Deselectează</button></div>
   ${R.length?`<div class="chips">${Object.keys(G).map(c=>`<span>${esc(c)} · <b>${G[c].length}</b></span>`).join('')}</div>`:'<p class="note" style="margin-top:20px">Lista e goală. Bifează produse în Listare și apasă „→ Listare manuală”, caută un cod mai sus sau adaugă o poziție nouă.</p>'}
   ${shown.map(c=>`<h3>${esc(c)}<span>${G[c].length} produse</span></h3><div class="scroll"><table><thead><tr><th><input type="checkbox" data-mlall="${esc(c)}" aria-label="Selectează toată categoria" ${G[c].every(it=>mlSel.has(it.k))?'checked':''}></th><th>Secțiune</th><th>Cod NMC · producție</th><th>Cod decoflairhub.ro</th><th>Denumire pe site</th><th>Categorie pe site</th><th>Dimensiuni</th><th class="n">Preț cu TVA</th><th></th></tr></thead><tbody>${G[c].map(it=>{const v=ML()[it.k]||{},moved=mlCat(it)!==siteCat(it);
@@ -448,7 +459,7 @@ function renderLM(){const box=$('#lmBox'),C=mlCats(),R=mlRows(),G={};for(const i
     <td>${esc(mlDims(it)||'—')}</td>
     <td class="n"><input class="pr ${v.p!=null?'ov':''}" data-mlf="p" data-k="${esc(it.k)}" type="number" min="0" step="0.01" value="${mlPrice(it)??''}" aria-label="Preț pentru ${esc(it.cod)}"></td>
     <td><button class="x" data-mlrm="${esc(it.k)}" title="Scoate din listarea manuală">Scoate</button></td></tr>`}).join('')}</tbody></table></div>`).join('')}
-  <p class="note" style="margin-top:18px">Câmpurile albastre sunt rescrise de mână; golește câmpul ca să revii la valoarea automată. Prețul automat e cel din Listare (grila pe dimensiuni la exterior).</p>`;
+  <p class="note" style="margin-top:18px">Câmpurile albastre sunt rescrise de mână; golește câmpul ca să revii la valoarea automată. Prețul automat vine din grila pe dimensiuni a categoriei alese (la exterior); la interior e prețul de listă.</p>`;
   hydrate(box)}
 function mlCsv(){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const H=['categorie_site','cod_decoflairhub','cod_nmc_productie','denumire_site','dimensiuni','pret_cu_tva','categorie_initiala','mutat_din_categorie','cod_rescris_manual','zona','nota','sursa'];
@@ -459,7 +470,8 @@ function mlInit(){const box=$('#lmBox');document.body.append($('#manDlg'));
     if(t.id==='mlQb'){const v=$('#mlQ').value.trim().toUpperCase();const it=D.items.find(x=>x.cod.toUpperCase()===v||x.var.some(y=>String(y.cod).toUpperCase()===v));if(!it){$('#mlQ').setCustomValidity('Codul nu e în catalog: folosește „+ Poziție nouă”');$('#mlQ').reportValidity();return}mlAdd([it.k]);renderLM();return}
     if(t.id==='mlNew'){mlMan=true;manOpen();return}
     if(t.id==='mlCsv')return mlCsv();
-    if(t.id==='mlMvb'){const c=$('#mlMv').value;for(const k of mlSel){const it=I[k];if(it)mlSet(k,{cat:c===siteCat(it)?null:c})}mlSel.clear();renderLM();return}
+    if(t.id==='mlSave'){const r=mlSave();renderLM();$('#mlSv').innerHTML=`Salvat în Decizie finală: ${r.n} noi, ${r.u} actualizate${r.gone?`; ${r.gone} produse scoase între timp din Listare manuală rămân în decizie (le scoți de acolo)`:''}. <button class="lk" data-v="fin">Deschide Decizie finală</button>`;$('#save').textContent='Salvat în Decizie finală';return}
+    if(t.id==='mlMvb'){const c=$('#mlMv').value;for(const k of mlSel){const it=I[k];if(it)mlSet(k,{cat:c===siteCat(it)?null:c,nume:null})}mlSel.clear();renderLM();return}
     if(t.id==='mlRm'){mlDel([...mlSel]);renderLM();return}
     if(t.id==='mlSx'){mlSel.clear();renderLM();return}
     const r=t.closest('[data-mlrm]');if(r){mlDel([r.dataset.mlrm]);renderLM()}});
@@ -469,13 +481,264 @@ function mlInit(){const box=$('#lmBox');document.body.append($('#manDlg'));
     if(t.id==='mlF'){mlF=t.value;return renderLM()}
     if(t.dataset.mls){t.checked?mlSel.add(t.dataset.mls):mlSel.delete(t.dataset.mls);return renderLM()}
     if(t.dataset.mlall!=null){for(const it of mlRows().filter(it=>mlCat(it)===t.dataset.mlall))t.checked?mlSel.add(it.k):mlSel.delete(it.k);return renderLM()}
-    if(t.dataset.mlcat){const it=I[t.dataset.mlcat];mlSet(it.k,{cat:t.value===siteCat(it)?null:t.value});return renderLM()}
+    if(t.dataset.mlcat){const it=I[t.dataset.mlcat];mlSet(it.k,{cat:t.value===siteCat(it)?null:t.value,nume:null});return renderLM()}
     if(t.dataset.mlf){const it=I[t.dataset.k],f=t.dataset.mlf;let v=t.value.trim();
       if(f==='cod'){v=v.toUpperCase().replace(/\s+/g,'');if(v===mlCodeAuto(it))v=''}
       if(f==='nume'&&v===mlNameAuto(it))v='';
-      if(f==='p'){v=v===''?null:+v;if(v!=null&&Math.abs(v-(price(it)??-1))<.005)v=null}
+      if(f==='p'){v=v===''?null:+v;if(v!=null&&Math.abs(v-(catPrice(it,mlCat(it))[0]??-1))<.005)v=null}
       mlSet(it.k,{[f]:v});return renderLM()}});
 }
+/* —— Categorii pe zone (Exterior / Interior / Altele), comune pentru Listare manuală și Decizie finală —— */
+const ML_LED='Cornișe LED fațadă';
+const FD_ALT=['Adezivi și accesorii','Accesorii montaj (ADRo)','Kituri pentru o cameră'];
+const ZL={ext:'Exterior',int:'Interior',alt:'Altele'},ZO=['ext','int','alt'];
+function catGroups(){const ext=[],int=[],alt=[];
+  for(const it of D.items){const c=siteCat(it),L=FD_ALT.includes(c)?alt:it.zona==='ext'?ext:int;L.includes(c)||L.push(c)}
+  const top=['Ancadramente ferestre','Solbancuri','Cornișe de fațadă',ML_LED,ML_SOCLU];
+  return{ext:[...top,...ext.filter(c=>!top.includes(c)).sort((a,b)=>a.localeCompare(b,'ro'))],
+    int:[...H_ORD_INT.filter(c=>int.includes(c)),...int.filter(c=>!H_ORD_INT.includes(c)).sort((a,b)=>a.localeCompare(b,'ro'))],
+    alt:[...FD_ALT.filter(c=>alt.includes(c)),...alt.filter(c=>!FD_ALT.includes(c))]}}
+function catZone(c){const g=catGroups();return g.alt.includes(c)?'alt':g.ext.includes(c)?'ext':'int'}
+function catOpts(sel){const g=catGroups();return ZO.map(z=>`<optgroup label="${ZL[z]}">${g[z].map(c=>`<option${c===sel?' selected':''}>${esc(c)}</option>`).join('')}</optgroup>`).join('')}
+// codul și denumirea după categorie: aceeași regulă în Listare manuală și în Decizie finală
+function codeFor(it,cat){const x=ML_PFX[cat];if(cat===siteCat(it)||!x)return nou(it);const m=String(it.cod).toUpperCase().replace(/\s+/g,'').match(/^([A-Z]+)(\d+)(.*)$/);return m?(st.prefix||'DF')+x+m[2]+m[3]:nou(it)}
+function nameFor(it,cat,code){if(cat!==siteCat(it)){const dm=mlDims(it);return `${ML_SG[cat]||CT[cat]?.tip||cat} ${code}${dm?', '+dm:''}`}
+  return String(it.var[0]?.nume||it.nume||it.cod).split(it.cod).join(code)}
+
+/* —— texte pe categorie: titlul și descrierea se refac automat când produsul e mutat în altă categorie —— */
+const CT={
+  'Ancadramente ferestre':{tip:'Ancadrament decorativ fereastră exterior',sc:'Ancadrament fereastră',art:'un ancadrament decorativ pentru fereastră, la exterior',loc:'în jurul ferestrelor și ușilor',kw:['ancadrament fereastra','ancadramente exterior','profile decorative exterior','profile decorative fatada'],
+    ben:['Ferestrele capătă contur și proporție, fațada nu mai pare plată','Dă unei case noi aerul unei clădiri clasice','Ascunde îmbinarea dintre tâmplărie și termoizolație']},
+  'Solbancuri':{tip:'Solbanc decorativ exterior',sc:'Solbanc exterior',art:'un solbanc decorativ, montat sub fereastră',loc:'sub glaful ferestrei',kw:['solbanc','glafuri exterior','glaf exterior','pervaz exterior'],
+    ben:['Dă ferestrei o bază vizibilă și o proporție clasică','Completează ancadramentul și închide conturul ferestrei','Lasă sub glaf o linie de umbră care scoate fereastra în evidență']},
+  'Cornișe de fațadă':{tip:'Cornișă decorativă fațadă exterior',sc:'Cornișă exterior',art:'o cornișă decorativă pentru fațadă',loc:'sub streașină',kw:['profile decorative exterior','cornisa exterior','profile decorative fatada','brau decorativ exterior'],
+    ben:['Încheie fațada sub streașină, cu o linie de umbră elegantă','Dă proporție caselor cu streașină scurtă','Dă casei un caracter arhitectural fără elemente grele']},
+  'Cornișe LED fațadă':{tip:'Cornișă LED pentru fațadă, iluminat indirect',sc:'Cornișă LED fațadă',art:'o cornișă de fațadă pentru iluminat indirect cu bandă LED',loc:'sub streașină sau pe fațadă, cu banda LED ascunsă în spatele profilului',kw:['cornisa led','profil led exterior','banda led exterior','cornise led','iluminat fatada'],
+    ben:['Ascunde banda LED: pe fațadă se vede lumina, nu sursa','Conturează casa seara, cu lumină indirectă pe toată lungimea fațadei','Profil decorativ și iluminat într-un singur element'],nota:'Banda LED de exterior (minimum IP65) și sursa de alimentare nu sunt incluse.'},
+  'Profile pentru soclu':{tip:'Profil decorativ pentru soclu, exterior',sc:'Profil soclu exterior',art:'un profil decorativ pentru soclu',loc:'pe linia dintre soclu și fațadă',kw:['profile decorative exterior','profile decorative fatada','profil decorativ'],
+    ben:['Marchează trecerea dintre soclu și fațadă cu o linie curată','Dă casei o bază vizuală mai solidă','Acoperă muchia termoizolației deasupra soclului']},
+  'Cornișe decorative':{tip:'Cornișă decorativă de tavan',sc:'Cornișă tavan',art:'o cornișă decorativă pentru îmbinarea dintre perete și tavan',loc:'la îmbinarea dintre perete și tavan',kw:['cornisa tavan','cornise tavan','cornisa decorativa','cornisa'],
+    ben:['Ascunde fisurile și denivelările dintre perete și tavan','Face camera să pară mai înaltă și mai finisată','Se vopsește odată cu tavanul sau în contrast']},
+  'Plinte':{tip:'Plintă decorativă',sc:'Plintă decorativă',art:'o plintă decorativă',loc:'la baza peretelui',kw:['plinta duropolimer','plinta','plinta alba','plinta decorativa'],
+    ben:['Protejează baza peretelui la curățenie','Acoperă rostul dintre pardoseală și perete','Dă camerei un final curat']},
+  'Brâuri decorative':{tip:'Brâu decorativ de perete',sc:'Brâu decorativ',art:'un brâu decorativ pentru perete',loc:'pe perete, la înălțimea aleasă',kw:['brau decorativ','baghete decorative perete','profile decorative perete'],
+    ben:['Împarte peretele în zone, pentru două culori sau tapet','Protejează peretele de spătarele scaunelor','Dă ritm pereților lungi']},
+  'Chenare de perete':{tip:'Baghetă pentru chenare de perete',sc:'Baghetă chenar',art:'o baghetă pentru chenare decorative de perete',loc:'pe pereți, în chenare',kw:['chenare decorative perete','baghete decorative perete','bagheta decorativa'],
+    ben:['Creează chenare clasice pe pereți simpli','Încadrează tapetul sau o zonă de culoare','Se vopsește odată cu peretele']},
+  'Scafe de tavan':{tip:'Scafă de tavan pentru lumină indirectă',sc:'Scafă tavan',art:'o scafă pentru lumină indirectă',loc:'pe perete, sub tavan',kw:['scafa tavan','scafa led','banda led tavan'],
+    ben:['Ascunde banda LED și lasă lumina să cadă pe tavan','Dă camerei o lumină caldă, fără spoturi','Se montează fără tavan fals']},
+  'Profile pentru bandă LED':{tip:'Profil decorativ pentru bandă LED',sc:'Profil LED',art:'un profil decorativ pentru bandă LED',loc:'pe perete sau pe tavan',kw:['profil led tavan','cornisa tavan led','plinta led'],
+    ben:['Ascunde banda LED în profil','Lumină indirectă de-a lungul peretelui','Profil și iluminat într-un singur element']}};
+const ctOf=c=>CT[c]||{tip:ML_SG[c]||c,sc:c,art:'un profil din categoria '+c.toLowerCase(),loc:'',kw:[],ben:[]};
+
+/* —— Decizie finală decoflairhub.ro: ce salvezi din Listare manuală + ce adaugi direct aici —— */
+const FD=()=>(st.fd=st.fd||{});
+let fdSel=new Set(),fdZ='',fdC='',fdS='',fdMan=false;
+const fdCat=it=>FD()[it.k]?.cat||siteCat(it);
+const fdCodeAuto=it=>codeFor(it,fdCat(it));
+const fdCode=it=>FD()[it.k]?.cod||fdCodeAuto(it);
+const fdNameAuto=it=>nameFor(it,fdCat(it),fdCode(it));
+const fdName=it=>FD()[it.k]?.nume||fdNameAuto(it);
+const CAT_FAM={'Ancadramente ferestre':'Exterior · Ancadramente','Solbancuri':'Exterior · Solbancuri','Cornișe de fațadă':'Exterior · Cornișe','Profile pentru soclu':'Exterior · Ancadramente','Cornișe LED fațadă':'Exterior · Cornișe'};
+// prețul pe dimensiuni în grila categoriei noi (aceleași praguri ca în Niveluri de preț)
+function gridPrice(f,d){if(!f||!d)return null;const c=nCalc(f),m=nMeas(d),T=c.T;if(!m||!T.length)return null;let g=0;for(let i=1;i<T.length;i++)if(m>Math.sqrt(T[i-1].hi*T[i].lo))g=i;return T[g].p}
+function catPrice(it,c){const f=CAT_FAM[c];
+  if(catZone(c)==='ext'&&f&&f!==it.fam){const p=gridPrice(f,nDim(it));if(p!=null)return[p,'grilă '+c]}
+  const p=price(it);return[p,p==null?'fără preț':isExt(it)?'grilă dimensiuni':it.pm!=null?'introdus':'preț listă']}
+const fdPriceAuto=it=>catPrice(it,fdCat(it));
+const fdPrice=it=>FD()[it.k]?.p??fdPriceAuto(it)[0];
+function fdSet(k,patch){const v={...(FD()[k]||{}),...patch,t:Date.now()};for(const x in v)if(v[x]==null||v[x]==='')delete v[x];FD()[k]=v;persist(['__fd_'+k])}
+function fdAdd(keys,src){let n=0;for(const k of keys){if(!I[k]||FD()[k])continue;FD()[k]={t:Date.now(),src:src||'direct'};persist(['__fd_'+k]);n++}return n}
+function fdDel(keys){for(const k of keys){delete FD()[k];fdSel.delete(k);persist(['__fd_'+k])}}
+function fdRows(){const g=catGroups(),C=[...g.ext,...g.int,...g.alt];return Object.keys(FD()).map(k=>I[k]).filter(Boolean)
+  .sort((a,b)=>ZO.indexOf(catZone(fdCat(a)))-ZO.indexOf(catZone(fdCat(b)))||((C.indexOf(fdCat(a))+1)||999)-((C.indexOf(fdCat(b))+1)||999)||fdCode(a).localeCompare(fdCode(b),'ro',{numeric:true}))}
+function fdShown(){const q=snorm(fdS);return fdRows().filter(it=>(!fdZ||catZone(fdCat(it))===fdZ)&&(!fdC||fdCat(it)===fdC)&&(!q||snorm(it.cod+' '+fdCode(it)+' '+fdName(it)).includes(q)))}
+
+// Listare manuală → Salvează: totul trece în Decizie finală (adaugă produsele noi, actualizează ce există)
+function mlSave(){const keys=Object.keys(ML()).filter(k=>I[k]);let n=0,u=0;
+  for(const k of keys){const v=ML()[k],o=FD()[k];const r={...(o||{}),cat:v.cat,cod:v.cod,nume:v.nume,p:v.p,src:'lm',t:Date.now()};for(const x in r)if(r[x]==null||r[x]==='')delete r[x];o?u++:n++;FD()[k]=r}
+  persist([...keys.map(k=>'__fd_'+k),...keys.map(k=>'__ml_'+k)]);clearTimeout(persist.t);flush();
+  const gone=Object.keys(FD()).filter(k=>FD()[k].src==='lm'&&!ML()[k]).length;st.mlSaved=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
+  return{n,u,gone,tot:keys.length}}
+
+// —— SEO transformat: categoria inițială → textele din Descrieri SEO; categorie nouă → titlu și descriere refăcute pe categoria nouă
+function seoOf(it){if(!SEO)return null;const i=it.si??it.var.find(v=>v.cod===it.cod)?.si??it.var[0]?.si;return i!=null&&SEO[i]?SEO[i]:null}
+function fdSeo(it){const cat=fdCat(it),moved=cat!==siteCat(it),code=fdCode(it),r=seoOf(it),ov=FD()[it.k]?.nume;
+  const rs=x=>{if(!r)return String(x??'');const own=scode(r.i,true);return sres(x,true).split(slugify(own)).join(slugify(code)).split(own).join(code)};
+  if(r&&!moved)return{src:'textele din Descrieri SEO, cu codul din decizie',si:r.i,h1:ov||rs(r.h1),t:rs(r.t),m:rs(r.m),s:rs(r.s),kw:r.kw||[],d:rs(r.d)};
+  const T=ctOf(cat),d=nDim(it),b=r?.b||'',dm=d?`${nf(d.W)} x ${nf(d.D)} mm`:'',L=d?nf(d.L/1000,d.L%1000?2:0)+' m':'',mat=r?.ldx?.material||'';
+  const [t0,...tr]=T.tip.split(', '),h1=ov||`${t0}${b?' '+b:''} ${code}${dm?', '+dm:''}${L?', '+L:''}${tr.length?', '+tr.join(', '):''}`;
+  let t=`${T.sc}${b?' '+b:''} ${code}${d?' '+nf(d.W)+'x'+nf(d.D)+' mm':''} | Deco&Flair`;if(t.length>60)t=`${T.sc} ${code}${d?' '+nf(d.W)+'x'+nf(d.D)+' mm':''} | Deco&Flair`;if(t.length>60)t=`${T.sc} ${code} | Deco&Flair`;
+  const m0=`${T.sc} ${code}${dm?', '+dm:''}${L?', '+L:''}.`,bn=T.ben[0]?' '+T.ben[0]+'.':'';let m=[m0+bn+' Comercializat de Deco&Flair Hub, cu adezivii potriviți.',m0+bn+' De la Deco&Flair Hub.',m0+' Comercializat de Deco&Flair Hub, cu adezivii potriviți.'].find(x=>x.length<=155)||m0;
+  const s=slugify(`${T.sc} ${b} ${code} ${d?nf(d.W)+'x'+nf(d.D)+' mm':''}`);
+  const A=r?.atr||[],adz=A.find(a=>a[1]==='Adeziv de lipire');
+  const atr=(A.length?A.map(([g,n,v])=>[g,n,n==='Tip produs'?T.tip:n==='Loc de montaj'&&T.loc?T.loc:n==='Model'?it.cod:n==='Utilizare'&&catZone(cat)!==catZone(siteCat(it))?(catZone(cat)==='ext'?'exterior (fațadă)':'interior'):rs(v)]):[['Caracteristici generale','Tip produs',T.tip],['Caracteristici generale','Categorie',cat],...(d?[['Dimensiuni','Înălțime',nf(d.W)+' mm'],['Dimensiuni','Lățime / adâncime',nf(d.D)+' mm'],['Dimensiuni','Lungime',nf(d.L)+' mm']]:[]),['Producător și vânzător','Cod produs magazin',code],['Producător și vânzător','Comercializat de','Deco&Flair Hub (distribuitor)']]);
+  const grp=[];for(const [g,n,v] of atr){let G=grp.find(x=>x[0]===g);if(!G)grp.push(G=[g,[]]);G[1].push([n,v])}
+  const faq=(r?.faq||[]).map(([q,a])=>[rs(q),rs(a)]);
+  const html=`<p><strong>${esc(h1)}</strong> este ${esc(T.art)}${T.loc?', pentru montaj '+esc(T.loc):''}.${mat?' Materialul: '+esc(mat)+'.':''}</p>
+<h2>Pe scurt</h2>
+<p>${esc(code)}: ${esc(T.art)}${dm?', '+esc(dm):''}${d?', lungime '+esc(nf(d.L))+' mm':''}.${adz?' Pentru montaj folosești '+esc(rs(adz[2]))+'.':''} Comandă-l de la Deco&amp;Flair Hub: primești și recomandarea de adeziv, și calculul de cantități.</p>
+${T.ben.length?`<h2>La ce te ajută</h2>\n<ul>${T.ben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+${T.nota?`<p><em>${esc(T.nota)}</em></p>`:''}
+<h2>Specificații</h2>
+<table><tbody>${grp.map(([g,L])=>`<tr><th colspan="2">${esc(g)}</th></tr>${L.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}`).join('')}</tbody></table>
+${faq.length?`<h2>Întrebări frecvente</h2>\n${faq.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`:''}`;
+  return{src:moved?`refăcut automat pentru „${cat}” (mutat din „${siteCat(it)}”)`:'generat din datele produsului (nu are încă descriere)',si:r?.i,h1,t,m,s,kw:T.kw,d:html}}
+
+function fdImg(it){const m=(it.img||[]).find(x=>x.t==='sectiune')||(it.img||[])[0];return m?`<img data-f="${esc(m.f)}" data-pk="${it.pk}" src="${BL}" alt="Secțiune ${esc(it.cod)}">`:'<span></span>'}
+function renderFD(){const box=$('#fdBox');if(!box)return;const g=catGroups(),A=fdRows(),R=fdShown(),G={};for(const it of R)(G[fdCat(it)]=G[fdCat(it)]||[]).push(it);
+  const cnt=z=>A.filter(it=>catZone(fdCat(it))===z).length,cc=c=>A.filter(it=>fdCat(it)===c).length;
+  const sv=st.mlSaved?new Date(st.mlSaved).toLocaleString('ro-RO',{dateStyle:'short',timeStyle:'short'}):'';
+  box.innerHTML=`<h2>Decizie finală · decoflairhub.ro</h2>
+  <p class="note" style="max-width:100ch;margin:6px 0 0">Aici ajunge tot ce salvezi din <b>Listare manuală</b> (butonul „Salvează în Decizie finală”)${sv?` · ultima salvare: ${esc(sv)}`:''}. Poți adăuga și direct produse din catalog sau poziții noi. Datele (secțiune, dimensiuni) vin din catalog și din centralizatorul de matrițe. La exterior prețul vine din grila pe dimensiuni a categoriei. Când muți un produs în altă categorie, inclusiv între interior și exterior, se schimbă automat codul decoflairhub.ro, denumirea, titlul SEO și descrierea. <b>Codul NMC rămâne cel de producție și de comandă la furnizor.</b></p>
+  <div class="lt"><input id="fdQ" list="fdDl" placeholder="Adaugă după cod NMC sau nume" aria-label="Adaugă produs în decizie"><datalist id="fdDl">${D.items.filter(it=>!FD()[it.k]).map(it=>`<option value="${esc(it.cod)}">${esc(it.nume||'')}</option>`).join('')}</datalist><button class="btn" id="fdQb">Adaugă produs</button>
+    <button class="btn pri" id="fdNew">+ Produs nou</button><span class="sp"></span>
+    <button class="btn" id="fdPr"${A.length?'':' disabled'}>Printează / PDF</button><button class="btn" id="fdCsv"${A.length?'':' disabled'}>CSV</button></div>
+  <div class="lt"><div class="seg" role="group" aria-label="Zonă">${[['','Toate',A.length],...ZO.map(z=>[z,ZL[z],cnt(z)])].map(([z,l,n])=>`<button data-fdz="${z}" aria-pressed="${fdZ===z}">${l} <b>${n}</b></button>`).join('')}</div>
+    <select id="fdC" aria-label="Filtru categorie"><option value="">Toate categoriile</option>${ZO.filter(z=>!fdZ||z===fdZ).map(z=>`<optgroup label="${ZL[z]}">${g[z].map(c=>`<option value="${esc(c)}"${c===fdC?' selected':''}>${esc(c)} (${cc(c)})</option>`).join('')}</optgroup>`).join('')}</select>
+    <input type="search" id="fdS" value="${esc(fdS)}" placeholder="Caută în decizie" aria-label="Caută în decizie"></div>
+  <details class="zl"><summary>Ce categorii sunt la interior și ce categorii sunt la exterior</summary><div class="zg">${ZO.map(z=>`<div><h4>${ZL[z]}</h4><ul>${g[z].map(c=>`<li><button class="lk" data-fdcat="${esc(c)}">${esc(c)}</button> <span class="note">${cc(c)||''}</span>${c===ML_LED||c===ML_SOCLU?' <span class="nw">nouă</span>':''}</li>`).join('')}</ul></div>`).join('')}</div></details>
+  <div class="lt" ${fdSel.size?'':'hidden'}><b>${fdSel.size} selectate</b><span>Mută în categoria</span><select id="fdMv" aria-label="Categoria nouă">${catOpts(ML_SOCLU)}</select><button class="btn pri" id="fdMvb">Mută</button><button class="btn" id="fdRm">Scoate din decizie</button><button class="btn" id="fdSx">Deselectează</button></div>
+  ${A.length?'':'<p class="note" style="margin-top:20px">Decizia e goală. În Listare manuală apasă „Salvează în Decizie finală” sau adaugă produse de aici.</p>'}
+  ${ZO.map(z=>{const cs=Object.keys(G).filter(c=>catZone(c)===z);if(!cs.length)return '';return `<h2 class="zh">${ZL[z]} <span>${cs.reduce((s,c)=>s+G[c].length,0)} produse</span></h2>`+cs.map(c=>`<h3>${esc(c)}<span>${G[c].length} produse</span></h3><div class="scroll"><table><thead><tr><th><input type="checkbox" data-fdall="${esc(c)}" aria-label="Selectează toată categoria" ${G[c].every(it=>fdSel.has(it.k))?'checked':''}></th><th>Secțiune</th><th>Cod NMC · producție</th><th>Cod decoflairhub.ro</th><th>Denumire pe site</th><th>Categorie pe site</th><th>Dimensiuni</th><th class="n">Preț cu TVA</th><th>SEO</th><th></th></tr></thead><tbody>${G[c].map(it=>{const v=FD()[it.k]||{},moved=fdCat(it)!==siteCat(it),pa=fdPriceAuto(it);
+    return `<tr><td><input type="checkbox" data-fds="${esc(it.k)}" ${fdSel.has(it.k)?'checked':''} aria-label="Selectează ${esc(it.cod)}"></td><td class="im">${fdImg(it)}</td>
+    <td class="nmc"><button class="lk" data-open="${esc(it.k)}"><b>${esc(it.cod)}</b></button><small>${esc(siteCat(it))}${it.man?' · poziție nouă':''}${v.src==='lm'?' · din Listare manuală':''}</small></td>
+    <td><input class="cd ${v.cod?'ov':''}" data-fdf="cod" data-fk="${esc(it.k)}" value="${esc(fdCode(it))}" aria-label="Cod decoflairhub.ro pentru ${esc(it.cod)}" title="Gol = codul automat (${esc(fdCodeAuto(it))})"></td>
+    <td><input class="nm ${v.nume?'ov':''}" data-fdf="nume" data-fk="${esc(it.k)}" value="${esc(fdName(it))}" aria-label="Denumire pentru ${esc(it.cod)}"></td>
+    <td><select data-fdcat="${esc(it.k)}" aria-label="Categoria pe site pentru ${esc(it.cod)}">${catOpts(fdCat(it))}</select>${moved?`<span class="mv">mutat din ${esc(siteCat(it))}${catZone(siteCat(it))!==catZone(fdCat(it))?` (${ZL[catZone(siteCat(it))].toLowerCase()} → ${ZL[catZone(fdCat(it))].toLowerCase()})`:''}</span>`:''}</td>
+    <td>${esc(mlDims(it)||'—')}</td>
+    <td class="n"><input class="pr ${v.p!=null?'ov':''}" data-fdf="p" data-fk="${esc(it.k)}" type="number" min="0" step="0.01" value="${fdPrice(it)??''}" aria-label="Preț pentru ${esc(it.cod)}"><small>${v.p!=null?'ales de tine':esc(pa[1])}</small></td>
+    <td><button class="lk" data-fdseo="${esc(it.k)}">SEO și transformare</button></td>
+    <td><button class="x" data-fdrm="${esc(it.k)}" title="Scoate din decizie">Scoate</button></td></tr>`}).join('')}</tbody></table></div>`).join('')}).join('')}
+  ${A.length&&!R.length?'<p class="note" style="margin-top:20px">Niciun produs pentru filtrele alese.</p>':''}
+  <p class="note" style="margin-top:18px">Câmpurile albastre sunt rescrise de mână; golește câmpul ca să revii la valoarea automată. Când schimbi categoria, denumirea scrisă de mână se șterge, ca să se refacă după categoria nouă.</p>`;
+  hydrate(box)}
+
+async function fdSeoOpen(k){const it=I[k];if(!it)return;await loadSeo();const s=fdSeo(it),c0=siteCat(it),c=fdCat(it),dlg=$('#fdDlg'),v=FD()[k]||ML()[k]||{};
+  const fld=(id,lab,val,lim)=>`<div class="sf"><label>${lab}${lim?` <span class="cnt${val.length>lim?' bad':''}">${val.length}/${lim} caractere</span>`:''} <button class="btn" type="button" data-fdcopy="${id}">Copiază</button></label><output id="${id}">${esc(val)}</output></div>`;
+  dlg.innerHTML=`<div class="fdh"><h3>${esc(fdCode(it))} · SEO și transformare</h3><button class="btn" type="button" data-fdx>Închide</button></div>
+  <h4>Transformare</h4><table class="tf"><tbody>
+  <tr><th>Cod NMC (producție și comandă la furnizor)</th><td><b>${esc(it.cod)}</b></td></tr>
+  <tr><th>Cod decoflairhub.ro</th><td><b>${esc(fdCode(it))}</b>${v.cod?' · rescris manual':fdCode(it)!==nou(it)?' · după categoria nouă':''}</td></tr>
+  <tr><th>Categorie</th><td>${c!==c0?`${esc(c0)} (${ZL[catZone(c0)]}) → <b>${esc(c)}</b> (${ZL[catZone(c)]})`:`${esc(c)} (${ZL[catZone(c)]})`}</td></tr>
+  <tr><th>Denumire pe site</th><td>${esc(fdName(it))}</td></tr><tr><th>Dimensiuni</th><td>${esc(mlDims(it)||'—')}</td></tr><tr><th>Preț cu TVA</th><td>${fdPrice(it)==null?'—':lei(fdPrice(it))+' lei'}</td></tr></tbody></table>
+  <h4>SEO <span class="note">${esc(s.src)}</span></h4>
+  ${fld('f_h1','Nume produs (H1)',s.h1,120)}${fld('f_t','Titlu SEO',s.t,60)}${fld('f_m','Meta descriere',s.m,155)}${fld('f_s','Slug sugerat',s.s)}
+  <div class="sf"><label>Cuvinte-cheie țintă (Semrush, Google România)</label><output>${esc(s.kw.join(', ')||'—')}</output></div>
+  <div class="sf"><label>Descriere <button class="btn" type="button" data-fdcopy="f_html">Copiază HTML</button></label></div><div class="prev" id="f_prev"></div><textarea id="f_html" hidden></textarea>
+  ${s.si!=null?`<p><button class="btn" type="button" data-fdgo="${s.si}">Deschide în Descrieri SEO (textul categoriei inițiale)</button></p>`:''}`;
+  $('#f_prev').innerHTML=s.d;$('#f_prev').querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});$('#f_html').value=s.d;
+  if(!dlg.open)dlg.showModal()}
+
+/* —— printare și PDF, cu bifă pe produse, zone și coloane —— */
+const FD_COLS=[['img','Secțiune / poză'],['cod','Cod decoflairhub.ro'],['nmc','Cod NMC (producție)'],['nume','Denumire pe site'],['cat','Categorie'],['dim','Dimensiuni'],['pret','Preț cu TVA'],['t','Titlu SEO'],['m','Meta descriere']];
+const FD_DEF=['img','cod','nmc','nume','cat','dim','pret'];
+function fdPrOpen(){const p=st.fdpr||{},cols=new Set(p.cols||FD_DEF),zs=new Set(p.z||ZO),dlg=$('#fdPDlg'),sc=p.sc==='sel'&&!fdSel.size?'all':p.sc||'all';
+  dlg.innerHTML=`<form method="dialog" id="fdPF"><h3>Printare și PDF</h3><p class="note">Bifează exact ce vrei în document.</p>
+  <fieldset><legend>Produse</legend>
+    <label class="ck"><input type="radio" name="sc" value="sel" ${fdSel.size?'':'disabled'} ${sc==='sel'?'checked':''}> Doar cele bifate în tabel (${fdSel.size})</label>
+    <label class="ck"><input type="radio" name="sc" value="flt" ${sc==='flt'?'checked':''}> Ce se vede acum, cu filtrele active (${fdShown().length})</label>
+    <label class="ck"><input type="radio" name="sc" value="all" ${sc==='all'?'checked':''}> Toată decizia (${fdRows().length})</label></fieldset>
+  <fieldset><legend>Zone</legend>${ZO.map(z=>`<label class="ck"><input type="checkbox" name="z" value="${z}" ${zs.has(z)?'checked':''}> ${ZL[z]}</label>`).join('')}</fieldset>
+  <fieldset><legend>Coloane</legend>${FD_COLS.map(([c,l])=>`<label class="ck"><input type="checkbox" name="c" value="${c}" ${cols.has(c)?'checked':''}> ${l}</label>`).join('')}</fieldset>
+  <label>Titlu document<input name="ti" maxlength="120" value="${esc(p.ti||'Decizie finală decoflairhub.ro')}"></label>
+  <p class="note" id="fdPErr" role="alert"></p>
+  <div class="ma"><button class="btn" type="button" data-fdpx>Renunță</button><button class="btn" type="button" data-fdpp>Printează</button><button class="btn pri" type="button" data-fdpdf>Descarcă PDF</button></div></form>`;
+  dlg.showModal()}
+function fdPrRead(){const fd=new FormData($('#fdPF'));const p={sc:fd.get('sc')||'all',z:fd.getAll('z'),cols:fd.getAll('c'),ti:(fd.get('ti')||'').trim()||'Decizie finală decoflairhub.ro'};st.fdpr=p;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}return p}
+function fdPrRows(p){const R=p.sc==='sel'?fdRows().filter(it=>fdSel.has(it.k)):p.sc==='flt'?fdShown():fdRows();return R.filter(it=>p.z.includes(catZone(fdCat(it))))}
+function fdVal(it,c,s){switch(c){case 'cod':return fdCode(it);case 'nmc':return it.cod;case 'nume':return fdName(it);case 'cat':return fdCat(it);case 'dim':return mlDims(it)||'—';
+  case 'pret':{const p=fdPrice(it);return p==null?'—':lei(p)+' lei'}case 't':return s?.t||'';case 'm':return s?.m||''}return ''}
+async function fdImgSrc(it){const m=(it.img||[]).find(x=>x.t==='sectiune')||(it.img||[])[0];if(!m)return null;if(!IMG[m.f]&&it.pk!=null)await pack(it.pk);return IMG[m.f]||null}
+async function fdPrData(p){if(p.cols.includes('t')||p.cols.includes('m'))await loadSeo();const R=fdPrRows(p),out=[];
+  for(const it of R)out.push({it,z:catZone(fdCat(it)),c:fdCat(it),s:p.cols.includes('t')||p.cols.includes('m')?fdSeo(it):null,img:p.cols.includes('img')?await fdImgSrc(it):null});return out}
+const fdDate=()=>new Date().toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
+async function fdPrint(p){const D_=await fdPrData(p),cols=FD_COLS.filter(([c])=>p.cols.includes(c));let h='',z0='',c0='';
+  for(const x of D_){if(x.z!==z0){if(z0)h+='</tbody></table>';h+=`<h2>${ZL[x.z]}</h2>`;z0=x.z;c0=''}
+    if(x.c!==c0){if(c0)h+='</tbody></table>';h+=`<h3>${esc(x.c)} <small>${D_.filter(y=>y.c===x.c).length} produse</small></h3><table><thead><tr>${cols.map(([c,l])=>`<th class="${c}">${esc(l)}</th>`).join('')}</tr></thead><tbody>`;c0=x.c}
+    h+=`<tr>${cols.map(([c])=>c==='img'?`<td class="img">${x.img?`<img src="${x.img}" alt="">`:''}</td>`:`<td class="${c}">${esc(fdVal(x.it,c,x.s))}</td>`).join('')}</tr>`}
+  if(c0)h+='</tbody></table>';
+  let el=$('#fdPrint');if(!el){el=document.createElement('div');el.id='fdPrint';document.body.append(el)}
+  el.innerHTML=`<h1>${esc(p.ti)}</h1><p class="pm">${fdDate()} · ${D_.length} produse · prețuri cu TVA · codul NMC este codul de producție și de comandă la furnizor</p>${h}`;
+  document.body.classList.add('fdprint');const off=()=>{document.body.classList.remove('fdprint');removeEventListener('afterprint',off)};addEventListener('afterprint',off);
+  await new Promise(r=>setTimeout(r,60));try{window.print()}catch(e){off();$('#save').textContent='Printarea nu e disponibilă aici: folosește „Descarcă PDF”'}setTimeout(off,1500)}
+
+// PDF real, fără biblioteci: fiecare pagină A4 culcat se desenează pe canvas și intră în PDF ca imagine JPEG
+async function fdPdf(p){const D_=await fdPrData(p),cols=FD_COLS.filter(([c])=>p.cols.includes(c));if(!D_.length)return false;
+  const S=2,W=842*S,H=595*S,M=28*S,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const W0={img:.7,cod:1,nmc:.8,nume:2.4,cat:1.2,dim:1.1,pret:.8,t:2.2,m:2.8},sw=cols.reduce((s,[c])=>s+W0[c],0),cw=cols.map(([c])=>W0[c]/sw*(W-2*M));
+  const F=(w,s)=>`${w} ${s*S}px Inter, Helvetica, Arial, sans-serif`,lh=12*S,pad=4*S,imH=40*S;
+  const ims={};await Promise.all(D_.map(d=>d.img&&new Promise(r=>{const im=new Image();im.onload=()=>{ims[d.it.k]=im;r()};im.onerror=r;im.src=d.img})));
+  const wrap=(t,w)=>{const out=[];for(const para of String(t).split('\n')){let l='';for(const wd of para.split(/\s+/)){const tt=l?l+' '+wd:wd;if(x.measureText(tt).width>w&&l){out.push(l);l=wd}else l=tt}out.push(l)}return out};
+  const pages=[];let y=0,pn=0;
+  const head=()=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#1d1d1b';x.font=F('bold',15);x.fillText(p.ti,M,M+12*S);x.font=F('normal',8.5);x.fillStyle='#66645e';
+    x.fillText(`${fdDate()} · ${D_.length} produse · prețuri cu TVA · codul NMC este codul de producție și de comandă la furnizor`,M,M+26*S);pn++;x.textAlign='right';x.fillText('Pagina '+pn,W-M,H-12*S);x.textAlign='left';y=M+38*S};
+  const done=()=>{pages.push(cv.toDataURL('image/jpeg',.88))};
+  const thead=()=>{x.font=F('bold',8);const hl=cols.map(([c,l],i)=>wrap(l,cw[i]-2*pad)),hh=Math.max(...hl.map(a=>a.length))*10*S+8*S;x.fillStyle='#efe4cf';x.fillRect(M,y,W-2*M,hh);x.fillStyle='#1d1d1b';let cx=M;hl.forEach((a,i)=>{a.forEach((l,j)=>x.fillText(l,cx+pad,y+12*S+j*10*S));cx+=cw[i]});y+=hh};
+  head();let z0='',c0='';
+  for(const d of D_){x.font=F('normal',9);const cells=cols.map(([c],i)=>c==='img'?null:wrap(fdVal(d.it,c,d.s),cw[i]-2*pad));
+    const rh=Math.max(cols.some(([c])=>c==='img')?imH+2*pad:0,...cells.map(L=>L?L.length*lh+2*pad:0),lh+2*pad);
+    const needHead=d.z!==z0||d.c!==c0,hh=(d.z!==z0?26*S:0)+(needHead?22*S+28*S:0);
+    if(y+hh+rh>H-M-10*S){done();head();if(!needHead)thead()}
+    if(d.z!==z0){x.fillStyle='#1d1d1b';x.font=F('bold',13);x.fillText(ZL[d.z],M,y+16*S);y+=26*S;z0=d.z;c0=''}
+    if(d.c!==c0){x.fillStyle='#1d1d1b';x.font=F('bold',10.5);x.fillText(`${d.c}  (${D_.filter(e=>e.c===d.c).length} produse)`,M,y+14*S);y+=22*S;thead();c0=d.c}
+    let cx=M;x.font=F('normal',9);x.fillStyle='#1d1d1b';
+    cols.forEach(([c],i)=>{if(c==='img'){const im=ims[d.it.k];if(im){const r=Math.min((cw[i]-2*pad)/im.width,imH/im.height);x.drawImage(im,cx+pad,y+pad,im.width*r,im.height*r)}}
+      else{x.font=F(c==='cod'||c==='pret'?'bold':'normal',9);cells[i].forEach((l,j)=>x.fillText(l,cx+pad,y+pad+(j+1)*lh-3*S))}cx+=cw[i]});
+    y+=rh;x.strokeStyle='#e4e0d7';x.lineWidth=S;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke()}
+  done();
+  // fișierul PDF: o pagină = o imagine JPEG pe toată pagina
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length};
+  const N=pages.length,kids=[];put('%PDF-1.4\n');
+  const obj=(n,body)=>{offs[n]=len;put(`${n} 0 obj\n`);for(const b of body)put(b);put('\nendobj\n')};
+  obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);for(let i=0;i<N;i++)kids.push(`${3+i*3} 0 R`);obj(2,[`<< /Type /Pages /Count ${N} /Kids [${kids.join(' ')}] >>`]);
+  pages.forEach((u,i)=>{const bin=atob(u.split(',')[1]),j=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)j[k]=bin.charCodeAt(k);const a=3+i*3,cs=`q 842 0 0 595 0 0 cm /Im0 Do Q`;
+    obj(a,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 ${a+2} 0 R >> >> /Contents ${a+1} 0 R >>`]);
+    obj(a+1,[`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`]);
+    obj(a+2,[`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`,j,'\nendstream'])});
+  const n=3+N*3,xr=len;put(`xref\n0 ${n}\n0000000000 65535 f \n`+offs.slice(1,n).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  const blob=new Blob(parts,{type:'application/pdf'});await saveFile(slugify(p.ti)+'.pdf',blob,'application/pdf');return true}
+
+function fdCsv(){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const H=['zona_site','categorie_site','cod_decoflairhub','cod_nmc_productie','denumire_site','dimensiuni','pret_cu_tva','categorie_initiala','zona_initiala','mutat_din_categorie','cod_rescris_manual','sursa'];
+  const R=fdRows().map(it=>{const v=FD()[it.k]||{};return[ZL[catZone(fdCat(it))],fdCat(it),fdCode(it),it.cod,fdName(it),mlDims(it),fdPrice(it)??'',siteCat(it),ZL[catZone(siteCat(it))],fdCat(it)!==siteCat(it)?'da':'',v.cod?'da':'',v.src==='lm'?'Listare manuală':it.man?'poziție nouă':'adăugat în decizie']});
+  saveFile('decizie-finala-decoflairhub.csv','\ufeff'+[H.join(','),...R.map(r=>r.map(q).join(','))].join('\r\n'),'text/csv')}
+
+function fdInit(){const box=$('#fdBox');document.body.append($('#fdDlg'),$('#fdPDlg'));document.addEventListener('click',e=>{const b=e.target.closest('[data-fdseo]');if(b&&!b.closest('#fdBox'))fdSeoOpen(b.dataset.fdseo)});
+  box.addEventListener('click',e=>{const t=e.target;
+    if(t.id==='fdQb'){const v=$('#fdQ').value.trim().toUpperCase();const it=D.items.find(x=>x.cod.toUpperCase()===v||x.var.some(y=>String(y.cod).toUpperCase()===v));if(!it){$('#fdQ').setCustomValidity('Codul nu e în catalog: folosește „+ Produs nou”');$('#fdQ').reportValidity();return}fdAdd([it.k]);renderFD();return}
+    if(t.id==='fdNew'){fdMan=true;manOpen();return}
+    if(t.id==='fdCsv')return fdCsv();
+    if(t.id==='fdPr')return fdPrOpen();
+    if(t.id==='fdMvb'){const c=$('#fdMv').value;for(const k of fdSel){const it=I[k];if(it)fdSet(k,{cat:c===siteCat(it)?null:c,nume:null})}fdSel.clear();renderFD();return}
+    if(t.id==='fdRm'){if(confirm(`Scoți ${fdSel.size} produse din decizia finală?`)){fdDel([...fdSel]);renderFD()}return}
+    if(t.id==='fdSx'){fdSel.clear();renderFD();return}
+    const zb=t.closest('[data-fdz]');if(zb){fdZ=zb.dataset.fdz;if(fdC&&fdZ&&catZone(fdC)!==fdZ)fdC='';renderFD();return}
+    const cb=t.closest('button[data-fdcat]');if(cb){fdC=cb.dataset.fdcat;fdZ=catZone(fdC);renderFD();return}
+    const sb=t.closest('[data-fdseo]');if(sb){fdSeoOpen(sb.dataset.fdseo);return}
+    const r=t.closest('[data-fdrm]');if(r){fdDel([r.dataset.fdrm]);renderFD()}});
+  box.addEventListener('input',e=>{const t=e.target;if(t.id==='fdQ')t.setCustomValidity('');if(t.id==='fdS'){fdS=t.value;clearTimeout(fdInit.t);fdInit.t=setTimeout(()=>{renderFD();const s=$('#fdS');s.focus();s.setSelectionRange(s.value.length,s.value.length)},250)}});
+  box.addEventListener('keydown',e=>{if(e.target.id==='fdQ'&&e.key==='Enter')$('#fdQb').click()});
+  box.addEventListener('change',e=>{const t=e.target;
+    if(t.id==='fdC'){fdC=t.value;return renderFD()}
+    if(t.dataset.fds){t.checked?fdSel.add(t.dataset.fds):fdSel.delete(t.dataset.fds);return renderFD()}
+    if(t.dataset.fdall!=null){for(const it of fdShown().filter(it=>fdCat(it)===t.dataset.fdall))t.checked?fdSel.add(it.k):fdSel.delete(it.k);return renderFD()}
+    if(t.tagName==='SELECT'&&t.dataset.fdcat){const it=I[t.dataset.fdcat];fdSet(it.k,{cat:t.value===siteCat(it)?null:t.value,nume:null});return renderFD()}
+    if(t.dataset.fdf){const it=I[t.dataset.fk],f=t.dataset.fdf;let v=t.value.trim();
+      if(f==='cod'){v=v.toUpperCase().replace(/\s+/g,'');if(v===fdCodeAuto(it))v=''}
+      if(f==='nume'&&v===fdNameAuto(it))v='';
+      if(f==='p'){v=v===''?null:+v;if(v!=null&&Math.abs(v-(fdPriceAuto(it)[0]??-1))<.005)v=null}
+      fdSet(it.k,{[f]:v});return renderFD()}});
+  const dl=$('#fdDlg');dl.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-fdx]'))return dl.close();
+    const c=t.closest('[data-fdcopy]');if(c)return copyFrom(c.dataset.fdcopy,c);
+    const g=t.closest('[data-fdgo]');if(g){const si=+g.dataset.fdgo;dl.close();setView('seo');setTimeout(()=>loadSeo().then(()=>seoGo(si)),80)}});
+  const pd=$('#fdPDlg');pd.addEventListener('click',async e=>{const t=e.target;if(t.closest('[data-fdpx]'))return pd.close();
+    const pp=t.closest('[data-fdpp]'),pf=t.closest('[data-fdpdf]');if(!pp&&!pf)return;const p=fdPrRead(),er=$('#fdPErr');
+    if(!p.cols.length){er.textContent='Bifează cel puțin o coloană.';return}if(!p.z.length){er.textContent='Bifează cel puțin o zonă.';return}
+    if(!fdPrRows(p).length){er.textContent='Nu e niciun produs pentru ce ai bifat.';return}
+    er.textContent=pf?'Se pregătește PDF-ul…':'Se pregătește pagina…';t.disabled=true;
+    try{if(pf){await fdPdf(p);pd.close()}else{pd.close();await fdPrint(p)}}catch(err){er.textContent='Nu s-a putut genera: '+err.message}finally{t.disabled=false}})}
+
 function view(){
   const q=$('#q').value.trim().toLowerCase(),fl=$('#fl').value,so=$('#so').value;
   let L=D.items.filter(it=>(!fG||it.fam===fG)&&(fT==='Toate'||cls(it)===fT)&&(fl===''||String(+listed(it))===fl)&&(!q||(it.cod+' '+nou(it)+' '+it.nume).toLowerCase().includes(q)));
@@ -955,8 +1218,8 @@ function hInit(){const box=$('#hubv');
     if(t.id==='hcat'){hF.cat=t.value;renderHub();return}if(t.id==='hex'){hF.ex=t.checked;renderHub();return}});
   box.addEventListener('input',e=>{if(e.target.id==='hq'){hF.q=e.target.value;clearTimeout(hInit.t);hInit.t=setTimeout(renderHub,200)}})}
 
-function setView(v){vw=v;$('#app').classList.toggle('lm',v==='lm');if(v==='lm'){$('#app').classList.remove('cmp','seo','van','niv','hub','dec','prop');document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#listare-manuala')history.replaceState(null,'','#listare-manuala');return renderLM()}$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');$('#app').classList.toggle('niv',v==='niv');$('#app').classList.toggle('hub',v==='sel'||v==='int');$('#app').classList.toggle('dec',v==='dec');$('#app').classList.toggle('prop',v==='prop'||v==='prop2'||v==='prop3'||v==='conc');if(v==='prop'||v==='prop2'||v==='prop3'||v==='conc'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const ph=v==='prop2'?'#propunere-2':v==='prop3'?'#propunere-3':v==='conc'?'#concurenta':'#propunere';if(location.hash!==ph)history.replaceState(null,'',ph);return window.decizie?window.decizie.showProp(v==='prop2'?2:v==='prop3'?4:v==='conc'?3:1):void($('#propv').innerHTML='<p class="note" style="padding:20px">Propunerea se deschide doar în aplicația privată din Claude.</p>')}if(v==='dec'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#decizie')history.replaceState(null,'','#decizie');return window.decizie?window.decizie.show():void($('#decv').innerHTML='<p class="note" style="padding:20px">Foaia de decizie are vânzări și costuri: se deschide doar în aplicația privată din Claude.</p>')}if(v==='sel'||v==='int'){hMode=v==='sel'?'ext':'int';hF.cat='';hF.st='';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const hh=v==='sel'?'#selectie-exterior':'#listare-interior';if(location.hash!==hh)history.replaceState(null,'',hh);return renderHub()}if(v==='niv'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#niveluri')history.replaceState(null,'','#niveluri');return renderNiv()}if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
-function refreshAll(){if(vw==='lm')return renderLM();if(vw==='dec'||vw==='prop'||vw==='prop2'||vw==='prop3'||vw==='conc')return window.decizie?.render();if(vw==='sel'||vw==='int')renderHub();else if(vw==='niv')renderNiv();else if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
+function setView(v){vw=v;$('#app').classList.toggle('lm',v==='lm');$('#app').classList.toggle('fd',v==='fin');if(v==='lm'||v==='fin'){$('#app').classList.remove('cmp','seo','van','niv','hub','dec','prop');document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const hh=v==='lm'?'#listare-manuala':'#decizie-finala';if(location.hash!==hh)history.replaceState(null,'',hh);return v==='lm'?renderLM():renderFD()}$('#app').classList.toggle('cmp',v==='cmp');$('#app').classList.toggle('seo',v==='seo');$('#app').classList.toggle('van',v==='van');$('#app').classList.toggle('niv',v==='niv');$('#app').classList.toggle('hub',v==='sel'||v==='int');$('#app').classList.toggle('dec',v==='dec');$('#app').classList.toggle('prop',v==='prop'||v==='prop2'||v==='prop3'||v==='conc');if(v==='prop'||v==='prop2'||v==='prop3'||v==='conc'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const ph=v==='prop2'?'#propunere-2':v==='prop3'?'#propunere-3':v==='conc'?'#concurenta':'#propunere';if(location.hash!==ph)history.replaceState(null,'',ph);return window.decizie?window.decizie.showProp(v==='prop2'?2:v==='prop3'?4:v==='conc'?3:1):void($('#propv').innerHTML='<p class="note" style="padding:20px">Propunerea se deschide doar în aplicația privată din Claude.</p>')}if(v==='dec'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#decizie')history.replaceState(null,'','#decizie');return window.decizie?window.decizie.show():void($('#decv').innerHTML='<p class="note" style="padding:20px">Foaia de decizie are vânzări și costuri: se deschide doar în aplicația privată din Claude.</p>')}if(v==='sel'||v==='int'){hMode=v==='sel'?'ext':'int';hF.cat='';hF.st='';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));const hh=v==='sel'?'#selectie-exterior':'#listare-interior';if(location.hash!==hh)history.replaceState(null,'',hh);return renderHub()}if(v==='niv'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#niveluri')history.replaceState(null,'','#niveluri');return renderNiv()}if(v==='van'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#vanzari')history.replaceState(null,'','#vanzari');return renderVan()}if(v==='seo'){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(location.hash!=='#seo')history.replaceState(null,'','#seo');return renderSeo()}document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='cmp'){renderCmp();if(location.hash!=='#comparator')history.replaceState(null,'','#comparator')}else{render();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}}
+function refreshAll(){if(vw==='lm')return renderLM();if(vw==='fin')return renderFD();if(vw==='dec'||vw==='prop'||vw==='prop2'||vw==='prop3'||vw==='conc')return window.decizie?.render();if(vw==='sel'||vw==='int')renderHub();else if(vw==='niv')renderNiv();else if(vw==='van')renderVan();else if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else{stats();games()}if(cur)sheet(cur)}
 
 // descrierea vine din magazinul nostru, dar o curăț: doar text și etichete simple de formatare
 function safeHtml(h){const t=document.createElement('template');t.innerHTML=h||'';const ok=new Set(['P','BR','B','STRONG','I','EM','UL','OL','LI','H2','H3','H4','SPAN','DIV','TABLE','TBODY','TR','TD','TH']);
@@ -1072,6 +1335,7 @@ function seoDet(row){sCur=rid(row);const r=SEO[row.si],df=sv.df,sl=sres(r.s,df);
   const fld=(id,lab,val,lim)=>`<div class="sf"><label>${lab}${lim?` <span class="cnt${val.length>lim?' bad':''}">${val.length}/${lim} caractere</span>`:''} <button class="btn" data-copy="${id}">Copiază</button></label><output id="${id}">${esc(val)}</output></div>`;
   const lnk=a=>a.filter(i=>SEO[i]).map(i=>`<li><button class="lk" data-sgo="${i}">${esc(scode(i,df))}</button> ${esc(sres(SEO[i].h1,df))}</li>`).join('');
   $('#sdet').innerHTML=`<h3 style="font-size:22px;margin-bottom:4px">${esc(scode(r.i,df))} <span class="note">${esc(r.b||'')} · ${esc(row.it.fam)}${row.pret?' · '+lei(row.pret)+' lei':''}</span></h3>
+    ${row.k&&FD()[row.k]&&fdCat(row.it)!==siteCat(row.it)?`<p class="warn">În Decizie finală produsul e mutat în „${esc(fdCat(row.it))}”, cu codul ${esc(fdCode(row.it))}. <button class="lk" data-fdseo="${esc(row.k)}">Vezi titlul și descrierea refăcute</button></p>`:''}
     ${r.inc?'<p class="warn">Produsul nu are încă pagină pe decoflair.ro: completează dimensiunile în nume, titlu și tabelul tehnic înainte de publicare.</p>':''}
     ${fld('s_h1','Nume produs (H1)',sres(r.h1,df),120)}${fld('s_t','Titlu SEO',sres(r.t,df),60)}${fld('s_m','Meta descriere',sres(r.m,df),155)}
     ${fld('s_s','Slug sugerat',sl)}${fld('s_u','URL sugerat',sv.base+sl)}
@@ -1113,18 +1377,19 @@ function seoExport(){if(!SEO)return;saveSv();const fmt=$('#sfmt').value,sc=$('#s
 
 fetch('data.json').then(r=>r.json()).then(async d=>{
   D=d;FN=d.fn||{};cFam=Object.keys(FN)[0]||'';for(const it of d.items)I[it.k]=it;manApply();
-  $('#manAdd').addEventListener('click',manOpen);$('#manX').addEventListener('click',()=>{mlMan=false;$('#manDlg').close()});$('#manF').addEventListener('submit',e=>{e.preventDefault();manSave()});
+  $('#manAdd').addEventListener('click',manOpen);$('#manX').addEventListener('click',()=>{mlMan=false;fdMan=false;$('#manDlg').close()});$('#manF').addEventListener('submit',e=>{e.preventDefault();manSave()});
   $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-mdel]');if(b){e.stopPropagation();manDel(b.dataset.mdel)}},true);$('#pref').value=st.prefix;
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
-  vInit();nInit();hInit();mlInit();
-  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');else if(location.hash==='#niveluri')setView('niv');else if(location.hash==='#selectie-exterior')setView('sel');else if(location.hash==='#listare-interior')setView('int');else if(location.hash==='#decizie')setView('dec');else if(location.hash==='#propunere')setView('prop');else if(location.hash==='#propunere-2')setView('prop2');else if(location.hash==='#propunere-3')setView('prop3');else if(location.hash==='#listare-manuala')setView('lm');else if(location.hash==='#concurenta')setView('conc');$('#save').textContent='Salvat în acest browser';
+  vInit();nInit();hInit();mlInit();fdInit();
+  render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');else if(location.hash==='#niveluri')setView('niv');else if(location.hash==='#selectie-exterior')setView('sel');else if(location.hash==='#listare-interior')setView('int');else if(location.hash==='#decizie')setView('dec');else if(location.hash==='#propunere')setView('prop');else if(location.hash==='#propunere-2')setView('prop2');else if(location.hash==='#propunere-3')setView('prop3');else if(location.hash==='#listare-manuala')setView('lm');else if(location.hash==='#decizie-finala')setView('fin');else if(location.hash==='#concurenta')setView('conc');$('#save').textContent='Salvat în acest browser';
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
     if(!db)return;
-    const [a,s,mn,mlc]=await Promise.all([db.collection('alegeri').get(),db.doc('stare/setari').get(),db.collection('pozitii-noi').get().catch(()=>null),db.collection('listare-manuala').get().catch(()=>null)]);
+    const [a,s,mn,mlc,fdc]=await Promise.all([db.collection('alegeri').get(),db.doc('stare/setari').get(),db.collection('pozitii-noi').get().catch(()=>null),db.collection('listare-manuala').get().catch(()=>null),db.collection('decizie-finala').get().catch(()=>null)]);
     if(mn&&(!mn.metadata?.fromCache||mn.docs.length)){const loc=st.man||{};if(!mn.metadata?.fromCache&&!mn.docs.length&&Object.keys(loc).length)persist(Object.keys(loc).map(x=>'__man_'+x));else{st.man={};for(const x of mn.docs){const v={...x.data()};const id=v.id||x.id;delete v.id;st.man[id]=v}}manApply()}
     if(mlc&&(!mlc.metadata?.fromCache||mlc.docs.length)){const loc=ML();if(!mlc.metadata?.fromCache&&!mlc.docs.length&&Object.keys(loc).length)persist(Object.keys(loc).map(x=>'__ml_'+x));else{st.ml={};for(const x of mlc.docs){const v={...x.data()};const k=v.k;delete v.k;if(k)st.ml[k]=v}}if(vw==='lm')renderLM()}
+    if(fdc&&(!fdc.metadata?.fromCache||fdc.docs.length)){const loc=FD();if(!fdc.metadata?.fromCache&&!fdc.docs.length&&Object.keys(loc).length)persist(Object.keys(loc).map(x=>'__fd_'+x));else{st.fd={};for(const x of fdc.docs){const v={...x.data()};const k=v.k;delete v.k;if(k)st.fd[k]=v}}if(vw==='fin')renderFD()}
     if(!a.metadata?.fromCache&&!a.docs.length&&Object.keys(st.it).length)persist([...Object.keys(st.it),'__setari']);
     if(!a.metadata?.fromCache||a.docs.length){if(!a.metadata?.fromCache&&a.docs.length)st.it={};for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
     if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;
