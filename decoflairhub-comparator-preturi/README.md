@@ -137,3 +137,10 @@ Restul de 157 de coduri nu au poze publice: apar cu o planșă cu codul și gaba
   - Codul se poate rescrie de mână în căsuța lui; căsuța golită revine la codul automat. Codul NMC rămâne neschimbat, iar pe el se dă comanda la furnizor și în producție.
   - Denumirea și prețul se pot edita. Secțiunea și dimensiunile vin din centralizatorul de matrițe.
   - Datele se salvează în colecția `listare-manuala`. CSV-ul are coloanele `cod_decoflairhub` și `cod_nmc_productie`, plus categoria inițială și marcajele de mutare și de cod rescris.
+- Listare manuală → „Salvează în Decizie finală” trimite toate rândurile în foaia **Decizie finală decoflairhub.ro** (`#decizie-finala`, colecția `decizie-finala`). Produsele noi se adaugă, cele existente se actualizează.
+  - Decizia finală e împărțită pe zone: Exterior, Interior, Altele (adezivi, accesorii, kituri). Are filtre pe zonă și categorie, căutare și o listă cu categoriile fiecărei zone.
+  - Produsele se pot adăuga direct din catalog, după cod, sau ca produs nou. Categoria se poate schimba pe rând sau în bloc, inclusiv între interior și exterior.
+  - La exterior, prețul vine din grila pe dimensiuni a categoriei alese (`CAT_FAM` → `gridPrice`). Aceeași regulă se aplică și în Listare manuală.
+  - Fiecare rând are „SEO și transformare”: cod NMC → cod decoflairhub.ro, categorie inițială → categorie nouă, apoi H1, titlu, meta, slug și descriere. La categoria inițială se folosesc textele din `seo.json`, cu codul din decizie. La categorie nouă, titlul și descrierea se refac automat din textele pe categorie (`CT`), iar specificațiile și întrebările se păstrează.
+  - „Printează / PDF” are bife pentru produse (bifate, filtrate sau toate), zone și coloane. PDF-ul se generează în browser, fără bibliotecă: A4 culcat, paginile ca imagini JPEG.
+- Categorii noi la exterior: „Profile pentru soclu” (prefix SC) și „Cornișe LED fațadă” (prefix CLD; în Semrush RO, „cornisa led” are 210 căutări pe lună, „cornisa iluminat” niciuna).
