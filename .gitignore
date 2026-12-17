@@ -21,3 +21,8 @@ decoflairhub-comparator-preturi/decoflairhub-listare-completa.html
 decoflairhub-comparator-preturi/date-interne/
 decoflairhub-comparator-preturi/*INTERN*.html
 decoflairhub-comparator-preturi/decoflairhub-site-complet.html
+
+# Calculator Cost ADRO: costuri, salarii, prețuri furnizori și vânzări — doar local
+calculator-cost-adro/date-interne/
+calculator-cost-adro/exemplu/*.html
+calculator-cost-adro/**/*.xlsx

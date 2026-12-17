@@ -1,0 +1,938 @@
+<title>Calculator Cost ADRO</title>
+<meta name="claude:search" content="Calculator de cost de NIR și listă de prețuri NIR 2027 pentru profile decorative din polistiren și rășină. Alegi un produs sau introduci dimensiuni, modifici prețurile materiilor prime, manopera și costurile indirecte, iar costul și prețurile de listă se recalculează automat. Include necesarul de materii prime pe comandă, export CSV și amortizarea mijloacelor fixe. Seamănă cu o foaie de calcul de antecalculație.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: atelier ledger — sticky header with tab rail, two-column worksheet (inputs left, cost sheet right) collapsing to one column on phones */
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --sunk:#f3efe7; --line:#e4ddcf; --line-strong:#cfc4ae;
+  --fg:#262626; --muted:#6b6458; --gold:#C5A46D; --gold-ink:#7d5f27; --oat:#D6BC84; --gold-wash:#f6eedd;
+  --c-poly:#9fb7c9; --c-res:#C5A46D; --c-amb:#b9a68a; --c-ad:#8c8c7a; --c-labr:#d98f5c; --c-labp:#b8673a; --c-ind:#5d5a54;
+  --ok:#2f7a4f; --ok-wash:#e5f2ea; --warn:#9a6a00; --warn-wash:#fbf1d9; --bad:#a63c2c; --bad-wash:#f8e4e0;
+  --f-sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r-sm:4px; --r-md:8px; --r-lg:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#191714; --surface:#221f1b; --sunk:#2a2621; --line:#3a352d; --line-strong:#514939;
+  --fg:#f1ebe0; --muted:#a8a092; --gold:#D6BC84; --gold-ink:#e2c78f; --oat:#D6BC84; --gold-wash:#332b1d;
+  --c-poly:#7f9db3; --c-res:#D6BC84; --c-amb:#a08f73; --c-ad:#8e8e7c; --c-labr:#e09a68; --c-labp:#c97b4d; --c-ind:#9a958b;
+  --ok:#6cc495; --ok-wash:#1d3328; --warn:#e3b452; --warn-wash:#382c12; --bad:#ec8a78; --bad-wash:#3d211c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#191714; --surface:#221f1b; --sunk:#2a2621; --line:#3a352d; --line-strong:#514939;
+  --fg:#f1ebe0; --muted:#a8a092; --gold:#D6BC84; --gold-ink:#e2c78f; --oat:#D6BC84; --gold-wash:#332b1d;
+  --c-poly:#7f9db3; --c-res:#D6BC84; --c-amb:#a08f73; --c-ad:#8e8e7c; --c-labr:#e09a68; --c-labp:#c97b4d; --c-ind:#9a958b;
+  --ok:#6cc495; --ok-wash:#1d3328; --warn:#e3b452; --warn-wash:#382c12; --bad:#ec8a78; --bad-wash:#3d211c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:14px 6px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{font-size:20px;font-weight:500;margin:0;letter-spacing:.02em}
+.brand .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.sync{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;padding:10px 14px;color:var(--muted);text-decoration:none;font-size:14.5px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a:hover{color:var(--fg)}
+nav.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--gold);font-weight:500}
+main{padding-block:24px 64px}
+section.view[hidden]{display:none}
+h2{font-size:22px;font-weight:500;margin:0 0 4px;text-wrap:balance}
+h3{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 10px}
+p.lead{color:var(--muted);margin:0 0 20px;max-width:75ch}
+.grid2{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 120px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+label.f .hint{font-size:12px;color:var(--muted);opacity:.85}
+input,select{font:inherit;font-size:14.5px;color:var(--fg);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:7px 9px;width:100%;min-width:0}
+input[type=number]{font-family:var(--f-mono);font-size:13.5px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input[type=checkbox]{width:auto}
+button{font:inherit;font-size:14px;border-radius:var(--r-sm);padding:8px 14px;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg)}
+button:hover{background:var(--sunk)}
+button.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button.pri:hover{opacity:.88;background:var(--fg)}
+button.gold{background:var(--gold);border-color:var(--gold);color:#241c0e}
+button.gold:hover{background:var(--oat)}
+button.link{border:none;background:none;padding:2px 4px;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-sm);overflow:hidden}
+.seg button{border:none;border-radius:0;padding:7px 12px;background:var(--surface);color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.chip{display:inline-block;font-size:11.5px;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.gold{background:var(--gold-wash);color:var(--gold-ink)}
+.chip.ok{background:var(--ok-wash);color:var(--ok)}
+.chip.warn{background:var(--warn-wash);color:var(--warn)}
+.chip.bad{background:var(--bad-wash);color:var(--bad)}
+.note{font-size:13px;padding:10px 12px;border-radius:var(--r-sm);background:var(--warn-wash);color:var(--warn)}
+.note.info{background:var(--gold-wash);color:var(--gold-ink)}
+/* search */
+.search{position:relative}
+.dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-sm);max-height:320px;overflow:auto;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.dd button{display:flex;width:100%;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0;gap:10px;align-items:baseline;padding:8px 10px;background:none}
+.dd button:hover,.dd button.act{background:var(--gold-wash)}
+.dd .code{font-family:var(--f-mono);font-size:12.5px;flex:none;min-width:86px}
+.dd .desc{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+/* result sheet */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);padding:14px 16px;min-width:0}
+.kpi .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-family:var(--f-mono);font-size:24px;font-weight:500;margin-top:2px;white-space:nowrap}
+.kpi .v small{font-size:13px;color:var(--muted);font-weight:400}
+.kpi .s{font-size:12.5px;color:var(--muted)}
+.kpi.main{background:var(--gold-wash)}
+.kpi.main .v{color:var(--gold-ink)}
+.bar{display:flex;height:28px;border-radius:var(--r-sm);overflow:hidden;background:var(--sunk)}
+.bar>div{height:100%;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk);white-space:nowrap;position:sticky;top:0}
+td.r,th.r{text-align:right}
+td.num{white-space:nowrap}
+tr.tot td{font-weight:600;background:var(--sunk);border-bottom:none}
+tr.sub td{color:var(--muted)}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--gold-wash)}
+td .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:800px){.cards3{grid-template-columns:minmax(0,1fr)}}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:800px){.cards2{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:var(--f-mono);font-size:22px;font-weight:500}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px}
+.mini dt{color:var(--muted)}
+.mini dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar .grow{flex:1 1 220px;min-width:0}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:var(--r-md);font-size:14px;z-index:50;max-width:calc(100% - 32px)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vs .side{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.vs .side.with{border-color:var(--gold)}
+.formula{font-family:var(--f-mono);font-size:12px;color:var(--muted);background:var(--sunk);padding:8px 10px;border-radius:var(--r-sm);overflow-x:auto;white-space:pre}
+.hbar{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:13px}
+.hbar .t{height:14px;border-radius:2px;background:var(--gold)}
+details summary{cursor:pointer;color:var(--gold-ink);font-size:13.5px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.bar>div{transition:width .25s ease}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand"><h1>Calculator Cost ADRO</h1><span class="tag">Deco &amp; Flair · cost de NIR</span></div>
+      <div class="sync" id="sync">Parametri: valorile din macheta Excel</div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#calculator">Calculator produs</a>
+      <a href="#necesar">Necesar materii prime</a>
+      <a href="#catalog">Prețuri NIR 2027</a>
+      <a href="#analiza">Structura costurilor</a>
+      <a href="#parametri">Parametri &amp; prețuri</a>
+      <a href="#mijloace-fixe">Mijloace fixe</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ CALCULATOR ============ -->
+<section class="view" id="v-calculator">
+  <h2>Calculator cost produs</h2>
+  <p class="lead">Alege un produs din rețetele de producție sau calculează unul nou cu formulele de consum. Costul de NIR = materii prime + manoperă + costuri indirecte (inclusiv amortizarea mijloacelor fixe).</p>
+  <div class="grid2">
+    <div class="panel stack" id="calcInputs">
+      <div class="seg" role="group" aria-label="Sursa produsului">
+        <button id="modeDb" aria-pressed="true">Din rețete</button>
+        <button id="modeF" aria-pressed="false">Produs nou (formulă)</button>
+      </div>
+
+      <div id="dbBox" class="stack">
+        <label class="f">Caută cod sau denumire
+          <div class="search"><input id="pSearch" autocomplete="off" placeholder="ex. NA102, arcada, coloana…"><div class="dd" id="pDD" hidden></div></div>
+        </label>
+        <div id="pInfo" class="small muted"></div>
+        <div id="formulaAlt"></div>
+      </div>
+
+      <div id="fBox" class="stack" hidden>
+        <label class="f">Tip rețetă
+          <select id="fRet"></select>
+        </label>
+        <div class="small muted" id="fHint"></div>
+        <div class="row" id="fDims"></div>
+        <div id="fMethodWrap" hidden>
+          <label class="f">Metodă rășină
+            <select id="fMethod"><option value="NMC">Mașină de tras (rășină NMC)</option><option value="P">Pistol (rășină P)</option></select>
+          </label>
+        </div>
+        <label class="f">Denumire produs (opțional)<input id="fName" placeholder="ex. Coloană D200 H2000 client X"></label>
+      </div>
+
+      <h3 style="margin-top:6px">Consumuri pe bucată</h3>
+      <div class="row">
+        <label class="f">Tip polistiren<select id="iPt"></select></label>
+        <label class="f">Polistiren (mc/buc)<input id="iMc" type="number" step="0.0001" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="f">Tip rășină<select id="iRt"><option value="NMC">NMC (mașină de tras)</option><option value="P">P (pistol)</option><option value="">fără rășină</option></select></label>
+        <label class="f">Rășină (kg/buc)<input id="iKr" type="number" step="0.01" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="f">Cutii / buc<input id="iCb" type="number" step="0.001" min="0"></label>
+        <label class="f">Adeziv (g/buc)<input id="iGr" type="number" step="1" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="f">Alte materiale (lei/buc)<input id="iEx" type="number" step="0.01" min="0" value="0"></label>
+        <label class="f">Cantitate (buc)<input id="iQty" type="number" step="1" min="1" value="1"></label>
+      </div>
+      <label class="f">Preț de vânzare de referință (lei/buc, fără TVA)
+        <input id="iPrice" type="number" step="0.01" min="0">
+        <span class="hint" id="priceHint">Folosit la alocarea pe valoarea vânzărilor și la calculul marjei.</span>
+      </label>
+      <div class="toolbar">
+        <button class="gold" id="btnAddNec">Adaugă în necesar</button>
+        <button id="btnSaveCalc">Salvează calculul</button>
+        <button class="link" id="btnResetRec" hidden>Revino la rețetă</button>
+      </div>
+      <div class="toolbar" id="normBar" hidden>
+        <button class="pri" id="btnSaveNorm">Salvează normă 2027</button>
+        <button class="link" id="btnDelNorm" hidden>Șterge norma și revino la rețeta din Excel</button>
+        <span class="small muted" id="normInfo"></span>
+      </div>
+    </div>
+
+    <div class="stack" id="calcOut"></div>
+  </div>
+</section>
+
+<!-- ============ NECESAR ============ -->
+<section class="view" id="v-necesar" hidden>
+  <h2>Necesar materii prime pentru comandă</h2>
+  <p class="lead">Adaugă produsele și cantitățile. Totalurile arată polistirenul pe tipuri (mc și blocuri), rășina pe tipuri (cu componenta lichidă), ambalajul, adezivul și costul complet al comenzii.</p>
+  <div class="panel stack" style="margin-bottom:18px">
+    <div class="toolbar">
+      <div class="search grow"><input id="nSearch" autocomplete="off" placeholder="Adaugă produs: cod sau denumire…"><div class="dd" id="nDD" hidden></div></div>
+      <input id="nQty" type="number" min="1" value="10" style="width:110px;flex:none" aria-label="Cantitate">
+      <button class="pri" id="nAdd">Adaugă</button>
+    </div>
+    <div class="toolbar">
+      <input id="ordName" class="grow" placeholder="Nume comandă (ex. Comanda Dedeman noiembrie)">
+      <button id="ordSave">Salvează comanda</button>
+      <select id="ordLoad" style="flex:0 1 240px"><option value="">Comenzi salvate…</option></select>
+      <button id="ordCsv">Export CSV</button>
+      <button id="ordClear">Golește lista</button>
+    </div>
+  </div>
+  <div id="necOut" class="stack"></div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="view" id="v-catalog" hidden>
+  <h2>Prețuri de NIR 2027</h2>
+  <p class="lead">Lista completă a produselor, cu costul de NIR și prețurile de listă recalculate automat la fiecare modificare din Parametri, Mijloace fixe sau din normele de consum salvate pe produs. Apasă pe un rând ca să deschizi produsul în calculator și să-i modifici consumurile.</p>
+  <div class="kpis" id="nirKpis" style="margin-bottom:12px"></div>
+  <div class="note info" id="nirParams" style="margin-bottom:12px"></div>
+  <div class="toolbar" style="margin-bottom:12px">
+    <input id="cQ" class="grow" placeholder="Caută cod sau denumire…">
+    <select id="cCat" style="flex:0 1 230px"></select>
+    <select id="cSales" style="flex:0 1 200px"><option value="">Toate produsele</option><option value="25">Cu vânzări 2025</option><option value="26">Cu vânzări 2026</option><option value="neg">Marjă negativă la prețul 2025</option><option value="norm">Cu normă 2027 modificată</option></select>
+    <select id="cSort" style="flex:0 1 200px"><option value="q">Sortare: vânzări</option><option value="nir">Sortare: cost NIR</option><option value="m">Sortare: marjă</option><option value="c">Sortare: cod</option><option value="dif">Sortare: creștere față de Dedeman 2025</option></select>
+    <button id="cCsv">Export listă CSV</button>
+  </div>
+  <div id="catSum" class="small muted" style="margin-bottom:8px"></div>
+  <div class="tw"><table id="catT"></table></div>
+  <div class="pager" id="catPager"></div>
+</section>
+
+<!-- ============ ANALIZA ============ -->
+<section class="view" id="v-analiza" hidden>
+  <h2>Structura costurilor și impactul scumpirilor</h2>
+  <p class="lead">Cifrele din foaia „concluzii mai 2026”: din ce se compune vânzarea de profile și dacă majorarea de preț acoperă creșterile de la furnizori.</p>
+  <div class="cards2" id="anStruct"></div>
+  <div class="panel stack" style="margin-top:18px">
+    <h3>Simulator: acoperă majorarea de preț creșterea materiilor prime?</h3>
+    <div class="row" id="simIn"></div>
+    <div id="simOut"></div>
+  </div>
+</section>
+
+<!-- ============ PARAMETRI ============ -->
+<section class="view" id="v-parametri" hidden>
+  <h2>Parametri, prețuri și baze de alocare</h2>
+  <p class="lead">Valorile implicite vin din macheta Excel. Modificările se aplică imediat în toate calculele; butonul „Salvează pentru echipă” le păstrează pentru toți cei care deschid platforma.</p>
+  <div class="toolbar" style="margin-bottom:16px">
+    <button class="pri" id="pSave">Salvează pentru echipă</button>
+    <button id="pReset">Revino la valorile din Excel</button>
+    <span class="small muted" id="pState"></span>
+  </div>
+  <div class="cards2" id="paramForms"></div>
+</section>
+
+<!-- ============ MIJLOACE FIXE ============ -->
+<section class="view" id="v-mijloace-fixe" hidden>
+  <h2>Mijloace fixe și amortizare</h2>
+  <p class="lead">Listează utilajele și echipamentele. Amortizarea anuală se adaugă la costurile indirecte și se repartizează pe produse după aceeași bază de alocare. Dacă amortizarea este deja inclusă în totalul costurilor indirecte din Excel, bifează opțiunea de mai jos ca să nu fie numărată de două ori.</p>
+  <div class="panel stack">
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mfIncl"> Amortizarea din listă este deja inclusă în costurile indirecte (doar informativ)</label>
+    <div class="tw"><table id="mfT"></table></div>
+    <div class="toolbar"><button id="mfAdd">Adaugă mijloc fix</button><button class="pri" id="mfSave">Salvează pentru echipă</button></div>
+    <div id="mfSum"></div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="data">__PRODUSE__</script>
+<script type="application/json" id="parametri">__PARAMETRI__</script>
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const BYCODE = new Map(DATA.map(p=>[p.c.toUpperCase(),p]));
+const $ = (s,el=document)=>el.querySelector(s);
+const fmt = (v,d=2)=> (v==null||!isFinite(v))?'–':v.toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const lei = (v,d=2)=> fmt(v,d)+' lei';
+const pct = (v,d=1)=> (v==null||!isFinite(v))?'–':(v*100).toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone = o=>JSON.parse(JSON.stringify(o));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600);}
+
+/* ---------------- default parameters (from the Excel workbook) ---------------- */
+const DEFAULTS = JSON.parse(document.getElementById('parametri').textContent).defaults;
+let PRM = clone(DEFAULTS);
+
+/* ---------------- recipe formulas (foaia „formula calcul”), dimensiuni în metri ---------------- */
+const F = {
+  r1:{n:'Rețeta 1 · Ancadrament / profil liniar',f:{L:'Lungime',W:'Înălțime (lățime) profil',G:'Grosime'},d:{L:2000,W:95,G:30},m:['NMC'],pt:'POLIA120',
+      poly:d=>(d.L+.002)*(d.W+.002)*(d.G+.002)*1.05, NMC:d=>(d.L*d.W+2*d.G*d.L)*0.005*1.5*1000,
+      fx:'poli = (L+0,002)(H+0,002)(G+0,002)·1,05\nrășină NMC = (L·H + 2·G·L)·0,005·1,5·1000'},
+  r2:{n:'Rețeta 2 · Coloană',f:{L:'Înălțime coloană',W:'Diametru',G:'Grosime (= diametru)'},d:{L:2000,W:200,G:200},m:['NMC','P'],pt:'POLIA120',
+      hint:'La coloane lățimea și grosimea sunt diametrul; formula adaugă singură 120 mm și 1% la înălțime.',
+      poly:d=>(d.L+.002+d.L*.01)*(d.W+.122)*(d.G+.122)*1.05,
+      NMC:d=>3.14*((d.W+2*d.G)/2)*d.L*2*0.005*1.5*1000, P:d=>1.4*(3.14*((d.W+2*d.G)/2)*d.L*2)*0.002*1.5*1000*2,
+      fx:'poli = (L+0,002+1%L)(D+0,122)(G+0,122)·1,05\nNMC = π·((D+2G)/2)·L·2·0,005·1,5·1000\nP = 1,4·π·((D+2G)/2)·L·2·0,002·1,5·1000·2'},
+  r3:{n:'Rețeta 3 · Coloană pe rotund',f:{L:'Înălțime',W:'Diametru',G:'Grosime (= diametru)',R:'Rază (½ diametru)'},d:{L:2000,W:200,G:200,R:100},m:['P'],pt:'POLIA120',
+      hint:'Raza este jumătate din diametru.',
+      poly:d=>(d.L+.002+d.L*.01)*(d.W+.122)*(d.G+.122)*1.05, P:d=>1.25*(2*3.14*(d.R+.03)*d.L)*0.002*1.5*1000,
+      fx:'poli = (L+0,002+1%L)(D+0,122)(G+0,122)·1,05\nP = 1,25·2π(R+0,03)·L·0,002·1,5·1000'},
+  r4:{n:'Rețeta 4 · Coloană pe drept',f:{L:'Înălțime',W:'Lățime',G:'Grosime'},d:{L:2000,W:200,G:200},m:['P'],pt:'POLIA120',
+      poly:d=>(d.L+.002+d.L*.01)*(d.W+.122)*(d.G+.122)*1.05, P:d=>1.25*2*d.L*(d.W+d.G)*0.002*1.5*1000,
+      fx:'poli = (L+0,002+1%L)(W+0,122)(G+0,122)·1,05\nP = 1,25·2·L·(W+G)·0,002·1,5·1000'},
+  r5:{n:'Rețeta 5 · Bază / capitel pe drept',f:{L:'Înălțime',W:'Lățime',G:'Grosime'},d:{L:300,W:300,G:300},m:['P'],pt:'POLIA120',
+      hint:'Formula adaugă 120 + 100 mm la lățime și grosime.',
+      poly:d=>(d.L+.002)*(d.W+.222)*(d.G+.222)*1.05, P:d=>2*2*(d.L*(d.W+d.G)+d.W*d.W*d.G)*0.002*1.5*1000,
+      fx:'poli = (L+0,002)(W+0,222)(G+0,222)·1,05\nP = 4·(L(W+G) + W²·G)·0,002·1,5·1000'},
+  r6:{n:'Rețeta 6 · Bază / capitel pe rotund',f:{L:'Înălțime',W:'Diametru',G:'Grosime',R:'Rază'},d:{L:300,W:300,G:300,R:150},m:['P'],pt:'POLIA120',
+      poly:d=>(d.L+.002)*(d.W+.222)*(d.G+.222)*1.05, P:d=>((d.L*4*d.R)+(0.05*d.L*8))*0.002*1.5*1000*2*1.4,
+      fx:'poli = (L+0,002)(D+0,222)(G+0,222)·1,05\nP = (4·L·R + 0,4·L)·0,002·1,5·1000·2·1,4'},
+  r7:{n:'Rețeta 7 · Pilastru',f:{L:'Lungime',W:'Lățime',G:'Grosime'},d:{L:2000,W:150,G:40},m:['NMC','P'],pt:'POLIA120',
+      poly:d=>(d.L+.002)*(d.W+.002)*(d.G+.002)*1.05, NMC:d=>(d.L*d.W+2*d.G*d.L)*0.005*1.5*1000, P:d=>1.25*(d.L*d.W+2*d.G*d.L)*0.002*1.5*1000,
+      fx:'poli = (L+0,002)(W+0,002)(G+0,002)·1,05\nNMC = (L·W+2G·L)·0,005·1,5·1000\nP = 1,25·(L·W+2G·L)·0,002·1,5·1000'},
+  r8:{n:'Rețeta 8 · Profil 3D / accent',f:{L:'Lungime',W:'Lățime',G:'Grosime'},d:{L:600,W:550,G:40},m:['P'],pt:'POLIA150',
+      poly:d=>(d.L+.002)*(d.W+.002)*(d.G+.152)*1.05, P:d=>2*(d.L*d.W+4*d.G*(d.L+d.L))*0.002*1.5*1000,
+      fx:'poli = (L+0,002)(W+0,002)(G+0,152)·1,05\nP = 2·(L·W + 8·G·L)·0,002·1,5·1000'},
+  r9:{n:'Rețeta 9 · Cheie boltă / capac gard / consolă',f:{L:'Lungime',W:'Lățime',G:'Grosime'},d:{L:490,W:390,G:70},m:['P'],pt:'POLIA120',
+      poly:d=>(d.L+.002)*(d.W+.002)*(d.G+.002)*1.05, P:d=>2*(d.L*d.W+4*d.G*(d.L+d.L))*0.002*1.5*1000,
+      fx:'poli = (L+0,002)(W+0,002)(G+0,002)·1,05\nP = 2·(L·W + 8·G·L)·0,002·1,5·1000'},
+  r10:{n:'Rețeta 10 · Arcadă (formulă generală)',f:{L:'Lățime arcadă',W:'Înălțime arcadă',G:'Grosime',R:'Înălțime profil'},d:{L:2200,W:700,G:40,R:175},m:['P'],pt:'POLIA150',
+      hint:'La arcade se folosește întotdeauna EPS150.',
+      poly:d=>(d.L+.002+2*d.R)*(d.W+.002+d.R)*(d.G+.002+.015)*1.05, P:d=>(d.L+.002+2*d.R)*1.57*0.002*1.5*1000,
+      fx:'poli = (L+0,002+2R)(H+0,002+R)(G+0,017)·1,05\nP = (L+0,002+2R)·1,57·0,002·1,5·1000'},
+  na:{n:'Arcadă din profil NA (metoda practică)',f:{L:'Lățime arcadă',W:'Înălțime arcadă',R:'H profil NA',G:'Grosime profil NA'},d:{L:1600,W:800,R:95,G:30},m:['P'],pt:'POLIA150',
+      hint:'Exemplul din Excel: arcadă din NA105 175×40, dimensiuni 2200×700. Grosimea primește 15 mm toleranță de tăiere; rășina = mc / 0,02.',
+      poly:d=>(d.L+2*d.R)*(d.W+d.R)*(d.G+.015), P:d=>(d.L+2*d.R)*(d.W+d.R)*(d.G+.015)/0.02,
+      fx:'poli = (L+2h)(H+h)(g+0,015)\nP (kg) = mc / 0,02'},
+  r11:{n:'Rețeta 11 · Colțar',f:{L:'Lungime',W:'Lățime',G:'Grosime'},d:{L:500,W:250,G:30},m:['P'],pt:'POLIA120',
+      poly:d=>2.4/(Math.max(1,Math.floor(2/(d.W*Math.SQRT2)))*21), P:d=>1.25*((2*d.W*d.L+2*d.G*d.L+4*d.W*d.G)*0.002*1000*1.5*1.05),
+      fx:'poli = 2,4 / (INT(2/(W·√2))·21)\nP = 1,25·(2WL+2GL+4WG)·0,002·1000·1,5·1,05'}
+};
+
+/* ---------------- cost engine ---------------- */
+function amortAnual(){return (PRM.assets||[]).reduce((s,a)=>s+((+a.val||0)/Math.max(1,+a.ani||1))*((a.aloc==null?100:+a.aloc)/100),0);}
+function rates(){
+  const P=PRM.pools[PRM.period]; const sc=PRM.sc26;
+  let labProf=P.sal-P.labRes-P.labAd;
+  let ind=(P.indTot-P.sal)*(1-P.adShare);
+  const am = PRM.assetsIncl?0:amortAnual()*(P.months/12);
+  ind+=am;
+  const labF = sc.on?1+sc.lab:1, indF = sc.on?(1-sc.ts)*(1+(+sc.ind||0))+sc.ts*(1+sc.ti):1;
+  labProf*=labF; ind*=indF;
+  return {labProf,ind,am,labF,indF,
+    kg:{lab:labProf/P.kg,ind:ind/P.kg},
+    sales:{lab:labProf/P.sales,ind:ind/P.sales},
+    mp:{lab:labProf/P.mp,ind:ind/P.mp}};
+}
+let R = rates();
+function polyPrice(pt){return (PRM.poly[pt]||PRM.poly.POLIA120).p;}
+function compute(spec, driverOverride){
+  const drv=driverOverride||PRM.driver;
+  const pt=spec.pt||'POLIA120', mc=+spec.mc||0;
+  const adj=1+(+PRM.mpAdj||0);
+  const res=(spec.res||[]).filter(r=>r.t&&r.kg>0);
+  const mpPoly=mc*polyPrice(pt)*adj;
+  const mpRes=res.reduce((s,r)=>s+r.kg*PRM.res[r.t].p,0)*adj;
+  const mpCut=(+spec.cb||0)*(+PRM.cutie||0)*adj;
+  const mpAd=(+spec.gr||0)/1000*(+PRM.adeziv||0)*adj;
+  const mpEx=(+spec.extra||0);
+  const mp=mpPoly+mpRes+mpCut+mpAd+mpEx;
+  const kgRes=res.reduce((s,r)=>s+r.kg,0);
+  const kgPoly=mc*((PRM.poly[pt]||{}).dens||20);
+  const weight=kgRes+kgPoly;
+  const labRes=res.reduce((s,r)=>s+r.kg*PRM.res[r.t].lab,0)*R.labF;
+  let base, used=drv, fallback=false;
+  if(drv==='sales'){ if(spec.price>0) base=spec.price; else {used='kg';fallback=true;} }
+  if(used==='kg') base=weight;
+  if(used==='mp') base=mp;
+  const labProf=base*R[used].lab, ind=base*R[used].ind;
+  const lab=labRes+labProf, nir=mp+lab+ind;
+  return {pt,mc,res,mpPoly,mpRes,mpCut,mpAd,mpEx,mp,kgRes,kgPoly,weight,labRes,labProf,lab,ind,nir,used,fallback};
+}
+function prices(nir){
+  const p=PRM.price; const nnn=nir*(1+p.ac)*(1+p.infl);
+  return {nnn, dd:nnn/(1-p.dd), hb:nnn/(1-p.hb), ax:nnn/(1-p.ax)};
+}
+let NORM={};
+function specFromProduct(p){
+  const avg = p.q25? p.v25/p.q25 : (p.q26&&p.v26? p.v26/p.q26 : null);
+  const s={key:p.c,name:p.c+(p.d?' · '+p.d:''),pt:p.pt||'POLIA120',mc:p.mc||0,res:p.rt?[{t:p.rt,kg:p.kr||0}]:[],cb:p.cb||0,gr:p.gr||0,extra:0,price:avg?Math.round(avg*100)/100:null};
+  const n=NORM[p.c.toUpperCase()];
+  if(n){s.pt=n.pt||s.pt; s.mc=+n.mc||0; s.res=n.rt?[{t:n.rt,kg:+n.kr||0}]:[]; s.cb=+n.cb||0; s.gr=+n.gr||0; s.extra=+n.extra||0; if(n.price!=null&&n.price!=='') s.price=+n.price; s.norm=true;}
+  return s;
+}
+function recipeSpec(p){const n=NORM[p.c.toUpperCase()]; delete NORM[p.c.toUpperCase()]; const s=specFromProduct(p); if(n) NORM[p.c.toUpperCase()]=n; return s;}
+function category(p){
+  if(p.sd) return p.sd;
+  const d=(p.d||'').toLowerCase(), c=p.c.toUpperCase();
+  if(c.startsWith('NKAR')||d.includes('arcad')) return 'ARCADE CUSTOM (comenzi)';
+  if(c.startsWith('NK')) return 'CUSTOM (comenzi)';
+  return 'ALTE PRODUSE';
+}
+
+/* ---------------- product search ---------------- */
+function searchProducts(q,limit=30){
+  q=q.trim().toUpperCase(); if(!q) return [];
+  const out=[];
+  for(const p of DATA){ if(p.c.toUpperCase().startsWith(q)){out.push(p); if(out.length>=limit) return out;} }
+  for(const p of DATA){ if(out.includes(p)) continue; if(p.c.toUpperCase().includes(q)||(p.d||'').toUpperCase().includes(q)){out.push(p); if(out.length>=limit) break;} }
+  return out;
+}
+function wireSearch(input,dd,onPick){
+  let items=[],act=-1;
+  function render(){
+    if(!items.length){dd.hidden=true;return;}
+    dd.innerHTML=items.map((p,i)=>`<button type="button" data-i="${i}" class="${i===act?'act':''}"><span class="code">${esc(p.c)}</span><span class="desc">${esc(p.d||category(p))}</span></button>`).join('');
+    dd.hidden=false;
+  }
+  input.addEventListener('input',()=>{items=searchProducts(input.value);act=-1;render();});
+  input.addEventListener('keydown',e=>{
+    if(dd.hidden) return;
+    if(e.key==='ArrowDown'){act=Math.min(items.length-1,act+1);render();e.preventDefault();}
+    else if(e.key==='ArrowUp'){act=Math.max(0,act-1);render();e.preventDefault();}
+    else if(e.key==='Enter'){const p=items[act<0?0:act]; if(p){onPick(p);dd.hidden=true;} e.preventDefault();}
+    else if(e.key==='Escape'){dd.hidden=true;}
+  });
+  dd.addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();onPick(items[+b.dataset.i]);dd.hidden=true;});
+  input.addEventListener('blur',()=>setTimeout(()=>dd.hidden=true,150));
+}
+
+/* ================= CALCULATOR ================= */
+const C = {mode:'db', prod:null, spec:null};
+function fillSelect(sel,opts,val){sel.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''); if(val!=null) sel.value=val;}
+fillSelect($('#iPt'),Object.entries(DEFAULTS.poly).map(([k,v])=>[k,v.n+' ('+k+')']));
+fillSelect($('#fRet'),Object.entries(F).map(([k,v])=>[k,v.n]));
+
+function setInputsFromSpec(s){
+  $('#iPt').value=s.pt||'POLIA120'; $('#iMc').value=+(+s.mc||0).toFixed(5);
+  const r=(s.res||[])[0]; $('#iRt').value=r?r.t:''; $('#iKr').value=r?+(+r.kg).toFixed(3):0;
+  $('#iCb').value=+(+s.cb||0).toFixed(4); $('#iGr').value=+s.gr||0; $('#iEx').value=+s.extra||0;
+  $('#iPrice').value=s.price!=null?s.price:'';
+}
+function specFromInputs(){
+  const rt=$('#iRt').value, kr=+$('#iKr').value||0;
+  const base=C.spec||{};
+  return {key:base.key,name:base.name||($('#fName').value||'Produs nou'),def:base.def,pt:$('#iPt').value,mc:+$('#iMc').value||0,res:rt?[{t:rt,kg:kr}]:[],cb:+$('#iCb').value||0,gr:+$('#iGr').value||0,extra:+$('#iEx').value||0,price:$('#iPrice').value===''?null:+$('#iPrice').value};
+}
+function pickProduct(p){
+  if(!p) return;
+  C.prod=p; C.spec=specFromProduct(p); $('#pSearch').value=p.c;
+  setInputsFromSpec(C.spec); renderProdInfo(); $('#btnResetRec').hidden=false; renderNormBar(); renderCalc();
+}
+function renderNormBar(){
+  const show=C.mode==='db'&&!!C.prod; $('#normBar').hidden=!show; if(!show) return;
+  const has=!!NORM[C.prod.c.toUpperCase()];
+  $('#btnDelNorm').hidden=!has;
+  $('#normInfo').textContent=has?'Produsul are normă 2027 salvată; lista de prețuri o folosește.':'Modifică consumurile sau prețul de referință și salvează-le ca normă: lista de prețuri NIR 2027 se actualizează automat.';
+}
+function normId(code){return 'n'+Array.from(new TextEncoder().encode(code.toUpperCase())).map(b=>b.toString(16).padStart(2,'0')).join('');}
+function saveLocalNorm(){try{localStorage.setItem('adro_norm',JSON.stringify(NORM));}catch(e){}}
+function normsChanged(){CAT.ver++; if(C.prod&&C.mode==='db'){renderProdInfo();renderNormBar();} renderNec(); if(!$('#v-catalog').hidden) renderCatalog();}
+$('#btnSaveNorm').onclick=async()=>{
+  if(!C.prod) return; const s=specFromInputs(); const r=(s.res||[])[0];
+  const n={code:C.prod.c,pt:s.pt,mc:s.mc,rt:r?r.t:'',kr:r?r.kg:0,cb:s.cb,gr:s.gr,extra:s.extra,price:s.price,at:Date.now()};
+  if(DB){ if(!canEdit){toast('Doar editorii platformei pot salva norme pentru echipă.');return;}
+    try{await DB.doc('normative/'+normId(C.prod.c)).set(n);}catch(e){toast('Nu am putut salva norma.');return;} }
+  NORM[C.prod.c.toUpperCase()]=n; if(!DB) saveLocalNorm(); C.spec=specFromProduct(C.prod); normsChanged(); toast('Norma 2027 pentru '+C.prod.c+' a fost salvată.');
+};
+$('#btnDelNorm').onclick=async()=>{
+  if(!C.prod) return; const k=C.prod.c.toUpperCase();
+  if(DB){ if(!canEdit){toast('Doar editorii platformei pot șterge norme.');return;} try{await DB.doc('normative/'+normId(C.prod.c)).delete();}catch(e){toast('Nu am putut șterge norma.');return;} }
+  delete NORM[k]; if(!DB) saveLocalNorm(); pickProduct(C.prod); normsChanged(); toast('Norma a fost ștearsă; produsul folosește din nou rețeta din Excel.');
+};
+function renderProdInfo(){
+  const p=C.prod; if(!p){$('#pInfo').innerHTML='';$('#formulaAlt').innerHTML='';return;}
+  const chips=[`<span class="chip gold">${esc(category(p))}</span>`];
+  if(p.st) chips.push(`<span class="chip">${esc(p.st)}</span>`);
+  if(p.tr) chips.push(`<span class="chip">Rețeta ${p.tr}</span>`);
+  if(NORM[p.c.toUpperCase()]) chips.push(`<span class="chip gold">normă 2027 modificată</span>`);
+  if(p.q25) chips.push(`<span class="chip ok">${fmt(p.q25,0)} buc vândute 2025</span>`);
+  if(p.q26) chips.push(`<span class="chip ok">${fmt(p.q26,0)} buc ian–mai 2026</span>`);
+  $('#pInfo').innerHTML=`<div style="color:var(--fg);font-weight:500;margin-bottom:4px">${esc(p.c)} ${p.d?'· '+esc(p.d):''}</div><div class="row" style="gap:6px">${chips.join(' ')}</div>`+(p.dim?`<div style="margin-top:6px">Dimensiuni: ${p.dim.join(' × ')} mm</div>`:'')+(p.w25?`<div>Cost materiale înregistrat 2025: <span class="num">${lei(p.w25)}</span>/buc</div>`:'');
+  // formula alternative for linear profiles with dims
+  if(p.dim && (p.tr===1||!p.tr) && /ANCADRAMENT|PROFIL|CORNIS|SOLBANC/i.test((p.sd||'')+(p.tp||'')+(p.sc||''))){
+    const [h,w,l]=p.dim.map(x=>x/1000); const d={L:l,W:h,G:w};
+    const mc=F.r1.poly(d), kg=F.r1.NMC(d);
+    $('#formulaAlt').innerHTML=`<div class="note info">Consum teoretic cu formula Rețetei 1: <b class="num">${fmt(mc,4)} mc</b> polistiren și <b class="num">${fmt(kg,2)} kg</b> rășină NMC (rețeta de producție: ${fmt(p.mc||0,4)} mc, ${fmt(p.kr||0,2)} kg). <button class="link" id="useF">Folosește formula</button></div>`;
+    $('#useF').onclick=()=>{$('#iMc').value=+mc.toFixed(5);$('#iRt').value='NMC';$('#iKr').value=+kg.toFixed(3);renderCalc();};
+  } else $('#formulaAlt').innerHTML='';
+}
+function renderFDims(){
+  const k=$('#fRet').value, r=F[k];
+  $('#fDims').innerHTML=Object.entries(r.f).map(([key,lab])=>`<label class="f">${esc(lab)} (mm)<input type="number" min="0" step="1" id="fd_${key}" value="${r.d[key]}"></label>`).join('');
+  $('#fHint').innerHTML=(r.hint?esc(r.hint)+'<br>':'')+`<details><summary>Formula din Excel</summary><div class="formula">${esc(r.fx)}</div></details>`;
+  $('#fMethodWrap').hidden=r.m.length<2; $('#fMethod').value=r.m[0];
+  $('#iPt').value=r.pt;
+  $('#fDims').querySelectorAll('input').forEach(i=>i.addEventListener('input',applyFormula));
+  applyFormula();
+}
+function applyFormula(){
+  const k=$('#fRet').value, r=F[k]; const d={};
+  for(const key of Object.keys(r.f)) d[key]=(+($('#fd_'+key)||{}).value||0)/1000;
+  if(k==='r2'||k==='r4'){} // as entered
+  const m=r.m.length>1?$('#fMethod').value:r.m[0];
+  const mc=r.poly(d), kg=r[m](d);
+  const dimsTxt=Object.keys(r.f).map(x=>Math.round(d[x]*1000)).join('×');
+  C.spec={name:($('#fName').value||r.n.replace(/^Rețeta \d+ · /,'')+' '+dimsTxt),def:{mode:'f',r:k,d,m},pt:$('#iPt').value,mc,res:[{t:m,kg}],cb:+$('#iCb').value||0,gr:+$('#iGr').value||0,extra:+$('#iEx').value||0,price:$('#iPrice').value===''?null:+$('#iPrice').value};
+  $('#iMc').value=+mc.toFixed(5); $('#iRt').value=m; $('#iKr').value=+kg.toFixed(3);
+  renderCalc();
+}
+function setMode(m){
+  C.mode=m; $('#modeDb').setAttribute('aria-pressed',m==='db'); $('#modeF').setAttribute('aria-pressed',m==='f');
+  $('#dbBox').hidden=m!=='db'; $('#fBox').hidden=m!=='f'; $('#btnResetRec').hidden=m!=='db'||!C.prod; $('#normBar').hidden=m!=='db'||!C.prod;
+  if(m==='f'){C.prod=null; $('#iPrice').value=''; $('#iCb').value=0; $('#iGr').value=0; $('#iEx').value=0; renderFDims();} else if(C.prod) pickProduct(C.prod); else renderCalc();
+}
+$('#modeDb').onclick=()=>setMode('db'); $('#modeF').onclick=()=>setMode('f');
+$('#fRet').onchange=renderFDims; $('#fMethod').onchange=applyFormula; $('#fName').oninput=()=>{if(C.spec)C.spec.name=$('#fName').value||C.spec.name;};
+['iPt','iMc','iRt','iKr','iCb','iGr','iEx','iQty','iPrice'].forEach(id=>$('#'+id).addEventListener('input',renderCalc));
+$('#btnResetRec').onclick=()=>{if(C.prod)pickProduct(C.prod);};
+wireSearch($('#pSearch'),$('#pDD'),pickProduct);
+
+function segBar(parts,total){
+  return `<div class="bar" role="img" aria-label="Structura costului">${parts.filter(p=>p.v>0).map(p=>`<div style="width:${(p.v/total*100).toFixed(2)}%;background:var(${p.c})" title="${esc(p.n)}: ${lei(p.v)} (${pct(p.v/total)})"></div>`).join('')}</div>
+  <div class="legend">${parts.filter(p=>p.v>0).map(p=>`<span><i style="background:var(${p.c})"></i>${esc(p.n)} ${pct(p.v/total,0)}</span>`).join('')}</div>`;
+}
+function costParts(r){
+  const parts=[{n:'Polistiren',v:r.mpPoly,c:'--c-poly',g:'mp'}];
+  r.res.forEach(x=>parts.push({n:PRM.res[x.t].n,v:x.kg*PRM.res[x.t].p*(1+(+PRM.mpAdj||0)),c:'--c-res',g:'mp'}));
+  parts.push({n:'Ambalaj (cutii)',v:r.mpCut,c:'--c-amb',g:'mp'},{n:'Adeziv',v:r.mpAd,c:'--c-ad',g:'mp'},{n:'Alte materiale',v:r.mpEx,c:'--c-ad',g:'mp'},
+    {n:'Manoperă producție rășină',v:r.labRes,c:'--c-labr',g:'lab'},{n:'Manoperă fasonare profil',v:r.labProf,c:'--c-labp',g:'lab'},{n:'Costuri indirecte + amortizare',v:r.ind,c:'--c-ind',g:'ind'});
+  return parts;
+}
+const DRV={kg:'per kg produs finit',sales:'pe valoarea vânzării',mp:'proporțional cu materiile prime'};
+function renderCalc(){
+  const out=$('#calcOut');
+  if(C.mode==='db'&&!C.prod){
+    out.innerHTML=`<div class="panel empty">Caută un produs în stânga (cod sau denumire) sau treci pe „Produs nou (formulă)” ca să calculezi un produs care nu are încă rețetă.</div>`;return;
+  }
+  const s=specFromInputs(); if(C.mode==='f'&&C.spec){s.name=$('#fName').value||C.spec.name;s.def=C.spec.def;}
+  C.cur=s;
+  const r=compute(s), qty=Math.max(1,+$('#iQty').value||1);
+  const nr=compute({...s,res:[]});
+  const pr=prices(r.nir);
+  const parts=costParts(r);
+  const resCost=r.nir-nr.nir;
+  const priceRef=s.price;
+  const marg=priceRef>0?(priceRef-r.nir)/priceRef:null;
+  const p=C.prod;
+  let html='';
+  html+=`<div class="kpis">
+    <div class="kpi main"><div class="k">Cost NIR / buc</div><div class="v">${fmt(r.nir)} <small>lei</small></div><div class="s">${qty>1?'total '+lei(r.nir*qty,0):'fără TVA'}</div></div>
+    <div class="kpi"><div class="k">Materii prime</div><div class="v">${fmt(r.mp)} <small>lei</small></div><div class="s">${pct(r.mp/r.nir)} din cost</div></div>
+    <div class="kpi"><div class="k">Manoperă</div><div class="v">${fmt(r.lab)} <small>lei</small></div><div class="s">${pct(r.lab/r.nir)} din cost</div></div>
+    <div class="kpi"><div class="k">Indirecte</div><div class="v">${fmt(r.ind)} <small>lei</small></div><div class="s">${pct(r.ind/r.nir)} din cost</div></div>
+  </div>`;
+  if(r.fallback) html+=`<div class="note">Baza de alocare este „pe valoarea vânzării”, dar produsul nu are preț de referință. Am alocat manopera și indirectele per kg; completează prețul ca să folosești metoda din Excel.</div>`;
+  html+=`<div class="panel stack"><h3>Structura costului de NIR</h3>${segBar(parts,r.nir)}
+  <div class="tw" style="border:none"><table><thead><tr><th>Element de cost</th><th class="r">Consum / buc</th><th class="r">Lei / buc</th><th class="r">% din MP</th><th class="r">% din NIR</th><th class="r">Total ${fmt(qty,0)} buc</th></tr></thead><tbody>`;
+  const cons={'Polistiren':fmt(r.mc,4)+' mc','Ambalaj (cutii)':fmt(+s.cb||0,3)+' cutii','Adeziv':fmt(+s.gr||0,0)+' g'};
+  r.res.forEach(x=>cons[PRM.res[x.t].n]=fmt(x.kg,2)+' kg');
+  r.res.forEach(x=>cons['Manoperă producție rășină']=fmt(PRM.res[x.t].lab*R.labF,4)+' lei/kg');
+  cons['Manoperă fasonare profil']=r.used==='kg'?fmt(R.kg.lab,3)+' lei/kg':r.used==='sales'?pct(R.sales.lab)+' din preț':pct(R.mp.lab)+' din MP';
+  cons['Costuri indirecte + amortizare']=r.used==='kg'?fmt(R.kg.ind,3)+' lei/kg':r.used==='sales'?pct(R.sales.ind)+' din preț':pct(R.mp.ind)+' din MP';
+  let lastG='';
+  for(const x of parts){ if(x.v<=0&&!['Polistiren'].includes(x.n)) continue;
+    if(x.g!==lastG){ if(lastG==='mp') html+=`<tr class="sub"><td>Subtotal materii prime</td><td></td><td class="r num">${fmt(r.mp)}</td><td class="r num">100%</td><td class="r num">${pct(r.mp/r.nir)}</td><td class="r num">${fmt(r.mp*qty)}</td></tr>`; lastG=x.g;}
+    html+=`<tr><td><span class="sw" style="background:var(${x.c})"></span>${esc(x.n)}</td><td class="r num">${cons[x.n]||''}</td><td class="r num">${fmt(x.v)}</td><td class="r num">${x.g==='mp'?pct(x.v/r.mp):''}</td><td class="r num">${pct(x.v/r.nir)}</td><td class="r num">${fmt(x.v*qty)}</td></tr>`;
+  }
+  html+=`<tr class="tot"><td>Cost NIR</td><td class="r num">${fmt(r.weight,2)} kg/buc</td><td class="r num">${fmt(r.nir)}</td><td></td><td class="r num">100%</td><td class="r num">${fmt(r.nir*qty)}</td></tr></tbody></table></div>
+  <div class="small muted">Alocare manoperă și indirecte: ${DRV[r.used]} · bază ${esc(PRM.pools[PRM.period].n)}${PRM.sc26.on?' · ajustări aplicate (manoperă +'+pct(PRM.sc26.lab,0)+', indirecte +'+pct(PRM.sc26.ind||0,0)+', transport +'+pct(PRM.sc26.ti,0)+')':''}</div></div>`;
+
+  html+=`<div class="cards2">
+   <div class="panel stack"><h3>Cu rășină vs fără rășină</h3>
+    <div class="vs"><div class="side with"><div class="small muted">Produs finit, cu rășină</div><div class="big">${fmt(r.nir)} lei</div><div class="small muted">MP ${fmt(r.mp)} · ${fmt(r.weight,2)} kg</div></div>
+    <div class="side"><div class="small muted">Doar miez polistiren</div><div class="big">${fmt(nr.nir)} lei</div><div class="small muted">MP ${fmt(nr.mp)} · ${fmt(nr.weight,2)} kg</div></div></div>
+    <div class="small">Rășina adaugă <b class="num">${lei(resCost)}</b> pe bucată (${pct(resCost/r.nir)} din cost): material ${lei(r.mpRes)}, manoperă ${lei(r.labRes+(r.labProf-nr.labProf))}, indirecte ${lei(r.ind-nr.ind)}.</div>
+   </div>
+   <div class="panel stack"><h3>Necesar pentru ${fmt(qty,0)} buc</h3>
+    <dl class="mini">
+     <dt>${esc((PRM.poly[r.pt]||{}).n||r.pt)}</dt><dd>${fmt(r.mc*qty,3)} mc · ${fmt(r.mc*qty/PRM.blocMc,2)} blocuri</dd>
+     ${r.res.map(x=>`<dt>${esc(PRM.res[x.t].n)}</dt><dd>${fmt(x.kg*qty,2)} kg</dd><dt class="small">din care rășină lichidă (${pct(PRM.liq,0)})</dt><dd class="small">${fmt(x.kg*qty*PRM.liq,2)} kg</dd>`).join('')}
+     <dt>Cutii</dt><dd>${fmt((+s.cb||0)*qty,2)} buc</dd>
+     <dt>Adeziv</dt><dd>${fmt((+s.gr||0)*qty/1000,2)} kg</dd>
+     <dt>Greutate produse</dt><dd>${fmt(r.weight*qty,1)} kg</dd>
+    </dl>
+   </div></div>`;
+
+  // prices
+  const rows=[['Preț vânzare NNN (adaos '+pct(PRM.price.ac,0)+' + inflație '+pct(PRM.price.infl,0)+')',pr.nnn,priceRef],
+    ['Preț listă Dedeman (taxe + retur '+pct(PRM.price.dd,0)+')',pr.dd,p&&p.pDD],
+    ['Preț listă Hornbach (taxe '+pct(PRM.price.hb,0)+')',pr.hb,p&&p.pHB],
+    ['Preț listă Altex (taxe '+pct(PRM.price.ax,0)+')',pr.ax,p&&p.pAX]];
+  html+=`<div class="panel stack"><h3>Prețuri recomandate din costul de NIR</h3><div class="tw" style="border:none"><table><thead><tr><th>Canal</th><th class="r">Preț recomandat</th><th class="r">Preț actual 2025</th><th class="r">Diferență</th><th class="r">Marjă la prețul actual</th></tr></thead><tbody>`;
+  for(const [n,v,act] of rows){
+    const m=act>0?(act-r.nir)/act:null;
+    html+=`<tr><td>${esc(n)}</td><td class="r num">${fmt(v)}</td><td class="r num">${act>0?fmt(act):'–'}</td><td class="r num">${act>0?pct(v/act-1):'–'}</td><td class="r">${m==null?'–':`<span class="chip ${m<0?'bad':m<0.15?'warn':'ok'}">${pct(m)}</span>`}</td></tr>`;
+  }
+  html+=`</tbody></table></div>${marg!=null?`<div class="small">La prețul de referință ${lei(priceRef)}, marja peste costul de NIR este <b>${pct(marg)}</b> (${lei(priceRef-r.nir)}/buc).</div>`:''}</div>`;
+
+  // allocation comparison
+  const cmp=['kg','sales','mp'].map(d=>{const x=compute(s,d);return [d,x];});
+  html+=`<div class="panel stack"><h3>Cum se schimbă costul după baza de alocare</h3><div class="tw" style="border:none"><table><thead><tr><th>Bază de alocare</th><th class="r">Manoperă</th><th class="r">Indirecte</th><th class="r">Cost NIR</th></tr></thead><tbody>
+   ${cmp.map(([d,x])=>`<tr${d===PRM.driver?' style="font-weight:500"':''}><td>${DRV[d]}${d===PRM.driver?' <span class="chip gold">activă</span>':''}${x.fallback?' <span class="chip warn">fără preț → per kg</span>':''}</td><td class="r num">${fmt(x.lab)}</td><td class="r num">${fmt(x.ind)}</td><td class="r num">${fmt(x.nir)}</td></tr>`).join('')}
+   </tbody></table></div><div class="small muted">Metoda din Excel (REEVALUARE PREȚ) alocă pe valoarea vânzării. Pentru produse noi fără preț, alocarea per kg este cea mai stabilă. Schimbi baza în Parametri.</div></div>`;
+  out.innerHTML=html;
+}
+$('#btnAddNec').onclick=()=>{ if(!C.cur){toast('Alege mai întâi un produs.');return;} const q=Math.max(1,+$('#iQty').value||1); NEC.lines.push({spec:clone(C.cur),q}); saveLocalNec(); renderNec(); toast('Adăugat în necesar: '+fmt(q,0)+' buc'); };
+$('#btnSaveCalc').onclick=saveCalc;
+
+/* ================= NECESAR ================= */
+const NEC={lines:[]};
+function saveLocalNec(){try{localStorage.setItem('adro_nec',JSON.stringify(NEC.lines));}catch(e){}}
+function loadLocalNec(){try{const x=JSON.parse(localStorage.getItem('adro_nec')||'null');if(Array.isArray(x))return x;}catch(e){} return null;}
+wireSearch($('#nSearch'),$('#nDD'),p=>{NEC.pick=p;$('#nSearch').value=p.c+(p.d?' · '+p.d:'');});
+$('#nAdd').onclick=()=>{
+  let p=NEC.pick; if(!p){const r=searchProducts($('#nSearch').value,1);p=r[0];}
+  if(!p){toast('Nu am găsit produsul.');return;}
+  NEC.lines.push({spec:specFromProduct(p),q:Math.max(1,+$('#nQty').value||1)}); NEC.pick=null; $('#nSearch').value=''; saveLocalNec(); renderNec();
+};
+$('#ordClear').onclick=()=>{NEC.lines=[];NEC.example=false;saveLocalNec();renderNec();};
+function necTotals(){
+  const T={poly:{},res:{},cb:0,gr:0,kg:0,mp:0,lab:0,ind:0,nir:0,mpPoly:0,mpRes:0,mpOther:0,lines:[]};
+  for(const l of NEC.lines){
+    const r=compute(l.spec), q=+l.q||0;
+    T.lines.push({l,r,q});
+    T.poly[r.pt]=(T.poly[r.pt]||0)+r.mc*q;
+    r.res.forEach(x=>T.res[x.t]=(T.res[x.t]||0)+x.kg*q);
+    T.cb+=(+l.spec.cb||0)*q; T.gr+=(+l.spec.gr||0)*q; T.kg+=r.weight*q;
+    T.mp+=r.mp*q; T.lab+=r.lab*q; T.ind+=r.ind*q; T.nir+=r.nir*q; T.mpPoly+=r.mpPoly*q; T.mpRes+=r.mpRes*q; T.mpOther+=(r.mpCut+r.mpAd+r.mpEx)*q;
+  }
+  return T;
+}
+function renderNec(){
+  const out=$('#necOut');
+  if(!NEC.lines.length){out.innerHTML=`<div class="panel empty">Lista e goală. Caută un produs mai sus și apasă „Adaugă”, sau trimite produsul din Calculator cu „Adaugă în necesar”.</div>`;return;}
+  const T=necTotals();
+  let h='';
+  if(NEC.example) h+=`<div class="note info">Exemplu de comandă cu produse reale din catalog, ca să vezi cum arată calculul. Apasă „Golește lista” și adaugă comanda ta.</div>`;
+  h+=`<div class="kpis">
+   <div class="kpi main"><div class="k">Cost NIR comandă</div><div class="v">${fmt(T.nir,0)} <small>lei</small></div><div class="s">${NEC.lines.length} poziții</div></div>
+   <div class="kpi"><div class="k">Materii prime</div><div class="v">${fmt(T.mp,0)} <small>lei</small></div><div class="s">${pct(T.mp/T.nir)}</div></div>
+   <div class="kpi"><div class="k">Manoperă</div><div class="v">${fmt(T.lab,0)} <small>lei</small></div><div class="s">${pct(T.lab/T.nir)}</div></div>
+   <div class="kpi"><div class="k">Indirecte</div><div class="v">${fmt(T.ind,0)} <small>lei</small></div><div class="s">${pct(T.ind/T.nir)}</div></div></div>`;
+  h+=`<div class="cards3">
+   <div class="panel"><h3>Polistiren</h3><dl class="mini">${Object.entries(T.poly).map(([k,v])=>`<dt>${esc(PRM.poly[k]?PRM.poly[k].n:k)}</dt><dd>${fmt(v,3)} mc</dd><dt class="small">blocuri (${fmt(PRM.blocMc,2)} mc)</dt><dd class="small">${fmt(v/PRM.blocMc,2)}</dd><dt class="small">valoare</dt><dd class="small">${lei(v*polyPrice(k)*(1+(+PRM.mpAdj||0)),0)}</dd>`).join('')}</dl></div>
+   <div class="panel"><h3>Rășină</h3><dl class="mini">${Object.keys(T.res).length?Object.entries(T.res).map(([k,v])=>`<dt>${esc(PRM.res[k].n)}</dt><dd>${fmt(v,1)} kg</dd><dt class="small">rășină lichidă ${pct(PRM.liq,0)}</dt><dd class="small">${fmt(v*PRM.liq,1)} kg</dd><dt class="small">valoare</dt><dd class="small">${lei(v*PRM.res[k].p*(1+(+PRM.mpAdj||0)),0)}</dd>`).join(''):'<dt>fără rășină</dt><dd>–</dd>'}</dl></div>
+   <div class="panel"><h3>Ambalaj și altele</h3><dl class="mini"><dt>Cutii</dt><dd>${fmt(T.cb,1)} buc</dd><dt>Adeziv</dt><dd>${fmt(T.gr/1000,2)} kg</dd><dt>Greutate totală</dt><dd>${fmt(T.kg,0)} kg</dd><dt>Valoare ambalaj + altele</dt><dd>${lei(T.mpOther,0)}</dd></dl></div></div>`;
+  h+=`<div class="tw"><table><thead><tr><th>Produs</th><th class="r">Cant.</th><th>Polistiren</th><th class="r">mc total</th><th>Rășină</th><th class="r">kg total</th><th class="r">NIR / buc</th><th class="r">NIR total</th><th></th></tr></thead><tbody>
+   ${T.lines.map(({l,r,q},i)=>`<tr><td style="max-width:320px">${esc(l.spec.name)}</td><td class="r"><input type="number" min="0" value="${q}" data-q="${i}" style="width:84px" aria-label="Cantitate"></td><td><span class="chip">${esc(r.pt.replace('POLI',''))}</span></td><td class="r num">${fmt(r.mc*q,3)}</td><td>${r.res.map(x=>`<span class="chip gold">${x.t}</span>`).join(' ')||'–'}</td><td class="r num">${fmt(r.kgRes*q,2)}</td><td class="r num">${fmt(r.nir)}</td><td class="r num">${fmt(r.nir*q)}</td><td><button class="link" data-del="${i}" aria-label="Șterge">Șterge</button></td></tr>`).join('')}
+   <tr class="tot"><td>Total</td><td class="r num">${fmt(T.lines.reduce((s,x)=>s+x.q,0),0)}</td><td></td><td class="r num">${fmt(Object.values(T.poly).reduce((a,b)=>a+b,0),3)}</td><td></td><td class="r num">${fmt(Object.values(T.res).reduce((a,b)=>a+b,0),1)}</td><td></td><td class="r num">${fmt(T.nir)}</td><td></td></tr></tbody></table></div>`;
+  out.innerHTML=h;
+  out.querySelectorAll('[data-q]').forEach(inp=>inp.addEventListener('change',()=>{NEC.lines[+inp.dataset.q].q=Math.max(0,+inp.value||0);NEC.example=false;saveLocalNec();renderNec();}));
+  out.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{NEC.lines.splice(+b.dataset.del,1);saveLocalNec();renderNec();});
+}
+function csvCell(v){v=String(v??'');return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$('#ordCsv').onclick=async()=>{
+  if(!NEC.lines.length){toast('Lista e goală.');return;}
+  const T=necTotals(); const n=(v,d=4)=>(+v||0).toFixed(d).replace('.',',');
+  const rows=[['Produs','Cantitate','Tip polistiren','mc/buc','mc total','Tip rasina','kg rasina/buc','kg rasina total','Cutii total','Adeziv kg','MP/buc','Manopera/buc','Indirecte/buc','NIR/buc','NIR total']];
+  T.lines.forEach(({l,r,q})=>rows.push([l.spec.name,q,r.pt,n(r.mc),n(r.mc*q),r.res.map(x=>x.t).join('+'),n(r.kgRes,3),n(r.kgRes*q,2),n((+l.spec.cb||0)*q,2),n((+l.spec.gr||0)*q/1000,3),n(r.mp,2),n(r.lab,2),n(r.ind,2),n(r.nir,2),n(r.nir*q,2)]));
+  rows.push([]); rows.push(['TOTALURI']);
+  Object.entries(T.poly).forEach(([k,v])=>rows.push([k,'',n(v,3)+' mc',n(v/PRM.blocMc,2)+' blocuri']));
+  Object.entries(T.res).forEach(([k,v])=>rows.push(['Rasina '+k,'',n(v,2)+' kg','lichida '+n(v*PRM.liq,2)+' kg']));
+  rows.push(['Cost NIR total','',n(T.nir,2)+' lei']);
+  const csv='﻿'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const name=($('#ordName').value||'necesar-materii-prime').replace(/[^\w\-]+/g,'_')+'.csv';
+  const dl=await CAP.downloads;
+  if(!dl){toast('Descărcarea nu este disponibilă în această vizualizare.');return;}
+  try{await dl.save({filename:name,data:new Blob([csv],{type:'text/csv'})});}catch(e){toast('Descărcarea a fost anulată.');}
+};
+
+/* ================= PREȚURI NIR 2027 (catalog) ================= */
+const CAT={page:0,size:60};
+(function(){
+  const cats=[...new Set(DATA.map(category))].sort();
+  fillSelect($('#cCat'),[['','Toate categoriile'],...cats.map(c=>[c,c])]);
+})();
+['cQ','cCat','cSales','cSort'].forEach(id=>$('#'+id).addEventListener('input',()=>{CAT.page=0;renderCatalog();}));
+function calcP(p){
+  if(p._k!==CAT.ver){const s=specFromProduct(p);const r=compute(s);p._r=r;p._nr=compute({...s,res:[]});p._pr=prices(r.nir);p._price=s.price;p._m=s.price>0?(s.price-r.nir)/s.price:null;p._dif=p.pDD>0?p._pr.dd/p.pDD-1:null;p._k=CAT.ver;}
+  return p;
+}
+function catRows(){
+  const q=$('#cQ').value.trim().toUpperCase(), cat=$('#cCat').value, sf=$('#cSales').value, so=$('#cSort').value;
+  let rows=[]; CAT.skip=0;
+  for(const p of DATA){
+    if(cat&&category(p)!==cat) continue;
+    if(q&&!(p.c.toUpperCase().includes(q)||(p.d||'').toUpperCase().includes(q))) continue;
+    if(sf==='25'&&!p.q25) continue; if(sf==='26'&&!p.q26) continue; if(sf==='norm'&&!NORM[p.c.toUpperCase()]) continue;
+    calcP(p); if(!p._r.mc&&!p._r.kgRes){CAT.skip++;continue;}
+    rows.push(p);
+  }
+  if(sf==='neg') rows=rows.filter(p=>p._m!=null&&p._m<0);
+  if(so==='nir') rows.sort((a,b)=>b._r.nir-a._r.nir);
+  else if(so==='m') rows.sort((a,b)=>(a._m??9)-(b._m??9));
+  else if(so==='c') rows.sort((a,b)=>a.c.localeCompare(b.c));
+  else if(so==='dif') rows.sort((a,b)=>(b._dif??-9)-(a._dif??-9));
+  return rows;
+}
+function renderCatalog(){
+  const rows=catRows();
+  // sumar ponderat cu vânzările 2025
+  let wNew=0,wOld=0,under=0,withP=0,qn=0,nirW=0;
+  for(const p of rows){ if(p.q25){qn+=p.q25;nirW+=p._r.nir*p.q25;} if(p.pDD>0&&p.q25){wNew+=p._pr.dd*p.q25;wOld+=p.pDD*p.q25;} if(p._m!=null){withP++; if(p._m<0) under++;} }
+  const ch=wOld?wNew/wOld-1:null;
+  $('#nirKpis').innerHTML=`<div class="kpi main"><div class="k">Produse în listă</div><div class="v">${fmt(rows.length,0)}</div><div class="s">${fmt(Object.keys(NORM).length,0)} cu normă 2027 modificată</div></div>
+   <div class="kpi"><div class="k">NIR mediu ponderat</div><div class="v">${qn?fmt(nirW/qn):'–'} <small>lei</small></div><div class="s">ponderat cu vânzările 2025</div></div>
+   <div class="kpi"><div class="k">Preț Dedeman necesar</div><div class="v">${ch==null?'–':(ch>=0?'+':'')+pct(ch)}</div><div class="s">față de prețul Dedeman 2025</div></div>
+   <div class="kpi"><div class="k">Sub cost la prețul 2025</div><div class="v">${fmt(under,0)}</div><div class="s">din ${fmt(withP,0)} produse cu preț</div></div>`;
+  const P=PRM.pools[PRM.period], sc=PRM.sc26;
+  $('#nirParams').innerHTML=`Calcul pe <b>${esc(P.n)}</b> · alocare ${DRV[PRM.driver]} · EPS A120 ${fmt(PRM.poly.POLIA120.p)} lei/mc, A150 ${fmt(PRM.poly.POLIA150.p)} lei/mc · rășină NMC ${fmt(PRM.res.NMC.p)} lei/kg, P ${fmt(PRM.res.P.p)} lei/kg${sc.on?` · ajustări: manoperă +${pct(sc.lab,0)}, indirecte +${pct(sc.ind||0,0)}, transport +${pct(sc.ti,0)}`:''}. <a href="#parametri">Modifică parametrii</a>`;
+  const pages=Math.max(1,Math.ceil(rows.length/CAT.size)); CAT.page=Math.min(CAT.page,pages-1);
+  const slice=rows.slice(CAT.page*CAT.size,(CAT.page+1)*CAT.size);
+  $('#catSum').textContent=`${fmt(rows.length,0)} produse · prețuri fără TVA, lei/buc`+(CAT.skip?` · ${fmt(CAT.skip,0)} produse fără consum în rețetă (adezivi, vopsele, mostre) nu apar în listă`:'');
+  $('#catT').innerHTML=`<thead><tr><th>Cod</th><th>Denumire</th><th class="r">Poli mc</th><th class="r">Rășină kg</th><th class="r">MP</th><th class="r">Manoperă</th><th class="r">Indirecte</th><th class="r">NIR 2027</th><th class="r">Fără rășină</th><th class="r">Preț NNN</th><th class="r">Listă Dedeman</th><th class="r">Dedeman 2025</th><th class="r">Dif.</th><th class="r">Marjă 2025</th></tr></thead><tbody>${
+    slice.map(p=>{const r=p._r;const nm=NORM[p.c.toUpperCase()];return `<tr class="click" data-c="${esc(p.c)}" tabindex="0"><td class="num">${esc(p.c)}${nm?' <span class="chip gold" title="Normă 2027 modificată">normă</span>':''}</td><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(category(p))}">${esc(p.d||category(p))}</td><td class="r num">${fmt(r.mc,4)}</td><td class="r num">${r.kgRes?fmt(r.kgRes,2)+' '+r.res.map(x=>x.t).join('+'):'–'}</td><td class="r num">${fmt(r.mp)}</td><td class="r num">${fmt(r.lab)}</td><td class="r num">${fmt(r.ind)}</td><td class="r num"><b>${fmt(r.nir)}</b></td><td class="r num">${fmt(p._nr.nir)}</td><td class="r num">${fmt(p._pr.nnn)}</td><td class="r num">${fmt(p._pr.dd)}</td><td class="r num">${p.pDD?fmt(p.pDD):'–'}</td><td class="r num">${p._dif==null?'–':(p._dif>=0?'+':'')+pct(p._dif,0)}</td><td class="r">${p._m==null?'–':`<span class="chip ${p._m<0?'bad':p._m<0.15?'warn':'ok'}">${pct(p._m,0)}</span>`}</td></tr>`;}).join('')||`<tr><td colspan="14" class="empty">Niciun produs nu corespunde filtrelor.</td></tr>`}</tbody>`;
+  $('#catT').querySelectorAll('tr.click').forEach(tr=>{const go=()=>{pickProduct(BYCODE.get(tr.dataset.c.toUpperCase()));setMode('db');location.hash='calculator';};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go();};});
+  $('#catPager').innerHTML=`<button id="pgPrev" ${CAT.page<=0?'disabled':''}>‹ Înapoi</button><span>Pagina ${CAT.page+1} din ${pages}</span><button id="pgNext" ${CAT.page>=pages-1?'disabled':''}>Înainte ›</button>`;
+  $('#pgPrev').onclick=()=>{CAT.page--;renderCatalog();}; $('#pgNext').onclick=()=>{CAT.page++;renderCatalog();};
+}
+$('#cCsv').onclick=async()=>{
+  const rows=catRows(); const n=(v,d=2)=>(v==null||!isFinite(v))?'':(+v).toFixed(d).replace('.',',');
+  const out=[['Cod','Denumire','Categorie','Tip polistiren','mc/buc','Tip rasina','kg rasina/buc','Cutii/buc','MP','Manopera','Indirecte','NIR 2027','NIR fara rasina','Pret NNN','Lista Dedeman','Lista Hornbach','Lista Altex','Pret Dedeman 2025','Diferenta %','Pret mediu 2025','Marja la pretul 2025 %','Cant. 2025','Norma modificata']];
+  for(const p of rows){const r=p._r,pr=p._pr;out.push([p.c,p.d||'',category(p),r.pt,n(r.mc,5),r.res.map(x=>x.t).join('+'),n(r.kgRes,3),n(+specFromProduct(p).cb||0,3),n(r.mp),n(r.lab),n(r.ind),n(r.nir),n(p._nr.nir),n(pr.nnn),n(pr.dd),n(pr.hb),n(pr.ax),n(p.pDD),p._dif==null?'':n(p._dif*100,1),n(p._price),p._m==null?'':n(p._m*100,1),p.q25||'',NORM[p.c.toUpperCase()]?'da':'']);}
+  const csv='﻿'+out.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const dl=await CAP.downloads;
+  if(!dl){toast('Descărcarea nu este disponibilă în această vizualizare.');return;}
+  try{await dl.save({filename:'preturi-nir-2027.csv',data:new Blob([csv],{type:'text/csv'})});}catch(e){toast('Descărcarea a fost anulată.');}
+};
+CAT.ver=1;
+
+/* ================= ANALIZA ================= */
+const AN = JSON.parse(document.getElementById('parametri').textContent).analiza;
+function renderAnaliza(){
+  $('#anStruct').innerHTML=Object.values(AN).map(a=>{
+    const cost=a.mp+a.lab+a.ind, ad=a.sales-cost;
+    const parts=[{n:'Materii prime',v:a.mp,c:'--c-res'},{n:'Manoperă',v:a.lab,c:'--c-labp'},{n:'Costuri indirecte',v:a.ind,c:'--c-ind'},{n:'Adaos',v:Math.max(0,ad),c:'--c-poly'}];
+    return `<div class="panel stack"><h3>${esc(a.n)}</h3><div class="big">${lei(a.sales,0)} <span class="small muted">vânzări profile</span></div>${segBar(parts,a.sales)}
+    <dl class="mini"><dt>Materii prime</dt><dd>${lei(a.mp,0)} · ${pct(a.mp/a.sales)}</dd><dt>Manoperă (fără rășini și adezivi)</dt><dd>${lei(a.lab,0)} · ${pct(a.lab/a.sales)}</dd><dt>Costuri indirecte</dt><dd>${lei(a.ind,0)} · ${pct(a.ind/a.sales)}</dd><dt>Adaos</dt><dd>${lei(ad,0)} · ${pct(ad/a.sales)}</dd><dt>Adaos brut pe cost</dt><dd>${pct(ad/cost)}</dd></dl>
+    <div class="small muted">La 1 leu materie primă corespund ${fmt(a.lab/a.mp,2)} lei manoperă și ${fmt(a.ind/a.mp,2)} lei costuri indirecte.</div></div>`;}).join('');
+  const S=AN.sim||(AN.sim={poly:0.40,polyInc:0.52,resComp:0.65,resInc:0.22,mpSales:0.186,priceInc:0.12,labInc:0,indInc:0,labSales:0.155,indSales:0.533});
+  const fields=[['poly','Polistiren din MP',1],['polyInc','Creștere polistiren',1],['resComp','Rășină lichidă din rășină',1],['resInc','Creștere rășină lichidă',1],['mpSales','MP din vânzare',1],['priceInc','Majorare preț',1],['labInc','Creștere manoperă',1],['labSales','Manoperă din vânzare',1],['indInc','Creștere indirecte',1],['indSales','Indirecte din vânzare',1]];
+  if(!$('#simIn').children.length){
+    $('#simIn').innerHTML=fields.map(([k,l])=>`<label class="f">${l} (%)<input type="number" step="0.1" id="sim_${k}" value="${+(S[k]*100).toFixed(2)}"></label>`).join('');
+    fields.forEach(([k])=>$('#sim_'+k).addEventListener('input',()=>{S[k]=(+$('#sim_'+k).value||0)/100;renderAnaliza();}));
+  }
+  const resInc=S.resComp*S.resInc, mpInc=S.poly*S.polyInc+(1-S.poly)*resInc;
+  const impMp=S.mpSales*mpInc, impLab=S.labSales*S.labInc, impInd=S.indSales*S.indInc, imp=impMp+impLab+impInd;
+  const gap=S.priceInc-imp;
+  $('#simOut').innerHTML=`<div class="cards3" style="margin-top:6px">
+    <div><div class="small muted">Creștere medie rășină</div><div class="big">${pct(resInc)}</div></div>
+    <div><div class="small muted">Creștere medie materii prime</div><div class="big">${pct(mpInc)}</div></div>
+    <div><div class="small muted">Impact în cost, ca % din vânzare</div><div class="big">${pct(imp,2)}</div></div></div>
+    <div class="note ${gap>=0?'info':''}" style="margin-top:12px">${gap>=0?`Majorarea de ${pct(S.priceInc,0)} acoperă creșterile și lasă un avantaj de aproximativ <b>${pct(gap,2)}</b> din vânzare.`:`Majorarea de ${pct(S.priceInc,0)} nu acoperă creșterile: lipsesc aproximativ <b>${pct(-gap,2)}</b> din vânzare.`} Calculul presupune consumuri specifice și structura produselor neschimbate.</div>`;
+}
+
+/* ================= PARAMETRI ================= */
+function numIn(path,label,step,unit,hint){
+  const v=getPath(PRM,path);
+  return `<label class="f"><span>${esc(label)}${unit?` <span class="muted">(${esc(unit)})</span>`:''}</span><input type="number" step="${step}" data-p="${path}" value="${v==null?'':+(+v).toFixed(6)}">${hint?`<span class="hint">${esc(hint)}</span>`:''}</label>`;
+}
+function pctIn(path,label,hint){
+  const v=getPath(PRM,path);
+  return `<label class="f"><span>${esc(label)} <span class="muted">(%)</span></span><input type="number" step="0.1" data-pp="${path}" value="${+((+v)*100).toFixed(3)}">${hint?`<span class="hint">${esc(hint)}</span>`:''}</label>`;
+}
+function getPath(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o);}
+function setPath(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++)a=a[ks[i]];a[ks[ks.length-1]]=v;}
+function renderParams(){
+  const P=PRM.pools[PRM.period]; const rr=rates();
+  const pools=Object.entries(PRM.pools).map(([k,pl])=>{
+    const labP=pl.sal-pl.labRes-pl.labAd, indP=(pl.indTot-pl.sal)*(1-pl.adShare);
+    return `<details ${k===PRM.period?'open':''}><summary>${esc(pl.n)}</summary><div class="row" style="margin-top:10px">
+     ${numIn(`pools.${k}.sal`,'Total salarii','1','lei')}${numIn(`pools.${k}.labRes`,'Manoperă rășini','1','lei')}${numIn(`pools.${k}.labAd`,'Manoperă adezivi','1','lei')}
+     ${numIn(`pools.${k}.indTot`,'Costuri indirecte totale (cu salarii)','1','lei')}${pctIn(`pools.${k}.adShare`,'Cota adezivi din vânzări')}
+     ${numIn(`pools.${k}.mp`,'Consum materii prime profile','1','lei')}${numIn(`pools.${k}.sales`,'Vânzări profile','1','lei')}${numIn(`pools.${k}.kg`,'Producție vândută','1','kg','Estimat din rețete × cantități vândute')}${numIn(`pools.${k}.months`,'Luni în perioadă','1','','Pentru amortizarea mijloacelor fixe')}</div>
+     ${k==='2027'?'<div class="note info" style="margin-top:10px">Bugetul 2027 pornește de la anul complet 2025. Când ai vânzările ADRO și costurile pe tot anul 2026, înlocuiește aici salariile, costurile indirecte, consumul de materii prime, vânzările și kilogramele.</div>':''}
+     <dl class="mini" style="margin-top:10px"><dt>Manoperă fasonare profile</dt><dd>${lei(labP,0)}</dd><dt>Costuri indirecte profile (fără salarii și adezivi)</dt><dd>${lei(indP,0)}</dd></dl></details>`;}).join('');
+  $('#paramForms').innerHTML=`
+  <div class="panel stack"><h3>Prețuri materii prime</h3>
+    <div class="tw" style="border:none"><table><thead><tr><th>Polistiren</th><th class="r">lei / mc</th><th class="r">kg / mc</th></tr></thead><tbody>
+    ${Object.entries(PRM.poly).map(([k,v])=>`<tr><td>${esc(v.n)} <span class="muted small">${k}</span></td><td class="r"><input type="number" step="0.01" data-p="poly.${k}.p" value="${v.p}" style="width:100px"></td><td class="r"><input type="number" step="0.1" data-p="poly.${k}.dens" value="${v.dens}" style="width:80px"></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="tw" style="border:none"><table><thead><tr><th>Rășină</th><th class="r">lei / kg</th><th class="r">manoperă lei / kg</th></tr></thead><tbody>
+    ${Object.entries(PRM.res).map(([k,v])=>`<tr><td>${esc(v.n)}</td><td class="r"><input type="number" step="0.01" data-p="res.${k}.p" value="${v.p}" style="width:100px"></td><td class="r"><input type="number" step="0.0001" data-p="res.${k}.lab" value="${v.lab}" style="width:100px"></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="row">${pctIn('liq','Rășină lichidă în rășină','Folosit la necesarul de rășină lichidă (RL1)')}${numIn('cutie','Preț cutie ambalaj','0.01','lei/buc')}${numIn('adeziv','Preț adeziv','0.01','lei/kg')}</div>
+    <div class="row">${numIn('blocMc','Volum bloc polistiren','0.01','mc')}${pctIn('mpAdj','Ajustare suplimentară MP','ex. 12% ca în reevaluarea 2026; 0 dacă prețurile sunt deja actuale')}</div>
+    ${(+PRM.cutie===0||+PRM.adeziv===0)?'<div class="note">Prețul cutiei și al adezivului nu există în macheta Excel. Completează-le ca să intre în costul de materii prime.</div>':''}
+  </div>
+  <div class="panel stack"><h3>Alocarea manoperei și a costurilor indirecte</h3>
+    <label class="f">Perioada de referință<select data-s="period">${Object.entries(PRM.pools).map(([k,v])=>`<option value="${k}" ${k===PRM.period?'selected':''}>${esc(v.n)}</option>`).join('')}</select></label>
+    <label class="f">Baza de alocare<select data-s="driver">${Object.entries(DRV).map(([k,v])=>`<option value="${k}" ${k===PRM.driver?'selected':''}>${esc(v[0].toUpperCase()+v.slice(1))}</option>`).join('')}</select></label>
+    <dl class="mini"><dt>Manoperă fasonare de alocat</dt><dd>${lei(rr.labProf,0)}</dd><dt>Indirecte de alocat (cu amortizare)</dt><dd>${lei(rr.ind,0)}</dd>
+     <dt>Rată per kg</dt><dd>${fmt(rr.kg.lab,3)} + ${fmt(rr.kg.ind,3)} lei/kg</dd><dt>Rată pe vânzare</dt><dd>${pct(rr.sales.lab)} + ${pct(rr.sales.ind)}</dd><dt>Rată pe MP</dt><dd>${pct(rr.mp.lab)} + ${pct(rr.mp.ind)}</dd>
+     ${rr.am?`<dt>Amortizare mijloace fixe inclusă</dt><dd>${lei(rr.am,0)}</dd>`:''}</dl>
+    ${pools}
+  </div>
+  <div class="panel stack"><h3>Ajustări pentru anul de calcul</h3>
+    <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-c="sc26.on" ${PRM.sc26.on?'checked':''}> Aplică creșterile peste perioada de referință</label>
+    <div class="row">${pctIn('sc26.lab','Creștere manoperă directă','salarii, inclusiv manopera rășinilor')}${pctIn('sc26.ind','Creștere indirecte (fără transport)','energie, chirii, amortizare etc.')}</div>
+    <div class="row">${pctIn('sc26.ts','Pondere transport în indirecte')}${pctIn('sc26.ti','Creștere transport')}</div>
+    <div class="small muted">Indirecte ajustate = indirecte × (1 − pondere transport) × (1 + creștere indirecte) + indirecte × pondere transport × (1 + creștere transport). Valorile implicite vin din reevaluarea 2026 din Excel: manoperă +10%, transport 15% din indirecte, +30%.</div>
+  </div>
+  <div class="panel stack"><h3>Formarea prețului de vânzare</h3>
+    <div class="row">${pctIn('price.ac','Adaos comercial')}${pctIn('price.infl','Inflație')}</div>
+    <div class="row">${pctIn('price.dd','Taxe Dedeman + retur, revistă')}${pctIn('price.hb','Taxe Hornbach')}${pctIn('price.ax','Taxe Altex')}</div>
+    <div class="small muted">Preț NNN = NIR × (1 + adaos) × (1 + inflație); preț listă lanț = NNN / (1 − taxe).</div>
+  </div>`;
+  const box=$('#paramForms');
+  box.querySelectorAll('[data-p]').forEach(i=>i.addEventListener('change',()=>{setPath(PRM,i.dataset.p,+i.value||0);paramsChanged();}));
+  box.querySelectorAll('[data-pp]').forEach(i=>i.addEventListener('change',()=>{setPath(PRM,i.dataset.pp,(+i.value||0)/100);paramsChanged();}));
+  box.querySelectorAll('[data-s]').forEach(i=>i.addEventListener('change',()=>{setPath(PRM,i.dataset.s,i.value);paramsChanged();}));
+  box.querySelectorAll('[data-c]').forEach(i=>i.addEventListener('change',()=>{setPath(PRM,i.dataset.c,i.checked);paramsChanged();}));
+}
+let dirty=false;
+function paramsChanged(rerenderParams=true){
+  R=rates(); CAT.ver++; dirty=true; try{localStorage.setItem('adro_prm',JSON.stringify(PRM));}catch(e){}
+  updateState();
+  if(rerenderParams&&!$('#v-parametri').hidden) renderParams();
+  renderCalc(); renderNec(); if(!$('#v-catalog').hidden) renderCatalog(); if(!$('#v-mijloace-fixe').hidden) renderMF();
+}
+$('#pReset').onclick=()=>{const keep=PRM.assets;PRM=clone(DEFAULTS);PRM.assets=keep;paramsChanged();toast('Parametrii au revenit la valorile din Excel.');};
+
+/* ================= MIJLOACE FIXE ================= */
+function renderMF(){
+  const A=PRM.assets||(PRM.assets=[]);
+  $('#mfIncl').checked=!!PRM.assetsIncl;
+  $('#mfT').innerHTML=`<thead><tr><th>Denumire</th><th class="r">Valoare (lei)</th><th class="r">Durată (ani)</th><th class="r">% alocat profile</th><th class="r">Amortizare anuală</th><th></th></tr></thead><tbody>${
+    A.length?A.map((a,i)=>`<tr><td><input data-mf="${i}" data-k="n" value="${esc(a.n||'')}" placeholder="ex. Mașină CNC tăiere polistiren"></td><td class="r"><input type="number" data-mf="${i}" data-k="val" value="${+a.val||0}" style="width:120px"></td><td class="r"><input type="number" data-mf="${i}" data-k="ani" value="${+a.ani||1}" style="width:80px"></td><td class="r"><input type="number" data-mf="${i}" data-k="aloc" value="${a.aloc==null?100:+a.aloc}" style="width:80px"></td><td class="r num">${lei((+a.val||0)/Math.max(1,+a.ani||1)*((a.aloc==null?100:+a.aloc)/100),0)}</td><td><button class="link" data-mfdel="${i}">Șterge</button></td></tr>`).join('')
+    :`<tr><td colspan="6" class="empty">Niciun mijloc fix adăugat. Apasă „Adaugă mijloc fix” și completează valoarea de inventar și durata de amortizare.</td></tr>`}</tbody>`;
+  $('#mfT').querySelectorAll('[data-mf]').forEach(i=>i.addEventListener('change',()=>{const a=A[+i.dataset.mf];a[i.dataset.k]=i.dataset.k==='n'?i.value:+i.value||0;paramsChanged(false);}));
+  $('#mfT').querySelectorAll('[data-mfdel]').forEach(b=>b.onclick=()=>{A.splice(+b.dataset.mfdel,1);paramsChanged(false);});
+  const am=amortAnual(), P=PRM.pools[PRM.period];
+  $('#mfSum').innerHTML=`<dl class="mini" style="max-width:520px"><dt>Amortizare anuală totală</dt><dd>${lei(am,0)}</dd><dt>Pe perioada de referință (${P.months} luni)</dt><dd>${lei(am*P.months/12,0)}</dd><dt>Efect per kg produs</dt><dd>${PRM.assetsIncl?'deja în indirecte':fmt(am*P.months/12/P.kg,3)+' lei/kg'}</dd></dl>`;
+}
+$('#mfAdd').onclick=()=>{PRM.assets.push({n:'',val:0,ani:5,aloc:100});paramsChanged(false);};
+$('#mfIncl').onchange=()=>{PRM.assetsIncl=$('#mfIncl').checked;paramsChanged(false);};
+
+/* ================= shared storage (db) ================= */
+const CAP={};
+CAP.downloads=(async()=>{try{return window.claude?await window.claude.use('downloads'):null;}catch(e){return null;}})();
+let DB=null, USER=null, canEdit=false, remoteMeta=null;
+function updateState(){
+  const t=remoteMeta?`Parametri salvați pentru echipă${remoteMeta.at?' la '+new Date(remoteMeta.at).toLocaleString('ro-RO',{dateStyle:'short',timeStyle:'short'}):''}`:'Parametri: valorile din macheta Excel';
+  $('#sync').textContent=t+(dirty?' · modificări nesalvate':'');
+  $('#pState').textContent=!DB?'Salvarea pentru echipă nu este disponibilă aici; modificările rămân în acest browser.':(!canEdit?'Poți modifica parametrii pentru calculele tale; doar editorii platformei îi pot salva pentru echipă.':(dirty?'Ai modificări nesalvate.':'Totul este salvat.'));
+  ['#pSave','#mfSave'].forEach(s=>$(s).disabled=!DB||!canEdit);
+}
+async function saveParams(){
+  if(!DB||!canEdit) return;
+  try{const at=Date.now(); await DB.doc('config/parametri').set({params:PRM,at}); remoteMeta={at}; dirty=false; updateState(); toast('Parametrii au fost salvați pentru echipă.');}
+  catch(e){toast('Nu am putut salva: '+(e&&e.message||'eroare'));}
+}
+$('#pSave').onclick=saveParams; $('#mfSave').onclick=saveParams;
+function mergeParams(p){const d=clone(DEFAULTS);for(const k of Object.keys(p||{})){if(p[k]&&typeof p[k]==='object'&&!Array.isArray(p[k])&&d[k]&&typeof d[k]==='object')d[k]=Object.assign(d[k],p[k]);else d[k]=p[k];}return d;}
+let ORDERS=[], CALCS=[];
+async function saveCalc(){
+  if(!C.cur){toast('Alege mai întâi un produs.');return;}
+  if(!DB){toast('Salvarea nu este disponibilă în această vizualizare.');return;}
+  const id='c'+Date.now().toString(36);
+  try{await DB.doc('calcule/'+id).set({spec:C.cur,at:Date.now(),by:USER?await USER.id():''});toast('Calcul salvat. Îl găsești în căutare ca „★ '+C.cur.name+'”.');}catch(e){toast('Nu am putut salva calculul.');}
+}
+$('#ordSave').onclick=async()=>{
+  if(!NEC.lines.length){toast('Lista e goală.');return;}
+  if(!DB){toast('Salvarea nu este disponibilă în această vizualizare.');return;}
+  const name=$('#ordName').value.trim()||('Comandă '+new Date().toLocaleDateString('ro-RO'));
+  try{await DB.doc('comenzi/o'+Date.now().toString(36)).set({name,lines:NEC.lines,at:Date.now()});toast('Comanda „'+name+'” a fost salvată.');}catch(e){toast('Nu am putut salva comanda.');}
+};
+$('#ordLoad').onchange=()=>{const o=ORDERS.find(x=>x.id===$('#ordLoad').value);if(o){NEC.lines=clone(o.lines);NEC.example=false;$('#ordName').value=o.name;saveLocalNec();renderNec();toast('Comanda „'+o.name+'” a fost încărcată.');}$('#ordLoad').value='';};
+function renderOrders(){fillSelect($('#ordLoad'),[['','Comenzi salvate ('+ORDERS.length+')…'],...ORDERS.map(o=>[o.id,o.name+' · '+new Date(o.at).toLocaleDateString('ro-RO')])]);}
+function injectCalcs(){
+  for(const c of CALCS){const k=('★ '+c.spec.name).toUpperCase(); if(BYCODE.has(k)) continue;
+    const s=c.spec, r=(s.res||[])[0]; const p={c:'★ '+s.name,d:'calcul salvat',pt:s.pt,mc:s.mc,rt:r?r.t:'',kr:r?r.kg:0,cb:s.cb,gr:s.gr,saved:true,sd:'CALCULE SALVATE'}; DATA.unshift(p); BYCODE.set(k,p);}
+}
+(async()=>{
+  const cl=window.claude; if(!cl) return;
+  try{USER=await cl.use('user');}catch(e){}
+  try{canEdit=USER?await USER.canEdit():false;}catch(e){canEdit=false;}
+  try{DB=await cl.use('db');}catch(e){DB=null;}
+  updateState();
+  if(!DB) return;
+  DB.doc('config/parametri').onSnapshot(snap=>{
+    if(!snap.exists) return; const d=snap.data(); if(!d||!d.params) return;
+    if(dirty&&remoteMeta&&d.at===remoteMeta.at) return;
+    PRM=mergeParams(d.params); remoteMeta={at:d.at}; dirty=false; R=rates(); CAT.ver++;
+    updateState(); if(!$('#v-parametri').hidden) renderParams(); if(!$('#v-mijloace-fixe').hidden) renderMF(); renderCalc(); renderNec(); if(!$('#v-catalog').hidden) renderCatalog();
+  },()=>{});
+  DB.collection('comenzi').onSnapshot(qs=>{ORDERS=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);renderOrders();},()=>{});
+  DB.collection('normative').onSnapshot(qs=>{const m={};qs.docs.forEach(d=>{const x=d.data();if(x&&x.code)m[String(x.code).toUpperCase()]=x;});NORM=m;normsChanged();},()=>{});
+  DB.collection('calcule').onSnapshot(qs=>{CALCS=qs.docs.map(d=>({id:d.id,...d.data()}));injectCalcs();},()=>{});
+})();
+
+/* ================= routing & boot ================= */
+const VIEWS=['calculator','necesar','catalog','analiza','parametri','mijloace-fixe'];
+function route(){
+  let v=(location.hash||'#calculator').slice(1); if(!VIEWS.includes(v)) v='calculator';
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(v==='catalog') renderCatalog(); if(v==='analiza') renderAnaliza(); if(v==='parametri') renderParams(); if(v==='mijloace-fixe') renderMF(); if(v==='necesar') renderNec();
+  try{localStorage.setItem('adro_tab',v);}catch(e){}
+}
+window.addEventListener('hashchange',route);
+try{const lp=JSON.parse(localStorage.getItem('adro_prm')||'null'); if(lp){PRM=mergeParams(lp); R=rates();}}catch(e){}
+try{const lnm=JSON.parse(localStorage.getItem('adro_norm')||'null'); if(lnm&&typeof lnm==='object') NORM=lnm;}catch(e){}
+const ln=loadLocalNec();
+if(ln&&ln.length) NEC.lines=ln; else {
+  NEC.example=true;
+  [['NA102',120],['NA103',60],['HNA201',40],['A101',10]].forEach(([c,q])=>{const p=BYCODE.get(c);if(p)NEC.lines.push({spec:specFromProduct(p),q});});
+}
+pickProduct(BYCODE.get('NA102')||DATA[0]);
+updateState();
+route();
+})();
+</script>
+

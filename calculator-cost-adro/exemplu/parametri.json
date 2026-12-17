@@ -1,0 +1,121 @@
+{
+ "defaults": {
+  "poly": {
+   "POLIA120": {
+    "p": 350,
+    "dens": 20,
+    "n": "EPS A120"
+   },
+   "POLIA100": {
+    "p": 320,
+    "dens": 17,
+    "n": "EPS A100"
+   },
+   "POLIA150": {
+    "p": 400,
+    "dens": 23,
+    "n": "EPS A150"
+   },
+   "POLIA200": {
+    "p": 380,
+    "dens": 30,
+    "n": "EPS A200"
+   },
+   "POLIEXTR": {
+    "p": 480,
+    "dens": 32,
+    "n": "Polistiren extrudat"
+   }
+  },
+  "res": {
+   "NMC": {
+    "p": 2.4,
+    "lab": 1.5,
+    "n": "Rășină NMC (mașină de tras)"
+   },
+   "P": {
+    "p": 1.6,
+    "lab": 0.6,
+    "n": "Rășină P (pistol)"
+   }
+  },
+  "liq": 0.65,
+  "cutie": 0,
+  "adeziv": 0,
+  "blocMc": 2.4,
+  "mpAdj": 0,
+  "period": "2027",
+  "driver": "kg",
+  "pools": {
+   "2025": {
+    "n": "2025 (an complet)",
+    "sal": 1000000,
+    "labRes": 250000,
+    "labAd": 50000,
+    "indTot": 3000000,
+    "adShare": 0.1,
+    "mp": 800000,
+    "sales": 5000000,
+    "kg": 200000,
+    "months": 12
+   },
+   "2026": {
+    "n": "Ianuarie–mai 2026",
+    "sal": 1000000,
+    "labRes": 250000,
+    "labAd": 50000,
+    "indTot": 3000000,
+    "adShare": 0.1,
+    "mp": 800000,
+    "sales": 5000000,
+    "kg": 200000,
+    "months": 5
+   },
+   "2027": {
+    "n": "Buget 2027 (bază: anul 2025)",
+    "sal": 1000000,
+    "labRes": 250000,
+    "labAd": 50000,
+    "indTot": 3000000,
+    "adShare": 0.1,
+    "mp": 800000,
+    "sales": 5000000,
+    "kg": 200000,
+    "months": 12
+   }
+  },
+  "sc26": {
+   "on": true,
+   "lab": 0.1,
+   "ts": 0.15,
+   "ti": 0.3,
+   "ind": 0.0
+  },
+  "price": {
+   "ac": 0.2,
+   "infl": 0.1,
+   "dd": 0.07,
+   "hb": 0.15,
+   "ax": 0.21
+  },
+  "assets": [],
+  "assetsIncl": false
+ },
+ "analiza": {
+  "2025": {
+   "n": "2025 · an complet",
+   "sales": 5000000,
+   "mp": 800000,
+   "lab": 700000,
+   "ind": 2000000
+  },
+  "2026": {
+   "n": "Ianuarie–mai 2026",
+   "sales": 5000000,
+   "mp": 800000,
+   "lab": 700000,
+   "ind": 2000000
+  }
+ },
+ "_nota": "DATE FICTIVE pentru dezvoltare si teste. Valorile reale se genereaza local cu scripts/extract.py in date-interne/."
+}
