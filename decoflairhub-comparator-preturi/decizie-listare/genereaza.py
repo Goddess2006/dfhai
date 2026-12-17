@@ -225,6 +225,51 @@ for (zone, fam), group in by_fam.items():
         value = r["s"][2] + r["s"][3]
         r["rk"], r["sh"] = rank, round(100 * value / total, 1)
 
+# Propunerea 2: codurile pe care le au lanțurile (Hornbach HN…, Brico Dépôt BD…, Dedeman sub codul de catalog)
+# primesc un geamăn din aceeași familie, cu dimensiuni și clasă de preț apropiate, pe care lanțurile nu îl au.
+# Prefix lanț + număr = profilul NMC cu același număr (BDA102 = NA102, HCL101 = NCL101). AD = eMAG, nu e lanț.
+LANT_MAP = [("HNSE", "NSE", "Hornbach"), ("HNA", "NA", "Hornbach"), ("HNC", "NC", "Hornbach"), ("HNS", "NS", "Hornbach"),
+            ("HCL", "NCL", "Hornbach"), ("BDCB", "NCB", "Brico Dépôt"), ("BDCL", "NCL", "Brico Dépôt"), ("BDA", "NA", "Brico Dépôt"),
+            ("BDC", "NC", "Brico Dépôt"), ("BDS", "NS", "Brico Dépôt")]
+TWIN = {"NCL106": "NCL113", "NCL107": "NCL114"}  # gemenii ceruți explicit pentru colțarele din lanțuri
+in_lant = {}
+for code, *_ in sales["r"]:
+    c = norm(code)
+    for a, b, name in LANT_MAP:
+        if c.startswith(a) and c[len(a):len(a) + 1].isdigit():
+            in_lant.setdefault(b + c[len(a):], set()).add(name)
+            break
+for r in rows:
+    lc = sorted(in_lant.get(norm(r["c"]), set())) + (["Dedeman"] if r.get("ded") else [])
+    if lc and r["z"] == "Exterior" and not r.get("use"):
+        r["lc"] = lc
+
+
+def asem(a, b):
+    if not (a["w"] and b["w"] and a["d"] and b["d"] and a["p"] and b["p"]):
+        return 9
+    return abs(a["w"] - b["w"]) / a["w"] + 0.7 * abs(a["d"] - b["d"]) / a["d"] + 0.8 * abs(a["p"] - b["p"]) / a["p"]
+
+
+luate = set()
+fam_rows = {}
+for r in rows:
+    if r["z"] == "Exterior" and not r.get("use") and r["p"]:
+        fam_rows.setdefault(r["fam"], []).append(r)
+for r in sorted((r for r in rows if r.get("lc")), key=lambda r: -(r["s"][2] + r["s"][3])):
+    by = {x["c"]: x for x in fam_rows.get(r["fam"], [])}
+    if r["c"] in TWIN and TWIN[r["c"]] in by:
+        best, sc = by[TWIN[r["c"]]], 0.0
+    else:
+        cand = [y for y in fam_rows.get(r["fam"], []) if not y.get("lc") and y["c"] not in luate and y["c"] != r["c"] and not y.get("fx")
+                and not (y["s"][2] + y["s"][3] > 0 and y["rk"] <= y["q"])]  # nu luăm coduri care sunt deja în listă
+        cand.sort(key=lambda y: (asem(r, y) - 0.15 * (y["s"][2] + y["s"][3] > 0), -(y["s"][2] + y["s"][3])))
+        best = cand[0] if cand and asem(r, cand[0]) < 0.6 else None
+        sc = asem(r, best) if best else None
+    if best:
+        luate.add(best["c"])
+        r["alt"], r["alt_sc"] = best["k"], round(sc, 2)
+
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "decizie.json").write_text(json.dumps({"rows": rows, "lant": sales["lant"]}, ensure_ascii=False, separators=(",", ":")))
 (OUT / "decizie-poze.json").write_text(json.dumps(thumbs, separators=(",", ":")))
