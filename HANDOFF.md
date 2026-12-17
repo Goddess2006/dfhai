@@ -1,6 +1,6 @@
 # Handoff
 
-Ultima actualizare: 2026-12-16
+Ultima actualizare: 2026-12-17
 Agent: Claude Code
 
 ## Două reclame TikTok pentru profilele de exterior — Claude Code, 2026-12-16
@@ -13,6 +13,8 @@ Ambele se încheie cu end card: decoflair.ro, 0765 740 280 (telefon / WhatsApp),
 Al treilea clip, `reel/reel-c-horeca-piatra.mp4` (31,7 s, `reel_c_horeca.py`), pornește de la filmările hotelului-restaurant din 18.11.2024: hook „Asta e piatră? NU.”, tipografie cinetică, puncte pe fotografia proiectului și end card „Ofertă pentru proiecte comerciale”.
 
 Al patrulea clip, `reel/reel-d-fatada-finala.mp4` (34,3 s, `reel_d_casa.py`), pornește de la casa cu balcon aflată în lucru. Se încheie cu **fațada finală ca vizualizare digitală**, generată de `fatada_finala.py` cu măști OpenCV pe fotografia 25, în variantă de zi și de seară. Opencv-python-headless se instalează cu pip.
+
+Al cincilea clip, `reel/reel-e-gard.mp4` (32,9 s, `reel_e_gard.py`), este un înainte/după pentru un gard de cărămidă îmbrăcat în profile: hook „Nu l-am demolat. L-am îmbrăcat.”, glisor, 3 etape, detalii, „PRIMA impresie” scris în spatele acoperișurilor și alegerea culorii. `gard_aliniere.py` aliniază fotografiile pe același cadru (omografii fixe) și estompează numărul casei. Tipografia 2027 folosește Inter Display și JetBrains Mono (OFL), copiate în `assets/fonts`.
 
 ## Reclamă TikTok termosistem decorativ — Claude Code, 2026-12-16
 `decoflair-reel-termosistem/reel_termosistem.py` transformă filmarea de montaj (WhatsApp, 480 × 848, 40 s) în `reel/reel_termosistem.mp4`: 1080 × 1920, 30,6 s, cu color grading, accelerare, zoom, 4 pași de montaj animați, avantaje, end card cu „Comandă pe decoflair.ro” și muzica originală din `decoflair-reels-2027/render.py`. Descrierea TikTok, hashtagurile, textul pentru site și ce trebuie verificat sunt în `TEXTE-TIKTOK.md`. Pașii 01–03 sunt formulați după imagini și trebuie confirmați de echipă.

@@ -148,3 +148,41 @@ Vrei să vezi cum ar arăta și casa ta? Trimite-ne o poză pe WhatsApp.
 - Fațada finală este o propunere de finisaj, nu fotografia lucrării terminate. Eticheta din clip spune asta; păstreaz-o și în reclamele plătite.
 - Culorile propuse (pereți greige, profile alb-fildeș) se pot schimba din `WALL` și `PROFILE` în `fatada_finala.py`, de exemplu după culoarea aleasă de proprietar. Clipul se reface în 2–3 minute.
 - Fotografiile arată curtea proprietarului: mașina acoperită, obiecte personale. Cere-i acordul înainte de publicare.
+
+## E. „Nu l-am demolat. L-am îmbrăcat.” (gardul înainte/după) · `reel/reel-e-gard.mp4` · 32,9 s
+
+Sursă: 6 fotografii ale aceluiași gard (`assets/foto/gard-27…32.jpg`): cărămidă aparentă (32), profile montate în finisaj bej (30, 31), gard vopsit final gri-lavandă cu panouri albe (27, 28, 29). `gard_aliniere.py` proiectează gardul vechi și gardul final pe cadrul fotografiei 31, ca glisorul și etapele să arate exact același loc; plăcuțele cu numărul casei sunt estompate.
+
+Stil 2027: Inter Display Black + Inter Display ExtraLight Italic, etichete mono (JetBrains Mono), rânduri care urcă din mască, pastile „sticlă”, cifre conturate, text uriaș așezat în spatele acoperișurilor („PRIMA”). Fonturile (OFL) sunt în `assets/fonts`.
+
+```bash
+python3 gard_aliniere.py && python3 reel_e_gard.py
+```
+
+| Timp | Imagine | Ce se întâmplă |
+|---|---|---|
+| 0–1,4 s | gardul de cărămidă | **Hook:** ÎNAINTE · „Nu l-am demolat.” |
+| 1,4–2,9 s | linie albă care trece peste același cadru | DUPĂ · „L-am îmbrăcat.” |
+| 2,9–7,9 s | glisor ÎNAINTE / DUPĂ, cu deget animat | „Același gard. Altă clasă.” |
+| 7,9–12,3 s | aceleași cadru în 3 etape, cifre conturate 01–03 | Înainte → Montaj profile → Finisaj final, cu bară de progres |
+| 12,3–15,9 s | detaliu, 4 puncte cu etichete | Capac stâlp gard · Capac de gard · Panou decorativ · Plăci cu bosaje |
+| 15,9–18,9 s | perspectivă de pe trotuar | „Fără demolare. Fără moloz. Montaj rapid.” |
+| 18,9–23,1 s | gardul din față, text în spatele acoperișurilor | „Gardul este PRIMA impresie despre casa ta.” |
+| 23,1–26,9 s | bej → gri-lavandă, cortină | „Culoarea? O alegi tu.” · GREIGE / LAVANDĂ + ALB |
+| 26,9–32,9 s | end card | „Garduri care fac impresie.” · site, telefon, email · Consultanță gratuită |
+
+**Descriere TikTok:**
+Nu l-am demolat. L-am îmbrăcat. 🧱➡️✨ Același gard de cărămidă, acum cu capace de stâlp, capace de gard, panouri decorative și plăci cu bosaje Deco&Flair. Glisează până la final 👀
+Vrei și tu un gard care face impresie? Trimite-ne o poză pe WhatsApp.
+📞 0765 740 280 · 🔗 decoflair.ro
+#inaintesidupa #gard #garduri #renovare #casa #exterior #designexterior #bosaje #decoflair #transformare #romania #fyp
+
+**Comentariu fixat:** „Echipa BEJ 🤍 sau echipa LAVANDĂ 💜? Scrie mai jos 👇”
+**Link reclamă:** `https://decoflair.ro/?utm_source=tiktok&utm_medium=paid&utm_campaign=exterior-2027&utm_content=reel-gard`
+**Copertă:** `reel/coperta-e.jpg`
+
+**De verificat:**
+- Am presupus că bejul (fotografiile 30, 31) este finisajul de după montaj, iar gri-lavanda cu alb (27, 28, 29) este vopsirea finală. Dacă sunt două garduri diferite sau ordinea e alta, textul etapelor se schimbă din `STEPS` în `reel_e_gard.py`.
+- „Fără demolare”, „Fără moloz”, „Montaj rapid”: confirmă că profilele au fost montate peste zidul existent.
+- Denumirile pieselor (capac stâlp gard, capac de gard, panou decorativ, plăci cu bosaje) trebuie să corespundă produselor de pe decoflair.ro.
+- Pe stradă se văd casele vecinilor și o mașină parcată (în fotografia 27, departe). Cere acordul proprietarului gardului înainte de publicare.
