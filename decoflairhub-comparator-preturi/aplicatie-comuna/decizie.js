@@ -12,7 +12,7 @@ const kLei = v => v >= 1e6 ? (v / 1e6).toLocaleString('ro-RO', {maximumFractionD
 // terminație ,90 cu pas de 1 leu (62,09 → 61,90): prețul rămâne lângă reper, nu 2 lei sub el
 const p90 = x => x > 10 ? Math.round((Math.floor(x + 0.1) - 0.1) * 100) / 100 : Math.round(x * 100) / 100;
 const ROLES = {vedeta: 'Vedetă', bs: 'Best-seller', gama: 'În gamă', nou: 'Nou', scoate: 'Scoate'};
-const DEF = {ved: 2, diy: 0, disc: 10, kdisc: 12, marj: 2, quota: {}};
+const DEF = {ved: 2, diy: 0, disc: 10, kdisc: 12, marj: 2, cref: 'min', cprem: 0, quota: {}};
 // kitul de montaj exterior (exclusiv exterior): lipire ADRo-Fix, îmbinare ADRo-Kit A+B, finisare ADRo-Quartz
 const MONTAJ = [['Adro-Fix1.5', 'lipire'], ['ADRo-Kit A+B', 'îmbinare'], ['Adro-Quartz1.5', 'finisare']];
 const id = k => k.replace(/[^A-Za-z0-9_-]/g, '_');
@@ -38,14 +38,14 @@ let MODE = 1;
 const ALTOF = {};
 function role(r) {
   const b = role1(r);
-  if (MODE !== 2 || r.z !== 'Exterior') return b;
+  if ((MODE !== 2 && MODE !== 4) || r.z !== 'Exterior') return b;
   if (r.lc && r.alt && byK[r.alt]) return 'scoate';
   const src = ALTOF[r.k] && byK[ALTOF[r.k]];
   if (src && role1(src) !== 'scoate') return b === 'vedeta' || role1(src) === 'vedeta' ? 'vedeta' : (b !== 'scoate' ? b : 'bs');
   if (r.lc && b === 'vedeta') return 'bs';
   return b;
 }
-const sub = k => MODE === 2 && byK[k]?.lc && byK[k]?.alt && byK[byK[k].alt] ? byK[k].alt : k;
+const sub = k => (MODE === 2 || MODE === 4) && byK[k]?.lc && byK[k]?.alt && byK[byK[k].alt] ? byK[k].alt : k;
 const kept = r => role(r) !== 'scoate';
 function target(r) {
   if (!r.p || r.z !== 'Exterior' || role(r) !== 'vedeta') return r.p;
@@ -56,11 +56,24 @@ function target(r) {
   const t = p90(Math.min(...ref));
   return t >= floor ? t : p90(floor + 5);
 }
+/* Propunerea 3: lista din propunerea 2, cu prețul de exterior coborât la produsul similar de la Freshouse / Fabrica de Profile.
+   Nu urcă prețul și nu coboară sub pragul de marjă. Întoarce [preț, stare, reper, produsul-reper]. */
+function align(r) {
+  const R = ['fh', 'fp'].map(x => r.cc?.[x]).filter(o => o?.eq && o.sc <= 0.3);
+  if (r.z !== 'Exterior' || r.use || !r.p || !R.length) return [r.p, 'fara', null, null];
+  const lo = R.reduce((a, b) => a.eq <= b.eq ? a : b), ref = set.cref === 'med' ? R.reduce((s, o) => s + o.eq, 0) / R.length : lo.eq;
+  const t = p90(ref * (1 + (set.cprem || 0) / 100) + 1);
+  if (t >= r.p) return [r.p, 'sub', ref, lo];
+  const floor = r.cost ? r.cost * 1.21 * set.marj : r.p * 0.8;
+  return t < floor ? [Math.min(r.p, p90(floor + 5)), 'prag', ref, lo] : [t, 'aliniat', ref, lo];
+}
+const refTxt = r => { const o = r.cc || {}; return [o.fh && o.fh.sc <= 0.3 && o.fh.eq ? `Freshouse ${o.fh.c} ${lei(o.fh.eq)}` : '', o.fp && o.fp.sc <= 0.3 && o.fp.eq ? `Fabrica de Profile ${o.fp.c} ${lei(o.fp.eq)}` : ''].filter(Boolean).join(' · '); };
 // interior: prețul de listă rămâne; Noël & Marquet nu se atinge deloc, celelalte vedete au doar discount (max. 20%)
 const disc = r => r.z !== 'Interior' || r.nmc ? 0 : Math.min(20, dec[r.k]?.disc ?? (role(r) === 'vedeta' ? set.disc : 0));
 function price(r) {
   if (!r) return null;
   if (r.z === 'Interior') return r.p ? Math.round(r.p * (1 - disc(r) / 100) * 100) / 100 : null;
+  if (MODE === 4) return dec[r.k]?.p ?? align(r)[0];
   if (MODE === 2) return dec[r.k]?.p ?? r.p;  // fără aliniere la Dedeman: codurile propuse nu sunt la lanțuri
   return dec[r.k]?.p ?? target(r);
 }
@@ -535,8 +548,14 @@ const PCSS = `
 @media(max-width:700px){.propv table thead{display:none}.propv tr{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.propv td{border:0;padding:2px 0}.propv td.im{grid-row:span 3}.propv td.num{text-align:left}.propv td:empty{display:none}}`;
 const ppic = r => r && pics[r.img] ? `<img src="${pics[r.img]}" alt="" loading="lazy">` : '<span class="ph0"></span>';
 function pwhy(r) {
-  if (MODE === 2 && ALTOF[r.k] && byK[ALTOF[r.k]]) { const x = byK[ALTOF[r.k]]; return `Înlocuiește ${x.c} (${x.w || '?'} × ${x.d || '?'} mm), care e la ${x.lc.join(', ')}. ${x.p === r.p ? 'Aceeași clasă de preț.' : `Clasă de preț ${lei(r.p)} în loc de ${lei(x.p)}.`}`; }
-  if (MODE === 2 && r.lc) return `E la ${r.lc.join(', ')}; nu are geamăn apropiat, rămâne la prețul clasei.`;
+  if (MODE === 4 && r.z === 'Exterior' && dec[r.k]?.p == null) {
+    const [p, st] = align(r), sw = ALTOF[r.k] && byK[ALTOF[r.k]] ? ` Înlocuiește ${byK[ALTOF[r.k]].c} (la lanțuri).` : '';
+    if (st === 'aliniat') return `Aliniat la concurență: ${refTxt(r)}.${sw}`;
+    if (st === 'prag') return `Coboară spre concurență (${refTxt(r)}), dar se oprește la pragul de marjă.${sw}`;
+    if (st === 'sub') return `Suntem deja la nivelul concurenței sau sub (${refTxt(r)}); prețul rămâne.${sw}`;
+  }
+  if ((MODE === 2 || MODE === 4) && ALTOF[r.k] && byK[ALTOF[r.k]]) { const x = byK[ALTOF[r.k]]; return `Înlocuiește ${x.c} (${x.w || '?'} × ${x.d || '?'} mm), care e la ${x.lc.join(', ')}. ${x.p === r.p ? 'Aceeași clasă de preț.' : `Clasă de preț ${lei(r.p)} în loc de ${lei(x.p)}.`}`; }
+  if ((MODE === 2 || MODE === 4) && r.lc) return `E la ${r.lc.join(', ')}; nu are geamăn apropiat, rămâne la prețul clasei.`;
   if (r.nou) return 'Produs nou. ' + (r.calc || '');
   if (r.use) return `Montaj (${r.use}); se listează mereu.`;
   if (dec[r.k]?.note) return dec[r.k].note;
@@ -673,8 +692,16 @@ function swapsHtml() {
   const dim = r => r.w && r.d ? `${r.w} × ${r.d} mm` : (r.dim || '');
   return `<section class="blk"><h3>Ce înlocuim (${sw.length})</h3><p class="sm">Coduri din propunerea 1 care sunt la lanțuri, și geamănul propus în locul lor.</p><div class="scroll"><table><thead><tr><th></th><th>Scoatem</th><th>E la</th><th></th><th>Punem în loc</th><th>Dimensiuni</th><th class="num">Preț (lei)</th><th>Rol</th></tr></thead><tbody>${sw.map(r => { const a = byK[r.alt]; return `<tr><td class="im">${ppic(r)}</td><td class="cd"><b>${esc(r.c)}</b><small>${esc(r.fam)}</small></td><td class="mt">${esc(r.lc.join(', '))}</td><td class="im">${ppic(a)}</td><td class="cd"><b>${esc(a.c)}</b><small>${esc(a.n)}</small></td><td class="mt">${esc(dim(r))} → ${esc(dim(a))}</td><td class="num">${lei(price(a))}${Math.abs((a.p || 0) - (r.p || 0)) > .01 ? `<br><del>${lei(r.p)}</del>` : ''}</td><td><span class="tag ${role(a) === 'vedeta' ? 'ved' : ''}">${ROLES[role(a)]}</span></td></tr>`; }).join('')}</tbody></table></div>${stay.length ? `<p class="sm" style="margin-top:12px"><b>Rămân, fără geamăn apropiat (${stay.length}):</b> ${stay.map(r => esc(r.c) + ' (' + esc(r.lc.join(', ')) + ')').join(', ')}. Stau pe site la prețul clasei, fără reducere sub Dedeman.</p>` : ''}</section>`;
 }
+function alignHtml() {
+  const L = rows.filter(r => kept(r) && r.z === 'Exterior' && !r.use).map(r => ({r, a: align(r)})).filter(x => x.a[1] !== 'fara').sort((x, y) => x.r.fam.localeCompare(y.r.fam) || x.r.rk - y.r.rk);
+  const ST = {aliniat: ['Aliniat', 'ok'], prag: ['Oprit la pragul de marjă', 'mid'], sub: ['Deja sub concurență', '']};
+  const n = s => L.filter(x => x.a[1] === s).length, down = L.filter(x => x.a[0] < x.r.p - .01);
+  const avg = down.length ? down.reduce((s, x) => s + (1 - x.a[0] / x.r.p), 0) / down.length : 0;
+  const nofx = rows.filter(r => kept(r) && r.z === 'Exterior' && !r.use && align(r)[1] === 'fara');
+  return `<section class="blk"><h3>Ce schimbăm la preț (${down.length})</h3><p class="sm">${n('aliniat')} coduri aliniate, ${n('prag')} oprite la pragul de marjă, ${n('sub')} deja la nivelul concurenței sau sub (rămân cum sunt). Scăderea medie: ${Math.round(avg * 100)}%. Prețul concurenței e adus la lungimea codului nostru.</p><div class="scroll"><table class="cmpx"><thead><tr><th></th><th>Cod</th><th>Familie</th><th class="num">Preț P2</th><th>Reper concurență</th><th class="num">Preț P3</th><th class="num">Schimbare</th><th>Stare</th></tr></thead><tbody>${L.map(({r, a}) => `<tr><td class="im">${ppic(r)}</td><td class="cd"><b>${esc(r.n)}</b><small>${esc(r.c)}${r.w && r.d ? ` · ${r.w} × ${r.d} mm` : ''}</small></td><td class="sm">${esc(r.fam)}</td><td class="num">${lei(r.p)}</td><td class="cx">${esc(refTxt(r))}</td><td class="num"><b>${lei(price(r))}</b></td><td class="num dp">${Math.abs(price(r) - r.p) > .01 ? pct(price(r) / r.p - 1) : '—'}</td><td class="v"><span class="${ST[a[1]][1]}">${ST[a[1]][0]}</span></td></tr>`).join('')}</tbody></table></div>${nofx.length ? `<p class="sm" style="margin-top:12px"><b>Fără produs similar (${nofx.length}), prețul rămâne:</b> ${nofx.map(r => esc(r.c)).join(', ')}.</p>` : ''}</section>`;
+}
 function propHtml(standalone) {
-  const P2 = MODE === 2, ro = standalone || P2;
+  const P2 = MODE === 2 || MODE === 4, P3 = MODE === 4, ro = standalone || P2;
   const K = rows.filter(kept), ext = K.filter(r => r.z === 'Exterior').length, news = K.filter(r => role(r) === 'nou');
   const groups = {}, gone = {};
   for (const r of K) (groups[r.z + ' · ' + r.fam] ||= []).push(r);
@@ -684,14 +711,16 @@ function propHtml(standalone) {
   const ved = K.find(r => role(r) === 'vedeta' && r.z === 'Exterior' && r.ded && r.p && price(r) < r.p);
   const fams = Object.keys(groups).sort();
   return `<div class="phd"><div class="pw" style="padding-bottom:0">
-    <h2>${P2 ? 'Propunerea 2: fără codurile din lanțuri' : 'Propunere listare decoflairhub.ro'}</h2>
-    ${P2 ? `<p>Aceeași listă ca propunerea 1, dar codurile de exterior pe care le vând Hornbach, Brico Dépôt sau Dedeman sunt înlocuite cu un cod geamăn din aceeași familie, cu dimensiuni apropiate și din aceeași clasă de preț, pe care lanțurile nu îl au. Așa clientul nu poate compara direct prețul cu raftul lor, iar noi nu mai coborâm prețul ca să ne aliniem. Topul de vânzări (2025 + 2026 la zi) decide ce intră; prețurile rămân pe clase. Situația din ${new Date().toLocaleDateString('ro-RO')}.</p>` : `<p>Ce punem pe site și la ce preț, ca să verificați. Ideea: un site curat, pentru prima alegere a clientului. Din fiecare familie intră ce se vinde, plus câteva vedete de preț și kituri pentru fereastră. Corecturile se fac în foaia „Decizie decoflairhub.ro”; pagina aceasta se reface singură. Situația din ${new Date().toLocaleDateString('ro-RO')}.</p>`}
-    ${standalone ? '' : P2 ? '<div class="pbtn"><button type="button" id="pApply" class="pri">Aplică propunerea 2 în foaia de decizie</button><button type="button" id="pDl">Descarcă pagina pentru colegi (HTML)</button><button type="button" id="pGo">Deschide foaia de decizie</button></div>' : '<div class="pbtn"><button type="button" data-pa="add" class="pri">+ Adaugă produs</button><button type="button" id="pDl">Descarcă pagina pentru colegi (HTML)</button><button type="button" id="pGo">Deschide foaia de decizie</button></div>'}
+    <h2>${P3 ? 'Propunerea 3: prețuri aliniate la concurență' : P2 ? 'Propunerea 2: fără codurile din lanțuri' : 'Propunere listare decoflairhub.ro'}</h2>
+    ${P3 ? `<p>Lista din propunerea 2 (fără codurile din lanțuri), cu prețurile de exterior coborâte la nivelul produsului similar de la Freshouse sau Fabrica de Profile: ${set.cref === 'med' ? 'media celor doi' : 'cel mai ieftin dintre cei doi'}${set.cprem ? `, ${set.cprem > 0 ? '+' : ''}${set.cprem}%` : ''}, cu terminația ,90. Prețul nu urcă acolo unde suntem deja sub concurență și nu coboară sub pragul de marjă. Interiorul rămâne ca în propunerea 1 (Noël &amp; Marquet neatins). Situația din ${new Date().toLocaleDateString('ro-RO')}.</p>` : P2 ? `<p>Aceeași listă ca propunerea 1, dar codurile de exterior pe care le vând Hornbach, Brico Dépôt sau Dedeman sunt înlocuite cu un cod geamăn din aceeași familie, cu dimensiuni apropiate și din aceeași clasă de preț, pe care lanțurile nu îl au. Așa clientul nu poate compara direct prețul cu raftul lor, iar noi nu mai coborâm prețul ca să ne aliniem. Topul de vânzări (2025 + 2026 la zi) decide ce intră; prețurile rămân pe clase. Situația din ${new Date().toLocaleDateString('ro-RO')}.</p>` : `<p>Ce punem pe site și la ce preț, ca să verificați. Ideea: un site curat, pentru prima alegere a clientului. Din fiecare familie intră ce se vinde, plus câteva vedete de preț și kituri pentru fereastră. Corecturile se fac în foaia „Decizie decoflairhub.ro”; pagina aceasta se reface singură. Situația din ${new Date().toLocaleDateString('ro-RO')}.</p>`}
+    ${standalone ? '' : P2 ? `<div class="pbtn">${P3 ? `<label class="p3s">Reper <select data-p3="cref"><option value="min"${set.cref !== 'med' ? ' selected' : ''}>cel mai ieftin similar</option><option value="med"${set.cref === 'med' ? ' selected' : ''}>media celor doi</option></select></label><label class="p3s">Față de reper <input type="number" step="1" min="-20" max="30" data-p3="cprem" value="${set.cprem || 0}"> %</label>` : ''}<button type="button" id="pApply" class="pri">Aplică propunerea ${P3 ? 3 : 2} în foaia de decizie</button><button type="button" id="pDl">Descarcă pagina pentru colegi (HTML)</button><button type="button" id="pGo">Deschide foaia de decizie</button></div>` : '<div class="pbtn"><button type="button" data-pa="add" class="pri">+ Adaugă produs</button><button type="button" id="pDl">Descarcă pagina pentru colegi (HTML)</button><button type="button" id="pGo">Deschide foaia de decizie</button></div>'}
     <div class="pstats"><div><b>${K.length}</b><span>coduri listate</span></div><div><b>${ext}</b><span>exterior</span></div><div><b>${K.length - ext}</b><span>interior</span></div><div><b>${K.filter(r => role(r) === 'vedeta').length}</b><span>vedete de preț</span></div><div><b>${news.length}</b><span>produse noi</span></div><div><b>${rows.length - K.length}</b><span>coduri scoase</span></div><div><b>${win.length + 1}</b><span>kituri (montaj + fereastră)</span></div></div></div></div>
   <div class="pw">
+  ${P3 ? alignHtml() : ''}
   ${P2 ? swapsHtml() : ''}
   ${P2 ? '' : (() => { const C = changes(); return C.length ? `<section class="blk"><h3>Modificări propuse (${C.length})</h3><ul class="pchg">${C.map(c => `<li><span>${esc(c.t)}</span>${standalone ? '' : `<button type="button" data-pundo ${c.nid ? `data-nid="${esc(c.nid)}"` : `data-k="${esc(c.k)}"`}>Anulează</button>`}</li>`).join('')}</ul></section>` : (standalone ? '' : '<section class="blk"><p class="sm">Pe fiecare rând: <b>Preț</b>, <b>Înlocuiește</b> sau <b>Scoate</b>. Sub fiecare familie: <b>+ Adaugă</b> (un cod scos sau un produs nou). Modificările se salvează în cont și apar aici, cu buton de anulare.</p></section>'); })()}
   <section class="blk"><div class="check"><h3>Ce vă rugăm să verificați</h3><ol>
+    ${P3 ? `<li><b>Prețurile aliniate.</b> Fiecare cod de exterior cu produs similar coboară la prețul acelui produs (tabelul „Ce schimbăm la preț”). Profilul și finisajul diferă de la un producător la altul: comparația e corectă ca dimensiuni?</li><li><b>Codurile oprite la pragul de marjă</b> rămân peste concurență. Le păstrăm așa sau le scoatem din listă?</li>` : ''}
     ${P2 ? `<li><b>Gemenii propuși.</b> Pentru fiecare cod scos, geamănul are aceeași funcție și dimensiuni apropiate (tabelul de mai sus). Se potrivesc ca aspect și ca stoc?</li><li><b>Codurile fără geamăn</b> rămân pe site la prețul clasei, fără reducere sub Dedeman. E acceptabil?</li>` : `<li><b>Prețul vedetelor de exterior.</b> Codurile care se vând și la Dedeman au prețul aliniat cu Dedeman, cu terminație ,90${ved ? `. Exemplu: ${esc(ved.n)} (${esc(ved.c)}) la ${lei(price(ved))} lei în loc de ${lei(ved.p)}` : ''}. Nu coborâm sub Dedeman, ca să nu intrăm în conflict cu lanțurile DIY. E bine așa?</li>`}
     ${news.length ? `<li><b>Produsele noi</b> (${news.map(r => esc(r.n)).join(', ')}): preț calculat, de verificat la fabricadeprofile.ro; dimensiunile SIDING PANEL 1 sunt de confirmat.</li>` : ''}
     <li><b>Kitul de montaj exterior</b> (${MONTAJ.map(([k]) => esc(k) + ' × ' + (m.q?.[k] ?? 1)).join(', ')}): cantitățile ajung pentru o fereastră?</li>
@@ -708,9 +737,9 @@ function propHtml(standalone) {
     </div><p class="sm">Kit fereastră: 3 ancadramente pe trei laturi + 1 solbanc jos, cu preț de pachet. Avantajul față de raftul DIY vine din pachet, nu din prețul pe bucată.</p></section>
   <section class="blk"><h3>Listarea pe familii</h3><nav class="toc" aria-label="Familii">${fams.map(g => `<button type="button" data-pjump="${fid(g)}">${esc(g)} <b>${groups[g].length}</b></button>`).join('')}</nav>
   ${fams.map(g => { const L = groups[g].sort((a, b) => (a.nou || 0) - (b.nou || 0) || a.rk - b.rk), G = (gone[g] || []).sort((a, b) => a.rk - b.rk);
-    return `<section class="fam" id="${fid(g)}"><h4>${esc(g)} <span>${L.length} coduri listate${G.length ? ' · ' + G.length + ' scoase' : ''}</span>${ro ? '' : `<button type="button" class="padd" data-pa="add" data-fam="${esc(L[0].z + '|' + L[0].fam)}">+ Adaugă</button>`}</h4><div class="scroll"><table><thead><tr><th></th><th>Cod</th><th>Produs</th><th>Rol</th><th class="num">Preț final (lei, cu TVA)</th><th>Montaj</th><th>${P2 ? 'În lanțuri' : 'La Dedeman'}</th><th>De ce</th>${ro ? '' : '<th>Modifică</th>'}</tr></thead><tbody>${L.map(r => {
+    return `<section class="fam" id="${fid(g)}"><h4>${esc(g)} <span>${L.length} coduri listate${G.length ? ' · ' + G.length + ' scoase' : ''}</span>${ro ? '' : `<button type="button" class="padd" data-pa="add" data-fam="${esc(L[0].z + '|' + L[0].fam)}">+ Adaugă</button>`}</h4><div class="scroll"><table><thead><tr><th></th><th>Cod</th><th>Produs</th><th>Rol</th><th class="num">Preț final (lei, cu TVA)</th><th>Montaj</th><th>${P3 ? 'Reper concurență' : P2 ? 'În lanțuri' : 'La Dedeman'}</th><th>De ce</th>${ro ? '' : '<th>Modifică</th>'}</tr></thead><tbody>${L.map(r => {
       const pr = price(r), ro = role(r);
-      return `<tr><td class="im">${ppic(r)}</td><td class="cd"><b>${esc(r.n)}</b><small>${esc(r.c)}</small></td><td class="nm">${esc(r.h1 || r.nm)}</td><td><span class="tag ${ro === 'vedeta' ? 'ved' : ro === 'nou' ? 'new' : ''}">${ROLES[ro]}</span>${r.nmc ? ' <span class="tag nmc">N&amp;M · preț fix</span>' : ''}</td><td class="num"><b>${lei(pr)}</b>${r.p && pr && Math.abs(r.p - pr) > .01 ? `<br><del>${lei(r.p)}</del>` : ''}</td><td class="mt">${esc(r.mt || r.use || '')}</td><td class="mt">${P2 ? esc((r.lc || []).join(', ')) : r.ded ? 'Dedeman ' + lei(r.ded[0]) : ''}</td><td class="why">${esc(pwhy(r))}</td>${ro ? '' : `<td class="pacts"><button type="button" data-pa="pret" data-k="${esc(r.k)}">Preț</button><button type="button" data-pa="inloc" data-k="${esc(r.k)}">Înlocuiește</button><button type="button" data-pa="scoate" data-k="${esc(r.k)}">Scoate</button></td>`}</tr>`;
+      return `<tr><td class="im">${ppic(r)}</td><td class="cd"><b>${esc(r.n)}</b><small>${esc(r.c)}</small></td><td class="nm">${esc(r.h1 || r.nm)}</td><td><span class="tag ${ro === 'vedeta' ? 'ved' : ro === 'nou' ? 'new' : ''}">${ROLES[ro]}</span>${r.nmc ? ' <span class="tag nmc">N&amp;M · preț fix</span>' : ''}</td><td class="num"><b>${lei(pr)}</b>${r.p && pr && Math.abs(r.p - pr) > .01 ? `<br><del>${lei(r.p)}</del>` : ''}</td><td class="mt">${esc(r.mt || r.use || '')}</td><td class="mt">${P3 ? esc(r.z === 'Exterior' ? refTxt(r) : '') : P2 ? esc((r.lc || []).join(', ')) : r.ded ? 'Dedeman ' + lei(r.ded[0]) : ''}</td><td class="why">${esc(pwhy(r))}</td>${ro ? '' : `<td class="pacts"><button type="button" data-pa="pret" data-k="${esc(r.k)}">Preț</button><button type="button" data-pa="inloc" data-k="${esc(r.k)}">Înlocuiește</button><button type="button" data-pa="scoate" data-k="${esc(r.k)}">Scoate</button></td>`}</tr>`;
     }).join('')}</tbody></table></div>${G.length ? `<details><summary>Ce scoatem (${G.length})</summary><p class="gone">${ro ? G.map(x => esc(x.n + ' (' + x.c + ')')).join(', ') : G.map(x => `<button type="button" class="pre" data-pre="${esc(x.k)}" title="Pune înapoi în listă">+ ${esc(x.n)} (${esc(x.c)})</button>`).join(' ')}</p></details>` : ''}</section>`; }).join('')}</section>
   <p class="foot">Prețuri în lei, cu TVA. Despre vânzări pagina arată doar locul în familie și ponderea; valorile, costurile și marjele rămân în foaia de decizie. Coloana „La Dedeman” e prețul public de pe dedeman.ro.</p></div>`;
 }
@@ -745,7 +774,7 @@ const CCSS = `
 .propv .cmpx td.v span.mid{background:light-dark(#fdf0d5,#33280f);color:light-dark(#8a5a00,#f2c46b)}
 .propv .cmpx td.v span.hi{background:light-dark(#fde2dc,#3a1a14);color:light-dark(#b42318,#ff9c8a)}
 .propv .cmpx .cx small{display:block;color:var(--mute);font-size:12px}.propv .cmpx .cx a{color:var(--pick)}
-.propv .cmpx .dp{font-weight:600}.propv .in12{white-space:nowrap}`;
+.propv .cmpx .dp{font-weight:600}.propv .p3s{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}.propv .p3s select,.propv .p3s input{min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:14px Inter}.propv .p3s input{width:64px}.propv .in12{white-space:nowrap}`;
 function concHtml(standalone) {
   const D = concData(), C = window.__CONC_META || {}, withRef = D.filter(x => x.dref != null);
   const fams = [...new Set(D.map(x => x.r.fam))];
@@ -779,13 +808,19 @@ function propShell() {
   if (el.dataset.ready) return;
   el.dataset.ready = '1';
   const st = document.createElement('style'); st.textContent = PCSS + CCSS; document.head.append(st);
+  el.addEventListener('change', e => {
+    const f = e.target.dataset?.p3; if (!f) return;
+    set[f] = f === 'cprem' ? Math.max(-20, Math.min(30, Number(e.target.value) || 0)) : e.target.value;
+    save('stare/decizie', set); renderProp();
+  });
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pjump) return document.getElementById(b.dataset.pjump)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     if (b.id === 'pGo') return document.querySelector('[data-v="dec"]')?.click();
     if (b.id === 'pApply') {
       const L = rows.filter(r => r.lc && r.alt && byK[r.alt] && role1(r) !== 'scoate' && !r.use);
-      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = `Sigur? Apasă din nou: ${L.length} coduri înlocuite în foaia de decizie`; return; }
+      const P3 = MODE === 4, PL = P3 ? rows.filter(r => kept(r) && r.z === 'Exterior' && !r.use && dec[r.k]?.p == null).map(r => [r, align(r)]).filter(([r, a]) => a[0] < r.p - .01) : [];
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = `Sigur? Apasă din nou: ${L.length} coduri înlocuite${P3 ? `, ${PL.length} prețuri aliniate` : ''} în foaia de decizie`; return; }
       for (const r of L) {
         const a = byK[r.alt], ra = role(a);
         setDec(a.k, {r: ra, note: `Propunerea 2: înlocuiește ${r.c} (la ${r.lc.join(', ')})`, keepR: 1});
@@ -793,15 +828,16 @@ function propShell() {
       }
       for (const r of rows.filter(r => r.lc && !r.alt && role1(r) === 'vedeta')) setDec(r.k, {r: 'bs', note: `Propunerea 2: e la ${r.lc.join(', ')}, fără geamăn; fără aliniere la Dedeman`, keepR: 1});
       for (const [kid, k] of Object.entries(kits)) { if (kid === 'montaj') continue; const na = sub(k.a), ns = sub(k.s); if (na !== k.a || ns !== k.s) { kits[kid] = {...k, a: na, s: ns}; save(kitPath(kid), kits[kid]); } }
-      MODE = 1; document.querySelector('[data-v="prop"]')?.click(); return toastP(`Propunerea 2 a fost aplicată: ${L.length} coduri înlocuite`);
+      for (const [r, a] of PL) setDec(r.k, {p: a[0], note: [dec[r.k]?.note, `Propunerea 3: ${a[1] === 'prag' ? 'spre concurență, oprit la pragul de marjă' : 'aliniat la concurență'} (${refTxt(r)})`].filter(Boolean).join('; '), keepR: 1});
+      MODE = 1; document.querySelector('[data-v="prop"]')?.click(); return toastP(P3 ? `Propunerea 3 a fost aplicată: ${L.length} coduri înlocuite, ${PL.length} prețuri aliniate` : `Propunerea 2 a fost aplicată: ${L.length} coduri înlocuite`);
     }
     if (b.dataset.pa) return openAct(b.dataset.pa, b.dataset.k, b.dataset.fam);
     if (b.dataset.pre) { setDec(b.dataset.pre, {r: 'bs', note: 'Pus înapoi în propunere', keepR: 1}); rerender(); return toastP(byK[b.dataset.pre].n + ' e din nou în listă'); }
     if ('pundo' in b.dataset) return undo(b);
     if (b.id === 'pDl') {
       const css = PCSS + CCSS;
-      const page = `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${MODE === 3 ? 'Concurență exterior: propunerile 1 și 2' : MODE === 2 ? 'Propunerea 2: fără codurile din lanțuri' : 'Propunere listare decoflairhub.ro'}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#1d1d1b,#ecebe6);--mute:light-dark(#66645e,#a6a39a);--line:light-dark(#e4e0d7,#30302e);--sand:light-dark(#efe4cf,#2a251c);--pick:light-dark(#1b4f8a,#86b6ef);--pickbg:light-dark(#e6eef8,#18293d)}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}h2,h3,h4{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}${css}</style></head><body><div class="propv">${(MODE === 3 ? concHtml(true) : propHtml(true)).replace(/<button type="button" data-pjump="([^"]+)">/g, '<a href="#$1" style="border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)">').replace(/<\/b><\/button>/g, '</b></a>')}</div></body></html>`;
-      return saveFile(MODE === 3 ? 'concurenta-exterior-decoflairhub.html' : MODE === 2 ? 'propunere-2-fara-lanturi-decoflairhub.html' : 'propunere-listare-decoflairhub.html', page, 'text/html');
+      const page = `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${MODE === 4 ? 'Propunerea 3: prețuri aliniate la concurență' : MODE === 3 ? 'Concurență exterior: propunerile 1 și 2' : MODE === 2 ? 'Propunerea 2: fără codurile din lanțuri' : 'Propunere listare decoflairhub.ro'}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#1d1d1b,#ecebe6);--mute:light-dark(#66645e,#a6a39a);--line:light-dark(#e4e0d7,#30302e);--sand:light-dark(#efe4cf,#2a251c);--pick:light-dark(#1b4f8a,#86b6ef);--pickbg:light-dark(#e6eef8,#18293d)}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}h2,h3,h4{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}${css}</style></head><body><div class="propv">${(MODE === 3 ? concHtml(true) : propHtml(true)).replace(/<button type="button" data-pjump="([^"]+)">/g, '<a href="#$1" style="border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)">').replace(/<\/b><\/button>/g, '</b></a>')}</div></body></html>`;
+      return saveFile(MODE === 4 ? 'propunere-3-preturi-concurenta-decoflairhub.html' : MODE === 3 ? 'concurenta-exterior-decoflairhub.html' : MODE === 2 ? 'propunere-2-fara-lanturi-decoflairhub.html' : 'propunere-listare-decoflairhub.html', page, 'text/html');
     }
   });
 }
@@ -823,7 +859,7 @@ window.decizie = {
   show() { MODE = 1; shell(); status(); load().then(() => { if (rows.length) render(); }); },
   render() { rerender(); },
   showProp(m) {
-    MODE = m === 2 || m === 3 ? m : 1;
+    MODE = [2, 3, 4].includes(m) ? m : 1;
     shell(); propShell();
     const el = document.getElementById('propv');
     if (!rows.length) el.innerHTML = '<p class="note" style="padding:20px">Se încarcă propunerea…</p>';

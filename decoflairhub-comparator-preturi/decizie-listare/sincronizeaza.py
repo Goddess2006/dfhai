@@ -16,10 +16,11 @@ from datetime import date
 from pathlib import Path
 
 DATE, BAZA, OUT = (Path(a) for a in sys.argv[1:4])
-P2 = "--p2" in sys.argv[4:]  # propunerea 2: codurile din lanțuri se înlocuiesc cu geamănul lor (câmpurile lc / alt din decizie.json)
+P3 = "--p3" in sys.argv[4:]  # propunerea 3: lista din propunerea 2, cu prețurile de exterior aliniate la concurență (câmpul cc, din concurenta.py)
+P2 = "--p2" in sys.argv[4:] or P3  # propunerea 2: codurile din lanțuri se înlocuiesc cu geamănul lor (câmpurile lc / alt din decizie.json)
 rows = json.loads(DATE.read_text())["rows"]
 baza = json.loads(BAZA.read_text()) if BAZA.exists() else {}
-DEF = {"ved": 2, "diy": 0, "disc": 10, "kdisc": 12, "marj": 2, "quota": {}}
+DEF = {"ved": 2, "diy": 0, "disc": 10, "kdisc": 12, "marj": 2, "cref": "min", "cprem": 0, "quota": {}}
 SET = {**DEF, **baza.get("setari", {})}
 SET["quota"] = {**baza.get("setari", {}).get("quota", {})}
 DEC = {d["k"]: d for d in baza.get("decizii", []) if d.get("k")}
@@ -113,6 +114,22 @@ def target(r):
     return t if t >= floor else p90(floor + 5)
 
 
+def align(r):
+    """Propunerea 3: (preț, stare, reper). Stări: aliniat, prag (oprit la pragul de marjă), sub (suntem deja la sau sub piață), fara (fără reper)."""
+    refs = [o for o in ((r.get("cc") or {}).get(x) for x in ("fh", "fp")) if o and o.get("eq") and o["sc"] <= 0.3]
+    if r["z"] != "Exterior" or r.get("use") or not r["p"] or not refs:
+        return r["p"], "fara", None
+    eqs = [o["eq"] for o in refs]
+    ref = min(eqs) if SET["cref"] == "min" else sum(eqs) / len(eqs)
+    t = p90(ref * (1 + SET["cprem"] / 100) + 1)  # la nivelul lor, cu terminația ,90
+    if t >= r["p"]:
+        return r["p"], "sub", ref
+    floor = r["cost"] * 1.21 * SET["marj"] if r.get("cost") else r["p"] * 0.8
+    if t < floor:
+        return min(r["p"], p90(floor + 5)), "prag", ref
+    return t, "aliniat", ref
+
+
 def disc(r):
     if r["z"] != "Interior" or r.get("nmc"):
         return 0  # Noël & Marquet: prețul de listă nu se modifică
@@ -126,6 +143,8 @@ def price(r):
     if r["z"] == "Interior":
         return round(r["p"] * (1 - disc(r) / 100), 2) if r["p"] else None
     p = DEC.get(r["k"], {}).get("p")
+    if P3:
+        return p if p is not None else align(r)[0]
     if P2:
         return p if p is not None else r["p"]
     return p if p is not None else target(r)
@@ -178,6 +197,17 @@ if P2:
     out["inlocuiri"] = [{"scos": r["c"], "la_lanturi": r["lc"], "inlocuit_cu": BY_K[r["alt"]]["c"], "cod_nou": BY_K[r["alt"]]["n"],
                          "dimensiuni": [f"{r['w']}x{r['d']}", f"{BY_K[r['alt']]['w']}x{BY_K[r['alt']]['d']}"], "pret": price(BY_K[r["alt"]])}
                         for r in rows if r.get("lc") and r.get("alt") in BY_K and role1(r) != "scoate" and not r.get("use")]
+    if P3:
+        out["sursa"] = "Propunerea 3 (lista din propunerea 2, prețuri de exterior aliniate la Freshouse / Fabrica de Profile); regenerat de sincronizeaza.py --p3"
+        out["reguli"]["aliniere"] = {"reper": "cel mai ieftin similar" if SET["cref"] == "min" else "media celor doi", "prima_procent": SET["cprem"],
+                                     "regula": "prețul coboară la reper (terminația ,90), nu urcă și nu coboară sub pragul de marjă"}
+        out["aliniere"] = []
+        for r in listare:
+            pr, st, ref = align(r)
+            if st != "fara":
+                out["aliniere"].append({"cod": r["c"], "cod_nou": r["n"], "familie": r["fam"], "pret_p2": r["p"], "pret_p3": price(r),
+                                        "reper_concurenta": round(ref, 2), "stare": st,
+                                        "freshouse": (r["cc"].get("fh") or {}).get("c"), "fabrica_de_profile": (r["cc"].get("fp") or {}).get("c")})
     out["raman_fara_geaman"] = [{"cod": r["c"], "la_lanturi": r["lc"]} for r in listare if r.get("lc")]
 OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 print(f"{len(listare)} listate, {len(out['scoase'])} scoase, {len(kituri)} kituri, {len(DEC)} alegeri manuale → {OUT}")
