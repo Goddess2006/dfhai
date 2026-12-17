@@ -392,6 +392,13 @@ def xps_nume(c, ded):
     return '%s XPS %s, lungime 1200 mm' % (tip, c), False
 
 
+SET_COLT = re.compile(r'^(.+?)(C90|CFC)$')
+
+
+def nume_set_colt(cod, mama, fam):
+    return 'Set colțuri %s pentru %s %s' % (cod, 'ancadramentul' if fam == 'ancadrament' else 'solbancul', mama)
+
+
 def construieste():
     L = items()
     for i, x in enumerate(L):
@@ -418,6 +425,13 @@ def construieste():
         # Domostyl e linie de fațadă: profilele ei sunt pentru exterior chiar dacă numele nu spune
         if x['brand'] == 'Domostyl' and x['fam'] in ('cornisa', 'brau', 'profil'):
             x['fam'] = {'cornisa': 'cornisa_ext', 'brau': 'brau_ext', 'profil': 'brau_ext'}[x['fam']]
+    # coduri cu C90 / CFC în coadă = set de colțuri pentru codul-mamă (NA102C90 → ancadramentul NA102, NS111CFC → solbancul NS111)
+    pe_cod = {re.sub(r'\s+', '', x['c']).upper(): x['i'] for x in L}
+    for x in L:
+        m = SET_COLT.match(re.sub(r'\s+', '', x['c']).upper())
+        if m:
+            x['mama_c'], x['mama'] = m[1], pe_cod.get(m[1])
+            x['fam'], x['zona'] = ('ancadrament' if m[2] == 'C90' else 'solbanc'), 'ext'
     return L
 
 
@@ -481,14 +495,14 @@ def baza(x):
 
 
 def variante(x, L):
-    return [y for y in L if y['i'] != x['i'] and not y['acc'] and baza(y) == baza(x) and y['fam'] == x['fam']]
+    return [y for y in L if y['i'] != x['i'] and not y['acc'] and not y.get('mama_c') and baza(y) == baza(x) and y['fam'] == x['fam']]
 
 
 def inrudite(x, L):
     """profile din aceeași familie (dimensiuni apropiate, același brand) + familii complementare"""
     if x['acc']:
         return []
-    pool = [y for y in L if y['i'] != x['i'] and not y['acc'] and baza(y) != baza(x)]
+    pool = [y for y in L if y['i'] != x['i'] and not y['acc'] and not y.get('mama_c') and baza(y) != baza(x)]
     out = []
     same = [y for y in pool if y['fam'] == x['fam'] and (y['brand'] == x['brand'] or y['col'] and y['col'] == x['col'])]
     same.sort(key=lambda y: (abs(h_(y) - h_(x)), y['c']))
@@ -518,7 +532,7 @@ def adezive_pentru(x, L):
         fams, br = None, ('Arstyl', 'Wallstyl', 'Nomastyl')
     else:
         fams, br = None, ('Arstyl', 'Wallstyl', 'Nomastyl')
-    r = [y for y in L if not y['acc'] and (fams and y['fam'] in fams or br and y['brand'] in br)]
+    r = [y for y in L if not y['acc'] and not y.get('mama_c') and (fams and y['fam'] in fams or br and y['brand'] in br)]
     vaz, out = set(), []
     for y in r:
         if y['fam'] not in vaz:
@@ -606,6 +620,17 @@ def titluri(x):
         if len(meta) > 158:
             meta = '%s. Vezi profilele compatibile. Vândut de %s.' % (n, VANZATOR)
         return n, t + ' | Deco&Flair', meta, slug(n) + ('-' + slug(x['c']) if slug(x['c']) not in slug(n) else '')
+    if x.get('mama_c'):
+        P = '⟦%d⟧' % x['mama'] if x.get('mama') is not None else x['mama_c']
+        ce = 'ancadramentul' if f == 'ancadrament' else 'solbancul'
+        dm = fdim(x['dim'])
+        h1 = ', '.join(p for p in (nume_set_colt(C, P, f), 'ADRo', BRAND.get(b, {}).get('matS', ''), dm, culoare(x)) if p)
+        lenC = 2 * (max(len(x['c']), len(x['cdf'])) - len(C))
+        cand = ['Set colțuri pentru %s %s | Deco&Flair' % (ce, P), 'Set colțuri %s %s | Deco&Flair' % (f, P), 'Set colțuri %s %s' % (f, P)]
+        t = next((c for c in cand if len(c) + lenC <= 62), cand[-1])
+        meta = ('Set de colțuri %s pentru %s %s ADRo%s: %s se îmbină curat, fără tăieturi la 45°. Vândut de %s.'
+                % (C, ce, P, (', ' + dm) if dm else '', 'colțurile ferestrei' if f == 'ancadrament' else 'capetele solbancului', VANZATOR))
+        return h1, t, meta, 'set-colturi-%s-⟪%d⟫' % (f, x['i'])
     d = x['dim']
     dm = fdim(d)
     Lm = ('%s m' % nr(d['L'] / 1000)) if d.get('L') and d['L'] >= 900 and f in LINIARE else ''
@@ -859,7 +884,7 @@ def atribute(x, sis, sc):
     G, DIM, MAT, PROP, MON, PAC, VAN = ('Caracteristici generale', 'Dimensiuni', 'Material și finisaj', 'Proprietăți',
                                          'Montaj și întreținere', 'Conținut pachet', 'Producător și vânzător')
     tap, lin = f in ('tapet', 'mostra'), f in LINIARE
-    g(G, 'Tip produs', FAM[f][0] or re.sub(r'\s+', ' ', x['n']).strip())
+    g(G, 'Tip produs', ('Set colțuri ' + ('ancadrament' if f == 'ancadrament' else 'solbanc')) if x.get('mama_c') else FAM[f][0] or re.sub(r'\s+', ' ', x['n']).strip())
     g(G, 'Brand', b if b else (x['col'] and TAPET.get(x['col'], {}).get('prod', '').split(' (')[0]))
     g(G, 'Gamă / colecție', x['col'] or (b if b in ('Arstyl', 'Wallstyl', 'Nomastyl', 'Domostyl') else ''))
     g(G, 'Model', esc(x['c']))
@@ -1199,7 +1224,7 @@ def vecini(x, L):
     H = h_(x)
     if not H:
         return []
-    pool = [y for y in L if y['fam'] == x['fam'] and y['brand'] == x['brand'] and baza(y) != baza(x) and h_(y) and h_(y) != H and not y.get('inc')]
+    pool = [y for y in L if y['fam'] == x['fam'] and not y.get('mama_c') and y['brand'] == x['brand'] and baza(y) != baza(x) and h_(y) and h_(y) != H and not y.get('inc')]
     mic = sorted([y for y in pool if h_(y) < H], key=lambda y: (H - h_(y), y['c']))[:1]
     mare = sorted([y for y in pool if h_(y) > H], key=lambda y: (h_(y) - H, y['c']))[:1]
     return mic + mare
@@ -1634,6 +1659,26 @@ def exemple(R, rez, coduri=('Z11', 'FD3', 'NA108', 'FA10', '28811', 'IL2')):
     open(os.path.join(D, 'exemple.md'), 'w').write('\n'.join(out))
 
 
+def descriere_set(x, L):
+    """Set de colțuri (C90 / CFC): accesoriu al codului-mamă, nu profil liniar."""
+    C = '⟦%d⟧' % x['i']
+    mama = L[x['mama']] if x.get('mama') is not None else None
+    M = a(mama, mama['c'] and '⟦%d⟧' % mama['i']) if mama else x['mama_c']
+    anc = x['fam'] == 'ancadrament'
+    ce, unde = ('ancadramentul', 'colțurile ferestrei') if anc else ('solbancul', 'capetele solbancului (stânga și dreapta)')
+    dm = fdim(x['dim'])
+    d = ('<p><strong>%s</strong> completează %s %s: piesele sunt turnate în același profil, așa că %s se închid curat, fără tăieturi la 45° '
+         'și fără chit la îmbinare.</p>' % (esc(x['_h1']), ce, M, unde))
+    d += '<h2>Ce conține setul</h2><ul>'
+    d += ('<li>colțuri la 90° pentru %s %s%s;</li>' % (ce, M, (', ' + dm) if dm else '')) if anc else ('<li>capete stânga + dreapta pentru %s %s%s;</li>' % (ce, M, (', ' + dm) if dm else ''))
+    d += '<li>același material ca profilul: polistiren expandat (EPS) acoperit cu rășină și nisip cuarțos, gri nisipiu, vopsibil cu vopsea de fațadă.</li></ul>'
+    d += ('<h2>Cum se montează</h2><p>Se lipește cu ADRo-Fix, ca și %s; îmbinarea cu barele se face cu ADRo-Kit A+B, iar finisarea cu ADRo-Quartz. '
+          'Se comandă un set pentru fiecare %s.</p>' % (ce, 'fereastră (sau ușă) încadrată' if anc else 'solbanc'))
+    faq = [('Pentru ce produs este %s?' % C, 'Pentru %s %s, din gama ADRo.' % (ce, x['mama_c'])),
+           ('Câte seturi îmi trebuie?', 'Un set pentru fiecare %s.' % ('fereastră încadrată' if anc else 'solbanc'))]
+    return d, faq, ['set colturi ' + ('ancadrament' if anc else 'solbanc'), ('ancadrament ' if anc else 'solbanc ') + x['mama_c'].lower()]
+
+
 def main():
     L = construieste()
     for x in L:
@@ -1645,6 +1690,10 @@ def main():
         rel = inrudite(x, L)
         x['_atr'] = atribute(x, sis, sc)
         d, faq, kw = descriere(x, L, rel, sis, sc)
+        if x.get('mama_c'):
+            d, faq, kw = descriere_set(x, L)
+            rel = [(L[x['mama']], '')] if x.get('mama') is not None else []
+            x['_atr'] = [t for t in x['_atr'] if t[1] not in ('Flexibil', 'Lungime', 'Secțiune (aprox.)', 'Acoperire per bucată', 'Lățime / adâncime', 'Înălțime')]
         rez.append(dict(i=x['i'], l=x['l'], src=x['src'], inc=bool(x.get('inc')), c=x['c'], cd=x['cdf'], acc=x['acc'], n=x['n'], k=x['k'], fam=x['fam'], z=x['zona'],
                         b=x['brand'] or x['col'] or '', h1=x['_h1'], t=x['_title'], m=x['_meta'], s=x['_slug'],
                         hub=FAM[x['fam']][5], kw=kw[:5], d=d, faq=faq, atr=x['_atr'], ldx=ldx(x),

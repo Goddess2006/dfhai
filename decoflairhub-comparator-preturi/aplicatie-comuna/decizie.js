@@ -18,7 +18,7 @@ const MONTAJ = [['Adro-Fix1.5', 'lipire'], ['ADRo-Kit A+B', 'îmbinare'], ['Adro
 const id = k => k.replace(/[^A-Za-z0-9_-]/g, '_');
 
 const NFX = {};
-let rows = [], pics = {}, dec = {}, kits = {}, set = structuredClone(DEF), lant = {}, byK = {};
+let rows = [], pics = {}, dec = {}, kits = {}, noi = {}, set = structuredClone(DEF), lant = {}, byK = {};
 let tab = 'analiza', limit = 120, sort = {k: 's', d: -1}, loaded = null, db = null, dbTried = false, downloads = null, desktop = null;
 const F = {q: '', z: '', f: '', r: '', d: false, o: false, lz: ''};
 
@@ -330,7 +330,7 @@ function render() {
 /* —— salvare —— */
 const pending = new Map();
 const LK = 'decoflairhub-decizie';  // copie locală: în varianta HTML de trimis (fără cont) alegerile rămân în browser
-function saveLocal() { try { localStorage.setItem(LK, JSON.stringify({dec, kits, set})); } catch {} }
+function saveLocal() { try { localStorage.setItem(LK, JSON.stringify({dec, kits, set, noi})); } catch {} }
 function save(path, data) { pending.set(path, data); saveLocal(); clearTimeout(save.t); save.t = setTimeout(flush, 500); status(); }
 async function flush() {
   if (!db) return status();
@@ -425,6 +425,8 @@ function exportJson() {
     listare: sheetRows().map(r => ({zona: r.z, familie: r.fam, cod_nou: r.n, cod_vechi: r.c, rol: ROLES[role(r)], pret_final: price(r), pret_nivel_sau_lista: r.p, discount_procent: disc(r),
       montaj: r.mt || r.use || '', noel_marquet: !!r.nmc, produs_nou: !!r.nou, ales_manual: !!dec[r.k]})),
     scoase: rows.filter(r => !kept(r)).map(r => r.n),
+    produse_adaugate: Object.entries(noi).map(([nid, v]) => ({id: nid, ...v})),
+    modificari: changes().map(c => c.t),
     kit_montaj_exterior: {componente: MONTAJ.map(([k, u]) => ({cod: k, rol: u, buc: mont().q?.[k] ?? 1, pret: price(byK[k])})), reducere_procent: mont().disc ?? 10, pret_intreg: Math.round(mf * 100) / 100, pret_kit: mp},
     kituri_fereastra: Object.entries(kits).filter(([kid]) => kid !== 'montaj').map(([, k]) => { const a = byK[k.a], s = byK[k.s], [full, promo] = kitPrice(k); return {ancadrament: a?.n, solbanc: s?.n, buc_ancadrament: k.qa ?? 3, buc_solbanc: k.qs ?? 1, reducere_procent: k.disc ?? set.kdisc, cu_kit_montaj: k.m !== false, pret_intreg: Math.round(full * 100) / 100, pret_kit: promo}; }),
   }, null, 1);
@@ -460,6 +462,13 @@ async function connect() {
     for (const doc of s.docs) next[doc.id] = {...doc.data()};
     for (const [path, v] of pending) if (path.startsWith('decizie-kituri/')) { const kid = path.slice(15); if (v) next[kid] = v; else delete next[kid]; }
     kits = next; saveLocal(); rerender();
+  }, () => {});
+  db.collection('decizie-noi').onSnapshot(s => {
+    if (s.metadata?.fromCache && !s.docs.length) return;
+    const next = {};
+    for (const doc of s.docs) next[doc.id] = {...doc.data()};
+    for (const [path, v] of pending) if (path.startsWith('decizie-noi/')) { const nid = path.slice(12); if (v) next[nid] = v; else delete next[nid]; }
+    noi = next; applyNoi(); saveLocal(); rerender();
   }, () => {});
   db.doc('stare/decizie').onSnapshot(s => { if (s.exists && !pending.has('stare/decizie')) { const d = s.data(); set = {...structuredClone(DEF), ...d, quota: {...(d.quota || {})}}; rerender(); } }, () => {});
   status();
@@ -497,6 +506,18 @@ const PCSS = `
 .propv .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--sand);white-space:nowrap}.propv .tag.ved{background:light-dark(#b54708,#ffa45c);color:var(--bg)}.propv .tag.new{background:var(--pick);color:var(--bg)}.propv .tag.nmc{background:var(--pickbg);color:var(--pick)}
 .propv details{margin-top:8px}.propv summary{cursor:pointer;color:var(--mute);font-size:14px}.propv .gone{font-size:13px;color:var(--mute)}
 .propv .foot{color:var(--mute);font-size:13px;padding-top:24px}
+.propv .pbtn button.pri,.pdlg .pri{background:var(--pick);color:var(--bg);border-color:var(--pick)}
+.propv .pacts{white-space:nowrap}.propv .pacts button,.propv .padd,.propv .pre,.propv .pchg button{min-height:32px;padding:3px 10px;margin:2px 4px 2px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font-size:13px;cursor:pointer}
+.propv .pacts button:hover,.propv .padd:hover,.propv .pre:hover,.propv .pchg button:hover{border-color:var(--pick);color:var(--pick)}
+.propv .padd{margin-left:10px;font:600 13px Inter}.propv .pre{font-size:12px}
+.propv .pchg{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px}.propv .pchg li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line)}.propv .pchg li:last-child{border:0}
+.pdlg{border:1px solid var(--line);border-radius:12px;padding:22px;width:min(560px,94vw);background:var(--bg);color:var(--ink)}.pdlg::backdrop{background:#0006}
+.pdlg h3{font:700 22px Archivo,Inter;margin:0 0 8px}.pdlg .sm{color:var(--mute);font-size:14px}.pdlg label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:10px}
+.pdlg input,.pdlg select,.pdlg textarea{font:15px Inter;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.pdlg .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.pdlg .w2{grid-column:1/-1}.pdlg .pnew[hidden]{display:none}
+.pdlg .pact{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.pdlg .pact button{min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.ptoast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:99}.ptoast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.pdlg .pgrid{grid-template-columns:1fr}.propv .pchg li{flex-direction:column;align-items:flex-start}}
 @media(max-width:700px){.propv table thead{display:none}.propv tr{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.propv td{border:0;padding:2px 0}.propv td.im{grid-row:span 3}.propv td.num{text-align:left}.propv td:empty{display:none}}`;
 const ppic = r => r && pics[r.img] ? `<img src="${pics[r.img]}" alt="" loading="lazy">` : '<span class="ph0"></span>';
 function pwhy(r) {
@@ -512,6 +533,124 @@ function pwhy(r) {
   if (dec[r.k]?.r) t += ' Rol ales manual.';
   return t;
 }
+
+/* —— modificări din foaia de propunere: scoate, înlocuiește, adaugă, preț —— */
+const MT = {Exterior: 'ADRo-Fix + ADRo-Kit A+B + ADRo-Quartz', Interior: 'Adefix + Adefix Plus'};
+function noiRow(nid, v) {
+  return {k: 'nou-' + nid, id: nid, c: v.c, n: v.n || 'DF' + String(v.c || '').replace(/\s+/g, ''), nm: v.nm, h1: v.nm, z: v.z, fam: v.fam, cat: v.fam, q: 0, rk: 999, rk2: 999, sh: 0,
+    s: [0, 0, 0, 0], ch: {}, nou: 1, fx: 1, ua: 1, p: v.p, lp: null, spec: null, w: null, d: null, dim: v.dim || '', mt: MT[v.z] || '', use: '', img: '', ded: null, cost: null, tg: null,
+    calc: v.note || '', ref: 'Adăugat în propunere' + (v.t ? ', ' + new Date(v.t).toLocaleDateString('ro-RO') : '') + (v.inl ? ' · înlocuiește ' + v.inl : ''), url: ''};
+}
+function applyNoi() {
+  rows = rows.filter(r => !r.ua);
+  for (const k of Object.keys(byK)) if (byK[k].ua) delete byK[k];
+  for (const [nid, v] of Object.entries(noi)) { if (!v?.c) continue; const r = noiRow(nid, v); rows.push(r); byK[r.k] = r; }
+}
+function setDec(k, patch) {
+  const r = byK[k], d = {...(dec[k] || {}), ...patch, k, t: Date.now()};
+  if (d.r && d.r === rec(r) && !patch.keepR) delete d.r;
+  delete d.keepR;
+  for (const f of ['p', 'disc', 'note', 'r']) if (d[f] == null || d[f] === '') delete d[f];
+  const keep = d.r || d.p != null || d.disc != null || d.note;
+  if (keep) dec[k] = d; else delete dec[k];
+  save('decizii/' + id(k), keep ? d : null);
+}
+function addNoi(v) { const nid = id('n-' + v.c + '-' + Date.now()); noi[nid] = {...v, t: Date.now()}; save('decizie-noi/' + nid, noi[nid]); applyNoi(); return nid; }
+function dropNoi(nid) { delete noi[nid]; save('decizie-noi/' + nid, null); applyNoi(); }
+function changes() {
+  const out = [];
+  for (const d of Object.values(dec)) {
+    const r = byK[d.k]; if (!r) continue;
+    const name = `${r.n} (${r.c})`, bits = [];
+    if (d.r === 'scoate') bits.push('scos din listă');
+    else if (d.r) bits.push((rec(r) === 'scoate' ? 'adăugat în listă ca ' : 'rol schimbat în ') + ROLES[d.r]);
+    if (d.p != null) bits.push(`preț ${lei(target(r))} → ${lei(d.p)} lei`);
+    if (d.disc != null) bits.push(`discount ${d.disc}%`);
+    out.push({k: d.k, t: `${name}: ${bits.join(', ') || 'notă'}${d.note ? ' — ' + d.note : ''}`, at: d.t || 0});
+  }
+  for (const [nid, v] of Object.entries(noi)) out.push({nid, t: `Produs nou ${v.c}${v.nm ? ' – ' + v.nm : ''} (${v.z} · ${v.fam}), ${lei(v.p)} lei${v.inl ? ', înlocuiește ' + v.inl : ''}${v.note ? ' — ' + v.note : ''}`, at: v.t || 0});
+  return out.sort((a, b) => b.at - a.at);
+}
+const famsOf = z => [...new Set(rows.filter(r => r.z === z).map(r => r.fam))].sort();
+function dlg() {
+  let d = document.getElementById('pDlg');
+  if (d) return d;
+  d = document.createElement('dialog'); d.id = 'pDlg'; d.className = 'pdlg'; document.body.append(d);
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.addEventListener('change', e => {
+    if (e.target.name === 'pick') d.querySelector('.pnew').hidden = e.target.value !== '__nou';
+    if (e.target.name === 'z') { const f = d.querySelector('[name=fam]'); f.innerHTML = famsOf(e.target.value).map(x => `<option>${esc(x)}</option>`).join(''); }
+  });
+  d.addEventListener('submit', e => { e.preventDefault(); if (e.submitter?.value === 'x') return d.close(); doAction(d.dataset.a, d.dataset.k, new FormData(e.target)); });
+  return d;
+}
+function newFields(z, fam, req) {
+  return `<div class="pnew" ${req ? '' : 'hidden'}><div class="pgrid">
+    <label>Cod produs<input name="c" placeholder="ex. NA250" autocomplete="off"></label>
+    <label>Preț (lei, cu TVA)<input name="p" type="number" step="0.01" min="0"></label>
+    <label class="w2">Denumire<input name="nm" placeholder="ex. Ancadrament fereastră NA250, 120 × 40 mm"></label>
+    <label>Zonă<select name="z">${['Exterior', 'Interior'].map(x => `<option ${x === z ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label>Familie<select name="fam">${famsOf(z).map(x => `<option ${x === fam ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+    <label class="w2">Dimensiuni<input name="dim" placeholder="ex. 120 x 40 x 2000 mm"></label></div></div>`;
+}
+function openAct(a, k, fam) {
+  const d = dlg(), r = byK[k];
+  d.dataset.a = a; d.dataset.k = k || '';
+  const head = r ? `<p class="sm"><b>${esc(r.n)}</b> (${esc(r.c)}) · ${esc(r.nm)}</p>` : '';
+  const note = (lbl, ph) => `<label class="w2">${lbl}<textarea name="note" rows="2" placeholder="${ph}"></textarea></label>`;
+  let body = '';
+  if (a === 'scoate') body = `<h3>Scoate produsul din listă</h3>${head}${r?.ua ? '<p class="sm">E un produs adăugat în propunere: se șterge de tot.</p>' : ''}${note('Motiv', 'ex. nu se mai produce, stoc mic, se suprapune cu alt cod')}`;
+  if (a === 'pret') {
+    if (r.z === 'Interior' && r.nmc) body = `<h3>Preț</h3>${head}<p>Prețurile Noël &amp; Marquet de interior nu se modifică: rămâne ${lei(r.p)} lei.</p>`;
+    else if (r.z === 'Interior') body = `<h3>Discount</h3>${head}<p class="sm">La interior rămâne prețul de listă (${lei(r.p)} lei); se poate da doar discount, maximum 20%.</p><label>Discount (%)<input name="disc" type="number" min="0" max="20" step="1" value="${disc(r)}"></label>${note('Motiv', 'opțional')}`;
+    else body = `<h3>Modifică prețul</h3>${head}<p class="sm">Prețul clasei: ${lei(r.p)} lei${r.ded ? ` · Dedeman ${lei(r.ded[0])} lei` : ''}. Acum: <b>${lei(price(r))} lei</b>.</p><label>Preț nou (lei, cu TVA)<input name="p" type="number" step="0.01" min="0" value="${price(r) ?? ''}" required></label>${note('Motiv', 'opțional')}`;
+  }
+  if (a === 'inloc') {
+    const cand = rows.filter(x => x.z === r.z && x.fam === r.fam && x.k !== k && !kept(x)).sort((x, y) => sales(y) - sales(x));
+    body = `<h3>Înlocuiește produsul</h3>${head}<label class="w2">Cu<select name="pick"><option value="">Alege un cod din familie…</option>${cand.map(x => `<option value="${esc(x.k)}">${esc(x.n)} (${esc(x.c)}) – ${esc(x.nm).slice(0, 70)}</option>`).join('')}<option value="__nou">Produs nou, care nu e în bază…</option></select></label>${newFields(r.z, r.fam, false)}${note('Motiv', 'ex. noul cod e mai cerut, același profil mai ieftin')}`;
+  }
+  if (a === 'add') {
+    const [z, f] = (fam || 'Exterior|').split('|');
+    const cand = rows.filter(x => !kept(x) && (!f || (x.z === z && x.fam === f))).sort((x, y) => sales(y) - sales(x));
+    body = `<h3>Adaugă produs${f ? ' la ' + esc(f) : ''}</h3><label class="w2">Produs<select name="pick">${cand.length ? `<option value="">Alege un cod care nu e listat…</option>${cand.map(x => `<option value="${esc(x.k)}">${esc(x.n)} (${esc(x.c)}) – ${esc(x.nm).slice(0, 70)}</option>`).join('')}` : ''}<option value="__nou" ${cand.length ? '' : 'selected'}>Produs nou, care nu e în bază…</option></select></label>${newFields(z, f, !cand.length)}${note('Motiv', 'ex. cerut de clienți, completează un kit')}`;
+  }
+  d.innerHTML = `<form method="dialog">${body}<div class="pact"><button value="x" formnovalidate>Renunță</button>${a === 'pret' && r?.nmc && r.z === 'Interior' ? '' : '<button value="ok" class="pri">Salvează</button>'}</div></form>`;
+  d.showModal();
+}
+function readNew(f) {
+  const v = {c: (f.get('c') || '').trim(), nm: (f.get('nm') || '').trim(), z: f.get('z'), fam: f.get('fam'), p: parseFloat(f.get('p')), dim: (f.get('dim') || '').trim(), note: (f.get('note') || '').trim()};
+  if (!v.c || !v.nm || !(v.p > 0)) { toastP('Completează codul, denumirea și prețul'); return null; }
+  return v;
+}
+function doAction(a, k, f) {
+  const r = byK[k], note = (f.get('note') || '').trim(), d = document.getElementById('pDlg');
+  if (a === 'scoate') {
+    if (r.ua) dropNoi(r.id); else setDec(k, {r: 'scoate', note: note || 'Scos din propunere', keepR: 1});
+    toastP(r.n + ' a fost scos');
+  }
+  if (a === 'pret') {
+    if (r.z === 'Interior') { const v = Math.max(0, Math.min(20, parseFloat(f.get('disc')) || 0)); setDec(k, {disc: v === (role(r) === 'vedeta' ? set.disc : 0) ? null : v, note: note || dec[k]?.note}); }
+    else if (r.ua) { const v = parseFloat(f.get('p')); if (v > 0) { noi[r.id] = {...noi[r.id], p: v, t: Date.now()}; save('decizie-noi/' + r.id, noi[r.id]); applyNoi(); } }
+    else { const v = parseFloat(f.get('p')); setDec(k, {p: isNaN(v) || Math.abs(v - (target(r) ?? -1)) < .005 ? null : Math.round(v * 100) / 100, note: note || dec[k]?.note}); }
+    toastP('Prețul a fost salvat');
+  }
+  if (a === 'inloc' || a === 'add') {
+    const pick = f.get('pick');
+    let label;
+    if (!pick) return toastP('Alege un produs');
+    if (pick === '__nou') { const v = readNew(f); if (!v) return; if (a === 'inloc') v.inl = r.c; addNoi(v); label = v.c; }
+    else { const x = byK[pick]; setDec(pick, {r: a === 'inloc' && role(r) === 'vedeta' ? 'vedeta' : 'bs', note: (a === 'inloc' ? 'Înlocuiește ' + r.c : 'Adăugat în propunere') + (note ? ': ' + note : ''), keepR: 1}); label = x.c; }
+    if (a === 'inloc') { if (r.ua) dropNoi(r.id); else setDec(k, {r: 'scoate', note: 'Înlocuit cu ' + label + (note ? ': ' + note : ''), keepR: 1}); }
+    toastP(a === 'inloc' ? `${r.c} → ${label}` : label + ' a fost adăugat');
+  }
+  d.close(); rerender();
+}
+function undo(b) {
+  if (b.dataset.nid) dropNoi(b.dataset.nid);
+  else { delete dec[b.dataset.k]; save('decizii/' + id(b.dataset.k), null); }
+  rerender(); toastP('Modificarea a fost anulată');
+}
+const toastP = t => { let e = document.getElementById('pToast'); if (!e) { e = document.createElement('div'); e.id = 'pToast'; e.className = 'ptoast'; e.setAttribute('role', 'status'); document.body.append(e); } e.textContent = t; e.classList.add('on'); clearTimeout(toastP.t); toastP.t = setTimeout(() => e.classList.remove('on'), 2200); };
 function propHtml(standalone) {
   const K = rows.filter(kept), ext = K.filter(r => r.z === 'Exterior').length, news = K.filter(r => role(r) === 'nou');
   const groups = {}, gone = {};
@@ -524,9 +663,10 @@ function propHtml(standalone) {
   return `<div class="phd"><div class="pw" style="padding-bottom:0">
     <h2>Propunere listare decoflairhub.ro</h2>
     <p>Ce punem pe site și la ce preț, ca să verificați. Ideea: un site curat, pentru prima alegere a clientului. Din fiecare familie intră ce se vinde, plus câteva vedete de preț și kituri pentru fereastră. Corecturile se fac în foaia „Decizie decoflairhub.ro”; pagina aceasta se reface singură. Situația din ${new Date().toLocaleDateString('ro-RO')}.</p>
-    ${standalone ? '' : '<div class="pbtn"><button type="button" id="pDl">Descarcă pagina pentru colegi (HTML)</button><button type="button" id="pGo">Deschide foaia de decizie</button></div>'}
+    ${standalone ? '' : '<div class="pbtn"><button type="button" data-pa="add" class="pri">+ Adaugă produs</button><button type="button" id="pDl">Descarcă pagina pentru colegi (HTML)</button><button type="button" id="pGo">Deschide foaia de decizie</button></div>'}
     <div class="pstats"><div><b>${K.length}</b><span>coduri listate</span></div><div><b>${ext}</b><span>exterior</span></div><div><b>${K.length - ext}</b><span>interior</span></div><div><b>${K.filter(r => role(r) === 'vedeta').length}</b><span>vedete de preț</span></div><div><b>${news.length}</b><span>produse noi</span></div><div><b>${rows.length - K.length}</b><span>coduri scoase</span></div><div><b>${win.length + 1}</b><span>kituri (montaj + fereastră)</span></div></div></div></div>
   <div class="pw">
+  ${(() => { const C = changes(); return C.length ? `<section class="blk"><h3>Modificări propuse (${C.length})</h3><ul class="pchg">${C.map(c => `<li><span>${esc(c.t)}</span>${standalone ? '' : `<button type="button" data-pundo ${c.nid ? `data-nid="${esc(c.nid)}"` : `data-k="${esc(c.k)}"`}>Anulează</button>`}</li>`).join('')}</ul></section>` : (standalone ? '' : '<section class="blk"><p class="sm">Pe fiecare rând: <b>Preț</b>, <b>Înlocuiește</b> sau <b>Scoate</b>. Sub fiecare familie: <b>+ Adaugă</b> (un cod scos sau un produs nou). Modificările se salvează în cont și apar aici, cu buton de anulare.</p></section>'); })()}
   <section class="blk"><div class="check"><h3>Ce vă rugăm să verificați</h3><ol>
     <li><b>Prețul vedetelor de exterior.</b> Codurile care se vând și la Dedeman au prețul aliniat cu Dedeman, cu terminație ,90${ved ? `. Exemplu: ${esc(ved.n)} (${esc(ved.c)}) la ${lei(price(ved))} lei în loc de ${lei(ved.p)}` : ''}. Nu coborâm sub Dedeman, ca să nu intrăm în conflict cu lanțurile DIY. E bine așa?</li>
     ${news.length ? `<li><b>Produsele noi</b> (${news.map(r => esc(r.n)).join(', ')}): preț calculat, de verificat la fabricadeprofile.ro; dimensiunile SIDING PANEL 1 sunt de confirmat.</li>` : ''}
@@ -544,10 +684,10 @@ function propHtml(standalone) {
     </div><p class="sm">Kit fereastră: 3 ancadramente pe trei laturi + 1 solbanc jos, cu preț de pachet. Avantajul față de raftul DIY vine din pachet, nu din prețul pe bucată.</p></section>
   <section class="blk"><h3>Listarea pe familii</h3><nav class="toc" aria-label="Familii">${fams.map(g => `<button type="button" data-pjump="${fid(g)}">${esc(g)} <b>${groups[g].length}</b></button>`).join('')}</nav>
   ${fams.map(g => { const L = groups[g].sort((a, b) => (a.nou || 0) - (b.nou || 0) || a.rk - b.rk), G = (gone[g] || []).sort((a, b) => a.rk - b.rk);
-    return `<section class="fam" id="${fid(g)}"><h4>${esc(g)} <span>${L.length} coduri listate${G.length ? ' · ' + G.length + ' scoase' : ''}</span></h4><div class="scroll"><table><thead><tr><th></th><th>Cod</th><th>Produs</th><th>Rol</th><th class="num">Preț final (lei, cu TVA)</th><th>Montaj</th><th>La Dedeman</th><th>De ce</th></tr></thead><tbody>${L.map(r => {
+    return `<section class="fam" id="${fid(g)}"><h4>${esc(g)} <span>${L.length} coduri listate${G.length ? ' · ' + G.length + ' scoase' : ''}</span>${standalone ? '' : `<button type="button" class="padd" data-pa="add" data-fam="${esc(L[0].z + '|' + L[0].fam)}">+ Adaugă</button>`}</h4><div class="scroll"><table><thead><tr><th></th><th>Cod</th><th>Produs</th><th>Rol</th><th class="num">Preț final (lei, cu TVA)</th><th>Montaj</th><th>La Dedeman</th><th>De ce</th>${standalone ? '' : '<th>Modifică</th>'}</tr></thead><tbody>${L.map(r => {
       const pr = price(r), ro = role(r);
-      return `<tr><td class="im">${ppic(r)}</td><td class="cd"><b>${esc(r.n)}</b><small>${esc(r.c)}</small></td><td class="nm">${esc(r.h1 || r.nm)}</td><td><span class="tag ${ro === 'vedeta' ? 'ved' : ro === 'nou' ? 'new' : ''}">${ROLES[ro]}</span>${r.nmc ? ' <span class="tag nmc">N&amp;M · preț fix</span>' : ''}</td><td class="num"><b>${lei(pr)}</b>${r.p && pr && Math.abs(r.p - pr) > .01 ? `<br><del>${lei(r.p)}</del>` : ''}</td><td class="mt">${esc(r.mt || r.use || '')}</td><td class="mt">${r.ded ? 'Dedeman ' + lei(r.ded[0]) : ''}</td><td class="why">${esc(pwhy(r))}</td></tr>`;
-    }).join('')}</tbody></table></div>${G.length ? `<details><summary>Ce scoatem (${G.length})</summary><p class="gone">${G.map(x => esc(x.n + ' (' + x.c + ')')).join(', ')}</p></details>` : ''}</section>`; }).join('')}</section>
+      return `<tr><td class="im">${ppic(r)}</td><td class="cd"><b>${esc(r.n)}</b><small>${esc(r.c)}</small></td><td class="nm">${esc(r.h1 || r.nm)}</td><td><span class="tag ${ro === 'vedeta' ? 'ved' : ro === 'nou' ? 'new' : ''}">${ROLES[ro]}</span>${r.nmc ? ' <span class="tag nmc">N&amp;M · preț fix</span>' : ''}</td><td class="num"><b>${lei(pr)}</b>${r.p && pr && Math.abs(r.p - pr) > .01 ? `<br><del>${lei(r.p)}</del>` : ''}</td><td class="mt">${esc(r.mt || r.use || '')}</td><td class="mt">${r.ded ? 'Dedeman ' + lei(r.ded[0]) : ''}</td><td class="why">${esc(pwhy(r))}</td>${standalone ? '' : `<td class="pacts"><button type="button" data-pa="pret" data-k="${esc(r.k)}">Preț</button><button type="button" data-pa="inloc" data-k="${esc(r.k)}">Înlocuiește</button><button type="button" data-pa="scoate" data-k="${esc(r.k)}">Scoate</button></td>`}</tr>`;
+    }).join('')}</tbody></table></div>${G.length ? `<details><summary>Ce scoatem (${G.length})</summary><p class="gone">${standalone ? G.map(x => esc(x.n + ' (' + x.c + ')')).join(', ') : G.map(x => `<button type="button" class="pre" data-pre="${esc(x.k)}" title="Pune înapoi în listă">+ ${esc(x.n)} (${esc(x.c)})</button>`).join(' ')}</p></details>` : ''}</section>`; }).join('')}</section>
   <p class="foot">Prețuri în lei, cu TVA. Despre vânzări pagina arată doar locul în familie și ponderea; valorile, costurile și marjele rămân în foaia de decizie. Coloana „La Dedeman” e prețul public de pe dedeman.ro.</p></div>`;
 }
 function renderProp() {
@@ -563,6 +703,9 @@ function propShell() {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pjump) return document.getElementById(b.dataset.pjump)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     if (b.id === 'pGo') return document.querySelector('[data-v="dec"]')?.click();
+    if (b.dataset.pa) return openAct(b.dataset.pa, b.dataset.k, b.dataset.fam);
+    if (b.dataset.pre) { setDec(b.dataset.pre, {r: 'bs', note: 'Pus înapoi în propunere', keepR: 1}); rerender(); return toastP(byK[b.dataset.pre].n + ' e din nou în listă'); }
+    if ('pundo' in b.dataset) return undo(b);
     if (b.id === 'pDl') {
       const css = PCSS.replace(/\.propv /g, '.propv ');
       const page = `<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Propunere listare decoflairhub.ro</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#1d1d1b,#ecebe6);--mute:light-dark(#66645e,#a6a39a);--line:light-dark(#e4e0d7,#30302e);--sand:light-dark(#efe4cf,#2a251c);--pick:light-dark(#1b4f8a,#86b6ef);--pickbg:light-dark(#e6eef8,#18293d)}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}h2,h3,h4{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}${css}</style></head><body><div class="propv">${propHtml(true).replace(/<button type="button" data-pjump="([^"]+)">/g, '<a href="#$1" style="border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)">').replace(/<\/b><\/button>/g, '</b></a>')}</div></body></html>`;
@@ -576,8 +719,9 @@ function load() {
       rows = d.rows; lant = d.lant || {}; pics = p;
       const seen = {};
       for (const r of [...rows].sort((a, b) => a.rk - b.rk)) { byK[r.k] = r; const f = r.z + r.fam; if (r.fx) NFX[f] = (NFX[f] || 0) + 1; else r.rk2 = seen[f] = (seen[f] || 0) + 1; }
-      try { const L = JSON.parse(localStorage.getItem(LK) || 'null'); if (L) { dec = L.dec || {}; kits = L.kits || {}; set = {...structuredClone(DEF), ...(L.set || {}), quota: {...(L.set?.quota || {})}}; } } catch {}
+      try { const L = JSON.parse(localStorage.getItem(LK) || 'null'); if (L) { dec = L.dec || {}; kits = L.kits || {}; noi = L.noi || {}; set = {...structuredClone(DEF), ...(L.set || {}), quota: {...(L.set?.quota || {})}}; } } catch {}
       if (window.__DECIZIE_KITURI && !Object.keys(kits).length) kits = structuredClone(window.__DECIZIE_KITURI);
+      applyNoi();
       connect();
     })
     .catch(() => { $('#dzBody').innerHTML = '<p class="dz-note">Foaia de decizie are vânzări și costuri, așa că se deschide doar în aplicația privată din Claude, nu în varianta HTML de trimis.</p>'; status(' '); });

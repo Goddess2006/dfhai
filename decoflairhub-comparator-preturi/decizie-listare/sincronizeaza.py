@@ -23,6 +23,15 @@ SET = {**DEF, **baza.get("setari", {})}
 SET["quota"] = {**baza.get("setari", {}).get("quota", {})}
 DEC = {d["k"]: d for d in baza.get("decizii", []) if d.get("k")}
 KITS = baza.get("kituri", {})
+# produse adăugate din foaia „Propunere de verificat” (colecția decizie-noi): intră ca produse noi
+MT = {"Exterior": "ADRo-Fix + ADRo-Kit A+B + ADRo-Quartz", "Interior": "Adefix + Adefix Plus"}
+for nid, v in (baza.get("noi") or {}).items():
+    if not v.get("c"):
+        continue
+    rows.append({"k": "nou-" + nid, "c": v["c"], "n": v.get("n") or "DF" + v["c"].replace(" ", ""), "nm": v.get("nm", ""), "z": v.get("z", "Exterior"),
+                 "fam": v.get("fam", ""), "q": 0, "rk": 999, "sh": 0, "s": [0, 0, 0, 0], "nou": 1, "fx": 1, "ua": 1, "p": v.get("p"),
+                 "mt": MT.get(v.get("z"), ""), "use": "", "nmc": 0, "ded": None, "cost": None, "tg": None,
+                 "nota_adaugare": v.get("note", ""), "inlocuieste": v.get("inl", "")})
 BY_K = {r["k"]: r for r in rows}
 ROLES = {"vedeta": "Vedetă", "bs": "Best-seller", "gama": "În gamă", "nou": "Nou", "scoate": "Scoate"}
 
@@ -42,6 +51,8 @@ def quota(r):
 NFX, RK2 = {}, {}
 for r in sorted(rows, key=lambda r: r["rk"]):
     f = r["z"] + r["fam"]
+    if r.get("ua"):  # adăugate din foaie: nu ocupă locuri din cotă (la fel ca în pagină)
+        continue
     if r.get("fx"):
         NFX[f] = NFX.get(f, 0) + 1
     else:
@@ -128,7 +139,8 @@ out = {
                  "discount_procent": disc(r), "montaj": r.get("mt") or r.get("use") or "",
                  "noel_marquet": bool(r.get("nmc")), "produs_nou": bool(r.get("nou")),
                  "nota_pret": r.get("calc") or "", "ales_manual": r["k"] in DEC,
-                 "nota": DEC.get(r["k"], {}).get("note", "")} for r in listare],
+                 "nota": DEC.get(r["k"], {}).get("note", "") or r.get("nota_adaugare", ""),
+                 "inlocuieste": r.get("inlocuieste", "")} for r in listare],
     "scoase": sorted(r["n"] for r in rows if role(r) == "scoate"),
     "kit_montaj_exterior": {"componente": [{"cod": k, "rol": u, "buc": m.get("q", {}).get(k, 1), "pret": price(BY_K.get(k))} for k, u in MONTAJ],
                             "reducere_procent": m.get("disc", 10), "pret_intreg": round(m_full, 2), "pret_kit": m_kit,

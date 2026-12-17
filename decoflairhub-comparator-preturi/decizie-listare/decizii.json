@@ -1,6 +1,6 @@
 {
  "sursa": "Foaia „Decizie decoflairhub.ro” din aplicația comună de listare (privată); regenerat de sincronizeaza.py",
- "actualizat": "2026-12-16",
+ "actualizat": "2026-12-17",
  "reguli": {
   "vedete_pe_familie": 2,
   "vedete_fata_de_dedeman_procent": 0,
@@ -32,7 +32,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -49,7 +50,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -66,7 +68,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -83,7 +86,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -100,7 +104,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -117,7 +122,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -134,7 +140,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -151,7 +158,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -168,7 +176,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -185,7 +194,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -202,7 +212,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -219,7 +230,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -236,7 +248,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -253,7 +266,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -270,7 +284,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -287,7 +302,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -304,7 +320,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -321,7 +338,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -338,7 +356,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -355,7 +374,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -372,7 +392,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -389,7 +410,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -406,7 +428,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -423,7 +446,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -440,7 +464,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -457,7 +482,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -474,7 +500,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -491,7 +518,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -508,7 +536,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -525,7 +554,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -542,7 +572,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -559,7 +590,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -576,7 +608,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -593,7 +626,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -610,7 +644,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -627,7 +662,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -644,7 +680,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -661,7 +698,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -678,7 +716,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -695,7 +734,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -712,7 +752,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -729,7 +770,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -746,7 +788,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -763,7 +806,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -780,7 +824,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -797,7 +842,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -814,7 +860,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -831,7 +878,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -848,7 +896,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -865,7 +914,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -882,7 +932,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -899,7 +950,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -916,7 +968,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -933,7 +986,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -950,7 +1004,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -967,7 +1022,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -984,7 +1040,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1001,7 +1058,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1018,7 +1076,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1035,7 +1094,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1052,7 +1112,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1069,7 +1130,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1086,7 +1148,8 @@
    "produs_nou": true,
    "nota_pret": "calculat din FUGA PANEL 1 de 4 cm (164.90 lei): rășina rămâne, polistirenul 3/4 → 140.17 lei",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1103,7 +1166,8 @@
    "produs_nou": true,
    "nota_pret": "calculat din FUGA PANEL 1 de 4 cm (164.90 lei): rășina rămâne, polistirenul 3/4 → 140.17 lei",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1120,7 +1184,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1137,7 +1202,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1154,7 +1220,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1171,7 +1238,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1188,7 +1256,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1205,7 +1274,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1222,7 +1292,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1239,7 +1310,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1256,7 +1328,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Exterior",
@@ -1273,7 +1346,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1290,7 +1364,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1307,7 +1382,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1324,7 +1400,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1341,7 +1418,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1358,7 +1436,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1375,7 +1454,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1392,7 +1472,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1409,7 +1490,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1426,7 +1508,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1443,7 +1526,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1460,7 +1544,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1477,7 +1562,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1494,7 +1580,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1511,7 +1598,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1528,7 +1616,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1545,7 +1634,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1562,7 +1652,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1579,7 +1670,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1596,7 +1688,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1613,7 +1706,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1630,7 +1724,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1647,7 +1742,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1664,7 +1760,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1681,7 +1778,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1698,7 +1796,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1715,7 +1814,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1732,7 +1832,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1749,7 +1850,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1766,7 +1868,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1783,7 +1886,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1800,7 +1904,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1817,7 +1922,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1834,7 +1940,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1851,7 +1958,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1868,7 +1976,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1885,7 +1994,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1902,7 +2012,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1919,7 +2030,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1936,7 +2048,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1953,7 +2066,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1970,7 +2084,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -1987,7 +2102,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2004,7 +2120,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2021,7 +2138,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2038,7 +2156,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2055,7 +2174,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2072,7 +2192,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2089,7 +2210,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2106,7 +2228,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2123,7 +2246,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2140,7 +2264,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2157,7 +2282,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2174,7 +2300,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2191,7 +2318,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2208,7 +2336,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2225,7 +2354,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2242,7 +2372,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2259,7 +2390,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2276,7 +2408,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2293,7 +2426,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2310,7 +2444,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2327,7 +2462,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2344,7 +2480,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2361,7 +2498,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2378,7 +2516,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2395,7 +2534,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2412,7 +2552,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2429,7 +2570,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2446,7 +2588,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2463,7 +2606,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2480,7 +2624,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2497,7 +2642,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2514,7 +2660,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2531,7 +2678,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2548,7 +2696,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2565,7 +2714,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2582,7 +2732,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2599,7 +2750,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2616,7 +2768,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2633,7 +2786,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2650,7 +2804,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2667,7 +2822,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2684,7 +2840,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2701,7 +2858,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2718,7 +2876,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2735,7 +2894,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2752,7 +2912,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2769,7 +2930,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2786,7 +2948,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   },
   {
    "zona": "Interior",
@@ -2803,7 +2966,8 @@
    "produs_nou": false,
    "nota_pret": "",
    "ales_manual": false,
-   "nota": ""
+   "nota": "",
+   "inlocuieste": ""
   }
  ],
  "scoase": [

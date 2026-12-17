@@ -54,6 +54,14 @@ curbe = {'ext:' + k: v for k, v in e['curbe'].items()}
 curbe.update({'int:' + k: v for k, v in i['curbe'].items()})
 
 items = [curat_item(x, 'ext') for x in e['items']] + [curat_item(x, 'int') for x in i['items']]
+# coduri cu C90 / CFC în coadă = set de colțuri pentru codul-mamă (NA102C90 → ancadramentul NA102, NS111CFC → solbancul NS111)
+for it in items:
+    for v in it['var']:
+        m = re.match(r'^(.+?)(C90|CFC)$', re.sub(r'\s+', '', v['cod']).upper())
+        if m:
+            dim = re.search(r'(\d+)X(\d+)X(\d+)\s*$', v['nume'].upper())
+            v['nume'] = 'Set colțuri %s pentru %s %s' % (v['cod'], 'ancadramentul' if m[2] == 'C90' else 'solbancul', m[1]) + (
+                ', %s x %s x %s mm' % dim.groups() if dim else '')
 data = {'generat': e['generat'], 'prefix': e['prefix'], 'fn': fn, 'coduri': i['coduri'], 'ext': i['ext'],
         'dedeman': ded, 'curbe': curbe, 'kituri': e['kituri'], 'items': items}
 
