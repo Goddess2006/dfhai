@@ -240,6 +240,18 @@ td.neg{color:var(--red)}
 @media(max-width:1000px){.sgrid{grid-template-columns:minmax(0,1fr)}.slist{position:static;max-height:40vh}}
 @media(max-width:1000px){.app,.app.open{grid-template-columns:minmax(0,1fr)}aside{display:none}#gsel{display:block}.sheet{position:fixed;inset:0;z-index:20}.app:not(.open) .sheet{display:none}}
 @media(max-width:600px){.row{grid-template-columns:24px 60px minmax(0,1fr)}.ph{width:60px;height:50px}.ctl{grid-column:2/-1;justify-content:flex-start}.two{grid-template-columns:minmax(0,1fr)}.top .stat{order:3;width:100%}}
+.gs{position:relative;flex:1 1 260px;max-width:420px}.gs input{width:100%;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.gres{position:absolute;z-index:40;top:calc(100% + 4px);left:0;width:min(720px,96vw);max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0003;padding:10px;display:grid;gap:8px}
+.gres .gr{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:6px}.gres .gt span{color:var(--mut,#666);font-size:13px}
+.gres .gst{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:#666}.gres .gst .ok{color:var(--ink);font-weight:600}
+.gres .ga{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gres .ga .btn{padding:4px 9px;font-size:13px}.gres .go span{font-size:12px;color:#666}
+.gsh,.gsh td{background:#fff3c4!important;transition:background .4s}
+.upl{border:1px dashed var(--line);border-radius:8px;padding:10px;display:grid;gap:6px}.upl.dr{border-color:var(--pick);background:#f5f2ea}
+.upl .uh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.upl select{font:14px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.upl .ul{display:flex;flex-wrap:wrap;gap:8px}.upl figure{margin:0;width:118px;display:grid;gap:4px}.upl figure img{width:118px;height:90px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px}.upl figure select{font-size:12px;padding:3px}
+.srcb{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px}.srcb h3{font-size:16px}.srcb select{font:15px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#domDlg textarea{font:15px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.gs{order:4;flex-basis:100%;max-width:none}.gres{width:calc(100vw - 28px)}}
 </style>
 </head>
 <body>
@@ -248,6 +260,8 @@ td.neg{color:var(--red)}
   <div class="views" role="group" aria-label="Vizualizare"><button data-v="lst" aria-pressed="true">Listare</button><button data-v="lm" aria-pressed="false">Listare manuală</button><button data-v="fin" aria-pressed="false">Decizie finală decoflairhub.ro</button><button data-v="cmp" aria-pressed="false">Comparator preț</button><button data-v="seo" aria-pressed="false">Descrieri SEO</button><button data-v="van" aria-pressed="false">Vânzări și vedete</button><button data-v="niv" aria-pressed="false">Niveluri de preț</button><button data-v="sel" aria-pressed="false">Selecție exterior</button><button data-v="int" aria-pressed="false">Listare interior</button><button data-v="dec" aria-pressed="false">Analiză decizie (vânzări)</button><button data-v="prop" aria-pressed="false">Propunere de verificat</button><button data-v="prop2" aria-pressed="false">Propunere 2 (fără lanțuri)</button><button data-v="prop3" aria-pressed="false">Propunere 3 (prețuri concurență)</button><button data-v="conc" aria-pressed="false">Concurență exterior</button></div>
   <div class="stat" id="stat"></div>
   <span class="sp"></span>
+  <div class="gs"><input type="search" id="gq" placeholder="Caută cod în toate sheet-urile" aria-label="Caută după cod în toate sheet-urile" autocomplete="off"><div class="gres" id="gres" hidden></div></div>
+  <button class="btn" id="domBtn" type="button">Domenii</button>
   <label class="pref" for="pref">Prefix cod nou <input id="pref" maxlength="4" value="DF"></label>
   <span class="save" id="save">Se încarcă…</span>
   <button class="btn pri" id="dl">Descarcă listarea (CSV)</button>
@@ -331,6 +345,11 @@ td.neg{color:var(--red)}
   </div></section>
   <section class="lmv" id="lmv" aria-label="Listare manuală"><div class="cw" id="lmBox"></div></section>
   <section class="lmv" id="fdv" aria-label="Decizie finală decoflairhub.ro"><div class="cw" id="fdBox"></div><dialog id="fdDlg" class="mdlg fdd" aria-label="SEO și transformare"></dialog><dialog id="fdPDlg" class="mdlg" aria-label="Printare și PDF"></dialog></section>
+  <dialog id="domDlg" class="mdlg" aria-labelledby="domH"><form id="domF" method="dialog"><h3 id="domH">Domenii</h3>
+    <label for="domSite">Domeniul pe care listăm (produse noi, coduri noi)<input id="domSite" inputmode="url" required></label>
+    <label for="domSrc">De unde preluăm datele (un domeniu pe rând)<textarea id="domSrc" rows="3"></textarea></label>
+    <p class="note">decoflair.ro: magazinul actual (descrieri, poze, prețuri de listă). nmcromania.ro: producătorul (coduri NMC, fișe tehnice, poze). Sursa se alege la fiecare produs, în fișa lui, la „Sursa datelor”. URL-urile din Descrieri SEO și din exporturi folosesc domeniul de listare.</p>
+    <p class="warn" id="domErr"></p><div class="ma"><button type="button" class="btn" id="domX">Renunță</button><button class="btn pri">Salvează</button></div></form></dialog>
   <section class="nivv" id="nivv" aria-label="Niveluri de preț pe dimensiuni"><div class="cw">
     <div><h2>Niveluri de preț pe dimensiuni · exterior decoflairhub.ro</h2><p class="note" style="max-width:100ch;margin:6px 0 0">Produsele fiecărei categorii sunt ordonate după gabarit (lățime × adâncime × lungime) și împărțite în cel mult atâtea niveluri câte alegi. Toate produsele dintr-un nivel au același preț, iar un nivel mai mare costă mai mult. Pragurile sunt alese astfel încât prețul de nivel să fie cât mai aproape de prețul de referință al fiecărui produs. Prețul de nivel pornește de la mediana nivelului, rotunjită, și îl poți schimba. Produsele noi, fără preț, primesc prețul nivelului după dimensiuni. Coloana „Recomandat” arată cel mai mic număr de niveluri la care cel puțin 80% din produse rămân în toleranță.</p><p class="note" style="max-width:100ch;margin:6px 0 0"><b>Best-of și colecția specială:</b> pe decoflairhub.ro listăm tot ce se vinde (de pe nmcromania.ro și decoflair.ro), la prețul nivelului. Restul profilelor intră în <b>colecția specială</b>, în aceleași niveluri, dar cu un preț special mai mic: poate nu s-au vândut din cauza prețului. Împărțirea se face după vânzările încărcate în „Vânzări și vedete” și o poți schimba pe fiecare produs. Variantele de 1,25 m nu se listează.</p></div>
     <div class="tools" style="padding:0;border:0"><label class="note">Referință <select id="nref"><option value="site">prețul actual de pe decoflair.ro</option><option value="tinta">ținta din comparator (piață), altfel prețul site</option><option value="ales">prețul ales în listare</option></select></label>
@@ -390,16 +409,16 @@ function dupes(){const m={};for(const it of D.items){if(!listed(it)||it.niv==='A
 
 // salvare: localStorage + db (un document pe cod, ca să le pot citi și eu)
 let saving=0;const pend={};
-function persist(keys){PUc=null;STc=null;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
+function persist(keys){for(const k of keys)LOC[k]=Date.now();PUc=null;STc=null;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
   if(!db)return;for(const k of keys)pend[k]=1;clearTimeout(persist.t);persist.t=setTimeout(flush,600)}
 async function flush(){const ks=Object.keys(pend);for(const k of ks)delete pend[k];if(!ks.length)return;saving++;$('#save').textContent='Se salvează…';
   try{for(const k of ks){const id=k==='__setari'?'setari':docId(k);
-      if(k==='__setari')await db.collection('stare').doc('setari').set({prefix:st.prefix,t:Date.now()});
+      if(k==='__setari')await db.collection('stare').doc('setari').set({prefix:st.prefix,dom:DOM(),t:Date.now()});
       else if(k.startsWith('__ml_')){const mk=k.slice(5),v=ML()[mk];if(v)await db.collection('listare-manuala').doc(docId(mk)).set({...v,k:mk,t:v.t||Date.now()});else await db.collection('listare-manuala').doc(docId(mk)).delete()}
       else if(k.startsWith('__fd_')){const fk=k.slice(5),v=FD()[fk];if(v)await db.collection('decizie-finala').doc(docId(fk)).set({...v,k:fk,t:v.t||Date.now()});else await db.collection('decizie-finala').doc(docId(fk)).delete()}
       else if(k.startsWith('__man_')){const mid=k.slice(6),v=(st.man||{})[mid];if(v)await db.collection('pozitii-noi').doc(docId(mid)).set({...v,id:mid,t:v.t||Date.now()});else await db.collection('pozitii-noi').doc(docId(mid)).delete()}
       else{const v=st.it[k];if(v&&Object.keys(v).length)await db.collection('alegeri').doc(id).set({...v,k,t:Date.now()});else await db.collection('alegeri').doc(id).delete()}}
-    $('#save').textContent='Salvat';}catch(e){$('#save').textContent='Salvat doar în acest browser'}finally{saving--}}
+    $('#save').textContent='Salvat automat'+(feedOn.on?' · live':'');}catch(e){$('#save').textContent='Salvat doar în acest browser'}finally{saving--}}
 const docId=k=>k.replace(/[^A-Za-z0-9._-]/g,'_');
 function setIt(k,patch){const v={...S(k),...patch};for(const x in v)if(v[x]==null||v[x]==='')delete v[x];if(Object.keys(v).length)st.it[k]=v;else delete st.it[k];persist([k])}
 
@@ -410,7 +429,7 @@ function manItem(id,v){const w=+v.w||0,d=+v.d||0,L=+v.L||2000,dim=w&&d?`${w} x $
     var:[{cod:v.cod,nume:nm,pret:pm,pspec:null,atr:[],cat:'',desc:'',md:'',mt:'',ean:'',gr:'',img:'',imp:[],si:null,sim:[],slug:'',stoc:'',url:''}]}}
 function manApply(){if(!D)return;D.items=D.items.filter(it=>{if(it.man){delete I[it.k];return false}return true});
   for(const[id,v]of Object.entries(st.man||{})){if(!v||!v.cod)continue;const it=manItem(id,v);D.items.push(it);I[it.k]=it}
-  PUc=null;STc=null;CATN=null;VARK=null}
+  PUc=null;STc=null;CATN=null;VARK=null;uAll()}
 function manFams(z){return[...new Set(D.items.filter(it=>(z==='ext')===(it.zona==='ext')&&it.niv!=='ACC').map(it=>it.fam))].sort((a,b)=>a.localeCompare(b,'ro'))}
 function manOpen(){const f=$('#manF');f.reset();$('#manErr').textContent='';const fill=()=>{const z=f.zona.value;f.fam.innerHTML=manFams(z).map(x=>`<option>${esc(x)}</option>`).join('');if(fG&&manFams(z).includes(fG))f.fam.value=fG};
   f.zona.onchange=fill;if(fG&&!fG.startsWith('Exterior'))f.zona.value='int';fill();$('#manDlg').showModal();f.cod.focus()}
@@ -734,8 +753,8 @@ async function fdPdf(p){const D_=await fdPrData(p),cols=FD_COLS.filter(([c])=>p.
   const blob=new Blob(parts,{type:'application/pdf'});await saveFile(slugify(p.ti)+'.pdf',blob,'application/pdf');return true}
 
 function fdCsv(){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const H=['zona_site','categorie_site','cod_decoflairhub','cod_nmc_productie','denumire_site','dimensiuni','pret_cu_tva','categorie_initiala','zona_initiala','mutat_din_categorie','cod_rescris_manual','sursa'];
-  const R=fdRows().map(it=>{const v=FD()[it.k]||{};return[ZL[catZone(fdCat(it))],fdCat(it),fdCode(it),it.cod,fdName(it),mlDims(it),fdPrice(it)??'',siteCat(it),ZL[catZone(siteCat(it))],fdCat(it)!==siteCat(it)?'da':'',v.cod?'da':'',v.src==='lm'?'Listare manuală':it.man?'poziție nouă':'adăugat în decizie']});
+  const H=['zona_site','categorie_site','cod_decoflairhub','cod_nmc_productie','denumire_site','dimensiuni','pret_cu_tva','categorie_initiala','zona_initiala','mutat_din_categorie','cod_rescris_manual','sursa','preluat_de_pe','url_sursa','url_pe_site_listare','imagini_incarcate'];
+  const R=fdRows().map(it=>{const v=FD()[it.k]||{};return[ZL[catZone(fdCat(it))],fdCat(it),fdCode(it),it.cod,fdName(it),mlDims(it),fdPrice(it)??'',siteCat(it),ZL[catZone(siteCat(it))],fdCat(it)!==siteCat(it)?'da':'',v.cod?'da':'',v.src==='lm'?'Listare manuală':it.man?'poziție nouă':'adăugat în decizie',host(srcOf(it).d),srcOf(it).u,(()=>{try{return DOM().site+(fdSeo(it)?.s||'')}catch(e){return ''}})(),(UIMG[it.k]||[]).length]});
   saveFile('decizie-finala-decoflairhub.csv','\ufeff'+[H.join(','),...R.map(r=>r.map(q).join(','))].join('\r\n'),'text/csv')}
 
 function fdInit(){const box=$('#fdBox');document.body.append($('#fdDlg'),$('#fdPDlg'));document.addEventListener('click',e=>{const b=e.target.closest('[data-fdseo]');if(b&&!b.closest('#fdBox'))fdSeoOpen(b.dataset.fdseo);const cp=e.target.closest('[data-scatp]');if(cp)seoCatDet(cp.dataset.scatp)});
@@ -772,6 +791,139 @@ function fdInit(){const box=$('#fdBox');document.body.append($('#fdDlg'),$('#fdP
     if(!fdPrRows(p).length){er.textContent='Nu e niciun produs pentru ce ai bifat.';return}
     er.textContent=pf?'Se pregătește PDF-ul…':'Se pregătește pagina…';t.disabled=true;
     try{if(pf){await fdPdf(p);pd.close()}else{pd.close();await fdPrint(p)}}catch(err){er.textContent='Nu s-a putut genera: '+err.message}finally{t.disabled=false}})}
+
+// ================= Căutare globală după cod · imagini încărcate · feed dinamic · domenii =================
+// —— domenii: listăm pe decoflairhub.ro; datele le preluăm de pe decoflair.ro sau nmcromania.ro
+const DOM0={site:'https://decoflairhub.ro/',surse:['https://decoflair.ro/','https://nmcromania.ro/']};
+const DOM=()=>(st.dom=Object.assign({},DOM0,st.dom||{}));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return String(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,'')}};
+const normUrl=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//.test(u))u='https://'+u;return u.replace(/\/?$/,'/')};
+function domOpen(){const d=DOM();$('#domSite').value=d.site;$('#domSrc').value=d.surse.join('\n');$('#domErr').textContent='';$('#domDlg').showModal()}
+function domSave(){const site=normUrl($('#domSite').value),surse=[...new Set($('#domSrc').value.split(/[\n,;]+/).map(normUrl).filter(Boolean))];
+  if(!site)return $('#domErr').textContent='Scrie domeniul pe care listăm (de ex. decoflairhub.ro).';if(!surse.length)return $('#domErr').textContent='Pune cel puțin o sursă de date.';
+  const old=DOM().site;st.dom={site,surse,t:Date.now()};if(!sv.base||sv.base===old||sv.base==='https://decoflair.ro/'){sv.base=site;saveSv()}
+  persist(['__setari']);$('#domDlg').close();domHdr();refreshAll();$('#save').textContent='Domenii salvate'}
+function domHdr(){const b=$('#domBtn');if(b)b.innerHTML=`Domenii · <b>${esc(host(DOM().site))}</b>`}
+const srcOf=it=>{const s=S(it.k),v0=it.var[0],D0=DOM();const u=s.su||(/^https?:\/\//.test(v0?.url||'')?v0.url:'');const d=s.sd||(u?D0.surse.find(x=>host(x)===host(u))||normUrl(host(u)):D0.surse[0]);return{d,u}};
+function srcBlock(it){const D0=DOM(),{d,u}=srcOf(it),code=effCode(it),opts=[...new Set([...D0.surse,d])];const g=dm=>`https://www.google.com/search?q=${encodeURIComponent('site:'+host(dm)+' '+it.cod)}`;
+  return `<div class="srcb"><h3>Sursa datelor <span class="note">· listăm pe <b>${esc(host(D0.site))}</b> cu codul <b>${esc(code)}</b></span></h3>
+  <div class="two"><div class="fld"><label for="sd">Preluăm datele de pe</label><select id="sd">${opts.map(x=>`<option value="${esc(x)}"${x===d?' selected':''}>${esc(host(x))}</option>`).join('')}</select></div>
+  <div class="fld"><label for="su">Pagina produsului la sursă</label><input id="su" inputmode="url" value="${esc(S(it.k).su||'')}" placeholder="${esc(u||'https://…')}"></div></div>
+  <p class="note">Caută ${esc(it.cod)} pe: ${D0.surse.map(x=>`<a href="${esc(g(x))}" target="_blank" rel="noopener">${esc(host(x))}</a>`).join(' · ')}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">pagina găsită</a>`:''}. Produsele noi, cu coduri noi, se listează doar pe ${esc(host(D0.site))}.</p></div>`}
+
+// —— imagini încărcate per produs: principală / secundară / secțiune; apar automat în toate sheet-urile
+const UTIP={principala:'Imagine principală',secundara:'Imagine secundară',sectiune:'Secțiune (desen tehnic)'};
+var UIMG={},uAss=null,LOCU={};
+function uApply(k){const it=I[k];if(!it)return;if(!it.img0)it.img0=it.img;const U=(UIMG[k]||[]).slice().sort((a,b)=>a.t-b.t);for(const u of U)IMG['U:'+u.id]=u.src;
+  const m=u=>({f:'U:'+u.id,t:u.tip==='sectiune'?'sectiune':u.tip==='principala'?'produs':'aplicare',u:1,uid:u.id}),P=U.filter(u=>u.tip==='principala').reverse().map(m),X=U.filter(u=>u.tip==='sectiune').reverse().map(m),Y=U.filter(u=>u.tip==='secundara').map(m),O=it.img0,i=O.findIndex(x=>x.t==='sectiune');
+  it.img=i<0?[...P,...O,...X,...Y]:[...P,...O.slice(0,i),...X,...O.slice(i),...Y];if(!O.length&&!P.length&&X.length&&Y.length)it.img=[...Y.slice(0,1),...X,...Y.slice(1)]}
+function uAll(){if(!D)return;for(const it of D.items)if(it.img0||UIMG[it.k])uApply(it.k)}
+async function uAssets(){if(uAss)return uAss;uAss=await window.claude?.use?.('assets');if(!uAss)throw new Error('încărcarea de imagini nu e disponibilă aici');return uAss}
+// în fișierul INTERN (fără cont) pozele stau în browser, în IndexedDB
+function idb(){return idb.p||(idb.p=new Promise((ok,no)=>{try{const r=indexedDB.open('dfh-imagini',1);r.onupgradeneeded=()=>r.result.createObjectStore('img',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
+async function idbDo(mode,fn){const d=await idb();return new Promise((ok,no)=>{const tx=d.transaction('img',mode),s=tx.objectStore('img'),r=fn(s);tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>no(tx.error)})}
+async function uLoadIdb(){try{const all=await idbDo('readonly',s=>s.getAll());if(!all||!all.length)return;for(const r of all){if((UIMG[r.k]||[]).some(x=>x.id===r.id))continue;(UIMG[r.k]=UIMG[r.k]||[]).push({id:r.id,k:r.k,tip:r.tip,n:r.n,t:r.t,src:URL.createObjectURL(r.blob),loc:1,blob:r.blob})}uAll();uRefresh()}catch(e){}}
+async function uPrep(file,tip){let bmp;try{bmp=await createImageBitmap(file)}catch(e){return file}const mx=tip==='sectiune'?1400:1600,s=Math.min(1,mx/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*s));c.height=Math.max(1,Math.round(bmp.height*s));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),tip==='sectiune'?'image/png':'image/jpeg',.86))}
+async function uUpload(k,files,tip){files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length||!I[k])return;const sv0=$('#save');let n=0;
+  try{for(const f of files){sv0.textContent=`Se încarcă imaginea ${n+1} din ${files.length}…`;const b=await uPrep(f,tip),id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t=Date.now(),nm=String(f.name||'imagine').slice(0,80);let rec;
+      if(db){const A=await uAssets(),r=await A.upload(b);rec={id,k,tip,aid:r.id,src:r.url||('/_blob/'+r.id),n:nm,t};LOCU[id]=t;await db.collection('imagini').doc(id).set(rec)}
+      else{await idbDo('readwrite',s=>s.put({id,k,tip,blob:b,n:nm,t}));rec={id,k,tip,n:nm,t,src:URL.createObjectURL(b),loc:1,blob:b}}
+      (UIMG[k]=UIMG[k]||[]).push(rec);n++}
+    sv0.textContent=`${n} ${n===1?'imagine salvată':'imagini salvate'}${db?' în cont':' în acest browser'}`}
+  catch(e){sv0.textContent='Imaginea nu s-a putut încărca: '+(e.message||e)}
+  uApply(k);uRefresh()}
+async function uSetTip(k,id,tip){const r=(UIMG[k]||[]).find(x=>x.id===id);if(!r)return;r.tip=tip;LOCU[id]=Date.now();
+  try{if(r.loc)await idbDo('readwrite',s=>s.put({id,k,tip,blob:r.blob,n:r.n,t:r.t}));else if(db){const{blob,loc,...o}=r;await db.collection('imagini').doc(id).set(o)}}catch(e){$('#save').textContent='Tipul imaginii nu s-a salvat'}
+  uApply(k);uRefresh()}
+async function uDel(k,id){const L=UIMG[k]||[],r=L.find(x=>x.id===id);if(!r)return;UIMG[k]=L.filter(x=>x!==r);LOCU[id]=Date.now();delete IMG['U:'+id];
+  try{if(r.loc)await idbDo('readwrite',s=>s.delete(id));else if(db){await db.collection('imagini').doc(id).delete();if(r.aid)await (await uAssets()).delete(r.aid).catch(()=>{})}}catch(e){$('#save').textContent='Imaginea nu s-a putut șterge din cont'}
+  uApply(k);uRefresh()}
+function uBlock(it){const U=(UIMG[it.k]||[]).slice().sort((a,b)=>a.t-b.t);
+  return `<div class="upl" id="upl"><div class="uh"><b>Încarcă imagini</b><select id="utip" aria-label="Tipul imaginii">${Object.entries(UTIP).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select><label class="btn pri" for="ufile">Alege fișiere</label><input type="file" id="ufile" accept="image/*" multiple hidden></div>
+  <p class="note">Sau trage pozele aici. Apar automat în Listare, Listare manuală, Decizie finală, PDF și în toate celelalte sheet-uri${db?' și se salvează în cont':' (în acest fișier se păstrează doar în browserul tău)'}.</p>
+  ${U.length?`<div class="ul">${U.map(u=>`<figure><img src="${esc(u.src)}" alt="${esc(UTIP[u.tip]+' '+it.cod)}"><select data-utip="${esc(u.id)}" aria-label="Tipul imaginii">${Object.entries(UTIP).map(([a,b])=>`<option value="${a}"${a===u.tip?' selected':''}>${b}</option>`).join('')}</select><button class="lk" data-udel="${esc(u.id)}">Șterge</button></figure>`).join('')}</div>`:''}</div>`}
+let uRt=0;function uRefresh(){clearTimeout(uRt);uRt=setTimeout(()=>{if(vw==='lst'){const ks=new Set(Object.keys(UIMG));document.querySelectorAll('#list .row').forEach(r=>{if(ks.has(r.dataset.k))refreshRow(r.dataset.k)})}refreshAll();gsShow()},60)}
+
+// —— căutare globală după cod, în toate sheet-urile, cu mutare și preluarea tuturor datelor
+const cnorm=x=>snorm(x).replace(/[\s._-]+/g,'');
+function gsFind(q){const n=cnorm(q),w=snorm(q).trim();if(n.length<2)return[];const out=[];
+  for(const it of D.items){const cs=[it.cod,nou(it),ML()[it.k]?mlCode(it):'',FD()[it.k]?fdCode(it):'',...it.var.map(v=>v.cod)].filter(Boolean).map(cnorm);
+    let s=cs.some(c=>c===n)?0:cs.some(c=>c.startsWith(n))?1:cs.some(c=>c.includes(n))?2:-1;if(s<0&&w.length>2&&snorm(it.nume+' '+(it.var[0]?.nume||'')).includes(w))s=3;if(s>=0)out.push([s,it])}
+  return out.sort((a,b)=>a[0]-b[0]||a[1].cod.localeCompare(b[1].cod,'ro',{numeric:true})).slice(0,15).map(x=>x[1])}
+const gsData=(it,from)=>{const v=from==='fd'?FD()[it.k]:ML()[it.k];const r={};if(v)for(const x of ['cat','cod','nume','p','o'])if(v[x]!=null&&v[x]!=='')r[x]=v[x];return r};
+function gsAct(a,k){const it=I[k];if(!it)return;let msg='';
+  if(a==='open'){$('#gres').hidden=true;if(vw!=='lst')setView('lst');sheet(k);return}
+  if(a==='lst'){setIt(k,{l:!listed(it)});msg=`${it.cod}: ${listed(it)?'listat':'nelistat'}`}
+  if(a==='toml'||a==='mvml'){const o=ML()[k]||{},d={...o,...gsData(it,'fd'),t:Date.now()};ML()[k]=d;persist(['__ml_'+k]);if(a==='mvml'){delete FD()[k];fdSel.delete(k);persist(['__fd_'+k])}msg=`${it.cod} ${a==='mvml'?'mutat':'copiat'} în Listare manuală${Object.keys(gsData(it,'fd')).length?' cu categoria, codul, denumirea și prețul din Decizie finală':''}`}
+  if(a==='tofd'||a==='mvfd'){const o=FD()[k]||{},m=gsData(it,'ml'),d={...o,...m,src:ML()[k]?'lm':o.src||'direct',t:Date.now()};FD()[k]=d;persist(['__fd_'+k]);if(a==='mvfd'){delete ML()[k];mlSel.delete(k);persist(['__ml_'+k])}msg=`${it.cod} ${a==='mvfd'?'mutat':'copiat'} în Decizie finală${Object.keys(m).length?' cu categoria, codul, denumirea și prețul din Listare manuală':''}`}
+  if(a==='rmml'){delete ML()[k];mlSel.delete(k);persist(['__ml_'+k]);msg=`${it.cod} scos din Listare manuală`}
+  if(a==='rmfd'){delete FD()[k];fdSel.delete(k);persist(['__fd_'+k]);msg=`${it.cod} scos din Decizie finală`}
+  if(a.startsWith('go:')){$('#gres').hidden=true;return gsGo(a.slice(3),it)}
+  $('#save').textContent=msg;if(vw==='lst'){refreshRow(k);games();stats()}refreshAll();gsShow()}
+async function gsGo(v,it){const k=it.k;
+  if(v==='seo'){sheet('');await setView('seo');const r=(sRows.find(x=>x.k===k))||(SEO&&seoRows().find(x=>x.k===k));if(r)seoDet(r);else $('#save').textContent=`${it.cod} nu are descriere SEO`;return}
+  if(v==='niv'){nCat=it.fam;return setView('niv')}
+  if(v==='sel'||v==='int'){hF.q=it.cod;hF.cat='';hF.st='';hF.ex=true;await setView(v);return gsMark(`#hubv tr`,it.cod)}
+  if(v==='lm'){mlF='';await setView('lm');return gsMark(`input[data-mls="${CSS.escape(k)}"]`)}
+  if(v==='fin'){fdZ='';fdC='';fdS='';await setView('fin');return gsMark(`input[data-fds="${CSS.escape(k)}"]`)}
+  if(v==='lst'){fG=it.fam;fT='Toate';await setView('lst');render();sheet(k);document.querySelector(`.row[data-k="${CSS.escape(k)}"]`)?.scrollIntoView({block:'center'})}}
+function gsMark(sel,txt){setTimeout(()=>{let el=document.querySelector(sel);if(txt)el=[...document.querySelectorAll(sel)].find(r=>r.textContent.includes(txt));el=el&&(el.closest('tr')||el);if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('gsh');setTimeout(()=>el.classList.remove('gsh'),2600)},80)}
+function gsRow(it){const k=it.k,m=ML()[k],f=FD()[k],nu=(UIMG[k]||[]).length,ni=it.img.length,seo=it.si!=null||it.var.some(v=>v.si!=null),B=(a,t,c)=>`<button class="btn${c?' '+c:''}" data-gx="${a}" data-gk="${esc(k)}">${t}</button>`;
+  return `<div class="gr"><div class="gt"><button class="lk" data-gx="open" data-gk="${esc(k)}"><b>${esc(it.cod)}</b></button> <span>${esc(it.var[0]?.nume||it.nume)}</span></div>
+  <div class="gst"><span class="${listed(it)?'ok':''}">Listare: ${listed(it)?'listat':'nelistat'} · clasa ${esc(cls(it))} · ${esc(nou(it))}</span><span class="${m?'ok':''}">Listare manuală: ${m?esc(mlCat(it))+' · '+esc(mlCode(it)):'nu e'}</span><span class="${f?'ok':''}">Decizie finală: ${f?esc(fdCat(it))+' · '+esc(fdCode(it))+(fdPrice(it)!=null?' · '+lei(fdPrice(it))+' lei':''):'nu e'}</span><span>${ni} imagini${nu?` (${nu} încărcate)`:''} · SEO ${seo?'da':'nu'} · ${esc(it.zona==='ext'?'exterior':'interior')}</span></div>
+  <div class="ga">${B('lst',listed(it)?'Nu listez':'Listez')}${m?'':B('toml','→ Listare manuală')}${f?'':B('tofd','→ Decizie finală','pri')}${m&&!f?B('mvfd','Mută LM → Decizie'):''}${f&&!m?B('mvml','Mută Decizie → LM'):''}${m?B('rmml','Scoate din LM'):''}${f?B('rmfd','Scoate din Decizie'):''}</div>
+  <div class="ga go"><span>Deschide în:</span>${B('go:lst','Listare')}${m?B('go:lm','Listare manuală'):''}${f?B('go:fin','Decizie finală'):''}${seo?B('go:seo','Descrieri SEO'):''}${isExt(it)?B('go:niv','Niveluri')+B('go:sel','Selecție exterior'):it.zona!=='ext'?B('go:int','Listare interior'):''}${B('open','Fișa produsului + imagini')}</div></div>`}
+function gsShow(){const box=$('#gres'),q=$('#gq').value;if(!D||!box||box.hidden&&document.activeElement!==$('#gq'))return;const R=gsFind(q);
+  if(cnorm(q).length<2){box.hidden=true;return}box.hidden=false;
+  box.innerHTML=R.length?`<p class="note">${R.length} rezultate pentru „${esc(q)}” în toate sheet-urile · ce muți preia categoria, codul nou, denumirea, prețul și nota</p>${R.map(gsRow).join('')}`:`<p class="note">Nu am găsit codul „${esc(q)}”. Îl poți adăuga ca poziție nouă din Listare manuală sau Decizie finală.</p>`}
+
+// —— feed dinamic: orice modificare (a ta, a colegului sau a lui Codex) apare singură în toate sheet-urile
+var LOC={};const fresh=k=>Date.now()-(LOC[k]||0)<8000||pend[k];
+let fRt=0;function feedRender(){clearTimeout(fRt);fRt=setTimeout(()=>{const a=document.activeElement;if((a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.id!=='gq')||document.querySelector('dialog[open]'))return feedRender();
+  PUc=null;STc=null;CATN=null;VARK=null;if(vw==='lst')render();refreshAll();gsShow();try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
+  $('#save').textContent='Actualizat live '+new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit',second:'2-digit'})},350)}
+const sj=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
+function feedMerge(docs,obj,pre,key){const R={};for(const x of docs){const v={...x.data()};const k=v[key]||x.id;delete v[key];if(key==='k')delete v.k;if(k)R[k]=v}
+  const L=obj==='it'?st.it:(st[obj]=st[obj]||{}),N={};for(const k in R)N[k]=fresh(pre+k)&&L[k]?L[k]:R[k];for(const k in L)if(!(k in R)&&fresh(pre+k))N[k]=L[k];
+  if(obj==='it')for(const k in N){delete N[k].t;if(!I[k]&&!String(k).startsWith('man-'))delete N[k]}
+  if(sj(N)===sj(L))return false;st[obj]=N;return true}
+function feedOn(){if(!db||feedOn.on)return;feedOn.on=1;
+  const sub=(c,fn)=>{try{db.collection(c).onSnapshot(s=>{if(s.metadata?.hasPendingWrites||(s.metadata?.fromCache&&!s.docs.length))return;try{fn(s)}catch(e){}},()=>{})}catch(e){}};
+  sub('listare-manuala',s=>{if(feedMerge(s.docs,'ml','__ml_','k'))feedRender()});
+  sub('decizie-finala',s=>{if(feedMerge(s.docs,'fd','__fd_','k'))feedRender()});
+  sub('pozitii-noi',s=>{if(feedMerge(s.docs,'man','__man_','id')){manApply();feedRender()}});
+  sub('alegeri',s=>{if(feedMerge(s.docs,'it','','k'))feedRender()});
+  sub('stare',s=>{const d=s.docs.find(x=>x.id==='setari');if(!d||fresh('__setari'))return;const v=d.data();let ch=0;if(v.prefix&&v.prefix!==st.prefix){st.prefix=v.prefix;$('#pref').value=v.prefix;ch=1}if(v.dom&&JSON.stringify(v.dom)!==JSON.stringify(st.dom)){st.dom=v.dom;domHdr();ch=1}if(ch)feedRender()});
+  sub('imagini',s=>{const N={};for(const x of s.docs){const v=x.data();if(!v||!v.k||!v.src)continue;(N[v.k]=N[v.k]||[]).push({...v,id:v.id||x.id})}
+    const all=new Map(),now=Date.now(),here=new Set();for(const k in N)for(const r of N[k])all.set(r.id,r);
+    for(const k in UIMG)for(const r of UIMG[k]){here.add(r.id);if(r.loc||now-(LOCU[r.id]||0)<8000)all.set(r.id,r)}
+    for(const id in LOCU)if(now-LOCU[id]<8000&&!here.has(id))all.delete(id);
+    for(const k in N)delete N[k];for(const r of all.values())(N[r.k]=N[r.k]||[]).push(r);
+    const ks=new Set([...Object.keys(UIMG),...Object.keys(N)]);UIMG=N;for(const k of ks)uApply(k);feedRender()});
+  $('#save').textContent='Salvat în cont · live'}
+function fxDbg(){return{I,st,UIMG,FD:FD(),ML:ML(),S,sv,vw}}  // pentru testele automate
+function fxInit(){
+  const g=$('#gq'),box=$('#gres');let t=0;
+  g.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{box.hidden=false;gsShow()},150)});
+  g.addEventListener('focus',()=>{if(cnorm(g.value).length>=2){box.hidden=false;gsShow()}});
+  g.addEventListener('keydown',e=>{if(e.key==='Escape'){box.hidden=true;g.blur()}if(e.key==='Enter'){const R=gsFind(g.value);if(R.length===1)gsAct('open',R[0].k)}});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-gx]');if(b){e.stopPropagation();gsAct(b.dataset.gx,b.dataset.gk);return}
+    if(!e.target.closest('.gs'))box.hidden=true;
+    const im=e.target.closest('#lmBox td.im,#fdBox td.im');if(im){const c=im.closest('tr')?.querySelector('[data-mls],[data-fds]');const k=c&&(c.dataset.mls||c.dataset.fds);if(k){sheet(k)}}
+    const d=e.target.closest('[data-udel]');if(d&&cur){if(confirm('Ștergi imaginea din toate sheet-urile?'))uDel(cur,d.dataset.udel)}
+    if(e.target.closest('#domBtn'))domOpen()},true);
+  document.addEventListener('change',e=>{const x=e.target;if(!cur)return;
+    if(x.id==='ufile'){uUpload(cur,x.files,$('#utip').value);x.value='';return}
+    if(x.matches('[data-utip]')){uSetTip(cur,x.dataset.utip,x.value);return}
+    if(x.id==='sd'){setIt(cur,{sd:x.value});return}
+    if(x.id==='su'){setIt(cur,{su:x.value.trim()});sheet(cur);return}});
+  const sh=$('#sheet');sh.addEventListener('dragover',e=>{if(e.target.closest('#upl')){e.preventDefault();e.target.closest('#upl').classList.add('dr')}});
+  sh.addEventListener('dragleave',e=>{const u=e.target.closest('#upl');if(u)u.classList.remove('dr')});
+  sh.addEventListener('drop',e=>{const u=e.target.closest('#upl');if(!u||!cur)return;e.preventDefault();u.classList.remove('dr');uUpload(cur,e.dataTransfer.files,$('#utip').value)});
+  document.body.append($('#domDlg'));$('#domF').addEventListener('submit',e=>{e.preventDefault();domSave()});$('#domX').addEventListener('click',()=>$('#domDlg').close());
+  if(sv.base==='https://decoflair.ro/'){sv.base=DOM().site;saveSv()}
+  domHdr();uLoadIdb()}
 
 function view(){
   const q=$('#q').value.trim().toLowerCase(),fl=$('#fl').value,so=$('#so').value;
@@ -820,7 +972,8 @@ function sheet(k){
   <div class="sb">
     ${it.img.length?`<div class="big"><img id="bigi" data-f="${esc(it.img[0].f)}" data-pk="${it.pk}" src="${BL}" alt="${esc(it.cod)}"></div>
     <div class="ths">${it.img.map((m,i)=>`<button class="${m.t==='sectiune'?'s':''}" data-im="${i}" aria-current="${i===0}" title="${esc(TIP[m.t]||m.t)}"><img data-f="${esc(m.f)}" data-pk="${it.pk}" src="${BL}" alt="${esc(it.cod)} ${esc(TIP[m.t]||m.t)}"></button>`).join('')}</div>
-    <p class="note">${it.img.length} poze · chenar auriu = secțiune${it.img.some(m=>m.t==='sectiune')?'':' · <span class="warn">fără secțiune</span>'}</p>`:'<p class="warn">Nu am găsit nicio poză pentru acest cod.</p>'}
+    <p class="note">${it.img.length} poze${(UIMG[it.k]||[]).length?` (${UIMG[it.k].length} încărcate de voi)`:''} · chenar auriu = secțiune${it.img.some(m=>m.t==='sectiune')?'':' · <span class="warn">fără secțiune</span>'}</p>`:'<p class="warn">Nu am găsit nicio poză pentru acest cod.</p>'}
+    ${uBlock(it)}
     <div class="ctl" style="justify-content:flex-start">${c==='ACC'?'<span class="tag">accesoriu ADRo</span>':`<div class="cls" role="group" aria-label="Clasa">${CLS.map(x=>`<button data-c="${x}" data-k="${esc(k)}" aria-pressed="${c===x}">Clasa ${x}</button>`).join('')}</div>`}
       <button class="sw" data-l data-k="${esc(k)}" aria-pressed="${listed(it)}">${listed(it)?'Listat':'Nelistat'}</button></div>
     ${it.conf.length?`<p class="warn">Atenție: ${it.conf.map(esc).join(' · ')}</p>`:''}
@@ -830,6 +983,7 @@ function sheet(k){
       <div class="fld"><label>Clasa din analiză</label><input value="${esc(it.niv)}${S(k).c&&S(k).c!==it.niv?' (mutat în '+esc(S(k).c)+')':''}" disabled></div></div>
     ${du?`<p class="warn">Codul nou ${esc(nou(it))} e folosit și de: ${du.filter(x=>x!==it.cod).map(esc).join(', ')}</p>`:''}
     <div class="fld"><label for="nt">Notă</label><textarea id="nt" rows="2">${esc(S(k).o||'')}</textarea></div>
+    ${srcBlock(it)}
     ${it.dim?`<div class="mt"><span>Matriță <b>${esc(it.dim)}</b></span></div>`:''}
     ${it.ved?`<p><b>Vedetă:</b> ${esc(it.ved)}</p>`:''}
     ${it.motiv?`<p class="note">De ce e în clasa ${esc(it.niv)}: ${esc(it.motiv)}</p>`:''}
@@ -1417,7 +1571,7 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
   $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-mdel]');if(b){e.stopPropagation();manDel(b.dataset.mdel)}},true);$('#pref').value=st.prefix;
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
-  vInit();nInit();hInit();mlInit();fdInit();
+  vInit();nInit();hInit();mlInit();fdInit();fxInit();
   render();if(location.hash==='#comparator')setView('cmp');else if(location.hash==='#seo')setView('seo');else if(location.hash==='#vanzari')setView('van');else if(location.hash==='#niveluri')setView('niv');else if(location.hash==='#selectie-exterior')setView('sel');else if(location.hash==='#listare-interior')setView('int');else if(location.hash==='#decizie')setView('dec');else if(location.hash==='#propunere')setView('prop');else if(location.hash==='#propunere-2')setView('prop2');else if(location.hash==='#propunere-3')setView('prop3');else if(location.hash==='#listare-manuala')setView('lm');else if(location.hash==='#decizie-finala')setView('fin');else if(location.hash==='#concurenta')setView('conc');$('#save').textContent='Salvat în acest browser';
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
@@ -1428,9 +1582,9 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
     if(fdc&&(!fdc.metadata?.fromCache||fdc.docs.length)){const loc=FD();if(!fdc.metadata?.fromCache&&!fdc.docs.length&&Object.keys(loc).length)persist(Object.keys(loc).map(x=>'__fd_'+x));else{st.fd={};for(const x of fdc.docs){const v={...x.data()};const k=v.k;delete v.k;if(k)st.fd[k]=v}}if(vw==='fin')renderFD()}
     if(!a.metadata?.fromCache&&!a.docs.length&&Object.keys(st.it).length)persist([...Object.keys(st.it),'__setari']);
     if(!a.metadata?.fromCache||a.docs.length){if(!a.metadata?.fromCache&&a.docs.length)st.it={};for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
-    if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;
+    if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;if(s.exists&&s.data().dom)st.dom=s.data().dom;domHdr();
     $('#pref').value=st.prefix;try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}
-    if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else render();if(cur)sheet(cur);$('#save').textContent='Salvat în cont';
+    if(vw==='seo')renderSeo();else if(vw==='cmp')renderCmp();else render();if(cur)sheet(cur);$('#save').textContent='Salvat în cont';feedOn();
   }catch(e){db=null;$('#save').textContent='Salvat doar în acest browser'}
 }).catch(()=>{$('#list').innerHTML='<p class="empty warn">Datele nu s-au putut încărca.</p>'});
 }
