@@ -32,6 +32,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .sp{flex:1}
 .btn{min-height:40px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mdlg{border:1px solid var(--line);border-radius:12px;padding:20px 22px;width:min(600px,94vw);background:var(--bg);color:var(--ink)}.mdlg::backdrop{background:#0006}
+.mdlg h3{margin:0 0 6px;font:700 22px Archivo,Inter,sans-serif}.mdlg .mg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px}.mdlg .w2{grid-column:1/-1}
+.mdlg label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;margin-top:6px}.mdlg input,.mdlg select{font:15px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:40px}
+.mdlg .ma{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}#manErr{color:var(--red);min-height:1em;margin:6px 0 0}
+@media(max-width:600px){.mdlg .mg{grid-template-columns:1fr}}
 .save{font-size:13px;color:var(--mute);white-space:nowrap}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,0fr);min-height:0}
 .app.open{grid-template-columns:240px minmax(0,1fr) minmax(360px,44%)}
@@ -236,12 +241,28 @@ td.neg{color:var(--red)}
       <input type="search" id="q" placeholder="Caută cod vechi, cod nou, nume" aria-label="Caută">
       <select id="so" aria-label="Ordine"><option value="k">După clasă</option><option value="c">După cod</option><option value="p">După preț</option></select>
       <label class="note"><input type="checkbox" id="all"> toate din listă</label>
+      <button class="btn pri" type="button" id="manAdd">+ Poziție nouă</button>
     </div>
     <div class="bulk" id="bulk" hidden><b id="bn"></b>
       <button class="btn" data-b="l1">Listez</button><button class="btn" data-b="l0">Nu listez</button>
       <span>Mută în clasa</span><button class="btn" data-b="cA">A</button><button class="btn" data-b="cB">B</button><button class="btn" data-b="cC">C</button><button class="btn" data-b="cX">X</button>
       <button class="btn" data-b="x">Deselectează</button></div>
     <div class="list" id="list"><p class="empty">Se încarcă produsele…</p></div>
+    <dialog id="manDlg" class="mdlg" aria-labelledby="manH"><form method="dialog" id="manF">
+      <h3 id="manH">Poziție nouă în listare</h3>
+      <p class="note">Codul intră în toate foile. La exterior, fără preț introdus, prețul vine din grila pe dimensiuni (Niveluri de preț).</p>
+      <div class="mg"><label>Cod<input name="cod" required maxlength="40" autocomplete="off"></label>
+      <label>Zonă<select name="zona"><option value="ext">Exterior</option><option value="int">Interior</option></select></label>
+      <label class="w2">Denumire<input name="nume" maxlength="160" placeholder="ex. Ancadrament decorativ fereastră NA250 120X40X2000"></label>
+      <label class="w2">Categorie<select name="fam"></select></label>
+      <label>Lățime / înălțime H (mm)<input name="w" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label>Adâncime / grosime G (mm)<input name="d" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label>Lungime (mm)<input name="L" type="number" min="1" step="1" value="2000" inputmode="numeric"></label>
+      <label>Preț cu TVA (lei, opțional)<input name="p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="din dimensiuni"></label>
+      <label class="w2">Notă<input name="o" maxlength="200"></label></div>
+      <p class="note" id="manErr" role="alert"></p>
+      <div class="ma"><button class="btn" value="x" type="button" id="manX">Renunță</button><button class="btn pri" value="ok" id="manOk">Adaugă în listare</button></div>
+    </form></dialog>
   </main>
   <section class="cmpv" id="cmpv" aria-label="Comparator de preț"><div class="cw">
     <div><h2 id="ch">Comparator de preț cu Dedeman</h2><p class="note" style="max-width:80ch;margin:6px 0 0">Prețurile noastre sunt cele de pe decoflair.ro, iar cele de la Dedeman sunt luate pe 10.12.2026. Pentru fiecare profil am căutat la Dedeman profilele cele mai asemănătoare, după forma secțiunii (din desen) și după dimensiuni. „Piața” înseamnă prețul pe metru liniar al celor mai asemănătoare profile de la Dedeman. Prețul țintă e cel mult cu 5% peste un profil aproape identic de la Dedeman, sau cu 20% peste piață când forma nu are pereche acolo.</p></div>
@@ -331,7 +352,7 @@ const S=k=>st.it[k]||{};
 const cls=it=>S(it.k).c||(it.niv==='ACC'?'ACC':it.niv);
 const listed=it=>S(it.k).l!=null?S(it.k).l:true;  // decoflairhub.ro: listăm tot, scoaterea se face explicit
 const nou=it=>S(it.k).n||auto(it.cod,it.niv);
-const price=it=>isExt(it)?pu(it)??S(it.k).p??it.pret:it.zona==='ext'?S(it.k).p??it.pret:it.pret;  // exterior: prețul de nivel; interior: prețul de listă, neschimbat (doar discount)
+const price=it=>it.pm!=null?it.pm:isExt(it)?pu(it)??S(it.k).p??it.pret:it.zona==='ext'?S(it.k).p??it.pret:it.pret;  // exterior: prețul de nivel; interior: prețul de listă, neschimbat (doar discount)
 const VN={competitiv:'competitiv','ușor peste':'ușor peste',scump:'scump','la Dedeman':'la Dedeman','fără preț':'fără preț'};
 // verdictul se recalculează când schimbi prețul (aceleași praguri ca tools/comparator.py)
 function verd(it){const c=it.cmp;if(!c)return null;if(c.same)return 'la Dedeman';const p=price(it);if(!p)return 'fără preț';if(c.fe)return 'fără echivalent';
@@ -349,11 +370,31 @@ function persist(keys){PUc=null;STc=null;try{localStorage.setItem(LKEY,JSON.stri
 async function flush(){const ks=Object.keys(pend);for(const k of ks)delete pend[k];if(!ks.length)return;saving++;$('#save').textContent='Se salvează…';
   try{for(const k of ks){const id=k==='__setari'?'setari':docId(k);
       if(k==='__setari')await db.collection('stare').doc('setari').set({prefix:st.prefix,t:Date.now()});
+      else if(k.startsWith('__man_')){const mid=k.slice(6),v=(st.man||{})[mid];if(v)await db.collection('pozitii-noi').doc(docId(mid)).set({...v,id:mid,t:v.t||Date.now()});else await db.collection('pozitii-noi').doc(docId(mid)).delete()}
       else{const v=st.it[k];if(v&&Object.keys(v).length)await db.collection('alegeri').doc(id).set({...v,k,t:Date.now()});else await db.collection('alegeri').doc(id).delete()}}
     $('#save').textContent='Salvat';}catch(e){$('#save').textContent='Salvat doar în acest browser'}finally{saving--}}
 const docId=k=>k.replace(/[^A-Za-z0-9._-]/g,'_');
 function setIt(k,patch){const v={...S(k),...patch};for(const x in v)if(v[x]==null||v[x]==='')delete v[x];if(Object.keys(v).length)st.it[k]=v;else delete st.it[k];persist([k])}
 
+/* poziții noi adăugate manual din Listare: st.man (localStorage) + colecția pozitii-noi din cont; intră în D.items ca orice produs */
+function manItem(id,v){const w=+v.w||0,d=+v.d||0,L=+v.L||2000,dim=w&&d?`${w} x ${d} mm L = ${L} mm`:'',pm=v.p!==''&&v.p!=null&&isFinite(+v.p)&&+v.p>0?+v.p:null;
+  const nm=v.nume||`${v.cod}${w&&d?` ${w}X${d}X${L}`:''}`;
+  return{k:'man-'+id,cod:v.cod,nume:nm,fam:v.fam,zona:v.zona,niv:'C',img:[],pk:null,dim,pret:pm,pm,vanz:0,pl:0,marja:'',motiv:'Adăugat manual'+(v.o?': '+v.o:''),conf:[],kit:[],cmp:null,si:null,ved:'',man:id,
+    var:[{cod:v.cod,nume:nm,pret:pm,pspec:null,atr:[],cat:'',desc:'',md:'',mt:'',ean:'',gr:'',img:'',imp:[],si:null,sim:[],slug:'',stoc:'',url:''}]}}
+function manApply(){if(!D)return;D.items=D.items.filter(it=>{if(it.man){delete I[it.k];return false}return true});
+  for(const[id,v]of Object.entries(st.man||{})){if(!v||!v.cod)continue;const it=manItem(id,v);D.items.push(it);I[it.k]=it}
+  PUc=null;STc=null;CATN=null;VARK=null}
+function manFams(z){return[...new Set(D.items.filter(it=>(z==='ext')===(it.zona==='ext')&&it.niv!=='ACC').map(it=>it.fam))].sort((a,b)=>a.localeCompare(b,'ro'))}
+function manOpen(){const f=$('#manF');f.reset();$('#manErr').textContent='';const fill=()=>{const z=f.zona.value;f.fam.innerHTML=manFams(z).map(x=>`<option>${esc(x)}</option>`).join('');if(fG&&manFams(z).includes(fG))f.fam.value=fG};
+  f.zona.onchange=fill;if(fG&&!fG.startsWith('Exterior'))f.zona.value='int';fill();$('#manDlg').showModal();f.cod.focus()}
+function manSave(){const f=$('#manF'),v=Object.fromEntries(new FormData(f));v.cod=String(v.cod||'').trim().toUpperCase().replace(/\s+/g,' ');
+  if(!v.cod)return $('#manErr').textContent='Scrie codul.';
+  if(D.items.some(it=>it.cod.toUpperCase()===v.cod||it.var.some(x=>String(x.cod).toUpperCase()===v.cod)))return $('#manErr').textContent=`Codul ${v.cod} există deja în listare.`;
+  if(v.zona==='ext'&&!(+v.w&&+v.d)&&!(+v.p>0))return $('#manErr').textContent='La exterior pune dimensiunile (ca să calculez prețul) sau prețul.';
+  const id=docId(v.cod)+'-'+Date.now().toString(36);st.man=st.man||{};st.man[id]={cod:v.cod,nume:String(v.nume||'').trim(),zona:v.zona,fam:v.fam,w:+v.w||null,d:+v.d||null,L:+v.L||2000,p:v.p===''?null:+v.p,o:String(v.o||'').trim(),t:Date.now()};
+  manApply();persist(['__man_'+id]);$('#manDlg').close();fT='Toate';$('#q').value=v.cod;render();refreshAll();const it=I['man-'+id];if(it)sheet(it.k);
+  $('#save').textContent=`${v.cod} adăugat: ${price(it)!=null?lei(price(it))+' lei':'fără preț (completează dimensiunile)'}`}
+function manDel(id){const v=(st.man||{})[id];if(!v||!confirm(`Ștergi poziția ${v.cod} adăugată manual?`))return;delete st.man[id];manApply();persist(['__man_'+id]);if(cur==='man-'+id)sheet('');render();refreshAll()}
 function view(){
   const q=$('#q').value.trim().toLowerCase(),fl=$('#fl').value,so=$('#so').value;
   let L=D.items.filter(it=>(!fG||it.fam===fG)&&(fT==='Toate'||cls(it)===fT)&&(fl===''||String(+listed(it))===fl)&&(!q||(it.cod+' '+nou(it)+' '+it.nume).toLowerCase().includes(q)));
@@ -365,7 +406,7 @@ function rowHtml(it){
   return `<div class="row ${l?'':'off'} ${cur===it.k?'cur':''}" data-k="${esc(it.k)}">
     <input type="checkbox" data-sel="${esc(it.k)}" ${sel.has(it.k)?'checked':''} aria-label="Selectează ${esc(it.cod)}">
     <div class="ph ${it.img.length?'':'none'}">${it.img.length?`<img data-f="${esc(it.img[0].f)}" data-pk="${it.pk}" src="${BL}" alt="${esc(it.cod)}">`:'fără poză'}</div>
-    <div class="tx"><div class="codes"><span class="c1">${esc(it.cod)}</span>${dn?`<span class="c2">→ <b>${esc(nou(it))}</b></span>`:''}${it.ved?'<span class="tag">vedetă</span>':''}${it.kit.map(k=>`<span class="tag">kit ${esc(k)}</span>`).join('')}</div>
+    <div class="tx"><div class="codes"><span class="c1">${esc(it.cod)}</span>${dn?`<span class="c2">→ <b>${esc(nou(it))}</b></span>`:''}${it.ved?'<span class="tag">vedetă</span>':''}${it.man?`<span class="tag">adăugat manual</span><button class="lk" type="button" data-mdel="${esc(it.man)}">șterge</button>`:''}${it.kit.map(k=>`<span class="tag">kit ${esc(k)}</span>`).join('')}</div>
       <div class="nm">${esc(it.nume||'fără pagină pe decoflair.ro')}</div>
       <div class="mt"><span>${esc(it.fam)}</span><span><b>${lei(price(it))}</b> lei${S(it.k).p!=null?' (nou)':''}</span><span>${esc(it.brand||'')}</span>${it.cmp?`<span class="vd ${vcls(verd(it))}">${esc(verd(it))}</span>`:''}${it.var.length>1?`<span>${it.var.length} variante</span>`:''}${it.conf.length?`<span class="warn">${it.conf.map(esc).join(' · ')}</span>`:''}</div></div>
     <div class="ctl">${c==='ACC'?'<span class="tag">accesoriu</span>':`<div class="cls" role="group" aria-label="Clasa">${CLS.map(x=>`<button data-c="${x}" aria-pressed="${c===x}" title="Mută în clasa ${x}">${x}</button>`).join('')}</div>`}
@@ -667,7 +708,7 @@ const med=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[
 // mediana ponderată cu bucățile vândute: prețul nivelului urmează ce se vinde efectiv
 function wmed(G){if(!G.some(x=>x.q))return med(G.map(x=>x.r));const w=x=>Math.max(0,x.q||0)+1,b=[...G].sort((x,y)=>x.r-y.r),T=b.reduce((s,x)=>s+w(x),0);let c=0;for(const x of b){c+=w(x);if(c>=T/2)return x.r}return b[b.length-1].r}
 // calculul complet pentru o categorie
-function nCalc(f,kForce){const N=NS(),its=nItems(f),R=its.map(it=>{const d=nDim(it),q=nQty(it),o=N.c[it.k];const g0=D.grila&&D.grila.c;return{it,d,m:nMeas(d),r:nRef(it),q,best:o?o==='b':q!=null?q>=N.set.bq:!(g0&&g0[it.k]==='s'),cman:!!o}});
+function nCalc(f,kForce){const N=NS(),its=nItems(f),R=its.map(it=>{const d=nDim(it),q=nQty(it),o=N.c[it.k];const g0=D.grila&&D.grila.c;return{it,d,m:nMeas(d),r:nRef(it),q,best:o?o==='b':(it.man||it.nou_mat)?true:q!=null?q>=N.set.bq:!(g0&&g0[it.k]==='s'),cman:!!o}});
   // excepțiile (alt material, preț mult în afara curbei preț–gabarit a categoriei) nu intră în calculul pragurilor
   // pragurile și prețurile de nivel se calculează din produsele care se vând (best-of); fără vânzări încărcate, din toate
   let X0=R.filter(x=>x.m&&x.r&&x.best);if(X0.length<6)X0=R.filter(x=>x.m&&x.r);/* prea puține best-of: pragurile din toată categoria */if(X0.length>=6){const lx=X0.map(x=>Math.log(x.m)),ly=X0.map(x=>Math.log(x.r)),mx=lx.reduce((a,b)=>a+b)/lx.length,my=ly.reduce((a,b)=>a+b)/ly.length;
@@ -766,7 +807,7 @@ function stAll(){puAll();const A=VZ?vAgg():null;if(STc&&STv===A)return STc;STc={
   for(const a of A){if(!a.it||a.proj)continue;STc.q[a.it.k]=(STc.q[a.it.k]||0)+vTot(a,'t','q');(by[a.it.fam]=by[a.it.fam]||[]).push(a);if(VB(a.b).bs)STc.bs.add(a.it.k);if(vScore(a)>0)STc.ved.add(a.it.k)}
   for(const L of Object.values(by))L.sort((x,y)=>vTot(y,'t','v')-vTot(x,'t','v')).slice(0,K).forEach(a=>{if(vTot(a,'t','v')>0)STc.bs.add(a.it.k)});return STc}
 function stat(it){return listed(it)?stat0(it):'exclus'}
-function stat0(it){const s=stAll();if(!VZ){const g=D.grila;if(!g)return it.pret?'gama':'nou';if(g.bs&&g.bs.includes(it.k))return'bs';if(g.ved&&g.ved.includes(it.k))return'ved';return g.c&&g.c[it.k]==='s'?'spec':'bo'}if(s.bs.has(it.k))return'bs';if(s.ved.has(it.k))return'ved';
+function stat0(it){if(it.man||it.nou_mat)return'nou';const s=stAll();if(!VZ){const g=D.grila;if(!g)return it.pret?'gama':'nou';if(g.bs&&g.bs.includes(it.k))return'bs';if(g.ved&&g.ved.includes(it.k))return'ved';return g.c&&g.c[it.k]==='s'?'spec':'bo'}if(s.bs.has(it.k))return'bs';if(s.ved.has(it.k))return'ved';
   if(isExt(it))return(puAll()[it.k]||{}).best===false?'spec':'bo';return(s.q[it.k]||0)>=NS().set.bq?'bo':'spec'}
 const qOf=it=>VZ?(stAll().q[it.k]||0):null;
 const badge=k=>`<span class="hb hb-${k}">${esc(STL[k])}</span>`;
@@ -990,7 +1031,9 @@ function seoExport(){if(!SEO)return;saveSv();const fmt=$('#sfmt').value,sc=$('#s
 }
 
 fetch('data.json').then(r=>r.json()).then(async d=>{
-  D=d;FN=d.fn||{};cFam=Object.keys(FN)[0]||'';for(const it of d.items)I[it.k]=it;$('#pref').value=st.prefix;
+  D=d;FN=d.fn||{};cFam=Object.keys(FN)[0]||'';for(const it of d.items)I[it.k]=it;manApply();
+  $('#manAdd').addEventListener('click',manOpen);$('#manX').addEventListener('click',()=>$('#manDlg').close());$('#manF').addEventListener('submit',e=>{e.preventDefault();manSave()});
+  $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-mdel]');if(b){e.stopPropagation();manDel(b.dataset.mdel)}},true);$('#pref').value=st.prefix;
   $('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" aria-pressed="${t===fT}">${t}</button>`).join('');
   $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();fT=b.dataset.t;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel.clear();render()});
   vInit();nInit();hInit();
@@ -998,7 +1041,8 @@ fetch('data.json').then(r=>r.json()).then(async d=>{
   try{
     db=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(()=>r(null),10000))]);
     if(!db)return;
-    const [a,s]=await Promise.all([db.collection('alegeri').get(),db.doc('stare/setari').get()]);
+    const [a,s,mn]=await Promise.all([db.collection('alegeri').get(),db.doc('stare/setari').get(),db.collection('pozitii-noi').get().catch(()=>null)]);
+    if(mn&&(!mn.metadata?.fromCache||mn.docs.length)){const loc=st.man||{};if(!mn.metadata?.fromCache&&!mn.docs.length&&Object.keys(loc).length)persist(Object.keys(loc).map(x=>'__man_'+x));else{st.man={};for(const x of mn.docs){const v={...x.data()};const id=v.id||x.id;delete v.id;st.man[id]=v}}manApply()}
     if(!a.metadata?.fromCache&&!a.docs.length&&Object.keys(st.it).length)persist([...Object.keys(st.it),'__setari']);
     if(!a.metadata?.fromCache||a.docs.length){if(!a.metadata?.fromCache&&a.docs.length)st.it={};for(const x of a.docs){const v={...x.data()};const k=v.k;delete v.k;delete v.t;if(k&&I[k])st.it[k]=v}}
     if(s.exists&&s.data().prefix)st.prefix=s.data().prefix;

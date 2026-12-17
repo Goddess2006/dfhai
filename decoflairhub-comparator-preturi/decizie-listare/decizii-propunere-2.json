@@ -801,9 +801,9 @@
   {
    "zona": "Exterior",
    "familie": "Cornișe de fațadă",
-   "cod_nou": "DFC113",
-   "cod_vechi": "NC113",
-   "denumire": "Cornișă decorativă fațadă exterior ADRo DFC113, EPS cu rășină și cuarț, 170 x 110 mm, 2 m, gri nisipiu",
+   "cod_nou": "DFC174",
+   "cod_vechi": "NC174",
+   "denumire": "Cornișă decorativă fațadă exterior ADRo DFC174, EPS cu rășină și cuarț, 180 x 90 mm, 2 m, gri nisipiu",
    "rol": "Vedetă",
    "pret_final": 189.9,
    "pret_nivel_sau_lista": 189.9,
@@ -1289,6 +1289,25 @@
    "nota_pret": "",
    "ales_manual": false,
    "nota": "",
+   "inlocuieste": "NS112",
+   "la_lanturi": []
+  },
+  {
+   "zona": "Exterior",
+   "familie": "Solbancuri",
+   "cod_nou": "DFS166",
+   "cod_vechi": "NS166",
+   "denumire": "Solbanc decorativ fereastră exterior ADRo DFS166, EPS cu rășină și cuarț, 120 x 70 mm, 2 m, gri nisipiu",
+   "rol": "Best-seller",
+   "pret_final": 119.9,
+   "pret_nivel_sau_lista": 119.9,
+   "discount_procent": 0,
+   "montaj": "ADRo-Fix + ADRo-Kit A+B + ADRo-Quartz",
+   "noel_marquet": false,
+   "produs_nou": false,
+   "nota_pret": "",
+   "ales_manual": false,
+   "nota": "",
    "inlocuieste": "NS110",
    "la_lanturi": []
   },
@@ -1308,7 +1327,7 @@
    "nota_pret": "",
    "ales_manual": false,
    "nota": "",
-   "inlocuieste": "NS112",
+   "inlocuieste": "NS116",
    "la_lanturi": []
   },
   {
@@ -1347,25 +1366,6 @@
    "ales_manual": false,
    "nota": "",
    "inlocuieste": "NS109",
-   "la_lanturi": []
-  },
-  {
-   "zona": "Exterior",
-   "familie": "Solbancuri",
-   "cod_nou": "DFS137",
-   "cod_vechi": "NS137",
-   "denumire": "Solbanc decorativ fereastră exterior ADRo DFS137, EPS cu rășină și cuarț, 150 x 90 mm, 2 m, gri nisipiu",
-   "rol": "Best-seller",
-   "pret_final": 119.9,
-   "pret_nivel_sau_lista": 119.9,
-   "discount_procent": 0,
-   "montaj": "ADRo-Fix + ADRo-Kit A+B + ADRo-Quartz",
-   "noel_marquet": false,
-   "produs_nou": false,
-   "nota_pret": "",
-   "ales_manual": false,
-   "nota": "",
-   "inlocuieste": "NS116",
    "la_lanturi": []
   },
   {
@@ -3249,6 +3249,7 @@
   "DFBUMP",
   "DFBW1",
   "DFC",
+  "DFC05",
   "DFC102",
   "DFC103",
   "DFC104",
@@ -3260,6 +3261,7 @@
   "DFC110",
   "DFC111",
   "DFC112",
+  "DFC113",
   "DFC115",
   "DFC117",
   "DFC118",
@@ -3312,7 +3314,7 @@
   "DFC170",
   "DFC171",
   "DFC173",
-  "DFC174",
+  "DFC176",
   "DFC201",
   "DFC202",
   "DFC204",
@@ -3576,6 +3578,7 @@
   "DFS133",
   "DFS135",
   "DFS136",
+  "DFS137",
   "DFS138",
   "DFS139",
   "DFS140",
@@ -3599,7 +3602,6 @@
   "DFS159",
   "DFS160",
   "DFS164",
-  "DFS166",
   "DFS167",
   "DFS182",
   "DFSIDDING1",
@@ -3929,11 +3931,11 @@
    "la_lanturi": [
     "Dedeman"
    ],
-   "inlocuit_cu": "NC113",
-   "cod_nou": "DFC113",
+   "inlocuit_cu": "NC174",
+   "cod_nou": "DFC174",
    "dimensiuni": [
     "220x80",
-    "170x110"
+    "180x90"
    ],
    "pret": 189.9
   },
@@ -4021,11 +4023,11 @@
    "la_lanturi": [
     "Dedeman"
    ],
-   "inlocuit_cu": "NS163",
-   "cod_nou": "DFS163",
+   "inlocuit_cu": "NS166",
+   "cod_nou": "DFS166",
    "dimensiuni": [
     "120x90",
-    "135x80"
+    "120x70"
    ],
    "pret": 119.9
   },
@@ -4047,11 +4049,11 @@
    "la_lanturi": [
     "Dedeman"
    ],
-   "inlocuit_cu": "NS143",
-   "cod_nou": "DFS143",
+   "inlocuit_cu": "NS163",
+   "cod_nou": "DFS163",
    "dimensiuni": [
     "135x75",
-    "150x75"
+    "135x80"
    ],
    "pret": 119.9
   },
@@ -4073,11 +4075,11 @@
    "la_lanturi": [
     "Dedeman"
    ],
-   "inlocuit_cu": "NS137",
-   "cod_nou": "DFS137",
+   "inlocuit_cu": "NS143",
+   "cod_nou": "DFS143",
    "dimensiuni": [
     "140x70",
-    "150x90"
+    "150x75"
    ],
    "pret": 119.9
   }

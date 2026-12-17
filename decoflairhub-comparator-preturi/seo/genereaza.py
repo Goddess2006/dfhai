@@ -399,6 +399,20 @@ def nume_set_colt(cod, mama, fam):
     return 'Set colțuri %s pentru %s %s' % (cod, 'ancadramentul' if fam == 'ancadrament' else 'solbancul', mama)
 
 
+_MAT = None
+
+
+def dim_matrita(c):
+    """dimensiunile din centralizatorul de matrițe (matrite/sectiuni.json), când numele și fișele nu le au"""
+    global _MAT
+    if _MAT is None:
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'matrite', 'sectiuni.json')
+        _MAT = {k: v for k, v in json.load(open(f)).items() if v.get('w')} if os.path.exists(f) else {}
+    k = re.sub(r'^SIDDINGPANEL', 'SIDDING', re.sub(r'\s+', '', str(c or '')).upper())
+    e = _MAT.get(k)
+    return dict(H=e['w'], A=e['d'], L=float(e.get('L') or 2000)) if e else None
+
+
 def construieste():
     L = items()
     for i, x in enumerate(L):
@@ -411,6 +425,7 @@ def construieste():
         x['brand'] = brand_din(x['n'], x['c'], exp, nmp, x['fam'])
         x['col'] = colectie(x['n']) if x['fam'] in ('tapet', 'mostra') else None
         x['dim'] = dimensiuni(x['n'], exp, nmp)
+        x['dim'] = x['dim'] or dim_matrita(x['c']) or x['dim']
         x['cdf'] = cod_df(x['c'], x['acc'])
         x['av'] = avantaje(nmp)
         x['st'] = stiluri(nmp)
