@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-16
 Agent: Claude Code
 
+## Calculator Cost ADRO — categorii de preț pe game — Claude Code, 2026-12-17
+Tab nou „Categorii de preț” (`#categorii`). Ancadramentele (4 categorii), solbancurile (3) și cornișele (3) sunt grupate după subcategoria `sc` din „clasificare produse”. Limitele categoriilor rezultă dintr-o împărțire optimă 1D (programare dinamică, `splitOptimal`) a costului de NIR din rețetă (cu normele 2027), la prețurile din Excel, ponderată cu volumele 2025 + ian–mai 2026 × 2,4. Astfel, scumpirile nu mută produsele dintre categorii. Prețul categoriei poate fi media ponderată (implicit), percentila 75 sau maximul. Pentru fiecare categorie se afișează ponderea fiecărui element de cost (polistiren pe tipuri, rășină NMC/P, ambalaj, adeziv, manoperă rășină, manoperă fasonare, indirecte) și efectul unei creșteri de 10%. Tabelul „Scumpiri de la furnizori” scrie direct în parametri (preț nou sau % față de Excel; manoperă, indirecte și transport în %). Solbancuri: cu 3 categorii abaterea medie este de 3,47 lei/buc, cu 4 categorii de 0,85 lei/buc. Produsele fără consum în rețetă (ADA…, unele variante de 1,25 m) nu intră în categorii până nu li se salvează o normă. Export CSV al categoriilor cu produsele lor. Republicat la https://claude.ai/artifact/Sa9sZNJWYiKbGe9sJxjqNC.
+
 ## Calculator Cost ADRO — prețuri NIR 2027 — Claude Code, 2026-12-16
 Platforma are acum anul de calcul „Buget 2027”, implicit, pornit de la anul complet 2025, și tab-ul „Prețuri NIR 2027” (fost „Catalog”). Acesta listează 5.910 produse cu NIR, NIR fără rășină, preț NNN, prețuri de listă Dedeman, Hornbach și Altex, diferența față de Dedeman 2025 și export CSV. În Calculator, „Salvează normă 2027” păstrează consumurile modificate pe produs (colecția `normative/` din baza de date; doar editorii o pot scrie). Parametrii au o creștere separată pentru costurile indirecte fără transport. Republicat la https://claude.ai/artifact/Sa9sZNJWYiKbGe9sJxjqNC.
 
