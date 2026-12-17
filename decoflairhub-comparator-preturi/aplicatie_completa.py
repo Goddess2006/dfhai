@@ -59,6 +59,11 @@ window.fetch=async(u,o)=>{const el=document.getElementById('f:'+String(u).replac
   return new Response(t,{headers:{'content-type':'application/json'}})}})();
 </script>
 """ % (json.dumps(alegeri, separators=(',', ':')), '\nwindow.__VANZARI=%s;' % json.dumps(INTERN, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') if INTERN else '')
+# DECIZIE_SEED: Listare manuală, poziții noi și Decizie finală, citite din cont (date-interne/listare-din-cont.json);
+# în fișierul unic se adaugă în browser doar ce lipsește acolo, o singură dată pe versiune
+SEED = os.environ.get('DECIZIE_SEED')
+if SEED and Path(SEED).exists():
+    shim = shim.replace('<script>\n', '<script>\nwindow.__SEED=%s;\n' % json.dumps(json.load(open(SEED)), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), 1)
 html = (Path(__file__).parent / 'aplicatie-comuna' / 'index.html').read_text()
 html = html.replace('<title>decoflairhub — listare și prețuri</title>', '<title>decoflairhub — listare, prețuri și descrieri SEO</title>')
 i = html.index('<script>\n{')
