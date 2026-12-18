@@ -23,7 +23,8 @@ Salariile, costurile indirecte, prețurile de la furnizori și vânzările pe pr
 ```bash
 cd calculator-cost-adro
 # date reale: macheta se ține local, de ex. în /home/dfh/workspace/BAZE/
-python3 -I scripts/extract.py /home/dfh/workspace/BAZE/MACHETA_CALCUL_PRETURI_ADRO_2026.xlsx
+python3 -I scripts/extract.py /home/dfh/workspace/BAZE/MACHETA_CALCUL_PRETURI_ADRO_2026.xlsx \
+    /home/dfh/workspace/BAZE/Retete_si_grupe_ADRO_2025_2026.xlsx   # al doilea fișier e opțional
 python3 -I build.py                     # -> date-interne/calculator-cost-adro.html
 # dezvoltare fără date reale
 python3 -I build.py --exemplu           # -> exemplu/calculator-exemplu.html
@@ -37,6 +38,15 @@ Necesită `openpyxl` (pentru extract) și `playwright` (pentru test).
 - **Online:** tab-ul „Prețuri NIR 2027” listează toate produsele cu consum în rețetă: MP, manoperă, indirecte, NIR, NIR fără rășină, preț NNN și prețuri de listă, plus comparația cu prețul Dedeman 2025. Are export CSV. Perioada implicită este „Buget 2027”: pornește de la anul complet 2025 și se înlocuiește în Parametri cu cifrele 2026 complete.
 - **Norme 2027 pe produs:** în Calculator, „Salvează normă 2027” păstrează consumurile modificate (mc, kg, cutii, adeziv, preț de referință) în colecția `normative/` a bazei de date. Lista de prețuri le folosește automat. Doar editorii pot salva; local, fără bază de date, normele stau în `localStorage`.
 - **Excel:** `scripts/excel_nir_2027.py` adaugă foaia `PARAMETRI 2027` (intrări cu albastru, ipoteze principale pe galben) și foaia `NIR 2027`, unde fiecare produs are formule legate de parametri. Consumurile pe produs (coloanele D–K) se pot modifica direct.
+
+## Rețete și grupe (fișierul 2025–2026)
+
+`extract.py` primește opțional fișierul `Retete_si_grupe_ADRO_2025_2026.xlsx`, din care ia dimensiunile (H, G, L, Ø, W, R), metoda, rețeta R1–R11, buc/cutie și tipul cutiei, grupa (ANC 1–4, SOL 1–3, COR 1–3 etc.) și cantitățile 2026 până la 14.12. Cele 309 coduri care nu există în machetă sunt adăugate ca produse noi.
+
+- **Consumuri:** implicit din rețeta de producție. Unde aceasta lipsește, se calculează formula din dimensiuni (obiectul `RF` din `template.html`), înmulțită cu factorii de corecție pe rețetă (`PRM.cal`). Normele 2027 au prioritate.
+- **Tab-ul „Rețete”:** sursa consumurilor, factorii de corecție (cu raportul median producție/formulă) și verificările față de machetă: tip polistiren diferit, R1 pistol calculat cu 5 mm, metodă diferită, dimensiuni lipsă, coduri noi, abateri de peste 50%, buc/cutie lipsă.
+- **Corecții aplicate la import:** R1 cu pistol folosește formula de pistol (ca R7). Setul de colț, notat R1 în fișier, folosește R9, ca formula lui de rășină (NS102CFC). „POLIA.” este ignorat. Tipul de polistiren vine din rețeta de producție.
+- **Categorii:** implicit „mixt”. Ancadramentele, solbancurile și cornișele sunt împărțite automat din costul real, iar celelalte familii folosesc grupele din fișier. Pagina compară eroarea medie a celor două variante.
 
 ## Modelul de cost
 

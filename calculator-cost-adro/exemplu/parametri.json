@@ -99,7 +99,48 @@
    "ax": 0.21
   },
   "assets": [],
-  "assetsIncl": false
+  "assetsIncl": false,
+  "src": "norma",
+  "cal": {
+   "R1": {
+    "p": 1,
+    "r": 1
+   },
+   "R2": {
+    "p": 1,
+    "r": 1
+   },
+   "R5": {
+    "p": 1,
+    "r": 1
+   },
+   "R7": {
+    "p": 1,
+    "r": 1
+   },
+   "R8": {
+    "p": 1,
+    "r": 1
+   },
+   "R9": {
+    "p": 1,
+    "r": 1
+   },
+   "R10": {
+    "p": 1,
+    "r": 1
+   },
+   "R11": {
+    "p": 1,
+    "r": 1
+   }
+  },
+  "cutiiTip": {
+   "CUTIE MICĂ": 0,
+   "CUTIE MARE": 0,
+   "CUTIE ADRO NMC": 0
+  },
+  "grpSrc": "mixt"
  },
  "analiza": {
   "2025": {

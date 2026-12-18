@@ -3,6 +3,17 @@
 Ultima actualizare: 2026-12-16
 Agent: Claude Code
 
+## Calculator Cost ADRO — integrare „Rețete și grupe ADRO 2025–2026” — Claude Code, 2026-12-17
+Fișierul are 1.842 de coduri, cu dimensiuni, metodă, rețeta R1–R11, grupă și cantități 2026 până la 14.12. A fost integrat prin `extract.py MACHETA.xlsx RETETE.xlsx`; 309 coduri sunt noi față de machetă. Tab nou „Rețete” (`#retete`): sursa consumurilor (rețeta de producție sau formula), factorii de corecție pe rețetă și lista de verificări. Formulele din fișier sunt implementate corect (am recalculat toate valorile; o singură diferență: NS102CFC are rășina R9, deși e notat R1).
+
+Erori și diferențe față de machetă:
+1. 130 de coduri au alt tip de polistiren decât RETETE PRODUCTIE și clasificare (ex.: NA107 A100 față de A120, NA101 A150 față de A200). Pare o deplasare la căutarea în tabel; se folosește tipul din rețeta de producție.
+2. 197 de produse R1 cu metoda pistol sunt calculate cu stratul de mașină de 5 mm; aici se aplică formula de pistol.
+3. Formulele diferă sistematic de rețetele de producție (mediana producție/formulă): rășină R1 0,73, R2 0,18, R10 0,53, R11 2,43; polistiren R10 1,78, R11 3,99, R9 2,38. Sunt 910 produse cu abateri de peste 50%. Factorii sugerați se aplică dintr-un buton.
+4. 4 produse au metoda diferită de rășina din rețetă. Mai sunt 1 tip invalid („POLIA.”, NCB103), 344 de produse fără dimensiuni sau tip, 631 fără buc/cutie.
+5. Grupele ANC/SOL/COR din fișier, recalculate cu rețetele de producție, se suprapun: diferența medie față de prețul categoriei este de 4,10 lei/buc la ancadramente (față de 1,43 lei cu împărțirea automată) și de 7,05 la solbancuri (față de 3,25). La cornișe, grupele din fișier sunt puțin mai bune: 12,70 față de 14,12. Implicit e varianta „mixt”.
+Cutiile au acum preț pe tip (mică, mare, ADRO NMC). Republicat la https://claude.ai/artifact/Sa9sZNJWYiKbGe9sJxjqNC.
+
 ## Calculator Cost ADRO — categorii de preț pe game — Claude Code, 2026-12-17
 Tab nou „Categorii de preț” (`#categorii`). Ancadramentele (4 categorii), solbancurile (3) și cornișele (3) sunt grupate după subcategoria `sc` din „clasificare produse”. Limitele categoriilor rezultă dintr-o împărțire optimă 1D (programare dinamică, `splitOptimal`) a costului de NIR din rețetă (cu normele 2027), la prețurile din Excel, ponderată cu volumele 2025 + ian–mai 2026 × 2,4. Astfel, scumpirile nu mută produsele dintre categorii. Prețul categoriei poate fi media ponderată (implicit), percentila 75 sau maximul. Pentru fiecare categorie se afișează ponderea fiecărui element de cost (polistiren pe tipuri, rășină NMC/P, ambalaj, adeziv, manoperă rășină, manoperă fasonare, indirecte) și efectul unei creșteri de 10%. Tabelul „Scumpiri de la furnizori” scrie direct în parametri (preț nou sau % față de Excel; manoperă, indirecte și transport în %). Solbancuri: cu 3 categorii abaterea medie este de 3,47 lei/buc, cu 4 categorii de 0,85 lei/buc. Produsele fără consum în rețetă (ADA…, unele variante de 1,25 m) nu intră în categorii până nu li se salvează o normă. Export CSV al categoriilor cu produsele lor. Republicat la https://claude.ai/artifact/Sa9sZNJWYiKbGe9sJxjqNC.
 
