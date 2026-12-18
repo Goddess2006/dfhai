@@ -181,6 +181,28 @@ if MAT.exists():
         items.append(it)
         cat.setdefault(nc(me['cod']), [fam[0], nm, None, ''])
         mat_log['nou'].append(me['cod'])
+# pozele preluate de pe sursele de date (decoflair.ro / nmcromania.ro) pentru produsele fără nicio imagine: poze-surse/, din poze_surse.py
+PS = Path(__file__).resolve().parent / 'poze-surse'
+if (PS / 'surse.csv').exists():
+    import base64, csv
+    by, ps_log = {}, []
+    for r in csv.DictReader(open(PS / 'surse.csv')):
+        by.setdefault(r['cod'], []).append(r['fisier'])
+    for it in items:
+        if it.get('img') or it['cod'] not in by:
+            continue
+        im = []
+        for fis in by[it['cod']]:
+            fp = PS / fis
+            if not fp.exists():
+                continue
+            f = 'SURSE/' + fis
+            mat_pack[f] = 'data:image/jpeg;base64,' + base64.b64encode(fp.read_bytes()).decode()
+            im.append({'f': f, 't': 'sectiune' if 'sectiune' in fis else 'produs' if not im else 'aplicare'})
+        if im:
+            it['img'], it['pk'] = im, PKM
+            ps_log.append(it['cod'])
+    print('poze din surse (decoflair.ro / nmcromania.ro):', ', '.join(ps_log) or '—')
 # grila de prețuri fixată (praguri, prețuri pe nivel, colecția specială, best seller / vedetă), scoasă din versiunea cu vânzări;
 # fără volume. Stă în date-interne/ (ignorat de git), ca prețurile și statusurile să fie aceleași și fără vânzări încărcate.
 GRILA = Path(__file__).resolve().parent / 'date-interne' / 'niveluri-grila.json'
