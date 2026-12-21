@@ -492,7 +492,7 @@ function photo() {
   const key = `${S.layout}-${S.n}${S.double ? '-dublat' : ''}`;
   const img = $('#photo'), cap = $('#photo-caption');
   if (D.renders.includes(key)) {
-    img.src = `imagini/compozitii/${key}.webp`;
+    img.src = (D.renderData && D.renderData[key]) || `imagini/compozitii/${key}.webp`;
     img.alt = `Randare: perete cu ${LAYOUTS[S.layout].short}, ${S.n} pe rând`;
     cap.innerHTML = `<span class="badge">Compoziția aleasă</span>${img.alt}. Proporțiile exacte sunt în schița la scară.`;
     return;

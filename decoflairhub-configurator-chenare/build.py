@@ -9,6 +9,7 @@ din `decoflairhub-demo/consum-interior.json` și randările din
 `imagini/compozitii/`. Scrie `date/produse.json` și `dist/` (index.html +
 imagini), gata de copiat pe site sau în demo la `configuratoare/compozitie-perete/`.
 """
+import base64
 import csv
 import json
 import shutil
@@ -120,6 +121,23 @@ def main():
     (DIST / "index.html").write_text(page, encoding="utf-8")
     shutil.copytree(HERE / "imagini", DIST / "imagini")
     print(f"{len(products)} profile, {len(renders)} randări → {DIST / 'index.html'}")
+
+    # Varianta într-un singur fișier: imaginile intră ca data URI, pagina se deschide oriunde.
+    def inline(path):
+        return "data:image/webp;base64," + base64.b64encode((HERE / path).read_bytes()).decode()
+    single = json.loads(json.dumps(data))
+    for group in (single["products"], single["extras"], single["inspiration"]):
+        for item in group.values():
+            item["img"] = inline(item["img"])
+    single["renderData"] = {key: inline(f"imagini/compozitii/{key}.webp") for key in renders}
+    payload = json.dumps(single, ensure_ascii=False).replace("<", "\\u003c")
+    page = (template.replace("/*CSS*/", css)
+            .replace("/*DATA*/", f"window.DF_DATA = {payload};")
+            .replace("/*JS*/", js))
+    out = HERE / "livrare/configurator-chenare-complet.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    print(f"Fișier unic: {out} ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

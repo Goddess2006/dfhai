@@ -6,7 +6,7 @@ Pagină interactivă pentru ruta propusă `configuratoare/compozitie-perete/`. C
 python3 decoflairhub-configurator-chenare/build.py
 ```
 
-Rezultatul este în `dist/` (`index.html` + `imagini/`), fără dependențe externe. Se deschide direct din fișier.
+Rezultatul este în `dist/` (`index.html` + `imagini/`), fără dependențe externe. Build-ul produce și **`livrare/configurator-chenare-complet.html`**, un singur fișier HTML (~585 KB) cu toate imaginile incluse. Acesta se deschide direct în browser sau se încarcă pe orice server.
 
 ## Ce face
 
