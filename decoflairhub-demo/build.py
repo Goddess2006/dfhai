@@ -817,6 +817,12 @@ def tool_pages(items, site):
     entries = "".join(f'<article class="feature config-card">{config_image("../", key, alt)}'
                       f'<h2>{link("../", f"configuratoare/{key}/", title)}</h2>'
                       f'<p>{escape(desc)}</p></article>' for key, title, desc, _, alt, *_ in calculators)
+    if (REPO / "decoflairhub-configurator-chenare/dist/index.html").exists():
+        entries += ('<article class="feature config-card">'
+                    '<img class="config-image" src="compozitie-perete/imagini/inspiratie/lambriu-brau-verde.webp" '
+                    'width="768" height="490" alt="Perete cu chenare sus și jos, despărțite de un brâu" decoding="async">'
+                    '<h2><a href="compozitie-perete/index.html">Compoziție pe perete</a></h2>'
+                    '<p>Alege câte chenare pui pe perete, vezi compoziția la scară și primește necesarul de baghete.</p></article>')
     emit("configuratoare/", "Configuratoare pentru profile decorative", "Estimează necesarul pentru plinte, chenare și ferestre.",
          in_wrap(intro(crumb, "Configuratoare", "Introdu cotele proiectului și vezi de câte bare ai nevoie.")
                  + f'<div class="feature-grid">{entries}</div>'
@@ -1073,6 +1079,9 @@ def main():
         if view is materials_view:
             content = f'<div class="materials-page">{content}</div>'
         emit(path, title, description, in_wrap(content), [schema], catalog=False)
+    configurator = REPO / "decoflairhub-configurator-chenare/dist"
+    if (configurator / "index.html").exists():
+        shutil.copytree(configurator, OUT / "configuratoare/compozitie-perete", dirs_exist_ok=True)
     showroom_pages()
     site_map(site)
     brand_preview()

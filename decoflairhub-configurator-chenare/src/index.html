@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurator chenare decorative perete | Deco&amp;Flair Hub</title>
+<meta name="claude:search" content="Configurator interactiv de chenare decorative pentru perete, în stilul Deco&amp;Flair Hub. Introduci lățimea și înălțimea peretelui, alegi tipul compoziției și numărul de chenare, iar schița la scară se redesenează imediat, cu brâu, dublare, mobilier și culoare. Calculează baghetele, adezivul și costul; seamănă cu un planificator de boiserie sau lambriu.">
+<meta name="description" content="Alege câte chenare pui pe perete și vezi compoziția la scară. Primești o recomandare după dimensiunile peretelui, necesarul de baghete, adezivul și prețul.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://decoflairhub.ro/configuratoare/compozitie-perete/">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<div class="demo">Previzualizare · Prețuri decoflair.ro cu TVA, export din 9 decembrie 2026</div>
+<header class="sitehead">
+  <div class="wrap headrow">
+    <a class="brand" href="https://decoflairhub.ro/" aria-label="Deco&amp;Flair Hub · Acasă">
+      <span class="brand-type">Deco<span>&amp;</span>Flair<small>HUB</small></span></a>
+    <nav class="nav" aria-label="Navigare principală">
+      <a href="https://decoflairhub.ro/interior/">Interior</a>
+      <a href="https://decoflairhub.ro/exterior/">Exterior</a>
+      <a href="https://decoflairhub.ro/ghiduri/">Ghiduri</a>
+      <a href="https://decoflairhub.ro/configuratoare/" aria-current="page">Configuratoare</a>
+    </nav>
+  </div>
+</header>
+
+<main id="continut">
+  <section class="wrap intro">
+    <nav class="crumbs" aria-label="Fir de navigare"><a href="https://decoflairhub.ro/">Acasă</a> / <a href="https://decoflairhub.ro/configuratoare/">Configuratoare</a> / <span>Chenare pe perete</span></nav>
+    <h1>Configurator de chenare pentru perete</h1>
+    <p class="lead">Introdu dimensiunile peretelui și alege câte chenare vrei. Imaginea se schimbă la fiecare alegere, la scară. Îți propunem compoziția potrivită și calculăm baghetele, adezivul și costul.</p>
+  </section>
+
+  <section class="wrap studio" aria-label="Configurator">
+    <div class="stage">
+      <div class="stage-sticky">
+        <div class="stage-tabs" role="tablist" aria-label="Vizualizare">
+          <button role="tab" id="tab-schita" aria-selected="true" aria-controls="panel-schita" data-tab="schita">Peretele tău, la scară</button>
+          <button role="tab" id="tab-foto" aria-selected="false" aria-controls="panel-foto" data-tab="foto" tabindex="-1">Fotografie de inspirație</button>
+        </div>
+        <div class="stage-frame">
+          <div id="panel-schita" role="tabpanel" aria-labelledby="tab-schita">
+            <svg id="scene" viewBox="0 0 1000 640" role="img" aria-labelledby="scene-title scene-desc">
+              <title id="scene-title">Schița peretelui cu chenare</title>
+              <desc id="scene-desc"></desc>
+            </svg>
+          </div>
+          <div id="panel-foto" role="tabpanel" aria-labelledby="tab-foto" hidden>
+            <figure class="photo"><img id="photo" alt="" width="900" height="600"><figcaption id="photo-caption"></figcaption></figure>
+          </div>
+        </div>
+        <div class="stage-bar">
+          <p class="stage-title" id="stage-title" aria-live="polite"></p>
+          <div class="stage-toggles">
+            <label class="switch"><input type="checkbox" id="show-dims" checked> Cote</label>
+            <label class="switch"><input type="checkbox" id="show-furniture" checked> Mobilier</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="panel" id="config" novalidate>
+      <fieldset class="step">
+        <legend><span class="num">1</span> Peretele</legend>
+        <div class="row2">
+          <label>Lățime (m)<input id="w" name="w" type="number" inputmode="decimal" min="0.6" max="12" step="0.05" value="4"></label>
+          <label>Înălțime (m)<input id="h" name="h" type="number" inputmode="decimal" min="2" max="5" step="0.05" value="2.7"></label>
+        </div>
+        <p class="hint">Măsoară suprafața utilă: scade ușile, ferestrele și mobilierul fix.</p>
+        <div class="field"><span class="label" id="room-label">Încăperea</span>
+          <div class="chips" role="radiogroup" aria-labelledby="room-label" data-group="room">
+            <button type="button" role="radio" data-value="living">Living</button>
+            <button type="button" role="radio" data-value="dormitor">Dormitor</button>
+            <button type="button" role="radio" data-value="hol">Hol</button>
+            <button type="button" role="radio" data-value="dining">Dining</button>
+            <button type="button" role="radio" data-value="birou">Birou</button>
+            <button type="button" role="radio" data-value="comercial">Spațiu comercial</button>
+          </div>
+        </div>
+        <div class="field"><span class="label" id="style-label">Stilul</span>
+          <div class="chips" role="radiogroup" aria-labelledby="style-label" data-group="style">
+            <button type="button" role="radio" data-value="modern">Modern</button>
+            <button type="button" role="radio" data-value="premium">Contemporan premium</button>
+            <button type="button" role="radio" data-value="clasic">Clasic</button>
+          </div>
+        </div>
+        <label class="furn-field">Lățimea mobilierului de lângă perete (m)
+          <input id="fw" name="fw" type="number" inputmode="decimal" min="0" max="6" step="0.05" value="2.2">
+          <small id="furn-help">Canapeaua, patul, consola sau masa. 0 dacă peretele e liber.</small></label>
+      </fieldset>
+
+      <section class="step reco" aria-labelledby="reco-title">
+        <h2 class="legend" id="reco-title"><span class="num">2</span> Recomandarea noastră</h2>
+        <div id="reco"></div>
+        <div id="alts" class="alts"></div>
+      </section>
+
+      <fieldset class="step">
+        <legend><span class="num">3</span> Compoziția</legend>
+        <div class="field"><span class="label" id="layout-label">Tipul</span>
+          <div class="layouts" role="radiogroup" aria-labelledby="layout-label" data-group="layout"></div>
+        </div>
+        <div class="field"><span class="label" id="count-label">Chenare pe rând</span>
+          <div class="chips count" role="radiogroup" aria-labelledby="count-label" data-group="n"></div>
+          <small id="count-help" class="hint"></small>
+        </div>
+        <label class="switch big"><input type="checkbox" id="double"> Dublează cu un chenar interior subțire</label>
+        <label class="switch big"><input type="checkbox" id="corners"> Colțare ornamentale <small>(SP2 și SP3)</small></label>
+        <label class="switch big"><input type="checkbox" id="wallpaper"> Tapet în interiorul chenarelor</label>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="num">4</span> Profilele și culoarea</legend>
+        <div class="field"><span class="label" id="frame-label">Profilul chenarelor</span>
+          <div class="profiles" role="radiogroup" aria-labelledby="frame-label" data-group="frame"></div></div>
+        <div class="row2">
+          <label id="inner-wrap">Chenarul interior<select id="inner"></select></label>
+          <label id="rail-wrap">Brâul<select id="rail"></select></label>
+        </div>
+        <div class="field"><span class="label" id="wall-label">Culoarea peretelui</span>
+          <div class="swatches" role="radiogroup" aria-labelledby="wall-label" data-group="wall"></div></div>
+        <div class="field"><span class="label" id="pc-label">Culoarea profilelor</span>
+          <div class="chips" role="radiogroup" aria-labelledby="pc-label" data-group="pcolor">
+            <button type="button" role="radio" data-value="same">Ca peretele</button>
+            <button type="button" role="radio" data-value="white">Alb</button>
+            <button type="button" role="radio" data-value="contrast">Ton mai închis</button>
+          </div>
+        </div>
+        <details class="advanced">
+          <summary>Distanțe și finisaje</summary>
+          <div class="row2">
+            <label>Marginea laterală (cm)<input id="ms" type="number" min="3" max="80" step="1"></label>
+            <label>Distanța între chenare (cm)<input id="gap" type="number" min="3" max="80" step="1"></label>
+            <label>Marginea de sus (cm)<input id="mt" type="number" min="3" max="80" step="1"></label>
+            <label>Marginea de jos (cm)<input id="mb" type="number" min="3" max="80" step="1"></label>
+            <label>Brâul, de la podea (cm)<input id="railh" type="number" min="50" max="160" step="1"></label>
+            <label>Dublare, retragere (cm)<input id="inset" type="number" min="3" max="20" step="1" value="7"></label>
+            <label>Plintă (cm)<input id="plinth" type="number" min="0" max="25" step="1" value="10"></label>
+            <label>Cornișă (cm)<input id="cornice" type="number" min="0" max="25" step="1" value="8"></label>
+            <label>Rezervă (%)<input id="reserve" type="number" min="0" max="30" step="1" value="10"></label>
+          </div>
+          <button type="button" class="textbtn" id="reset-spacing">Revino la distanțele propuse</button>
+        </details>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="wrap result" aria-labelledby="result-title">
+    <div class="result-head">
+      <h2 id="result-title">Necesarul pentru peretele tău</h2>
+      <p class="total"><span id="total">0</span> lei <small>cu TVA, orientativ</small></p>
+    </div>
+    <div class="result-grid">
+      <div>
+        <div class="table-wrap"><table class="bom">
+          <caption>Lista de materiale</caption>
+          <thead><tr><th scope="col">Produs</th><th scope="col">Necesar</th><th scope="col">Cantitate</th><th scope="col">Valoare</th></tr></thead>
+          <tbody id="bom"></tbody>
+        </table></div>
+        <p class="fine" id="source"></p>
+        <div class="actions">
+          <button type="button" class="button" id="copy">Copiază lista</button>
+          <button type="button" class="button secondary" id="share">Copiază linkul compoziției</button>
+          <button type="button" class="button secondary" id="print">Printează schița</button>
+          <a class="button secondary" href="https://decoflairhub.ro/servicii/consultanta-premium/">Cere consultanță</a>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+      <div>
+        <h3>Cotele de trasat</h3>
+        <ul class="cuts" id="cuts"></ul>
+        <h3>Atenție la</h3>
+        <ul class="warnings" id="warnings"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Cum alegem compoziția</h2>
+    <div class="guide-grid">
+      <article><h3>Proporții, nu număr de chenare</h3><p>Păstrăm aceeași margine față de colțuri, plintă și tavan și distanțe egale între chenare. Diferențele mici se văd după vopsire, mai ales în lumină laterală.</p></article>
+      <article><h3>Mobilierul dă axa</h3><p>Chenarul din spatele canapelei sau al patului pornește de la lățimea mobilierului, nu de la lungimea peretelui.</p></article>
+      <article><h3>Profilul după perete</h3><p>Un profil lat domină un perete mic. Pe un perete mare sau sub un tavan înalt, o baghetă prea subțire aproape dispare.</p></article>
+      <article><h3>Necesarul</h3><p>Necesar pentru un chenar = (lățime × 2) + (înălțime × 2). Împărțim laturile pe bare de 2 m, cu tăieturile la 45°, apoi adăugăm rezerva și rotunjim în sus.</p></article>
+    </div>
+    <h3>Înainte de montaj</h3>
+    <ol class="steps">
+      <li>Trasează chenarele cu bandă de mascare și privește-le din mai multe locuri.</li>
+      <li>Stabilește poziția prizelor, întrerupătoarelor și aplicelor înainte de lipire.</li>
+      <li>Verifică orizontalele și verticalele cu nivela, taie colțurile la 45° și probează piesele fără adeziv.</li>
+      <li>Lipește cu ADEFIX, îmbină cu adezivul de îmbinare, chituiește rosturile și vopsește după uscare.</li>
+    </ol>
+  </section>
+</main>
+<script>/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

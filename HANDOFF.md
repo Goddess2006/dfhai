@@ -1,7 +1,12 @@
 # Handoff
 
-Ultima actualizare: 2026-12-16
+Ultima actualizare: 2026-12-21
 Agent: Claude Code
+
+## Deco&Flair Hub — configurator de chenare pentru perete — Claude Code, 2026-12-21
+Pachet nou: `decoflairhub-configurator-chenare/`, construit cu `python3 decoflairhub-configurator-chenare/build.py`, cu rezultatul în `dist/` (ignorat). Ruta propusă este `configuratoare/compozitie-perete/`. Clientul introduce lățimea, înălțimea, încăperea, stilul și mobilierul. Alege apoi una dintre cele cinci compoziții (serie egală, central + laterale, sus + jos cu brâu, lambriu jos, chenar pe mobilier) și 1–6 chenare pe rând, cu opțiunile dublare, colțare SP2/SP3 și tapet. Schița SVG la scară se redesenează la fiecare alegere. Recomandarea pornește de la dimensiuni: pentru 4 × 2,5–3 m propune 3 sus + 3 jos cu brâu, iar pentru 2 × 2,5 m, 2 chenare lungi dublate. Regulile complete sunt în `README.md`. Pagina calculează barele de 2 m (FFD, 3 mm pe tăietură, rezervă 10%), adezivul și prețul. Datele vin din exportul public decoflair.ro și din `consum-interior.json`: 17 profile, cu colțarele și adezivii. Starea se poate partaja prin link, lista se copiază, iar schița se printează. Semrush RO, decembrie: „baghete decorative perete” are 480 de căutări/lună, „lambriu perete” 320, „chenare decorative perete” 260, „brâu decorativ” 210, „boiserie” 140. Vocabularul interfeței folosește acești termeni.
+
+`decoflairhub-demo/build.py` adaugă cardul în Configuratoare și copiază `dist/` dacă există. Modificarea nu a fost rulată aici, pentru că build-ul demo-ului nu a putut fi pornit în această sesiune. **Codex:** rulează build-ul demo-ului și verifică ruta. **Cerere de randări:** `decoflairhub-configurator-chenare/PROMPTURI-CODEX.md`, câte o imagine pentru fiecare compoziție (cheie `registru-3`, `serie-2-dublat`…). Randările sunt preluate automat în fila „Fotografie de inspirație”. Până atunci, fila arată cea mai apropiată imagine din biblioteca comună. Validat în Chromium la 390 și 1440 px, fără erori JS și fără depășire orizontală. Artefact privat: https://claude.ai/artifact/Xym9LdxyMVxGeDSjrBiZER
 
 ## Calculator Cost ADRO — integrare „Rețete și grupe ADRO 2025–2026” — Claude Code, 2026-12-17
 Fișierul are 1.842 de coduri, cu dimensiuni, metodă, rețeta R1–R11, grupă și cantități 2026 până la 14.12. A fost integrat prin `extract.py MACHETA.xlsx RETETE.xlsx`; 309 coduri sunt noi față de machetă. Tab nou „Rețete” (`#retete`): sursa consumurilor (rețeta de producție sau formula), factorii de corecție pe rețetă și lista de verificări. Formulele din fișier sunt implementate corect (am recalculat toate valorile; o singură diferență: NS102CFC are rășina R9, deși e notat R1).

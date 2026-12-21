@@ -1,0 +1,489 @@
+{
+ "source": "Prețuri decoflair.ro cu TVA, export public din 9 decembrie 2026",
+ "products": {
+  "WL7": {
+   "code": "WL7",
+   "name": "Brau decorativ polimer dur WL7 25X13X2000",
+   "brand": "Noel Marquet",
+   "price": 32.59,
+   "face": 25,
+   "depth": 13,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwl7-wallstyl",
+   "img": "imagini/produse/wl7.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "interior"
+   ],
+   "styles": [
+    "modern"
+   ],
+   "note": "Bagheta cea mai fină, pentru pereți mici și dublări.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "SP2": {
+   "code": "SP2",
+   "name": "Brau decorativ poliuretan SP2 22x9x2000",
+   "brand": "Noel Marquet",
+   "price": 66.03,
+   "face": 22,
+   "depth": 9,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativ-sp2-arstyl",
+   "img": "imagini/produse/sp2.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "interior"
+   ],
+   "styles": [
+    "clasic"
+   ],
+   "note": "Relief clasic fin, are colțare ornamentale SP2-4.",
+   "glue": 0.0646,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": "SP2-4"
+  },
+  "SP1": {
+   "code": "SP1",
+   "name": "Brau decorativ poliuretan SP1 28x9x2000",
+   "brand": "Noel Marquet",
+   "price": 66.88,
+   "face": 28,
+   "depth": 9,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativ-sp1-arstyl",
+   "img": "imagini/produse/sp1.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "interior"
+   ],
+   "styles": [
+    "clasic",
+    "premium"
+   ],
+   "note": "Profil clasic subțire, pentru dublări elegante.",
+   "glue": 0.0646,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "SP3": {
+   "code": "SP3",
+   "name": "Brau decorativ poliuretan SP3 23x13x2000",
+   "brand": "Noel Marquet",
+   "price": 68.15,
+   "face": 23,
+   "depth": 13,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativ-sp3-arstyl",
+   "img": "imagini/produse/sp3.webp",
+   "stock": true,
+   "roles": [
+    "rama"
+   ],
+   "styles": [
+    "clasic"
+   ],
+   "note": "Profil clasic cu colțare ornamentale SP3-3.",
+   "glue": 0.0646,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": "SP3-3"
+  },
+  "WD5": {
+   "code": "WD5",
+   "name": "Brau decorativ Wallstyl WD5 38X10X2000",
+   "brand": "Noel Marquet",
+   "price": 55.44,
+   "face": 38,
+   "depth": 10,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/cornisa-brau-polimer-dur-wallstyl-wd5-38x10x2m",
+   "img": "imagini/produse/wd5.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "interior"
+   ],
+   "styles": [
+    "modern",
+    "premium"
+   ],
+   "note": "Linie dreaptă și discretă, potrivită interioarelor moderne.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WL3": {
+   "code": "WL3",
+   "name": "Brau decorativ Wallstyl WL3 38X16X2000",
+   "brand": "Noel Marquet",
+   "price": 61.37,
+   "face": 38,
+   "depth": 16,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwl3-wallstyl",
+   "img": "imagini/produse/wl3.webp",
+   "stock": true,
+   "roles": [
+    "rama"
+   ],
+   "styles": [
+    "modern",
+    "premium"
+   ],
+   "note": "Profil mediu, echilibrat pentru majoritatea pereților.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WL1": {
+   "code": "WL1",
+   "name": "Brau polimer dur WL1 38X18X2000",
+   "brand": "Noel Marquet",
+   "price": 61.37,
+   "face": 38,
+   "depth": 18,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwl1-wallstyl",
+   "img": "imagini/produse/wl1.webp",
+   "stock": true,
+   "roles": [
+    "rama"
+   ],
+   "styles": [
+    "premium",
+    "clasic"
+   ],
+   "note": "Relief rotunjit, frumos vopsit în culoarea peretelui.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WO1": {
+   "code": "WO1",
+   "name": "Brau Wallstyl WO1 38x18x2000",
+   "brand": "Noel Marquet",
+   "price": 66.03,
+   "face": 38,
+   "depth": 18,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwo1-wallstyl",
+   "img": "imagini/produse/wo1.webp",
+   "stock": true,
+   "roles": [
+    "rama"
+   ],
+   "styles": [
+    "clasic"
+   ],
+   "note": "Profil cu ove, pentru boiserie clasică.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "Z10": {
+   "code": "Z10",
+   "name": "Brau decorativ poliuretan Z10 38x18x2000",
+   "brand": "Noel Marquet",
+   "price": 74.49,
+   "face": 38,
+   "depth": 18,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativz10-arstyl",
+   "img": "imagini/produse/z10.webp",
+   "stock": true,
+   "roles": [
+    "rama"
+   ],
+   "styles": [
+    "clasic"
+   ],
+   "note": "Profil clasic cu mai multe niveluri.",
+   "glue": 0.113,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WL2": {
+   "code": "WL2",
+   "name": "Brau decorativ Wallstyl WL2 40X20X2000",
+   "brand": "Noel Marquet",
+   "price": 61.37,
+   "face": 40,
+   "depth": 20,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwl2-wallstyl",
+   "img": "imagini/produse/wl2.webp",
+   "stock": true,
+   "roles": [
+    "rama"
+   ],
+   "styles": [
+    "premium"
+   ],
+   "note": "Profil plin, pentru pereți lungi.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "FL10": {
+   "code": "FL10",
+   "name": "Profil decorativ Wallstyl FL10 50X8X2000",
+   "brand": "Noel Marquet",
+   "price": 66.88,
+   "face": 50,
+   "depth": 8,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/profil-decorativ-wallstyl-fl10-50x8x2000",
+   "img": "imagini/produse/fl10.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "brau"
+   ],
+   "styles": [
+    "modern"
+   ],
+   "note": "Bandă plată, pentru compoziții minimaliste.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "W1": {
+   "code": "W1",
+   "name": "Brau decorativ Wallstyl W1 55X18X2000",
+   "brand": "Noel Marquet",
+   "price": 78.72,
+   "face": 55,
+   "depth": 18,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativw1-wallstyl",
+   "img": "imagini/produse/w1.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "brau"
+   ],
+   "styles": [
+    "clasic",
+    "premium"
+   ],
+   "note": "Profil lat, pentru pereți mari și tavane înalte.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WD4": {
+   "code": "WD4",
+   "name": "Brau decorativ Wallstyl WD4 58X12X2000",
+   "brand": "Noel Marquet",
+   "price": 66.88,
+   "face": 58,
+   "depth": 12,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwd4-wallstyl",
+   "img": "imagini/produse/wd4.webp",
+   "stock": true,
+   "roles": [
+    "rama",
+    "brau"
+   ],
+   "styles": [
+    "modern",
+    "premium"
+   ],
+   "note": "Profil lat cu linii curate, pentru pereți mari.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WD1": {
+   "code": "WD1",
+   "name": "Brau decorativ Wallstyl WD1 65X15X2000",
+   "brand": "Noel Marquet",
+   "price": 78.73,
+   "face": 65,
+   "depth": 15,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwd1-wallstyl",
+   "img": "imagini/produse/wd1.webp",
+   "stock": true,
+   "roles": [
+    "brau",
+    "rama"
+   ],
+   "styles": [
+    "modern",
+    "premium"
+   ],
+   "note": "Brâu lat cu relief geometric.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WD2": {
+   "code": "WD2",
+   "name": "Profil decorativ polimer dur WD2 70X15X2000",
+   "brand": "Noel Marquet",
+   "price": 85.92,
+   "face": 70,
+   "depth": 15,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwd2-wallstyl",
+   "img": "imagini/produse/wd2.webp",
+   "stock": true,
+   "roles": [
+    "brau"
+   ],
+   "styles": [
+    "modern"
+   ],
+   "note": "Brâu cu canelură, pentru lambriu modern.",
+   "glue": 0.142,
+   "jointGlue": "ADEFIX®",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "WL5": {
+   "code": "WL5",
+   "name": "Brau decorativ polimer dur WL5 85X16X2000",
+   "brand": "Noel Marquet",
+   "price": 87.19,
+   "face": 85,
+   "depth": 16,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativwl5-wallstyl",
+   "img": "imagini/produse/wl5.webp",
+   "stock": true,
+   "roles": [
+    "brau"
+   ],
+   "styles": [
+    "premium",
+    "clasic"
+   ],
+   "note": "Brâu generos, separă lambriul de partea de sus.",
+   "glue": 0.22260000000000002,
+   "jointGlue": "ADEFIX® PLUS",
+   "joint": 0.007692307692307693,
+   "corner": null
+  },
+  "Z13": {
+   "code": "Z13",
+   "name": "Brau decorativ poliuretan Z13 80x22x2000",
+   "brand": "Noel Marquet",
+   "price": 158.3,
+   "face": 80,
+   "depth": 22,
+   "bar": 2.0,
+   "url": "https://decoflair.ro/brau-decorativz13-arstyl",
+   "img": "imagini/produse/z13.webp",
+   "stock": true,
+   "roles": [
+    "brau"
+   ],
+   "styles": [
+    "clasic"
+   ],
+   "note": "Brâu clasic profilat, pentru boiserie.",
+   "glue": 0.1775,
+   "jointGlue": "ADEFIX® PLUS",
+   "joint": 0.007692307692307693,
+   "corner": null
+  }
+ },
+ "extras": {
+  "SP2-4": {
+   "code": "SP2-4",
+   "name": "Set coltar decorativ accesoriu Arstyl SP2-4 pentru profil SP2- 4 BUC.",
+   "price": 122.49,
+   "url": "https://decoflair.ro/coltar-decorativ-sp2-4-arstyl",
+   "img": "imagini/produse/sp2-4.webp",
+   "stock": true,
+   "leg": 0.08
+  },
+  "SP3-3": {
+   "code": "SP3-3",
+   "name": "Set coltar decorativ accesoriu Arstyl SP3-3 pentru profil SP3- 4 BUC.",
+   "price": 122.49,
+   "url": "https://decoflair.ro/coltar-decorativsp3-3-arstyl",
+   "img": "imagini/produse/sp3-3.webp",
+   "stock": false,
+   "leg": 0.08
+  },
+  "Adefix": {
+   "code": "Adefix",
+   "name": "Adeziv lipire Interior ADEFIX 310ml",
+   "price": 48.1,
+   "url": "https://decoflair.ro/adeziv-lipire-adefix-310-ml",
+   "img": "imagini/produse/adefix.webp",
+   "stock": true,
+   "leg": 0.08
+  },
+  "Adefix+": {
+   "code": "Adefix+",
+   "name": "Adeziv imbinare Interior ADEFIX PLUS 290ml",
+   "price": 220.62,
+   "url": "https://decoflair.ro/adeziv-imbinare-adefix-plus-290ml",
+   "img": "imagini/produse/adefix-plus.webp",
+   "stock": true,
+   "leg": 0.08
+  }
+ },
+ "inspiration": {
+  "serie": {
+   "img": "imagini/inspiratie/hol-serie-verticala.webp",
+   "alt": "Hol cu chenare verticale egale, vopsite în culoarea peretelui"
+  },
+  "central": {
+   "img": "imagini/inspiratie/living-central-laterale.webp",
+   "alt": "Living cu un chenar central lat și chenare laterale"
+  },
+  "registru": {
+   "img": "imagini/inspiratie/lambriu-brau-verde.webp",
+   "alt": "Boiserie cu chenare sus și jos, despărțite de brâu"
+  },
+  "lambriu": {
+   "img": "imagini/inspiratie/usa-chenare.webp",
+   "alt": "Lambriu cu casete joase și brâu, perete liber deasupra"
+  },
+  "mobilier": {
+   "img": "imagini/inspiratie/living-chenar-canapea.webp",
+   "alt": "Chenar lat centrat pe canapea"
+  },
+  "dormitor": {
+   "img": "imagini/inspiratie/dormitor-central-laterale.webp",
+   "alt": "Dormitor cu chenar pe pat și chenare laterale"
+  },
+  "doua": {
+   "img": "imagini/inspiratie/doua-chenare-lungi.webp",
+   "alt": "Două chenare lungi pe un perete îngust"
+  },
+  "colorat": {
+   "img": "imagini/inspiratie/perete-albastru-chenare.webp",
+   "alt": "Chenare în aceeași culoare intensă cu peretele"
+  },
+  "pat": {
+   "img": "imagini/inspiratie/dormitor-chenar-pat.webp",
+   "alt": "Chenar lat deasupra patului"
+  }
+ },
+ "renders": []
+}
