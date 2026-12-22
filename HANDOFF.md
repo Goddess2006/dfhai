@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-22
 Agent: Codex
 
+## Deco&Flair Hub — imagini de catalog DFA124 — Codex, 2026-12-22
+DFA124 este codul Deco&Flair pentru referința NA124. Setul de trei JPEG-uri de 1200 × 1200 px pornește din atașamentele utilizatorului și continuă stilul nisipiu cu ImageGen. Include produsul pe alb, detaliul de montaj și întreaga fereastră cu solbanc pe fațadă deschisă. Fișierele și prompturile sunt în `decoflairhub-test-nisipiu/NA124/`. Generatorul de catalog le găsește după codul sursă, iar ZIP-ul folosește DFA124. Revizia vizuală urmărește fața concavă dintre cele două benzi plane late ale profilului. Nuanța este orientativă. Claude Code a fost consultat la concept și revizie, cu OAuth expirat.
+
 ## Deco&Flair Hub — imagini de catalog DFA119 — Codex, 2026-12-22
 DFA119 este codul Deco&Flair pentru referința NA119. Setul de trei JPEG-uri de 1200 × 1200 px pornește din atașamentele utilizatorului și continuă stilul nisipiu cu ImageGen. Include produsul pe alb, detaliul de montaj și întreaga fereastră cu solbanc pe fațadă deschisă. Fișierele și prompturile sunt în `decoflairhub-test-nisipiu/NA119/`. Generatorul de catalog le găsește după codul sursă, iar ZIP-ul folosește DFA119. Revizia vizuală urmărește relieful și cele două trepte late ale profilului. Nuanța este orientativă. Claude Code a fost consultat la concept și revizie, cu OAuth expirat.
 
