@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-22
 Agent: Codex
 
+## Deco&Flair Hub — imagini de catalog DFA115 — Codex, 2026-12-22
+DFA115 este codul Deco&Flair pentru referința NA115. Setul de trei JPEG-uri de 1200 × 1200 px pornește din atașamentele utilizatorului și urmează setul inițial NA147 cu ImageGen: finisaj nisipiu, tâmplărie antracit, fațadă fildeș și umbre moi de frunze. Include produsul pe alb, detaliul de montaj și întreaga fereastră cu solbanc pe fațadă deschisă. Fișierele și prompturile sunt în `decoflairhub-test-nisipiu/NA115/`. Generatorul de catalog le găsește după codul sursă, iar ZIP-ul folosește DFA115. Revizia vizuală urmărește fața concavă amplă și muchiile înguste ale profilului. Nuanța este orientativă. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. În demo-ul privat, fotografia pe alb apare prima în catalog, în categoria Ancadramente ferestre și pe fișa `/produse/ancadrament-fereastra-adro-dfa115-70x30-mm/`. Verificate în Chromium la 390 și 1440 px, inclusiv galeria.
+
 ## Deco&Flair Hub — galerii publicate pentru DFA168, DFA119 și DFA124 — Codex, 2026-12-22
 Fotografia de produs pe alb este prima în catalog, categoria Ancadramente ferestre și pe fiecare fișă. Urmează ambientul și detaliul de montaj. Desenele tehnice existente sunt păstrate pentru DFA119 și DFA124. În generatorul `previzualizare/site_complet.py`, o galerie nouă care are o poziție liberă păstrează desenul original disponibil în lista de imagini. Rutele din demo-ul privat sunt `/produse/ancadrament-fereastra-adro-dfa168/`, `/produse/ancadrament-decorativna119/` și `/produse/ancadrament-decorativna124/`. Chromium a verificat la 390 și 1440 px cardurile din categorie și catalog, pornirea galeriilor și selectarea fiecărei imagini.
 
