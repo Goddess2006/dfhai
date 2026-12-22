@@ -1,7 +1,10 @@
 # Handoff
 
-Ultima actualizare: 2026-12-21
-Agent: Claude Code
+Ultima actualizare: 2026-12-22
+Agent: Codex
+
+## Deco&Flair Hub — imagini de catalog DFA168 — Codex, 2026-12-22
+DFA168 este codul Deco&Flair pentru referința NA168. Cele trei atașamente au fost editate cu ImageGen în stilul seriei nisipii. Fotografia principală are fundal alb, iar galeria include detaliul colțului și fereastra completă pe fațadă deschisă. Fișierele JPEG de 1200 × 1200 px și prompturile sunt în `decoflairhub-test-nisipiu/NA168/`, unde generatorul de catalog le găsește după codul sursă. Livrarea ZIP folosește codul comercial DFA168. Finisajul este orientativ. Indicator pentru evaluare: fața concavă și treptele profilului rămân lizibile în detaliu și în imaginea principală. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat.
 
 ## Deco&Flair Hub — configurator de chenare pentru perete — Claude Code, 2026-12-21
 Pachet nou: `decoflairhub-configurator-chenare/`, construit cu `python3 decoflairhub-configurator-chenare/build.py`, cu rezultatul în `dist/` (ignorat). Ruta propusă este `configuratoare/compozitie-perete/`. Clientul introduce lățimea, înălțimea, încăperea, stilul și mobilierul. Alege apoi una dintre cele cinci compoziții (serie egală, central + laterale, sus + jos cu brâu, lambriu jos, chenar pe mobilier) și 1–6 chenare pe rând, cu opțiunile dublare, colțare SP2/SP3 și tapet. Schița SVG la scară se redesenează la fiecare alegere. Recomandarea pornește de la dimensiuni: pentru 4 × 2,5–3 m propune 3 sus + 3 jos cu brâu, iar pentru 2 × 2,5 m, 2 chenare lungi dublate. Regulile complete sunt în `README.md`. Pagina calculează barele de 2 m (FFD, 3 mm pe tăietură, rezervă 10%), adezivul și prețul. Datele vin din exportul public decoflair.ro și din `consum-interior.json`: 17 profile, cu colțarele și adezivii. Starea se poate partaja prin link, lista se copiază, iar schița se printează. Semrush RO, decembrie: „baghete decorative perete” are 480 de căutări/lună, „lambriu perete” 320, „chenare decorative perete” 260, „brâu decorativ” 210, „boiserie” 140. Vocabularul interfeței folosește acești termeni.
