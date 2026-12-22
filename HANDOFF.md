@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-22
 Agent: Codex
 
+## Deco&Flair Hub — imagini de catalog DFA119 — Codex, 2026-12-22
+DFA119 este codul Deco&Flair pentru referința NA119. Setul de trei JPEG-uri de 1200 × 1200 px pornește din atașamentele utilizatorului și continuă stilul nisipiu cu ImageGen. Include produsul pe alb, detaliul de montaj și întreaga fereastră cu solbanc pe fațadă deschisă. Fișierele și prompturile sunt în `decoflairhub-test-nisipiu/NA119/`. Generatorul de catalog le găsește după codul sursă, iar ZIP-ul folosește DFA119. Revizia vizuală urmărește relieful și cele două trepte late ale profilului. Nuanța este orientativă. Claude Code a fost consultat la concept și revizie, cu OAuth expirat.
+
 ## Deco&Flair Hub — imagini de catalog DFA168 — Codex, 2026-12-22
 DFA168 este codul Deco&Flair pentru referința NA168. Cele trei atașamente au fost editate cu ImageGen în stilul seriei nisipii. Fotografia principală are fundal alb, iar galeria include detaliul colțului și fereastra completă pe fațadă deschisă. Fișierele JPEG de 1200 × 1200 px și prompturile sunt în `decoflairhub-test-nisipiu/NA168/`, unde generatorul de catalog le găsește după codul sursă. Livrarea ZIP folosește codul comercial DFA168. Finisajul este orientativ. Indicator pentru evaluare: fața concavă și treptele profilului rămân lizibile în detaliu și în imaginea principală. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat.
 
