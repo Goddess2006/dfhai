@@ -1430,6 +1430,8 @@ def descriere(x, L, rel, sis, sc):
                                   'Comandă-l de la %s, distribuitor: primești și adezivul, și calculul de role.']).replace('%s', VANZATOR, 1)
         out.append('<h2>%s</h2><p>%s</p>' % (H(x, 'hps', H_PS), txt))
     elif x['acc']:
+        if x['c'] == 'AD MITRE BOX':
+            out.append('<p><strong>Atenție: cutia de tăiere nu conține fierăstrău.</strong> Pentru tăiere ai nevoie și de fierăstrăul pentru HDPS și PU, cu lama de 55 cm.</p>')
         out.append('<p><strong>%s</strong> %s</p>' % (esc(h1), V(x, 'ao', [
             'face parte din sistemele de montaj pe care le recomandăm pentru profilele decorative din oferta %s. Folosește produsul potrivit materialului: adezivii pentru poliuretan și polimer dur nu sunt aceiași cu cei pentru polistiren sau pentru fațadă.' % VANZATOR,
             'este unul dintre produsele de montaj din oferta %s. Alegerea adezivului depinde de materialul profilului și de suport, așa că mai jos găsești lista produselor compatibile.' % VANZATOR,

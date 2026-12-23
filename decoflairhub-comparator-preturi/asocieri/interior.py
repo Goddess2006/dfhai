@@ -235,10 +235,13 @@ def randuri(wb, data_json, nm_csv):
                     add(m, 'Adefix+', 'Material de montaj', 'Adeziv ADEFIX PLUS pentru lipire și îmbinări (recomandarea Noël & Marquet).', 'Pentru montaj ai nevoie și de adezivul ADEFIX PLUS.')
                     add(m, 'Adefix', 'Material de montaj', 'Adeziv ADEFIX pentru chituirea rosturilor.')
             if cat != 'Pilaștri de interior' and not str(m).startswith('WB'):  # bazele de ancadrament nu se taie
-                nomastyl = 'NOMASTYL' in N(nume)
-                add(m, 'NM-3003766' if nomastyl else 'NM-3049481', 'Unealtă de montaj',
-                    'Fierăstrău NOMASTYL, pentru tăierea curată a cornișelor NOMASTYL.' if nomastyl else 'Fierăstrău pentru HDPS și PU, lama de 55 cm, pentru tăierea curată a profilelor.')
-                add(m, 'AD MITRE BOX', 'Unealtă de montaj', 'Cutie de tăiere pentru îmbinările la 45° de la colțuri.')
+                # fierăstrăul NOMASTYL (NM-3003766) iese din portofoliu: fierăstrăul HDPS de 55 cm taie și profilele NOMASTYL
+                add(m, 'NM-3049481', 'Unealtă de montaj', 'Fierăstrău pentru HDPS și PU, lama de 55 cm, pentru tăierea curată a profilelor (și a celor din polistiren NOMASTYL).')
+                add(m, 'AD MITRE BOX', 'Unealtă de montaj', 'Cutie de tăiere pentru îmbinările la 45° de la colțuri. Atenție: cutia nu conține fierăstrău.',
+                    'Cutia de tăiere nu conține fierăstrău: ai nevoie și de fierăstrăul HDPS de 55 cm (NM-3049481).')
+    add('AD MITRE BOX', 'NM-3049481', 'Unealtă de montaj', 'Cutia de tăiere nu conține fierăstrău; se folosește cu fierăstrăul HDPS și PU, lama de 55 cm.',
+        'Cutia de tăiere nu conține fierăstrău: ai nevoie și de fierăstrăul HDPS de 55 cm (NM-3049481).')
+    add('NM-3049481', 'AD MITRE BOX', 'Unealtă de montaj', 'Cutia de tăiere pentru tăieturile la 45° de la colțuri (se vinde fără fierăstrău).')
     # o singură asociere pe pereche (de la, recomandă): tipul cel mai precis câștigă
     PR = ['Profil necesar', 'Accesoriu compatibil', 'Variantă flexibilă', 'Aceeași familie', 'Material de montaj', 'Unealtă de montaj', 'Variantă mai amplă', 'Potrivire estetică', 'Produs similar']
     best = {}
