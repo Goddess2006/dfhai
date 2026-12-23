@@ -63,6 +63,8 @@ if a.vanzari:
         for i in range(4):
             o[i] += r[2 + i]
 q = lambda c: sum(OWN.get(c, [0, 0])[:2])
+CP = HERE.parent / 'date-interne' / 'costuri-matrite.json'
+COST = json.load(open(CP)) if CP.exists() else {}
 
 def dims(it):
     m = re.match(r'\s*(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)', it.get('dim') or '')
@@ -170,6 +172,8 @@ FAM = {'Exterior · Ancadramente': ('A', 4), 'Exterior · Solbancuri': ('S', 3),
 FORTE = {'Exterior · Ancadramente': [('NA102', 'NA102', 'cerut de voi: bestseller cunoscut în lanțuri'),
                                      ('NA187', 'NA107', 'aproape identic cu NA107 (aceeași secțiune în S cu treaptă, 120 × 45 în loc de 120 × 40)')],
          'Exterior · Solbancuri': [('NS111', 'NS111', 'cerut de voi: bestseller cunoscut în lanțuri')]}
+# adăugate după ce s-a fixat seria (cod fix, ca să nu se renumeroteze celelalte)
+ADAUGATE = {'Exterior · Ancadramente': [('NA107', 'DFA307', 'Ravello', 'cerut de voi: bestseller cunoscut în lanțuri, listat și el, cu cod propriu')]}
 # denumiri de model, total diferite de numele din lanțuri (fără codul NMC)
 MODEL = {'A': ['Siena', 'Verona', 'Lucca', 'Parma', 'Aurora', 'Toscana', 'Ravello', 'Amalfi'],
          'S': ['Carrara', 'Modena', 'Ravenna', 'Pisa', 'Arezzo'], 'C': ['Firenze', 'Roma', 'Assisi']}
@@ -201,25 +205,75 @@ for fam, (lit, n) in FAM.items():
         if c in FM:
             r.update({'cerut': 1, 'motiv': FM[c][2], 'pentru': FM[c][1]})
         ren.append(r)
+    for c, nou, model, motiv in ADAUGATE.get(fam, []):
+        if c in BYC:
+            ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': nou, 'lant': CH.get(c, []), 'rang': len(ales) + 1, 'din': len(ales) + 1, 'vl': int(totq(c) > q(c)),
+                        'nume': f'{TIP[lit]} {model} {nou}, {fdim(dims(BYC[c]))}', 'cerut': 1, 'motiv': motiv, 'pentru': c})
+    fa = {x[0] for x in ADAUGATE.get(fam, [])}
     for _, dem, _m in F:
-        if dem not in fc and dem in BYC:
+        if dem not in fc and dem not in fa and dem in BYC:
             ren.append({'k': BYC[dem]['k'], 'cod': dem, 'nou': '', 'lant': CH.get(dem, []), 'rang': '–', 'din': len(ales), 'rezerva': 1, 'vl': 0,
                         'motiv': f'acoperit de {next(x[0] for x in F if x[1] == dem)} (aproape identic); îl puteți lista în loc'})
     for c in L:
-        if c not in ales:
+        if c not in ales and c not in {x[0] for x in ADAUGATE.get(fam, [])}:
             d0 = dims(BYC[c]) or DIMM.get(c)
             twin = next((x for x in ales if (dims(BYC[x]) or DIMM.get(x)) == d0), None)
             motiv = f'aceeași secțiune {d0[0]:g} × {d0[1]:g} ca {twin}' if twin and d0 else ('fără vânzări în lanț' if totq(c) <= q(c) else f'după primele {n}')
             ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': '', 'lant': CH[c], 'rang': '–', 'din': len(ales), 'rezerva': 1, 'vl': int(totq(c) > q(c)), 'motiv': motiv})
 
+# 3. prețuri și similarități cu piața (Dedeman: scor de formă și dimensiuni din comparator; Freshouse: formă verificată pe desen, altfel doar dimensiuni)
+SRC = json.load(open(HERE.parent / 'decizie-listare' / 'concurenta-surse.json'))
+FHP = {x['c']: x for x in SRC['freshouse']['p']}
+FHOK = {k: v for k, v in json.load(open(HERE / 'forme-concurenta.json')).items() if k != '_'}
+FAMFH = {'Exterior · Ancadramente': 'Ancadramente', 'Exterior · Solbancuri': 'Solbancuri', 'Exterior · Cornișe': 'Cornișe de fațadă'}
+def comps(c):
+    it = BYC[c]; cm = it.get('cmp') or {}; out = []
+    if cm.get('same'):
+        out.append({'src': 'Dedeman', 'cod': c, 'p': cm['same']['pret'], 'tip': 'același cod', 'u': ''})
+    for x in cm.get('alt', []):
+        if x['xps'] or (x.get('forma') or 0) < 0.7 or (x.get('dim') or 0) < 0.75 or x['cod'] == c:
+            continue
+        out.append({'src': 'Dedeman', 'cod': x['cod'], 'p': round(x['pret'] * 2000 / x['L'], 2), 'tip': f"formă {round(x['forma'] * 100)}%, dimensiuni {round(x['dim'] * 100)}%", 'u': x['url']})
+    for f in FHOK.get(c, []):
+        x = FHP[f]
+        out.append({'src': 'Freshouse', 'cod': f, 'p': round(x['p'] * 2000 / (x['L'] or 2000), 2), 'tip': f"formă verificată pe desen, {x['w']} × {x['d']} mm", 'u': x['url']})
+    d = dims(it); fam = FAMFH.get(it['fam'])
+    if c not in FHOK and d and fam and not any(o['tip'] != 'același cod' for o in out):
+        W, Dd = d
+        for x in SRC['freshouse']['p']:
+            if x['fam'] == fam and x['w'] and x['d'] and abs(x['w'] - W) / W <= 0.12 and abs(x['d'] - Dd) / Dd <= 0.3:
+                out.append({'src': 'Freshouse', 'cod': x['c'], 'p': round(x['p'] * 2000 / (x['L'] or 2000), 2), 'tip': f"doar dimensiuni ({x['w']} × {x['d']} mm), formă neverificată", 'u': x['url']})
+    return sorted(out, key=lambda o: o['p'])
+sub90 = lambda v: round(math.ceil(v) - 1.1 if math.ceil(v) - 1.1 < v - 1e-9 else math.ceil(v) - 2.1, 2)  # cel mai mare X,90 strict sub v
+le90 = lambda v: round(math.floor(v - 0.9 + 1e-9) + 0.9, 2)                                             # cel mai mare X,90 cel mult v
+PRET = {}
+VC = [v['cod'] for v in ved]
+for r in [{'cod': v['cod']} for v in ved] + [r for r in ren if r.get('nou')]:
+    c = r['cod']; L = comps(c); same = (BYC[c].get('cmp') or {}).get('same')
+    if c not in VC and same:
+        p, reg = round(same['pret'], 2), 'același preț ca la Dedeman: același cod în lanțul DIY'
+    elif L:
+        mn = L[0]['p']
+        if c in VC:
+            p, reg = sub90(mn), f"sub cel mai mic preț comparabil din piață ({L[0]['src']} {L[0]['cod']}, {mn:.2f} lei; {L[0]['tip']})"
+        else:
+            p, reg = le90(mn), f"la cel mai bun preț din piață ({L[0]['src']} {L[0]['cod']}, {mn:.2f} lei; {L[0]['tip']})"
+    else:
+        p, reg = None, 'fără produs comparabil în piață: rămâne prețul din grilă'
+    PRET[BYC[c]['k']] = {'p': p, 'regula': reg, 'rol': 'vedetă' if c in VC else 'redenumit'}
+SIM = {k: comps(I[k]['cod'])[:4] for k in FD if k in I and I[k]['fam'].startswith('Exterior')}
+SIM.update({BYC[r['cod']]['k']: comps(r['cod'])[:4] for r in ren if r.get('nou')})
+SIM = {k: v for k, v in SIM.items() if v}
 STAB = sorted(c for c in CH if BYC[c]['k'] in STABILIT)  # bestseller-uri din lanțuri care au deja cod DF stabilit
-out = {'stabilit': [BYC[c]['k'] for c in STAB], 'n': {r: sum(1 for v in ved if v['rol'] == r) for r in ['ancadrament', 'solbanc', 'cornișă', 'colțar', 'cheie de boltă']}, 'fix': [BYC[c]['k'] for c in FIX['ancadrament']], 'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
+out = {'pret': PRET, 'sim': SIM, 'surse': {'Dedeman': 'dedeman.ro (comparatorul de prețuri)', 'Freshouse': f"freshouse.ro, {SRC['freshouse']['data']}"}, 'stabilit': [BYC[c]['k'] for c in STAB], 'n': {r: sum(1 for v in ved if v['rol'] == r) for r in ['ancadrament', 'solbanc', 'cornișă', 'colțar', 'cheie de boltă']}, 'fix': [BYC[c]['k'] for c in FIX['ancadrament']], 'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
        'reguli': {'s': [1, 1.6, 70, 15, 75], 'c': [1.2, 2.2, 20]}, 'elemente': EL}
 (C / 'colectie.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print('vedete:', ', '.join(f"{v['cod']} ({v['rol']})" for v in ved))
 print('cu cod DF deja stabilit (neschimbat):', ', '.join(STAB))
 print('redenumite:', ', '.join(f"{r['cod']}→{r['nou']}" for r in ren if r['nou']))
 if a.vanzari:
+    for k, v in PRET.items():
+        print('  preț', I[k]['cod'], v['p'], v['regula'][:60], 'cost', COST.get(I[k]['cod']))
     intern = {r['cod']: {'pentru': r.get('pentru'), 'own_pentru': int(q(r['pentru'])) if r.get('pentru') else None, 'own': int(q(r['cod'])), 'lant': int(totq(r['cod']) - q(r['cod'])), 'lei': int(tot(r['cod']))} for r in ren}
     for v in ved:
         intern.setdefault(v['cod'], {}).update({'own': int(q(v['cod']))})
