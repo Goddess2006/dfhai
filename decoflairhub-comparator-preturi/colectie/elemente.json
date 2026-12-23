@@ -1,0 +1,11 @@
+{
+ "_": "Elementele de formă ale secțiunii, notate după desen: R rotund (baston, sfert de cerc convex), C scoție (concav), S profil în S / ogee, T linii / trepte, P plat. Profilele fără desen de secțiune nu intră în calcul.",
+ "NA119": "ST", "NA124": "ST", "NA141": "SRT", "NA144": "CT", "NA147": "CT", "NA150": "RT", "NA156": "CT",
+ "NA159": "T", "NA161": "P", "NA165": "RT", "NA168": "ST", "NA169": "ST", "NA178": "RP", "NA183": "P",
+ "NA186": "RT", "NA193": "ST", "NA201": "C", "NA207": "ST", "NA211": "CT", "NA217": "RT", "NA225": "CR",
+ "NA236": "CT", "REMA1": "CT", "REMA10": "RT", "REMA11": "ST", "REMA12": "ST", "REMA16": "RT",
+ "NA185": "RCT", "NS116": "SC", "NS120": "CT", "NS123": "CT", "NS128": "S", "NS129": "CT", "NS131": "ST",
+ "NS134": "CT", "NS148": "ST", "REFA11": "SR",
+ "NA152": "ST", "NA221": "CT", "NC113": "RC", "NC132": "PT", "NC140": "CR", "NC146": "CT", "NC147": "SR",
+ "NC151": "CTR", "NC158": "CT", "NC169": "CT"
+}
