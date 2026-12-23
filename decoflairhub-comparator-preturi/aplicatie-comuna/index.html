@@ -974,7 +974,7 @@ function renNume(r){const dd=CS().den;if(dd&&dd[r.k])return dd[r.k];const o=CS()
 function colCode(it){return renOf(it.cod)||(FD()[it.k]?fdCode(it):effCode(it))}
 const colPrice=it=>FD()[it.k]?fdPrice(it):catPrice(it,siteCat(it))[0];
 function colCheck(){const V=colVed(),by=r=>V.filter(x=>x.rol===r).map(x=>I[x.k]),A=by('ancadrament'),S=by('solbanc'),C=by('cornișă'),P=[];
-  for(const r of COLR){const n=V.filter(x=>x.rol===r).length;if(n!==COLN[r])P.push(`${COLT[r]}: ${n} din ${COLN[r]}`)}
+  for(const r of COLR){const n=V.filter(x=>x.rol===r).length;if(n<COLN[r])P.push(`${COLT[r]}: ${n} din ${COLN[r]}`)}
   for(const a of A){const s=S.filter(x=>cfitS(a,x)[0]).length,c=C.filter(x=>cfitC(a,x)[0]).length;if(s<2)P.push(`${a.cod}: ${s} solbancuri potrivite (minim 2)`);if(c<1)P.push(`${a.cod}: nicio cornișă potrivită`)}
   for(const s of S){const n=A.filter(a=>cfitS(a,s)[0]).length;if(n<2)P.push(`${s.cod}: se potrivește doar cu ${n} ancadramente (minim 2)`)}
   for(const x of V)if(!FD()[x.k])P.push(`${I[x.k].cod} nu e în Decizia finală`);return P}
@@ -999,7 +999,8 @@ function renderCol(){const box=$('#colBox');if(!box)return;if(!COL){box.innerHTM
     <td><input class="cd${dup&&dup.length?' ov':''}" data-colren="${esc(r.cod)}" value="${esc(n)}" placeholder="cod nou" aria-label="Cod nou pentru ${esc(r.cod)}">${dup&&dup.length?`<small class="warn">folosit și de ${esc(dup.join(', '))}</small>`:''}${n?`<input class="nm" data-colnume="${esc(r.cod)}" value="${esc(renNume(r))}" aria-label="Denumire nouă pentru ${esc(r.cod)}" style="margin-top:4px;min-width:260px">`:''}</td>
     <td>${r.lant.map(c=>`${esc(LANTN[c.startsWith('BD')?'BD':'H'])} <b>${esc(c)}</b>`).join('<br>')}<small>${r.cerut?(r.pentru&&r.pentru!==r.cod?`acoperă cererea pentru ${esc(r.pentru)}, cunoscut de achizitorii din lanțuri`:'cunoscut de achizitorii din lanțuri'):r.vl?'cu vânzări în lanț':'cod de lanț, fără vânzări în raport'}</small></td>
     <td>${FD()[r.k]?esc(fdCode(it)):'<span class="note">nu e în decizie</span>'}</td><td class="n">${(n&&colPret(it)?.p!=null?colPret(it).p:colPrice(it))!=null?lei(n&&colPret(it)?.p!=null?colPret(it).p:colPrice(it)):'—'}${n&&colPret(it)?`<small>${esc(colPret(it).regula)}</small>`:''}</td>
-    <td>${n?`<button class="x" data-colrenx="${esc(r.cod)}">Renunță</button>`:`<button class="x" data-colrenu="${esc(r.cod)}">Redenumește</button>`}</td></tr>`};
+    <td>${n?`<button class="x" data-colrenx="${esc(r.cod)}">Renunță</button>`:`<button class="x" data-colrenu="${esc(r.cod)}">Redenumește</button>`}
+    ${colVed().some(x=>x.k===r.k)?`<small>în selecția colecției</small><button class="x" data-colsel0="${esc(r.k)}">Scoate din selecție</button>`:colRolOf(it)?`<button class="btn" data-colsel="${esc(r.k)}">Mută în selecție</button>`:''}</td></tr>`};
   const th='<thead><tr><th>Loc după vânzări</th><th>Secțiune</th><th>Cod NMC · producție</th><th>Cod și denumire noi decoflairhub.ro</th><th>Vândut în lanțuri ca</th><th>Cod acum în decizie</th><th class="n">Preț cu TVA</th><th></th></tr></thead>';
   box.innerHTML=`<h2>Colecția decoflairhub</h2>
   <p class="note">Colecția noastră specială: profilele-vedetă pentru care fabrica ne ține stoc, alese din Decizia finală astfel încât oricare ancadrament să formeze un ambient cu cel puțin 2 solbancuri și o cornișă, iar fiecare solbanc să meargă cu cel puțin 2 ancadramente. Potrivirea se face pe secțiune, dimensiuni și elemente de formă comune (rotund, scoție, S / ogee, linii / trepte).</p>
@@ -1016,7 +1017,8 @@ function renderCol(){const box=$('#colBox');if(!box)return;if(!COL){box.innerHTM
   <h2 class="zh">Redenumire: bestseller-urile vândute și în lanțuri <span>${RA.length} redenumite</span></h2>
   <p class="note">Profilele de bază ale codurilor vândute la Hornbach și Brico Dépôt (legătura din centralizatorul de matrițe, verificată pe dimensiuni), ordonate după valoarea vânzărilor pe decoflair.ro și în lanțuri. Pe decoflairhub.ro primesc coduri și denumiri de model total diferite (seria 300, fără codul NMC în nume), ca să nu poată fi comparate direct cu codurile din lanțuri. Producția rămâne pe codul NMC. Codurile DF deja stabilite în Decizia finală sau în Listarea manuală nu se schimbă; seria nouă se dă doar produselor fără cod stabilit.</p>${(COL.stabilit||[]).filter(k=>I[k]).length?`<p class="note">Vândute și în lanțuri, dar cu cod DF deja stabilit (rămân așa): ${(COL.stabilit||[]).filter(k=>I[k]).map(k=>`<b>${esc(FD()[k]?fdCode(I[k]):effCode(I[k]))}</b> (${esc(I[k].cod)})`).join(', ')}.</p>`:''}
   <div class="scroll"><table>${th}<tbody>${RA.map(rrow).join('')}</tbody></table></div>
-  ${RR.length?`<details class="zl"><summary>Rezerve (${RR.length})</summary><div class="scroll"><table>${th}<tbody>${RR.map(rrow).join('')}</tbody></table></div></details>`:''}`;
+  ${RR.length?`<details class="zl"><summary>Rezerve (${RR.length})</summary><div class="scroll"><table>${th}<tbody>${RR.map(rrow).join('')}</tbody></table></div></details>`:''}
+  <div class="lt colend"><button class="btn pri" data-colmv="1">Mută selecția în Decizia finală decoflairhub.ro</button><span class="note">Scrie în Decizia finală tot ce e în sheet: vedetele (inclusiv cele mutate din redenumire), codurile și denumirile noi și prețurile alese.</span></div>`;
   hydrate(box)}
 function colRows(){const V=colVed(),out=[['sectiune','rol','cod_decoflairhub','cod_nmc_productie','dimensiuni','pret_cu_tva','elemente','se_potriveste_cu']];
   const A=V.filter(x=>x.rol==='ancadrament').map(x=>I[x.k]),S=V.filter(x=>x.rol==='solbanc').map(x=>I[x.k]),C=V.filter(x=>x.rol==='cornișă').map(x=>I[x.k]);
@@ -1025,7 +1027,7 @@ function colRows(){const V=colVed(),out=[['sectiune','rol','cod_decoflairhub','c
   for(const r of COL.ren.filter(r=>I[r.k]&&renOf(r.cod)))out.push(['Redenumire lanțuri',I[r.k].fam.replace('Exterior · ',''),renOf(r.cod)+' · '+renNume(r),r.cod,mlDims(I[r.k]),colPrice(I[r.k])??'',r.lant.join(' '),'loc '+r.rang]);return out}
 function colApply(){let n=0,a=0;for(const x of colVed()){const pr=colPret(I[x.k]),dn=(CS().den||{})[x.k];if(!FD()[x.k])a++;fdSet(x.k,{...(FD()[x.k]||{src:'colectie'}),...(pr&&pr.p!=null?{p:pr.p}:{}),...(dn?{nume:dn}:{})})}
   for(const r of COL.ren){const n0=renOf(r.cod);if(!n0||!I[r.k])continue;const o=FD()[r.k];if(!o)a++;const nm=renNume(r),pr=colPret(I[r.k]);fdSet(r.k,{...(o||{src:'colectie'}),cod:n0,...(nm?{nume:nm}:{}),...(pr&&pr.p!=null?{p:pr.p}:{})});n++}
-  $('#save').textContent=`Mutat în Listarea finală decoflairhub.ro: ${colVed().length} vedete și ${n} redenumite, cu coduri, denumiri și prețuri${a?` (${a} produse adăugate)`:''}`;renderCol()}
+  $('#save').textContent=`Mutat în Decizia finală decoflairhub.ro: ${colVed().length} vedete și ${n} redenumite, cu coduri, denumiri și prețuri${a?` (${a} produse adăugate)`:''}`;renderCol()}
 function colInit(){const box=$('#colBox');if(!box)return;colInit2(box);
   box.addEventListener('change',e=>{const t=e.target,V=colVed().slice();
     if(t.dataset.colsw!=null){V[+t.dataset.colsw]={...V[+t.dataset.colsw],k:t.value};CS().ved=V;colSave();return renderCol()}
@@ -1096,6 +1098,7 @@ function colDenHtml(){if(!COL)return '';const L=colItems(),sv=CS().denSel||{},dv
   <div class="lt"><label>Varianta pentru toate <select id="colDenAll">${DENV.map(V=>`<option value="${V.id}"${V.id===dv?' selected':''}>${esc(V.n)}</option>`).join('')}</select></label><button class="btn" id="colDenAllAp">Aplică varianta la toate rândurile</button><button class="btn pri" id="colDenSave">Salvează preferințele (doar rândurile bifate)</button></div>
   <ul class="note">${DENV.map(V=>`<li><b>${esc(V.n)}</b>: ${esc(V.d)}</li>`).join('')}</ul>
   <div class="scroll"><table><thead><tr><th>Rămâne</th><th>Produs</th><th>Familia de formă</th><th>Denumirea pe site</th></tr></thead><tbody>${rows}</tbody></table></div><p class="lt"><button class="btn pri" data-colmv="1">Mută selecția în Listarea finală decoflairhub.ro</button></p>`}
+const colRolOf=it=>/Solbanc/.test(it.fam)?'solbanc':/Corni/.test(it.fam)?'cornișă':/Ancadr/.test(it.fam)?'ancadrament':'';
 const COLFAMN={S:'S / ogee',C:'scoție',R:'rotund',T:'linii / trepte'};
 function colInit2(box){
   box.addEventListener('change',e=>{const t=e.target;
@@ -1106,6 +1109,8 @@ function colInit2(box){
     if(t.dataset.colden!=null){colDenDr[t.dataset.colden]=t.value;return}
     if(t.dataset.colkeep!=null){CS().denKeep={...(CS().denKeep||{}),[t.dataset.colkeep]:t.checked};return}});
   box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.colsel!=null){const k=t.dataset.colsel,V=colVed().slice();if(!V.some(x=>x.k===k)){V.push({k,rol:colRolOf(I[k])});CS().ved=V;colSave();$('#save').textContent=`${colCode(I[k])} mutat în selecția colecției (${colRolOf(I[k])})`}return renderCol()}
+    if(t.dataset.colsel0!=null){CS().ved=colVed().filter(x=>x.k!==t.dataset.colsel0);colSave();return renderCol()}
     if(t.dataset.colprx!=null){const k=t.dataset.colprx,P={...(CS().pret||{})};delete P[k];CS().pret=P;const cp=COL.pret&&COL.pret[k];if(FD()[k]&&cp&&cp.p!=null)fdSet(k,{p:cp.p});colSave();return renderCol()}
     if(t.id==='colDenAllAp'){const v=$('#colDenAll').value;for(const k in colDenDr)colDenDr[k]=v;CS().denVar=v;return renderCol()}
     if(t.id==='colDenSave'){const keep=CS().denKeep||{},den={...(CS().den||{})},sel={...(CS().denSel||{})};let n=0;
