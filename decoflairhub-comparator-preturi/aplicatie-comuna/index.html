@@ -1146,6 +1146,10 @@ function fdColInit(){const box=$('#fdColBox');if(!box)return;
     if(t.dataset.fdcadd!=null&&t.value){const g=t.dataset.fdcadd,k=t.value;if(g==='ved'){CS().ved=[...colVed(),{k,rol:colRolAny(I[k])}]}else CS().alloc={...(CS().alloc||{}),[k]:g};colSave();return renderFD()}});
   box.addEventListener('click',e=>{const t=e.target.closest('[data-fdcrm]');if(!t)return;const[g,k]=t.dataset.fdcrm.split('|');
     if(g==='ved')CS().ved=colVed().filter(x=>x.k!==k);else CS().alloc={...(CS().alloc||{}),[k]:''};colSave();renderFD()})}
+// asocierile pentru ERP (foaia Asocieri-DFH.xlsx, completată de asocieri/completeaza.py): cross-selling + colecții
+function asocData(){const T=it=>({k:it.k,cod:it.cod,df:fdCode(it),tip:XTN[xsT(it)],t:xsT(it),nume:fdName(it),dim:mlDims(it)||''});fdCG=null;
+  return{rec:xsList().map(it=>{const R=xsRec(it);return{...T(it),set:R.set.map(([x,m])=>({...T(x),m})),mon:R.mon.map(([x,m])=>({...T(x),m})),up:R.up?T(R.up):null}}),
+    fam:fdColGroups().map(g=>({id:g.id,n:g.n,d:g.d,L:g.L.map(T)}))}}
 // export: doar sheet-ul Cross-selling, ca pagină HTML completă (fără prețuri de cost, vânzări sau date interne), cu imaginile incluse
 async function xsExport(){const b=$('#xsHtml');if(b)b.textContent='Se pregătește…';
   const L=xsList().sort((a,c)=>XT.findIndex(z=>z[0]===xsT(a))-XT.findIndex(z=>z[0]===xsT(c))||fdCode(a).localeCompare(fdCode(c),'ro',{numeric:true}));
