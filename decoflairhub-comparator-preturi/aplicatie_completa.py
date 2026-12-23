@@ -40,6 +40,8 @@ def bloc(nume, text, gz=False):
 
 blocuri = [bloc('data.json', (APP / 'data.json').read_text(), True), bloc('seo.json', (APP / 'seo.json').read_text(), True)]
 # foaia „Decizie decoflairhub.ro” și „Propunere de verificat”: datele lor au vânzări și costuri, deci intră doar în versiunea privată
+if (APP / 'asocieri-interior.json').exists():  # Cross-sell interior (asocieri/completeaza.py --interior)
+    blocuri.append(bloc('asocieri-interior.json', (APP / 'asocieri-interior.json').read_text(), True))
 if (APP / 'colectie.json').exists():  # Colecția decoflairhub (colectie/genereaza.py)
     blocuri.append(bloc('colectie.json', (APP / 'colectie.json').read_text(), True))
 DECIZIE = INTERN is not None and (APP / 'decizie.json').exists()
