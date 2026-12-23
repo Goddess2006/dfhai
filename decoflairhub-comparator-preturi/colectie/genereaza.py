@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Colecția decoflairhub: profilele-vedetă (stoc la fabrică) și redenumirea bestseller-urilor din lanțuri.
+
+    python3 colectie/genereaza.py <comuna-construita> date-interne/listare-din-cont.json --vanzari date-interne/vanzari.json
+
+(<decizie-finala.json> poate fi și colecția decizie-finala exportată din cont: {cod: {...}})
+
+1. Vedete, alese doar din Decizia finală: 6 ancadramente, 4 solbancuri, 2 cornișe, 1 colțar, 1 cheie de boltă.
+   Regulile pentru ambient (toate verificate și în aplicație):
+   - fiecare ancadrament are cel puțin 2 solbancuri și 1 cornișă potrivite;
+   - fiecare solbanc se potrivește cu cel puțin 2 ancadramente;
+   - solbanc: înălțimea feței ≥ lățimea ancadramentului, dar nu exagerată (≤ 1,6× și ≤ +70 mm);
+     iese din perete cu 15–75 mm mai mult decât grosimea ancadramentului;
+   - cornișă peste fereastră: înălțimea 1,2–2,2× lățimea ancadramentului, iese cu cel puțin 20 mm mai mult;
+   - cel puțin un element comun de formă (rotund, scoție, S / ogee, linii / trepte) — din elemente.json,
+     notate după desenul secțiunii fiecărui profil.
+   Între combinațiile valide câștigă cea cu vânzări mai mari, cu elemente comune „puternice” (rotund, scoție, S)
+   și cu dimensiuni diferite între ele.
+2. Redenumire: profilele de bază ale codurilor vândute în lanțuri (legătura din centralizatorul de matrițe,
+   cod_initial, verificată pe dimensiuni), ordonate după vânzările totale (decoflair + lanțuri): 4 ancadramente,
+   3 solbancuri, 2 cornișe, cu coduri noi din seria 300 (DFA301…, DFS301…, DFC301…).
+
+Scrie <comuna>/colectie.json (fără cantități; doar ranguri și coduri) și, cu --vanzari, colectie-intern.json
+cu cifrele de vânzări (date-interne, ignorat de git).
+"""
+import argparse, itertools, json, math, re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EL = json.load(open(HERE / 'elemente.json'))
+TARE = {'R', 'C', 'S'}  # elemente „puternice”; T (linii / trepte) contează și el ca element comun
+NUME_EL = {'R': 'rotund', 'C': 'scoție', 'S': 'S / ogee', 'T': 'linii / trepte', 'P': 'plat'}
+
+ap = argparse.ArgumentParser()
+ap.add_argument('comuna')
+ap.add_argument('fd')
+ap.add_argument('--vanzari')
+a = ap.parse_args()
+C = Path(a.comuna)
+D = json.load(open(C / 'data.json'))
+I = {x['k']: x for x in D['items']}
+BYC = {x['cod']: x for x in D['items']}
+FD = json.load(open(a.fd))
+FD = FD.get('fd', FD) if isinstance(FD.get('fd'), dict) else FD  # acceptă și date-interne/listare-din-cont.json
+MAT = json.load(open(HERE.parent / 'matrite' / 'sectiuni.json'))
+
+base = lambda c: re.sub(r'(\s*1[.,]25M?|C90|CFC|\.)$', '', c.strip().upper()).strip()
+OWN, CHS = {}, {}
+if a.vanzari:
+    V = json.load(open(a.vanzari))
+    for r in V['r']:
+        if re.match(r'^(BD|H[NC]|ADA|ADS|ADC)', r[0]):
+            CHS[r[0]] = r[2:6]
+            continue
+        o = OWN.setdefault(base(r[0]), [0, 0, 0, 0])
+        for i in range(4):
+            o[i] += r[2 + i]
+q = lambda c: sum(OWN.get(c, [0, 0])[:2])
+
+def dims(it):
+    m = re.match(r'\s*(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)', it.get('dim') or '')
+    return (float(m.group(1).replace(',', '.')), float(m.group(2).replace(',', '.'))) if m else None
+
+SITE = {'Exterior · Ancadramente': 'Ancadramente ferestre', 'Exterior · Solbancuri': 'Solbancuri', 'Exterior · Cornișe': 'Cornișe de fațadă',
+        'Exterior · Chei de boltă': 'Chei de boltă', 'Exterior · Colțare / bosaje': 'Colțare / bosaje'}
+def cat(k):
+    return FD[k].get('cat') or SITE.get(I[k]['fam'], I[k]['fam'])
+G = {}
+for k in FD:
+    if k in I:
+        G.setdefault(cat(k), []).append(k)
+
+def el(k):
+    return set(EL.get(I[k]['cod'], ''))
+def comun(x, y):
+    return sorted(el(x) & el(y) - {'P'}) or (['P'] if el(x) == el(y) == {'P'} else [])
+
+def fit_s(an, so):  # ancadrament (w, d) — solbanc (h înălțimea feței, p cât iese din perete)
+    A, S = dims(I[an]), dims(I[so])
+    if not A or not S:
+        return None
+    w, d = A; h, p = S
+    if not (w <= h <= min(1.6 * w, w + 70) and d + 15 <= p <= d + 75):
+        return None
+    c = comun(an, so)
+    return c or None
+def fit_c(an, co):
+    A, K = dims(I[an]), dims(I[co])
+    if not A or not K:
+        return None
+    w, d = A; h, p = K
+    if not (1.2 * w <= h <= 2.2 * w and p >= d + 20):
+        return None
+    c = comun(an, co)
+    return c or None
+
+lg = lambda k: math.log1p(q(I[k]['cod']))
+ANC = [k for k in G.get('Ancadramente ferestre', []) if dims(I[k]) and I[k]['cod'] in EL]
+SOL = [k for k in G.get('Solbancuri', []) if dims(I[k]) and I[k]['cod'] in EL]
+COR = [k for k in G.get('Cornișe de fațadă', []) if dims(I[k]) and I[k]['cod'] in EL]
+best = None
+for ss in itertools.combinations(SOL, 4):
+    for cc in itertools.combinations(COR, 2):
+        el_ok = []
+        for an in ANC:
+            fs = [s for s in ss if fit_s(an, s)]
+            fc = [c for c in cc if fit_c(an, c)]
+            if len(fs) >= 2 and fc:
+                tare = sum(bool(set(fit_s(an, s)) & TARE) for s in fs) + sum(bool(set(fit_c(an, c)) & TARE) for c in fc)
+                el_ok.append((lg(an) + 0.6 * tare, an))
+        el_ok.sort(reverse=True)
+        sel, vaz = [], set()
+        for sc, an in el_ok:
+            dd = dims(I[an])
+            if dd in vaz:
+                continue
+            sel.append(an); vaz.add(dd)
+            if len(sel) == 6:
+                break
+        if len(sel) < 6:
+            continue
+        if any(sum(1 for an in sel if fit_s(an, s)) < 2 for s in ss):
+            continue
+        widths = {dims(I[an])[0] for an in sel}
+        sc = sum(lg(x) for x in sel) + sum(lg(x) for x in ss) + sum(lg(x) for x in cc) + 0.5 * len(widths) \
+            + 0.3 * sum(bool(set(fit_s(an, s) or []) & TARE) for an in sel for s in ss)
+        if not best or sc > best[0]:
+            best = (sc, sel, ss, cc)
+assert best, 'nicio combinație nu respectă regulile'
+_, sel, ss, cc = best
+chei = sorted(G.get('Chei de boltă', []), key=lambda k: -q(I[k]['cod']))
+cheie = next(k for k in chei if I[k]['cod'] in ('NCB118', 'NCB119'))
+colt = sorted(G.get('Colțare / bosaje', []), key=lambda k: -(sum(OWN.get(I[k]['cod'], [0, 0, 0, 0])[2:])))[0]
+
+def row(k, rol):
+    it = I[k]
+    return {'k': k, 'cod': it['cod'], 'rol': rol, 'el': sorted(el(k)), 'dim': list(dims(it)) if dims(it) else None}
+ved = [row(k, 'ancadrament') for k in sorted(sel, key=lambda k: dims(I[k])[0])] + [row(k, 'solbanc') for k in sorted(ss, key=lambda k: dims(I[k])[0])] \
+    + [row(k, 'cornișă') for k in cc] + [row(colt, 'colțar'), row(cheie, 'cheie de boltă')]
+amb = []
+for an in sorted(sel, key=lambda k: dims(I[k])[0]):
+    amb.append({'a': an, 's': [[s, fit_s(an, s)] for s in ss if fit_s(an, s)], 'c': [[c, fit_c(an, c)] for c in cc if fit_c(an, c)]})
+
+# 2. redenumire: profilele de bază vândute în lanțuri
+CH, DIMM = {}, {}
+for k, x in MAT.items():
+    if re.match(r'^(BD|H)[A-Z]', k) and x.get('cod_initial') in BYC:
+        b = BYC[x['cod_initial']]
+        bd = dims(b)
+        if bd and x.get('w') and (abs(bd[0] - x['w']) > 1 or abs(bd[1] - x['d']) > 1):
+            continue  # legătura nu se confirmă pe dimensiuni
+        CH.setdefault(x['cod_initial'], []).append(k)
+        if x.get('w'):
+            DIMM[x['cod_initial']] = (float(x['w']), float(x['d']))
+# ordinea: valoarea vânzărilor (lei, decoflair + lanțuri) — arată și cât cere piața, nu doar câte bare
+tot = lambda c: sum(OWN.get(c, [0, 0, 0, 0])[2:]) + sum(sum(CHS.get(k, [0, 0, 0, 0])[2:]) for k in CH[c])
+totq = lambda c: q(c) + sum(sum(CHS.get(k, [0, 0])[:2]) for k in CH[c])
+FAM = {'Exterior · Ancadramente': ('A', 4), 'Exterior · Solbancuri': ('S', 3), 'Exterior · Cornișe': ('C', 2)}
+ren = []
+for fam, (lit, n) in FAM.items():
+    # întâi profilele cu vânzări reale în lanțuri, apoi cele care au doar cod de lanț în centralizator
+    L = sorted([c for c in CH if BYC[c]['fam'] == fam], key=lambda c: (-(totq(c) > q(c)), -tot(c)))
+    # aceeași secțiune (dimensiune) o singură dată: două profile 120 x 40 redenumite nu aduc nimic în plus
+    ales, vaz = [], set()
+    for c in L:
+        d0 = dims(BYC[c]) or DIMM.get(c) or ('?', c)
+        if d0 in vaz:
+            continue
+        ales.append(c); vaz.add(d0)
+        if len(ales) == n:
+            break
+    for i, c in enumerate(ales, 1):
+        ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': f'DF{lit}{300 + i}', 'lant': CH[c], 'rang': L.index(c) + 1, 'din': len(L), 'vl': int(totq(c) > q(c))})
+    for c in L:
+        if c not in ales:
+            d0 = dims(BYC[c]) or DIMM.get(c)
+            twin = next((x for x in ales if (dims(BYC[x]) or DIMM.get(x)) == d0), None)
+            motiv = f'aceeași secțiune {d0[0]:g} × {d0[1]:g} ca {twin}' if twin and d0 else ('fără vânzări în lanț' if totq(c) <= q(c) else f'după primele {n}')
+            ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': '', 'lant': CH[c], 'rang': L.index(c) + 1, 'din': len(L), 'rezerva': 1, 'vl': int(totq(c) > q(c)), 'motiv': motiv})
+
+out = {'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
+       'reguli': {'s': [1, 1.6, 70, 15, 75], 'c': [1.2, 2.2, 20]}, 'elemente': EL}
+(C / 'colectie.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+print('vedete:', ', '.join(f"{v['cod']} ({v['rol']})" for v in ved))
+print('redenumite:', ', '.join(f"{r['cod']}→{r['nou']}" for r in ren if r['nou']))
+if a.vanzari:
+    intern = {r['cod']: {'own': int(q(r['cod'])), 'lant': int(totq(r['cod']) - q(r['cod'])), 'lei': int(tot(r['cod']))} for r in ren}
+    for v in ved:
+        intern.setdefault(v['cod'], {}).update({'own': int(q(v['cod']))})
+    (HERE.parent / 'date-interne' / 'colectie-intern.json').write_text(json.dumps(intern, ensure_ascii=False))
+    for r in ren:
+        print(' ', r['cod'], r.get('nou') or 'rezervă', 'rang', r['rang'], intern[r['cod']])
