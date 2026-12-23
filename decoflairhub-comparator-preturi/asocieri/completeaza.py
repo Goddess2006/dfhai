@@ -37,8 +37,8 @@ MONTAJ = {  # rol: (tip, motiv, mesaj dacă lipsește)
     'quartz': ('Material de montaj', 'Rășină ADRO-QUARTZ pentru chituirea rosturilor și finisarea suprafeței, după lipire.',
                'Pentru rosturi și finisare ai nevoie și de ADRO-QUARTZ. Produsele se pot cumpăra și separat.'),
     'prime': ('Material de montaj', 'Amorsă pe suport, înainte de lipire sau de vopsire.', ''),
-    'mitre': ('Unealtă de montaj', 'Cutie de tăiere pentru îmbinările la 45° de la colțuri.', ''),
-    'saw': ('Unealtă de montaj', 'Fierăstrău pentru tăierea curată a profilelor; lama are 55 cm.', ''),
+    'mitre': ('Unealtă de montaj', 'Cutie de tăiere pentru îmbinările la 45° de la colțuri. Atenție: cutia nu conține fierăstrău.', 'Cutia de tăiere nu conține fierăstrău: ai nevoie și de fierăstrăul HDPS de 55 cm (NM-3049481).'),
+    'saw': ('Unealtă de montaj', 'Fierăstrău pentru HDPS și PU, lama de 55 cm, pentru tăierea curată a profilelor.', ''),
 }
 def rol_acc(x):
     c = (x['cod'] + ' ' + x['nume']).upper()
@@ -90,6 +90,8 @@ for a in R['rec']:
             add(a, x, 'Potrivire estetică', motiv_set(a, x, x['m']))
     for x in a['mon']:
         r = rol_acc(x)
+        if r and rol_acc(a) in ('mitre', 'saw') and r not in ('mitre', 'saw'):
+            continue  # uneltele nu recomandă adezivi
         if r:
             t, mo, ms = MONTAJ[r]
             if r == 'kit' and a['t'] not in BARE:
@@ -119,8 +121,14 @@ if INT:
                'cat': {m: {'n': v[0], 'z': v[1], 'c': v[2], 'ref': v[3]} for m, v in info.items()},
                'lipsa': [{'de': r[0], 'rec': r[1], 'tip': r[2], 'motiv': r[3], 'nota': r[5]} for r in li]},
               open(INT[2], 'w'), ensure_ascii=False)
-# Catalog: fierăstrăul vechi trimite la NM-3049481
+# Catalog: fierăstrăul vechi trimite la NM-3049481; fierăstrăul NOMASTYL iese din portofoliu; AD MITRE BOX fără fierăstrău
 wc = wb['Catalog']
+NOTE = {'NM-3003766': ' – IESE DIN PORTOFOLIU, înlocuit de NM-3049481 (Fierăstrău pentru HDPS și PU, 55 cm)',
+        'AD MITRE BOX': ' – nu conține fierăstrău (se folosește cu NM-3049481)'}
+for i in range(7, wc.max_row + 1):
+    m = wc.cell(i, 2).value
+    if m in NOTE and NOTE[m] not in str(wc.cell(i, 4).value):
+        wc.cell(i, 4).value = f'{wc.cell(i, 4).value}{NOTE[m]}'
 for i in range(7, wc.max_row + 1):
     if wc.cell(i, 2).value == 'FIERASTRAU 60CM' and 'NM-3049481' not in str(wc.cell(i, 4).value):
         wc.cell(i, 4).value = f'{wc.cell(i, 4).value} – înlocuit în asocieri de NM-3049481 (Fierăstrău pentru HDPS și PU, 55 cm)'

@@ -16,7 +16,7 @@
  "led": [["scafa tavan", 1000], ["banda led tavan", 590], ["profil led tavan", 480], ["plinta led", 480], ["cornisa tavan led", 320], ["scafa led", 260]],
  "adeziv": [["adeziv polistiren", 6600], ["adeziv tapet", 390]],
  "tapet": [["tapet", 18100], ["tapet dormitor", 4400], ["tapet 3d", 1600], ["tapet living", 1000], ["tapet vinil", 480], ["tapet floral", 320], ["tapet lavabil", 260]],
- "scule": [["fierastrau polistiren", 110]],
+ "scule": [["fierastrau polistiren", 110], ["fierastrau hdps", 0]],
  "_serp": {
   "cornisa tavan": ["fabricadeprofile.ro", "nmcromania.ro", "elegance-decor.ro", "leroymerlin.ro", "xtdeco.ro", "dedeman.ro"],
   "profile decorative exterior": ["elegance-decor.ro", "mathaus.ro", "dedeman.ro", "nmcromania.ro", "hornbach.ro"]
