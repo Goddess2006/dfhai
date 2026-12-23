@@ -18,13 +18,19 @@ PREFIX = 'DF'
 
 def cod_nou(c, niv, prefix=PREFIX):
     """NA102 -> DFA102, NS109CFC -> DFS109CFC, NA103 1.25 -> DFA103 1.25; ornamente 3D A119 -> DF3D119;
-    restul (ST, MA, FA, RZ, REMA, REFA, FUGA, SIDDING) -> prefix + cod; accesoriile ADRo rămân neschimbate.
+    REMA16 -> DFMA16 (fără „RE”), MA16 -> DFMA16S; restul (ST, FA, RZ, REFA, FUGA, SIDDING) -> prefix + cod; accesoriile ADRo rămân neschimbate.
     Aceeași regulă e și în tools/aplicatie/index.html (funcția nou)."""
     if niv == 'ACC':
         return c
     m = re.match(r'^N([A-Z]+)(\d+)(.*)$', c)
     if m:
         return prefix + m.group(1) + m.group(2) + m.group(3)
+    m = re.match(r'^RE(MA\d+)(.*)$', c)  # REMA16 -> DFMA16 (fără „RE”)
+    if m:
+        return prefix + m.group(1) + m.group(2)
+    m = re.match(r'^(MA\d+)(.*)$', c)  # MA16 (același profil, fără rășină) -> DFMA16S, ca să nu se dubleze
+    if m:
+        return prefix + m.group(1) + 'S' + m.group(2)
     m = re.match(r'^A\s*(\d+)(.*)$', c)
     if m:
         return prefix + '3D' + m.group(1) + m.group(2)

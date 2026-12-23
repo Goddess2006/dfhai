@@ -526,7 +526,7 @@ Exemplu: pentru o fereastră de 1,8 x 1,5 m ancadrată pe trei laturi (sus și p
 
 - [Ancadrament decorativ fereastră exterior ADRo DFA104, EPS cu rășină și cuarț, 120 x 30 mm, 2 m, gri nisipiu](https://decoflair.ro/ancadrament-fereastra-adro-dfa104-120x30-mm) – alternativă din aceeași gamă
 - [Cheie de boltă fereastră ADRo DFCB116, EPS cu rășină și cuarț, 120 x 120 mm, gri nisipiu](https://decoflair.ro/cheie-de-bolta-adro-dfcb116-120x120-mm) – cheie de boltă fereastră
-- [Brâu decorativ fațadă exterior ADRo DFREMA16, EPS cu rășină și cuarț, 100 x 30 mm, 2 m, gri nisipiu](https://decoflair.ro/brau-fatada-adro-dfrema16-100x30-mm) – brâu decorativ fațadă exterior
+- [Brâu decorativ fațadă exterior ADRo DFMA16, EPS cu rășină și cuarț, 100 x 30 mm, 2 m, gri nisipiu](https://decoflair.ro/brau-fatada-adro-dfma16-100x30-mm) – brâu decorativ fațadă exterior
 - [Ancadrament decorativ fereastră exterior ADRo DFA104 1.25, EPS cu rășină și cuarț, 120 x 30 mm, 1,25 m, gri nisipiu](https://decoflair.ro/ancadrament-fereastra-adro-dfa104-1-25-120x30-mm) – din aceeași gamă, alt profil
 - [Cornișă decorativă fațadă exterior ADRo DFC135, EPS cu rășină și cuarț, 100 x 125 mm, 2 m, gri nisipiu](https://decoflair.ro/cornisa-exterior-adro-dfc135-100x125-mm) – cornișă decorativă fațadă exterior
 - [Solbanc decorativ fereastră exterior ADRo DFA197, EPS cu rășină și cuarț, 100 x 80 mm, 2 m, gri nisipiu](https://decoflair.ro/solbanc-exterior-adro-dfa197-100x80-mm) – solbanc decorativ fereastră exterior
@@ -720,7 +720,7 @@ Un solbanc se comandă pe fereastră: lățimea golului plus 10–20 cm în tota
 - [Solbanc decorativ fereastră exterior Domostyl DFFA13, poliuretan exterior, 140 x 60 mm, 2 m, alb, vopsibil](https://decoflair.ro/solbanc-exterior-domostyl-dffa13-140x60-mm) – din aceeași gamă, alt profil
 - [Solbanc decorativ fereastră exterior Domostyl DFFA12, poliuretan exterior, 90 x 60 mm, 2 m, alb, vopsibil](https://decoflair.ro/solbanc-exterior-domostyl-dffa12-90x60-mm) – din aceeași gamă, alt profil
 - [Cheie de boltă fereastră Domostyl DFSA1, poliuretan exterior, 290 x 240 mm, albă, vopsibilă](https://decoflair.ro/cheie-de-bolta-domostyl-dfsa1-290x240-mm) – cheie de boltă fereastră
-- [Ancadrament decorativ fereastră exterior Domostyl DFMA16, poliuretan exterior, 100 x 30 mm, 2 m, alb, vopsibil](https://decoflair.ro/ancadrament-fereastra-domostyl-dfma16-100x30-mm) – ancadrament decorativ fereastră exterior
+- [Ancadrament decorativ fereastră exterior Domostyl DFMA16S, poliuretan exterior, 100 x 30 mm, 2 m, alb, vopsibil](https://decoflair.ro/ancadrament-fereastra-domostyl-dfma16s-100x30-mm) – ancadrament decorativ fereastră exterior
 
 ### Adezivi și unelte recomandate
 

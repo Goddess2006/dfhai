@@ -92,6 +92,12 @@ def cod_df(c, acc):
     m = re.match(r'^N([A-Z]+)(\d+)(.*)$', c)
     if m:
         return 'DF' + m.group(1) + m.group(2) + m.group(3)
+    m = re.match(r'^RE(MA\d+)(.*)$', c)  # REMA16 -> DFMA16 (fără „RE”)
+    if m:
+        return 'DF' + m.group(1) + m.group(2)
+    m = re.match(r'^(MA\d+)(.*)$', c)  # MA16 (același profil, fără rășină) -> DFMA16S, ca să nu se dubleze
+    if m:
+        return 'DF' + m.group(1) + 'S' + m.group(2)
     m = re.match(r'^A\s*(\d+)(.*)$', c)
     if m:
         return 'DF3D' + m.group(1) + m.group(2)

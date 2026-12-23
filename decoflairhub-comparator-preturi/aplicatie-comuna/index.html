@@ -409,7 +409,7 @@ function hydrate(root){root.querySelectorAll('img[data-f]').forEach(im=>{if(IMG[
 const lei=v=>v==null?'—':v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 // aceeași regulă ca tools/aplicatie_listare.py (cod_nou)
-function auto(c,niv){const p=st.prefix||'DF';if(niv==='ACC')return c;const m=D&&D.coduri&&D.coduri[c];if(m)return p+m;let r=c.match(/^N([A-Z]+)(\d+)(.*)$/);if(r)return p+r[1]+r[2]+r[3];r=c.match(/^A\s*(\d+)(.*)$/);if(r)return p+'3D'+r[1]+r[2];r=c.trim().match(/^([A-Za-z0-9]+)(\s+\d+(?:\.\d+)?)?$/);if(r)return p+r[1].toUpperCase()+(r[2]||'');return p+c.toUpperCase().replace(/[^A-Z0-9.]+/g,'-').replace(/^-+|-+$/g,'')}
+function auto(c,niv){const p=st.prefix||'DF';if(niv==='ACC')return c;const m=D&&D.coduri&&D.coduri[c];if(m)return p+m;let r=c.match(/^N([A-Z]+)(\d+)(.*)$/);if(r)return p+r[1]+r[2]+r[3];r=c.match(/^RE(MA\d+)(.*)$/);if(r)return p+r[1]+r[2];/* REMA16 → DFMA16 (fără „RE”) */r=c.match(/^(MA\d+)(.*)$/);if(r)return p+r[1]+'S'+r[2];/* MA16 (același profil, fără rășină) → DFMA16S, ca să nu se dubleze */r=c.match(/^A\s*(\d+)(.*)$/);if(r)return p+'3D'+r[1]+r[2];r=c.trim().match(/^([A-Za-z0-9]+)(\s+\d+(?:\.\d+)?)?$/);if(r)return p+r[1].toUpperCase()+(r[2]||'');return p+c.toUpperCase().replace(/[^A-Z0-9.]+/g,'-').replace(/^-+|-+$/g,'')}
 const S=k=>st.it[k]||{};
 const cls=it=>S(it.k).c||(it.niv==='ACC'?'ACC':it.niv);
 const listed=it=>S(it.k).l!=null?S(it.k).l:true;  // decoflairhub.ro: listăm tot, scoaterea se face explicit
@@ -1003,7 +1003,7 @@ function renderCol(){const box=$('#colBox');if(!box)return;if(!COL){box.innerHTM
   const th='<thead><tr><th>Loc după vânzări</th><th>Secțiune</th><th>Cod NMC · producție</th><th>Cod și denumire noi decoflairhub.ro</th><th>Vândut în lanțuri ca</th><th>Cod acum în decizie</th><th class="n">Preț cu TVA</th><th></th></tr></thead>';
   box.innerHTML=`<h2>Colecția decoflairhub</h2>
   <p class="note">Colecția noastră specială: profilele-vedetă pentru care fabrica ne ține stoc, alese din Decizia finală astfel încât oricare ancadrament să formeze un ambient cu cel puțin 2 solbancuri și o cornișă, iar fiecare solbanc să meargă cu cel puțin 2 ancadramente. Potrivirea se face pe secțiune, dimensiuni și elemente de formă comune (rotund, scoție, S / ogee, linii / trepte).</p>
-  <div class="lt"><button class="btn pri" id="colAp">Aplică în Decizie finală (coduri, denumiri, prețuri)</button><button class="btn" id="colCsv">Descarcă (CSV)</button><button class="btn" id="colPr">Printează / PDF</button><button class="btn" id="colRe">Revino la propunere</button><span class="svd">${tot} profile în colecție (${COLR.map(r=>COLN[r]).join(' + ')}${(COL.fix||[]).length?`, cu ${(COL.fix||[]).map(k=>I[k]?I[k].cod:k).join(', ')} pus de voi vedetă`:''}) · se salvează automat</span></div>
+  <div class="lt"><button class="btn pri" id="colAp">Mută selecția în Listarea finală decoflairhub.ro</button><button class="btn" id="colCsv">Descarcă (CSV)</button><button class="btn" id="colPr">Printează / PDF</button><button class="btn" id="colRe">Revino la propunere</button><span class="svd">${tot} profile în colecție (${COLR.map(r=>COLN[r]).join(' + ')}${(COL.fix||[]).length?`, cu ${(COL.fix||[]).map(k=>I[k]?I[k].cod:k).join(', ')} pus de voi vedetă`:''}) · se salvează automat</span></div>
   <div class="ck ${P.length?'bad':'good'}">${P.length?`<b>De rezolvat (${P.length}):</b><ul>${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<b>✓ Toate regulile de ambient sunt respectate.</b> Fiecare ancadrament are minim 2 solbancuri și o cornișă potrivite; fiecare solbanc merge cu minim 2 ancadramente.'}</div>
   <details class="zl"><summary>Regulile de potrivire</summary><ul class="note"><li>Solbanc: înălțimea feței cel puțin cât lățimea ancadramentului, dar cel mult 1,6× și cel mult +70 mm; iese din perete cu 15–75 mm mai mult decât grosimea ancadramentului.</li><li>Cornișă peste fereastră: înălțimea de 1,2–2,2× lățimea ancadramentului; iese cu cel puțin 20 mm mai mult.</li><li>Cel puțin un element comun pe secțiune: rotund, scoție, S / ogee sau linii / trepte (notate după desenul fiecărei secțiuni).</li><li>Cheia de boltă: NCB119 (se vinde mai bine decât NCB118). Colțarul: cel cu vânzări mai mari.</li></ul></details>
   <details class="zl"><summary>Regulile de preț</summary><ul class="note"><li><b>Vedetele colecției</b>: sub cel mai mic preț al unui profil comparabil din piață (prețul se termină în ,90). Comparabil = același cod la Dedeman, profil Dedeman cu formă ≥ 70% și dimensiuni ≥ 75%, sau profil Freshouse verificat pe desenul secțiunii; unde nu există desen (pagina e protejată anti-robot), doar dimensiunile apropiate, marcat „formă neverificată”.</li><li><b>Redenumite, vândute la Dedeman sub același cod</b>: exact prețul de la Dedeman.</li><li><b>Redenumite, asemănătoare cu cele din Hornbach / Brico Dépôt</b>: nu folosim prețul lor; cel mai bun preț comparabil din piață.</li><li>Prețurile Freshouse sunt aduse la 2 m. Fabrica de Profile nu intră (prețuri vechi, acces blocat).</li></ul></details>
@@ -1025,7 +1025,7 @@ function colRows(){const V=colVed(),out=[['sectiune','rol','cod_decoflairhub','c
   for(const r of COL.ren.filter(r=>I[r.k]&&renOf(r.cod)))out.push(['Redenumire lanțuri',I[r.k].fam.replace('Exterior · ',''),renOf(r.cod)+' · '+renNume(r),r.cod,mlDims(I[r.k]),colPrice(I[r.k])??'',r.lant.join(' '),'loc '+r.rang]);return out}
 function colApply(){let n=0,a=0;for(const x of colVed()){const pr=colPret(I[x.k]),dn=(CS().den||{})[x.k];if(!FD()[x.k])a++;fdSet(x.k,{...(FD()[x.k]||{src:'colectie'}),...(pr&&pr.p!=null?{p:pr.p}:{}),...(dn?{nume:dn}:{})})}
   for(const r of COL.ren){const n0=renOf(r.cod);if(!n0||!I[r.k])continue;const o=FD()[r.k];if(!o)a++;const nm=renNume(r),pr=colPret(I[r.k]);fdSet(r.k,{...(o||{src:'colectie'}),cod:n0,...(nm?{nume:nm}:{}),...(pr&&pr.p!=null?{p:pr.p}:{})});n++}
-  $('#save').textContent=`Decizie finală: ${n} coduri noi și prețurile finale aplicate${a?`, ${a} produse adăugate`:''}`;renderCol()}
+  $('#save').textContent=`Mutat în Listarea finală decoflairhub.ro: ${colVed().length} vedete și ${n} redenumite, cu coduri, denumiri și prețuri${a?` (${a} produse adăugate)`:''}`;renderCol()}
 function colInit(){const box=$('#colBox');if(!box)return;colInit2(box);
   box.addEventListener('change',e=>{const t=e.target,V=colVed().slice();
     if(t.dataset.colsw!=null){V[+t.dataset.colsw]={...V[+t.dataset.colsw],k:t.value};CS().ved=V;colSave();return renderCol()}
@@ -1037,7 +1037,7 @@ function colInit(){const box=$('#colBox');if(!box)return;colInit2(box);
     if(t.dataset.colrenx!=null){CS().ren={...(CS().ren||{}),[t.dataset.colrenx]:''};colSave();return renderCol()}
     if(t.dataset.colrenu!=null){const r=COL.ren.find(x=>x.cod===t.dataset.colrenu),L=I[r.k].fam.includes('Solbanc')?'S':I[r.k].fam.includes('Corni')?'C':'A',taken=new Set(COL.ren.map(x=>renOf(x.cod)).filter(Boolean));let i=301;while(taken.has('DF'+L+i))i++;
       CS().ren={...(CS().ren||{}),[r.cod]:'DF'+L+i};colSave();return renderCol()}
-    if(t.id==='colAp')return colApply();
+    if(t.id==='colAp'||t.dataset.colmv)return colApply();
     if(t.id==='colRe'){if(confirm('Revii la propunerea inițială? Alegerile voastre din colecție se pierd.')){delete st.col.ved;delete st.col.ren;colSave();renderCol()}return}
     if(t.id==='colCsv'){const q=v=>{v=String(v??'');return/[",;\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return saveFile('colectia-decoflairhub.csv','\ufeff'+colRows().map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
     if(t.id==='colPr'){document.body.classList.add('colprint');const off=()=>{document.body.classList.remove('colprint');removeEventListener('afterprint',off)};addEventListener('afterprint',off);print();setTimeout(off,1500)}})}
@@ -1069,7 +1069,7 @@ function colPrHtml(){if(!COL)return '';for(const k in colTierC)delete colTierC[k
     ${ales?`<button class="x" data-colprx="${esc(it.k)}">Revino la propunere</button>`:''}</td></tr>`}).join('');
   return `<h2 class="zh" id="colPrH">Comparator de preț și alegere <span>praguri stabilite + piață</span></h2>
   <p class="note">Pentru fiecare produs din colecție: pragul de preț în care cade după gabarit (grila stabilită de voi și prețul de colecție specială), profilele comparabile din piață și propunerea. Alegeți prețul din listă sau introduceți altul: se salvează și intră direct în Decizia finală. Procentele arată unde ne situăm față de prag și față de cel mai ieftin comparabil (cu roșu când nu suntem sub piață).</p>
-  <div class="scroll"><table class="cpr"><thead><tr><th>Produs</th><th>Pragul stabilit</th><th>Comparabile din piață (preț la 2 m)</th><th class="n">Prețul ales</th><th class="n">Unde ne situăm</th><th>Alege prețul</th></tr></thead><tbody>${R}</tbody></table></div>`}
+  <div class="scroll"><table class="cpr"><thead><tr><th>Produs</th><th>Pragul stabilit</th><th>Comparabile din piață (preț la 2 m)</th><th class="n">Prețul ales</th><th class="n">Unde ne situăm</th><th>Alege prețul</th></tr></thead><tbody>${R}</tbody></table></div><p class="lt"><button class="btn pri" data-colmv="1">Mută selecția în Listarea finală decoflairhub.ro</button></p>`}
 const DENV=[
   {id:'actual',n:'Denumirea actuală',d:'orașe italiene, câte un nume pe produs (redenumite); denumirea de catalog (vedete)'},
   {id:'famit',n:'Familii pe formă',d:'același nume pentru ancadramentul, solbancul și cornișa cu aceeași formă a secțiunii: se vede că sunt din aceeași familie',f:{S:'Verona',C:'Toscana',R:'Siena',T:'Milano'},g:(t,F,c,d)=>`${t} ${F} ${c}${d}`},
@@ -1095,7 +1095,7 @@ function colDenHtml(){if(!COL)return '';const L=colItems(),sv=CS().denSel||{},dv
   <ul>${fams}</ul></div></details>
   <div class="lt"><label>Varianta pentru toate <select id="colDenAll">${DENV.map(V=>`<option value="${V.id}"${V.id===dv?' selected':''}>${esc(V.n)}</option>`).join('')}</select></label><button class="btn" id="colDenAllAp">Aplică varianta la toate rândurile</button><button class="btn pri" id="colDenSave">Salvează preferințele (doar rândurile bifate)</button></div>
   <ul class="note">${DENV.map(V=>`<li><b>${esc(V.n)}</b>: ${esc(V.d)}</li>`).join('')}</ul>
-  <div class="scroll"><table><thead><tr><th>Rămâne</th><th>Produs</th><th>Familia de formă</th><th>Denumirea pe site</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+  <div class="scroll"><table><thead><tr><th>Rămâne</th><th>Produs</th><th>Familia de formă</th><th>Denumirea pe site</th></tr></thead><tbody>${rows}</tbody></table></div><p class="lt"><button class="btn pri" data-colmv="1">Mută selecția în Listarea finală decoflairhub.ro</button></p>`}
 const COLFAMN={S:'S / ogee',C:'scoție',R:'rotund',T:'linii / trepte'};
 function colInit2(box){
   box.addEventListener('change',e=>{const t=e.target;
