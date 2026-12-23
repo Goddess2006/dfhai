@@ -85,6 +85,8 @@ if os.path.exists(LISTARE):
 
 
 def cod_df(c, acc):
+    if c == 'FIERASTRAU 60CM':  # lama are 55 cm
+        return 'FIERASTRAU 55CM'
     if acc:
         return c
     if c in CODURI_DF:
@@ -478,8 +480,9 @@ def sistem(x, L):
                 ('finisare', g('Adro-Quartz1.5'), 'rășină de finisare ADRo-Quartz, pentru rosturi și suprafață'),
                 ('amorsă (opțional)', g('Adro-Prime4'), 'amorsă ADRo-Prime, dacă urmează vopsirea'),
                 ('vopsea (opțional)', g('Adro-Optim4'), 'vopsea de fațadă ADRo-Optim')]
-    if b == 'XPS':
+    if b == 'XPS':  # ADRo-Fix, ADRo-Kit A+B și ADRo-Quartz se folosesc la toate profilele de fațadă
         return [('lipire', g('Adro-Fix4'), 'adeziv de lipire pentru fațadă ADRo-Fix'),
+                ('îmbinare', g('ADRo-Kit A+B', '3kg'), 'ADRo-Kit A+B pentru îmbinări'),
                 ('chituire', g('Adro-Quartz1.5'), 'rășină de chituire ADRo-Quartz, pentru rosturi'),
                 ('amorsă', g('Adro-Prime4'), 'amorsă ADRo-Prime, înainte de vopsire'),
                 ('vopsea', g('Adro-Optim4'), 'vopsea de fațadă ADRo-Optim')]
@@ -500,7 +503,7 @@ def sistem(x, L):
 def scule(x, L):
     if x['fam'] in ('tapet', 'mostra', 'riflaj') or x['acc']:
         return []
-    r = [gaseste(L, 'FIERASTRAU 60CM') or gaseste(L, 'FIERASTRAU 55CM')]
+    r = [gaseste(L, 'FIERASTRAU 60CM') or gaseste(L, 'FIERASTRAU 55CM')]  # codul NMC e „60CM”, lama are 55 cm
     if x['zona'] == 'int' and x['fam'] in ('cornisa', 'cornisa_led', 'plinta', 'plinta_led', 'brau', 'profil', 'profil_led', 'bagheta'):
         r.insert(0, gaseste(L, 'AD MITRE BOX'))
     return [s for s in r if s]
@@ -908,7 +911,7 @@ def atribute(x, sis, sc):
     g(G, 'Tip produs', ('Set colțuri ' + ('ancadrament' if f == 'ancadrament' else 'solbanc')) if x.get('mama_c') else FAM[f][0] or re.sub(r'\s+', ' ', x['n']).strip())
     g(G, 'Brand', b if b else (x['col'] and TAPET.get(x['col'], {}).get('prod', '').split(' (')[0]))
     g(G, 'Gamă / colecție', x['col'] or (b if b in ('Arstyl', 'Wallstyl', 'Nomastyl', 'Domostyl') else ''))
-    g(G, 'Model', esc(x['c']))
+    g(G, 'Model', esc('FIERASTRAU 55CM (lamă 55 cm)' if x['c'] == 'FIERASTRAU 60CM' else x['c']))
     g(G, 'Utilizare', {'int': 'interior', 'ext': 'exterior (fațadă)', 'tap': 'interior', 'acc': 'montaj profile decorative'}.get(x['zona']))
     g(G, 'Loc de montaj', LOC.get(f))
     if x['zona'] == 'int' and not x['acc']:

@@ -20,6 +20,8 @@ def cod_nou(c, niv, prefix=PREFIX):
     """NA102 -> DFA102, NS109CFC -> DFS109CFC, NA103 1.25 -> DFA103 1.25; ornamente 3D A119 -> DF3D119;
     REMA16 -> DFMA16 (fără „RE”), MA16 -> DFMA16S; restul (ST, FA, RZ, REFA, FUGA, SIDDING) -> prefix + cod; accesoriile ADRo rămân neschimbate.
     Aceeași regulă e și în tools/aplicatie/index.html (funcția nou)."""
+    if c == 'FIERASTRAU 60CM':  # lama are 55 cm
+        return 'FIERASTRAU 55CM'
     if niv == 'ACC':
         return c
     m = re.match(r'^N([A-Z]+)(\d+)(.*)$', c)
