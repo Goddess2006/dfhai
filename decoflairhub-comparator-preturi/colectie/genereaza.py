@@ -163,15 +163,29 @@ for k, x in MAT.items():
         if x.get('w'):
             DIMM[x['cod_initial']] = (float(x['w']), float(x['d']))
 # ordinea: valoarea vânzărilor (lei, decoflair + lanțuri) — arată și cât cere piața, nu doar câte bare
-tot = lambda c: sum(OWN.get(c, [0, 0, 0, 0])[2:]) + sum(sum(CHS.get(k, [0, 0, 0, 0])[2:]) for k in CH[c])
-totq = lambda c: q(c) + sum(sum(CHS.get(k, [0, 0])[:2]) for k in CH[c])
+tot = lambda c: sum(OWN.get(c, [0, 0, 0, 0])[2:]) + sum(sum(CHS.get(k, [0, 0, 0, 0])[2:]) for k in CH.get(c, []))
+totq = lambda c: q(c) + sum(sum(CHS.get(k, [0, 0])[:2]) for k in CH.get(c, []))
 FAM = {'Exterior · Ancadramente': ('A', 4), 'Exterior · Solbancuri': ('S', 3), 'Exterior · Cornișe': ('C', 2)}
+# cerute de voi: profilele cunoscute de achizitorii din lanțuri. (cod listat, profilul a cărui cerere o acoperă, de ce)
+FORTE = {'Exterior · Ancadramente': [('NA102', 'NA102', 'cerut de voi: bestseller cunoscut în lanțuri'),
+                                     ('NA187', 'NA107', 'aproape identic cu NA107 (aceeași secțiune în S cu treaptă, 120 × 45 în loc de 120 × 40)')],
+         'Exterior · Solbancuri': [('NS111', 'NS111', 'cerut de voi: bestseller cunoscut în lanțuri')]}
+# denumiri de model, total diferite de numele din lanțuri (fără codul NMC)
+MODEL = {'A': ['Siena', 'Verona', 'Lucca', 'Parma', 'Aurora', 'Toscana', 'Ravello', 'Amalfi'],
+         'S': ['Carrara', 'Modena', 'Ravenna', 'Pisa', 'Arezzo'], 'C': ['Firenze', 'Roma', 'Assisi']}
+TIP = {'A': 'Ancadrament fereastră', 'S': 'Solbanc fereastră', 'C': 'Cornișă fațadă'}
+fdim = lambda d: f'{d[0]:g} × {d[1]:g} mm' if d else ''
 ren = []
 for fam, (lit, n) in FAM.items():
     # întâi profilele cu vânzări reale în lanțuri, apoi cele care au doar cod de lanț în centralizator
     L = sorted([c for c in CH if BYC[c]['fam'] == fam and BYC[c]['k'] not in STABILIT], key=lambda c: (-(totq(c) > q(c)), -tot(c)))
     # aceeași secțiune (dimensiune) o singură dată: două profile 120 x 40 redenumite nu aduc nimic în plus
-    ales, vaz = [], set()
+    F = [x for x in FORTE.get(fam, []) if x[0] in BYC]
+    F.sort(key=lambda x: -tot(x[1]))  # după cererea profilului acoperit
+    fc = {x[0] for x in F}
+    L = [c for c in L if c not in fc and c not in {x[1] for x in F}]
+    n += len(F)
+    ales, vaz = [x[0] for x in F], {dims(BYC[x[0]]) for x in F}
     for c in L:
         d0 = dims(BYC[c]) or DIMM.get(c) or ('?', c)
         if d0 in vaz:
@@ -179,14 +193,24 @@ for fam, (lit, n) in FAM.items():
         ales.append(c); vaz.add(d0)
         if len(ales) == n:
             break
+    FM = {x[0]: x for x in F}
     for i, c in enumerate(ales, 1):
-        ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': f'DF{lit}{300 + i}', 'lant': CH[c], 'rang': L.index(c) + 1, 'din': len(L), 'vl': int(totq(c) > q(c))})
+        nou = f'DF{lit}{300 + i}'
+        r = {'k': BYC[c]['k'], 'cod': c, 'nou': nou, 'lant': CH.get(c, []), 'rang': i, 'din': len(ales), 'vl': int(totq(c) > q(c)),
+             'nume': f'{TIP[lit]} {MODEL[lit][i - 1]} {nou}, {fdim(dims(BYC[c]))}'.strip(', ')}
+        if c in FM:
+            r.update({'cerut': 1, 'motiv': FM[c][2], 'pentru': FM[c][1]})
+        ren.append(r)
+    for _, dem, _m in F:
+        if dem not in fc and dem in BYC:
+            ren.append({'k': BYC[dem]['k'], 'cod': dem, 'nou': '', 'lant': CH.get(dem, []), 'rang': '–', 'din': len(ales), 'rezerva': 1, 'vl': 0,
+                        'motiv': f'acoperit de {next(x[0] for x in F if x[1] == dem)} (aproape identic); îl puteți lista în loc'})
     for c in L:
         if c not in ales:
             d0 = dims(BYC[c]) or DIMM.get(c)
             twin = next((x for x in ales if (dims(BYC[x]) or DIMM.get(x)) == d0), None)
             motiv = f'aceeași secțiune {d0[0]:g} × {d0[1]:g} ca {twin}' if twin and d0 else ('fără vânzări în lanț' if totq(c) <= q(c) else f'după primele {n}')
-            ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': '', 'lant': CH[c], 'rang': L.index(c) + 1, 'din': len(L), 'rezerva': 1, 'vl': int(totq(c) > q(c)), 'motiv': motiv})
+            ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': '', 'lant': CH[c], 'rang': '–', 'din': len(ales), 'rezerva': 1, 'vl': int(totq(c) > q(c)), 'motiv': motiv})
 
 STAB = sorted(c for c in CH if BYC[c]['k'] in STABILIT)  # bestseller-uri din lanțuri care au deja cod DF stabilit
 out = {'stabilit': [BYC[c]['k'] for c in STAB], 'n': {r: sum(1 for v in ved if v['rol'] == r) for r in ['ancadrament', 'solbanc', 'cornișă', 'colțar', 'cheie de boltă']}, 'fix': [BYC[c]['k'] for c in FIX['ancadrament']], 'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
@@ -196,7 +220,7 @@ print('vedete:', ', '.join(f"{v['cod']} ({v['rol']})" for v in ved))
 print('cu cod DF deja stabilit (neschimbat):', ', '.join(STAB))
 print('redenumite:', ', '.join(f"{r['cod']}→{r['nou']}" for r in ren if r['nou']))
 if a.vanzari:
-    intern = {r['cod']: {'own': int(q(r['cod'])), 'lant': int(totq(r['cod']) - q(r['cod'])), 'lei': int(tot(r['cod']))} for r in ren}
+    intern = {r['cod']: {'pentru': r.get('pentru'), 'own_pentru': int(q(r['pentru'])) if r.get('pentru') else None, 'own': int(q(r['cod'])), 'lant': int(totq(r['cod']) - q(r['cod'])), 'lei': int(tot(r['cod']))} for r in ren}
     for v in ved:
         intern.setdefault(v['cod'], {}).update({'own': int(q(v['cod']))})
     (HERE.parent / 'date-interne' / 'colectie-intern.json').write_text(json.dumps(intern, ensure_ascii=False))
