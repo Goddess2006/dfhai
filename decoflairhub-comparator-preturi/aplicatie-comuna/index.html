@@ -942,12 +942,12 @@ function fxInit(){
 // ================= Colecția decoflairhub: vedetele cu stoc la fabrică + redenumirea bestseller-urilor din lanțuri =================
 // colectie.json (colectie/genereaza.py) dă propunerea; alegerile voastre stau în st.col și în db colectie/selectie.
 let COL=null,colP=null;
-const COLR=['ancadrament','solbanc','cornișă','colțar','cheie de boltă'],COLN={ancadrament:6,solbanc:4,'cornișă':2,'colțar':1,'cheie de boltă':1};
+const COLR=['ancadrament','solbanc','cornișă','colțar','cheie de boltă'],COLN0={ancadrament:6,solbanc:4,'cornișă':2,'colțar':1,'cheie de boltă':1};let COLN=COLN0;
 const COLT={ancadrament:'Ancadramente',solbanc:'Solbancuri','cornișă':'Cornișe','colțar':'Colțar','cheie de boltă':'Cheie de boltă'};
 const COLCAT={ancadrament:'Ancadramente ferestre',solbanc:'Solbancuri','cornișă':'Cornișe de fațadă','colțar':'Colțare / bosaje','cheie de boltă':'Chei de boltă'};
 const LANTN={H:'Hornbach',BD:'Brico Dépôt'};
 const CS=()=>(st.col=st.col||{});
-function colLoad(){return colP||(colP=fetch('colectie.json').then(r=>r.json()).then(c=>(COL=c)).catch(()=>null))}
+function colLoad(){return colP||(colP=fetch('colectie.json').then(r=>r.json()).then(c=>(COLN={...COLN0,...(c.n||{})},COL=c)).catch(()=>null))}
 function colSave(){CS().t=Date.now();persist(['__col'])}
 const colVed=()=>(CS().ved||(COL?COL.ved.map(v=>({k:v.k,rol:v.rol})):[])).filter(x=>I[x.k]);
 const cdim=it=>{const m=(it.dim||'').match(/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)/);return m?[+m[1].replace(',','.'),+m[2].replace(',','.')]:null};
@@ -994,14 +994,14 @@ function renderCol(){const box=$('#colBox');if(!box)return;if(!COL){box.innerHTM
   const th='<thead><tr><th>Loc după vânzări</th><th>Secțiune</th><th>Cod NMC · producție</th><th>Cod nou decoflairhub.ro</th><th>Vândut în lanțuri ca</th><th>Cod acum în decizie</th><th class="n">Preț cu TVA</th><th></th></tr></thead>';
   box.innerHTML=`<h2>Colecția decoflairhub</h2>
   <p class="note">Colecția noastră specială: profilele-vedetă pentru care fabrica ne ține stoc, alese din Decizia finală astfel încât oricare ancadrament să formeze un ambient cu cel puțin 2 solbancuri și o cornișă, iar fiecare solbanc să meargă cu cel puțin 2 ancadramente. Potrivirea se face pe secțiune, dimensiuni și elemente de formă comune (rotund, scoție, S / ogee, linii / trepte).</p>
-  <div class="lt"><button class="btn pri" id="colAp">Aplică în Decizie finală</button><button class="btn" id="colCsv">Descarcă (CSV)</button><button class="btn" id="colPr">Printează / PDF</button><button class="btn" id="colRe">Revino la propunere</button><span class="svd">${tot} profile în colecție${tot!==12?` (ați cerut 12, dar 6 + 4 + 2 + 1 + 1 = 14)`:''} · se salvează automat</span></div>
+  <div class="lt"><button class="btn pri" id="colAp">Aplică în Decizie finală</button><button class="btn" id="colCsv">Descarcă (CSV)</button><button class="btn" id="colPr">Printează / PDF</button><button class="btn" id="colRe">Revino la propunere</button><span class="svd">${tot} profile în colecție (${COLR.map(r=>COLN[r]).join(' + ')}${(COL.fix||[]).length?`, cu ${(COL.fix||[]).map(k=>I[k]?I[k].cod:k).join(', ')} pus de voi vedetă`:''}) · se salvează automat</span></div>
   <div class="ck ${P.length?'bad':'good'}">${P.length?`<b>De rezolvat (${P.length}):</b><ul>${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<b>✓ Toate regulile de ambient sunt respectate.</b> Fiecare ancadrament are minim 2 solbancuri și o cornișă potrivite; fiecare solbanc merge cu minim 2 ancadramente.'}</div>
   <details class="zl"><summary>Regulile de potrivire</summary><ul class="note"><li>Solbanc: înălțimea feței cel puțin cât lățimea ancadramentului, dar cel mult 1,6× și cel mult +70 mm; iese din perete cu 15–75 mm mai mult decât grosimea ancadramentului.</li><li>Cornișă peste fereastră: înălțimea de 1,2–2,2× lățimea ancadramentului; iese cu cel puțin 20 mm mai mult.</li><li>Cel puțin un element comun pe secțiune: rotund, scoție, S / ogee sau linii / trepte (notate după desenul fiecărei secțiuni).</li><li>Cheia de boltă: NCB119 (se vinde mai bine decât NCB118). Colțarul: cel cu vânzări mai mari.</li></ul></details>
   <h2 class="zh">Vedetele colecției <span>stoc la fabrică</span></h2>${COLR.map(grp).join('')}
   <h2 class="zh">Potriviri <span>ancadrament × solbanc / cornișă</span></h2>${mat}
   <h2 class="zh">Ambiente <span>${A.length} ambiente, fiecare cu solbancurile și cornișele potrivite</span></h2>${amb}
   <h2 class="zh">Redenumire: bestseller-urile vândute și în lanțuri <span>${RA.length} redenumite</span></h2>
-  <p class="note">Profilele de bază ale codurilor vândute la Hornbach și Brico Dépôt (legătura din centralizatorul de matrițe, verificată pe dimensiuni), ordonate după valoarea vânzărilor pe decoflair.ro și în lanțuri. Pe decoflairhub.ro primesc coduri total diferite, din seria 300, ca să nu poată fi comparate direct cu codurile din lanțuri. Producția rămâne pe codul NMC.</p>
+  <p class="note">Profilele de bază ale codurilor vândute la Hornbach și Brico Dépôt (legătura din centralizatorul de matrițe, verificată pe dimensiuni), ordonate după valoarea vânzărilor pe decoflair.ro și în lanțuri. Pe decoflairhub.ro primesc coduri total diferite, din seria 300, ca să nu poată fi comparate direct cu codurile din lanțuri. Producția rămâne pe codul NMC. Codurile DF deja stabilite în Decizia finală sau în Listarea manuală nu se schimbă; seria nouă se dă doar produselor fără cod stabilit.</p>${(COL.stabilit||[]).filter(k=>I[k]).length?`<p class="note">Vândute și în lanțuri, dar cu cod DF deja stabilit (rămân așa): ${(COL.stabilit||[]).filter(k=>I[k]).map(k=>`<b>${esc(FD()[k]?fdCode(I[k]):effCode(I[k]))}</b> (${esc(I[k].cod)})`).join(', ')}.</p>`:''}
   <div class="scroll"><table>${th}<tbody>${RA.map(rrow).join('')}</tbody></table></div>
   ${RR.length?`<details class="zl"><summary>Rezerve (${RR.length})</summary><div class="scroll"><table>${th}<tbody>${RR.map(rrow).join('')}</tbody></table></div></details>`:''}`;
   hydrate(box)}

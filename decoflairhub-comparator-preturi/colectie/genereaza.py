@@ -5,7 +5,8 @@
 
 (<decizie-finala.json> poate fi și colecția decizie-finala exportată din cont: {cod: {...}})
 
-1. Vedete, alese doar din Decizia finală: 6 ancadramente, 4 solbancuri, 2 cornișe, 1 colțar, 1 cheie de boltă.
+1. Vedete, alese doar din Decizia finală: 6 ancadramente + NA147 (impus), 4 solbancuri, 2 cornișe, 1 colțar, 1 cheie de boltă.
+   Codurile DF deja stabilite în Decizia finală / Listarea manuală nu se schimbă; redenumirea e doar pentru coduri noi.
    Regulile pentru ambient (toate verificate și în aplicație):
    - fiecare ancadrament are cel puțin 2 solbancuri și 1 cornișă potrivite;
    - fiecare solbanc se potrivește cu cel puțin 2 ancadramente;
@@ -41,7 +42,13 @@ D = json.load(open(C / 'data.json'))
 I = {x['k']: x for x in D['items']}
 BYC = {x['cod']: x for x in D['items']}
 FD = json.load(open(a.fd))
-FD = FD.get('fd', FD) if isinstance(FD.get('fd'), dict) else FD  # acceptă și date-interne/listare-din-cont.json
+SEED = FD if isinstance(FD.get('fd'), dict) else {'fd': FD}  # acceptă și date-interne/listare-din-cont.json
+FD = SEED['fd']
+# codurile DF deja stabilite (Decizia finală / Listarea manuală) NU se schimbă: redenumirea e doar pentru produsele fără cod stabilit
+STABILIT = set(FD) | set(SEED.get('ml') or {})
+# vedete impuse de voi (intră obligatoriu, peste numărul de bază)
+FIX = {'ancadrament': ['NA147']}
+NB = {'ancadrament': 6, 'solbanc': 4, 'cornișă': 2}
 MAT = json.load(open(HERE.parent / 'matrite' / 'sectiuni.json'))
 
 base = lambda c: re.sub(r'(\s*1[.,]25M?|C90|CFC|\.)$', '', c.strip().upper()).strip()
@@ -109,15 +116,18 @@ for ss in itertools.combinations(SOL, 4):
                 tare = sum(bool(set(fit_s(an, s)) & TARE) for s in fs) + sum(bool(set(fit_c(an, c)) & TARE) for c in fc)
                 el_ok.append((lg(an) + 0.6 * tare, an))
         el_ok.sort(reverse=True)
-        sel, vaz = [], set()
+        fix = [BYC[c]['k'] for c in FIX['ancadrament']]
+        if any(f not in [an for _, an in el_ok] for f in fix):
+            continue
+        sel, vaz = list(fix), {dims(I[f]) for f in fix}
         for sc, an in el_ok:
             dd = dims(I[an])
             if dd in vaz:
                 continue
             sel.append(an); vaz.add(dd)
-            if len(sel) == 6:
+            if len(sel) == NB['ancadrament'] + len(fix):
                 break
-        if len(sel) < 6:
+        if len(sel) < NB['ancadrament'] + len(fix):
             continue
         if any(sum(1 for an in sel if fit_s(an, s)) < 2 for s in ss):
             continue
@@ -159,7 +169,7 @@ FAM = {'Exterior · Ancadramente': ('A', 4), 'Exterior · Solbancuri': ('S', 3),
 ren = []
 for fam, (lit, n) in FAM.items():
     # întâi profilele cu vânzări reale în lanțuri, apoi cele care au doar cod de lanț în centralizator
-    L = sorted([c for c in CH if BYC[c]['fam'] == fam], key=lambda c: (-(totq(c) > q(c)), -tot(c)))
+    L = sorted([c for c in CH if BYC[c]['fam'] == fam and BYC[c]['k'] not in STABILIT], key=lambda c: (-(totq(c) > q(c)), -tot(c)))
     # aceeași secțiune (dimensiune) o singură dată: două profile 120 x 40 redenumite nu aduc nimic în plus
     ales, vaz = [], set()
     for c in L:
@@ -178,10 +188,12 @@ for fam, (lit, n) in FAM.items():
             motiv = f'aceeași secțiune {d0[0]:g} × {d0[1]:g} ca {twin}' if twin and d0 else ('fără vânzări în lanț' if totq(c) <= q(c) else f'după primele {n}')
             ren.append({'k': BYC[c]['k'], 'cod': c, 'nou': '', 'lant': CH[c], 'rang': L.index(c) + 1, 'din': len(L), 'rezerva': 1, 'vl': int(totq(c) > q(c)), 'motiv': motiv})
 
-out = {'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
+STAB = sorted(c for c in CH if BYC[c]['k'] in STABILIT)  # bestseller-uri din lanțuri care au deja cod DF stabilit
+out = {'stabilit': [BYC[c]['k'] for c in STAB], 'n': {r: sum(1 for v in ved if v['rol'] == r) for r in ['ancadrament', 'solbanc', 'cornișă', 'colțar', 'cheie de boltă']}, 'fix': [BYC[c]['k'] for c in FIX['ancadrament']], 'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
        'reguli': {'s': [1, 1.6, 70, 15, 75], 'c': [1.2, 2.2, 20]}, 'elemente': EL}
 (C / 'colectie.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print('vedete:', ', '.join(f"{v['cod']} ({v['rol']})" for v in ved))
+print('cu cod DF deja stabilit (neschimbat):', ', '.join(STAB))
 print('redenumite:', ', '.join(f"{r['cod']}→{r['nou']}" for r in ren if r['nou']))
 if a.vanzari:
     intern = {r['cod']: {'own': int(q(r['cod'])), 'lant': int(totq(r['cod']) - q(r['cod'])), 'lei': int(tot(r['cod']))} for r in ren}
