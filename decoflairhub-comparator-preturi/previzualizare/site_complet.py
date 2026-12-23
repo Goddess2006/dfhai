@@ -136,7 +136,12 @@ def our_products(site, dump_items, packs, new_photos):
             save_image(f.read_bytes(), B.OUT / rel)
             photos.append(rel)
             labels.append(STUDIO_LABELS.get(f.stem.split("-", 1)[-1]) or B.PHOTO_LABELS[photo_type(f)])
-        for f, t in ([] if photos else x["img"][:MAXIMG]):
+        originals = x["img"][:MAXIMG] if not photos else []
+        if typed and len(photos) < MAXIMG and B.PHOTO_LABELS["sectiune"] not in labels:
+            originals = [(f, t) for f, t in x["img"] if t == "sectiune"]
+        for f, t in originals:
+            if len(photos) >= MAXIMG:
+                break
             uri = packs.get(f)
             local = image_roots["exterior" if x["zona"] == "ext" else "interior"] / f
             if not local.is_file() and not uri:
