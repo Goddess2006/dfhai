@@ -45,7 +45,7 @@ FD = json.load(open(a.fd))
 SEED = FD if isinstance(FD.get('fd'), dict) else {'fd': FD}  # acceptă și date-interne/listare-din-cont.json
 FD = SEED['fd']
 # codurile DF deja stabilite (Decizia finală / Listarea manuală) NU se schimbă: redenumirea e doar pentru produsele fără cod stabilit
-STABILIT = set(FD) | set(SEED.get('ml') or {})
+STABILIT = {k for k, v in FD.items() if (v or {}).get('src') != 'colectie'} | set(SEED.get('ml') or {})  # cele scrise de colecție nu blochează redenumirea
 # vedete impuse de voi (intră obligatoriu, peste numărul de bază)
 FIX = {'ancadrament': ['NA147']}
 NB = {'ancadrament': 6, 'solbanc': 4, 'cornișă': 2}
@@ -266,7 +266,7 @@ SIM.update({BYC[r['cod']]['k']: comps(r['cod'])[:4] for r in ren if r.get('nou')
 SIM = {k: v for k, v in SIM.items() if v}
 STAB = sorted(c for c in CH if BYC[c]['k'] in STABILIT)  # bestseller-uri din lanțuri care au deja cod DF stabilit
 out = {'pret': PRET, 'sim': SIM, 'surse': {'Dedeman': 'dedeman.ro (comparatorul de prețuri)', 'Freshouse': f"freshouse.ro, {SRC['freshouse']['data']}"}, 'stabilit': [BYC[c]['k'] for c in STAB], 'n': {r: sum(1 for v in ved if v['rol'] == r) for r in ['ancadrament', 'solbanc', 'cornișă', 'colțar', 'cheie de boltă']}, 'fix': [BYC[c]['k'] for c in FIX['ancadrament']], 'ved': ved, 'amb': amb, 'ren': ren, 'el': NUME_EL,
-       'reguli': {'s': [1, 1.6, 70, 15, 75], 'c': [1.2, 2.2, 20]}, 'elemente': EL}
+       'reguli': {'s': [1, 1.6, 70, 15, 75], 'c': [1.2, 2.2, 20]}, 'elemente': {**{c: v for c, v in json.load(open(HERE / 'elemente-redenumite.json')).items() if c != '_'}, **EL}}
 (C / 'colectie.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print('vedete:', ', '.join(f"{v['cod']} ({v['rol']})" for v in ved))
 print('cu cod DF deja stabilit (neschimbat):', ', '.join(STAB))
