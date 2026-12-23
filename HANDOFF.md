@@ -3,6 +3,9 @@
 Ultima actualizare: 2026-12-22
 Agent: Codex
 
+## Grile magazin online — Codex, 2026-12-23
+`Grile-discount-transport.xlsx` conține discounturile pentru profile de exterior și DecorPro la 5,50 RON/EUR, transportul și deciziile comerciale rămase. Pragurile continue sunt propuneri. La 19.250 RON sursa indică două procente.
+
 ## Deco&Flair Hub — imagini de catalog DFA144 — Codex, 2026-12-22
 DFA144 este codul Deco&Flair pentru referința NA144. Setul de trei JPEG-uri de 1200 × 1200 px pornește din atașamentele utilizatorului și urmează setul inițial NA147 cu ImageGen: finisaj nisipiu, tâmplărie antracit, fațadă fildeș și umbre moi de frunze. Include produsul pe alb, detaliul de montaj și întreaga fereastră cu solbanc pe fațadă deschisă. Fișierele și prompturile sunt în `decoflairhub-test-nisipiu/NA144/`. Generatorul de catalog le găsește după codul sursă, iar ZIP-ul folosește DFA144. Revizia vizuală urmărește curbura lată, canelura exterioară îngustă și muchia interioară dreaptă. Nuanța este orientativă. Consultarea Claude Code a fost încercată la concept și revizie, cu OAuth expirat. În demo-ul privat, fotografia pe alb apare prima în catalog, în categoria Ancadramente ferestre și pe fișa `/produse/ancadrament-decorativ-fereastra-na141-100x55x2000/`. Verificate în Chromium la 390 și 1440 px, inclusiv galeria.
 
