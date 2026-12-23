@@ -71,7 +71,23 @@ NM_REL = [
     ('ST2', 'ST4', 'Variantă mai amplă', 'Același design ca ST2, la scară mai mare, pentru un efect mai puternic.'),
 ]
 PILASTRU = [('PB1', 'PP1', 'PC1'), ('PB2', 'PP2', 'PC2')]
-GAME = [('FD7', 'FD11', 'FD15', 'FD20'), ('FL1', 'FL2', 'FL17')]
+# Familii: același design în mărimi diferite, plus variantele lor (FLEX, S, finisată F, BLACK).
+# Surse: decizia Deco&Flair (FL1/FL2/FL14/FL17, FB1/FB2, Z13/Z1360), descrierile Noël & Marquet (FD7/11/15/20, ST2/3/4),
+# secțiunile comparate (A1/A2/A3, NE1/NE2/NE4, IL6/IL8, IL7/IL9, FD2/FD2S).
+FAMILII = [
+    ['FL1', 'FL2', 'FL14', 'FL17'],
+    ['FB1', 'FB2'],
+    ['Z13', 'Z1360'],
+    ['FD7', 'FD11', 'FD15', 'FD20', 'FD7S', 'FD15S', 'FD20S'],
+    ['FD2', 'FD2S'],
+    ['ST2', 'ST3', 'ST4'],
+    ['A1', 'A2', 'A3'],
+    ['NE1', 'NE2', 'NE4'],
+    ['IL6', 'IL8'],
+    ['IL7', 'IL9'],
+    ['FT1'], ['FT2'], ['IL10'], ['IL11'], ['IL12'],
+]
+GAME = []
 for b, p, c in PILASTRU:
     for x in (b, p, c):
         for y in (b, p, c):
@@ -82,6 +98,48 @@ for g in GAME:
         for y in g:
             if x != y:
                 NM_REL.append((x, y, 'Produs similar', f'Același design în altă dimensiune ({", ".join(g)}), pentru tot spațiul (Noël & Marquet).'))
+
+def familii(mod, dims):
+    """(de la, recomandă, motiv) pentru fiecare pereche din aceeași familie; FLEX, F și BLACK intră în familie"""
+    out, lab = [], {}
+    for f in FAMILII:
+        mem = []
+        for b in f:
+            for v in (b, b + ' FLEX', b + 'F', b + ' BLACK'):
+                m = mod(v)
+                if m and m not in mem:
+                    mem.append(m)
+        if len(mem) < 2:
+            continue
+        nume = ' · '.join(mem)
+        for m in mem:
+            lab[m] = nume
+        for a in mem:
+            for b in mem:
+                if a == b:
+                    continue
+                baza = lambda x: re.sub(r'(\s*FLEX|\s*BLACK|F)$', '', x) if x not in f else x
+                da, db = dims(a) or dims(baza(a)), dims(b) or dims(baza(b))
+                if re.search(r'FLEX$', b) and not re.search(r'FLEX$', a) and N(b[:-4]) == N(a):
+                    continue  # varianta flexibilă a aceluiași produs are tipul ei
+                if re.search(r'FLEX$', a) and N(a[:-4]) == N(b):
+                    continue
+                if 'FLEX' in b.upper():
+                    cum = 'varianta flexibilă, pentru porțiunile curbe'
+                elif b.endswith('F') and N(b[:-1]) in map(N, mem):
+                    cum = 'varianta finisată, gata vopsită'
+                elif 'BLACK' in b.upper():
+                    cum = 'varianta neagră'
+                elif baza(a) == b:
+                    cum = 'varianta de bază (albă, de vopsit), aceeași mărime'
+                elif N(b) == N(a) + 'S' or N(b) + 'S' == N(a):
+                    cum = 'varianta S a aceluiași design, aceeași mărime'
+                elif da and db and db != da:
+                    cum = f'același design, {"mai mare" if db > da else "mai mic"} ({db} mm față de {da} mm)'
+                else:
+                    cum = 'același design în altă mărime'
+                out.append((a, b, f'Aceeași familie ({nume}): {b} este {cum}.'))
+    return out, lab
 
 PROFILE = {'Cornișe decorative', 'Chenare de perete', 'Plinte', 'Profile pentru bandă LED', 'Plinte de renovare', 'Plinte finisate',
            'Profile de finisare', 'Profile în L', 'Ancadramente de uși', 'Protecții de colț', 'Profile negre', 'Plinte flexibile'}
@@ -108,6 +166,7 @@ def randuri(wb, data_json, nm_csv):
     desc = {m: NM[info[m][3]]['Product description'] for m in info if info[m][3] in NM}
     D = json.load(open(data_json))
     rows, lipsa = [], []
+    FAM = {}
     def add(a, b, tip, motiv, mesaj=''):
         ma, mb = mod(a), mod(b)
         if ma and mb and ma != mb:
@@ -116,6 +175,19 @@ def randuri(wb, data_json, nm_csv):
             lipsa.append((ma or a, mb or b, tip, motiv, mesaj, '; '.join(f'{z} lipsește din Catalog' for z, m in ((a, ma), (b, mb)) if not m)))
     for r in NM_REL:
         add(*r)
+    DIM = {}
+    for it in D['items']:
+        mm = [float(x) for x in re.findall(r'[\d.]+', it.get('dim') or '')[:2]]
+        if mm and mod(it['cod']):
+            DIM.setdefault(mod(it['cod']), int(max(mm)))
+    def dims(m):
+        if m in DIM:
+            return DIM[m]
+        x = re.findall(r'(\d+)\s*[xX×]\s*(\d+)', str(info.get(m, ('',))[0]))
+        return int(max(map(int, x[0]))) if x else None
+    fr, FAM = familii(mod, dims)
+    for a, b, mo in fr:
+        add(a, b, 'Aceeași familie', mo)
     # variantele FLEX
     for m, (nume, zona, cat, ref) in info.items():
         mm = re.match(r'^(.*?)\s*FLEX$', str(m), re.I)
@@ -168,11 +240,11 @@ def randuri(wb, data_json, nm_csv):
                     'Fierăstrău NOMASTYL, pentru tăierea curată a cornișelor NOMASTYL.' if nomastyl else 'Fierăstrău pentru HDPS și PU, lama de 55 cm, pentru tăierea curată a profilelor.')
                 add(m, 'AD MITRE BOX', 'Unealtă de montaj', 'Cutie de tăiere pentru îmbinările la 45° de la colțuri.')
     # o singură asociere pe pereche (de la, recomandă): tipul cel mai precis câștigă
-    PR = ['Profil necesar', 'Accesoriu compatibil', 'Variantă flexibilă', 'Material de montaj', 'Unealtă de montaj', 'Variantă mai amplă', 'Potrivire estetică', 'Produs similar']
+    PR = ['Profil necesar', 'Accesoriu compatibil', 'Variantă flexibilă', 'Aceeași familie', 'Material de montaj', 'Unealtă de montaj', 'Variantă mai amplă', 'Potrivire estetică', 'Produs similar']
     best = {}
     for r in rows:
         k = r[:2]
         if k not in best or PR.index(r[2]) < PR.index(best[k][2]) or (r[2] == best[k][2] and 'Noël' in r[3] and 'Noël' not in best[k][3]):
             best[k] = r
     rows = [r for r in rows if best[r[:2]] is r]
-    return rows, lipsa, info
+    return rows, lipsa, info, FAM
