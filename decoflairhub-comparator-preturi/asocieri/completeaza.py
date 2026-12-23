@@ -27,6 +27,7 @@ TIPURI_NOI = [('Unealtă de montaj', 'Unealtă pentru tăierea sau montajul prof
               ('Variantă mai amplă', 'Același stil, profil puțin mai lat și mai bogat, pentru o fațadă mai bogată.'),
               ('Aceeași colecție', 'Piese din aceeași colecție decoflairhub (aceeași familie de formă a secțiunii), care se potrivesc vizual.'),
               ('Produs similar', 'Alternativă cu stil și utilizare apropiate, sau același design în altă dimensiune.'),
+              ('Aceeași familie', 'Același design în mărimi diferite (și variantele FLEX, finisate sau negre ale lor): clientul alege mărimea potrivită camerei și păstrează stilul.'),
               ('Variantă flexibilă', 'Varianta flexibilă a profilului, pentru pereți curbați; se folosește împreună cu profilul rigid.')]
 MONTAJ = {  # rol: (tip, motiv, mesaj dacă lipsește)
     'fix': ('Material de montaj', 'Adeziv de lipire a profilului pe fațadă. Se aplică pe suport curat, uscat și portant.',
@@ -107,13 +108,14 @@ for g in R['fam']:
 rows_int = []
 if INT:
     import interior
-    ri, li, info = interior.randuri(wb, INT[0], INT[1])
+    ri, li, info, fam = interior.randuri(wb, INT[0], INT[1])
     for r in ri:
         k = r[:3]
         if k not in seen:
             seen.add(k); rows.append(list(r)); rows_int.append(r)
     lipsa += [list(r) for r in li]
     json.dump({'r': [{'de': a, 'rec': b, 'tip': t, 'motiv': mo, 'mesaj': ms} for a, b, t, mo, ms in ri],  # și cele care erau deja în foaie (exemplele)
+               'fam': fam,
                'cat': {m: {'n': v[0], 'z': v[1], 'c': v[2], 'ref': v[3]} for m, v in info.items()},
                'lipsa': [{'de': r[0], 'rec': r[1], 'tip': r[2], 'motiv': r[3], 'nota': r[5]} for r in li]},
               open(INT[2], 'w'), ensure_ascii=False)
