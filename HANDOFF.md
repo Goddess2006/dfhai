@@ -1,7 +1,12 @@
 # Handoff
 
-Ultima actualizare: 2026-12-22
-Agent: Codex
+Ultima actualizare: 2026-12-24
+Agent: Claude Code
+
+## Fișe tehnice NOËL & MARQUET FLEX în română — Claude Code, 2026-12-24
+`decoflairhub-fise-tehnice/`: manualul de montaj (cap. 6, 2 pagini) și fișa tehnică ARSTYL® FLEX / WALLSTYL® FLEX (3 pagini), refăcute în română în formatul original, cu Deco&Flair Hub ca distribuitor. PDF-urile și previzualizările sunt în `livrare/`. Cele 48 de raze minime au fost comparate automat cu originalele și coincid. Neîncărcate încă în magazin.
+
+**PENTRU CODEX, revizie:** Codex nu a fost disponibil în sesiunea cloud. Verifică în `livrare/` terminologia de montaj (mai ales „Suprafețe de montaj” și „Îmbinări cap la cap și la colț”), lizibilitatea pe mobil și dimensiunea siglei. Textele se modifică în `build.cjs`. Diferențele găsite în originale sunt în `README.md`. Pentru alte fișe NMC, continuă aceeași serie.
 
 ## Grile magazin online — Codex, 2026-12-23
 `Grile-discount-transport.xlsx` conține discounturile pentru profile de exterior și DecorPro la 5,50 RON/EUR, transportul și deciziile comerciale rămase. Pragurile continue sunt propuneri. La 19.250 RON sursa indică două procente.
