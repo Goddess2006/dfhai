@@ -9,7 +9,7 @@ Catalogul din `decoflairhub-catalog-produse/` folosește acum sigla nouă de pe 
 - Ediția completă este sursa. `build.py` extrage din ea volumele Interior și Exterior, care păstrează paginile 03–70 și 71–104, și 14 ghiduri în `livrare/ghiduri/`, fiecare cu copertă și pagină finală cu QR.
 - `scripts/reels.py` generează 4 reels de 17 s, 1080 × 1920, în `livrare/reels/`: detalii de interior, compoziția chenarelor, fațada și răsfoirea catalogului. Sunt fără sunet.
 
-Revizie de paletă: imaginile saturate au fost înlocuite cu ambianțe pale, crem, gri și salvie. Au ieșit camera teracota/roz de pe copertă, pereții roz și mov de la pilaștri, albastrul intens de la chenare, roșul, oranjul și vânătul din galerii și fațadele teracota și piersică. Reels-urile nu mai au numerotare.
+Revizie de paletă: imaginile saturate au fost înlocuite cu ambianțe pale, crem, gri și salvie. Au ieșit camera teracota/roz de pe copertă, pereții roz și mov de la pilaștri, albastrul intens de la chenare, roșul, oranjul și vânătul din galerii și fațadele teracota și piersică. Reels-urile nu mai au numerotare. Variantele `*-print.pdf` au bleed de 3 mm, semne de tăiere și TrimBox/BleedBox, pe o coală de 236 × 323 mm cu formatul finit A4.
 
 **PENTRU CODEX:** verifică textele reels-urilor pe telefon (zona sigură din Instagram/TikTok) și alege muzica la publicare.
 

@@ -482,6 +482,61 @@ def ed_page(n_int, n_ext, n_int_p, n_ext_p, img_i, img_e):
 
 # ── Document ─────────────────────────────────────────────────────────────────
 
+# ---------- tipar: bleed 3 mm și semne de tăiere ----------
+BLEED, SLUG = 3, 13  # mm: bleed în jurul formatului finit; câmp alb pentru semnele de tăiere
+TRIM_W, TRIM_H = 210, 297
+SHEET_W, SHEET_H = TRIM_W + 2 * SLUG, TRIM_H + 2 * SLUG
+
+PRINT_CSS = f"""
+@page{{size:{SHEET_W}mm {SHEET_H}mm;margin:0}}
+body{{background:#fff}}
+.sheet{{position:relative;width:{SHEET_W}mm;height:{SHEET_H}mm;overflow:hidden;background:#fff;break-after:page;page-break-after:always}}
+.sheet .page{{position:absolute;left:{SLUG}mm;top:{SLUG}mm;margin:0;box-shadow:none;overflow:visible;break-after:auto;page-break-after:auto}}
+.bleedbox{{position:absolute;left:{SLUG - BLEED}mm;top:{SLUG - BLEED}mm;width:{TRIM_W + 2 * BLEED}mm;height:{TRIM_H + 2 * BLEED}mm;background:var(--paper)}}
+.sheet .bleed{{left:-{BLEED}mm;top:-{BLEED}mm;width:calc(100% + {2 * BLEED}mm);height:calc(100% + {2 * BLEED}mm)}}
+.sheet .cover-shade,.sheet .op-shade,.sheet .back-shade{{inset:-{BLEED}mm}}
+.sheet .gc-a{{top:-{BLEED}mm;left:-{BLEED}mm;right:-{BLEED}mm;height:{118 + BLEED}mm}}
+.sheet .gc-b{{bottom:-{BLEED}mm;left:-{BLEED}mm;right:-{BLEED}mm;height:{118 + BLEED}mm}}
+.sheet .gc-band{{left:-{BLEED}mm;right:-{BLEED}mm;padding:0 {16 + BLEED}mm}}
+.sheet .w-img img{{position:absolute;left:-{BLEED}mm;top:-{BLEED}mm;width:calc(100% + {BLEED}mm);height:calc(100% + {2 * BLEED}mm)}}
+.cm{{position:absolute;background:#000}}
+.cm.h{{height:.09mm;width:8mm}}.cm.v{{width:.09mm;height:8mm}}
+"""
+
+
+def crop_marks():
+    o, L = BLEED + 1, 8  # semnele încep la 1 mm în afara bleed-ului
+    x0, x1, y0, y1 = SLUG, SLUG + TRIM_W, SLUG, SLUG + TRIM_H
+    m = []
+    for x, sx in ((x0, -1), (x1, 1)):
+        for y, sy in ((y0, -1), (y1, 1)):
+            hx = x - o - L if sx < 0 else x + o
+            vy = y - o - L if sy < 0 else y + o
+            m.append(f'<i class="cm h" style="left:{hx}mm;top:{y}mm"></i>')
+            m.append(f'<i class="cm v" style="left:{x}mm;top:{vy}mm"></i>')
+    return "".join(m)
+
+
+def sheet(page):
+    return f'<div class="sheet"><div class="bleedbox"></div>{page}{crop_marks()}</div>'
+
+
+def set_print_boxes(pdf):
+    """TrimBox (A4) și BleedBox (+3 mm) pe fiecare pagină, pentru tipografie."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import RectangleObject
+    pt = 72 / 25.4
+    R = PdfReader(str(pdf))
+    w = PdfWriter(clone_from=R)
+    trim = RectangleObject([SLUG * pt, SLUG * pt, (SLUG + TRIM_W) * pt, (SLUG + TRIM_H) * pt])
+    bleed = RectangleObject([(SLUG - BLEED) * pt, (SLUG - BLEED) * pt, (SLUG + TRIM_W + BLEED) * pt, (SLUG + TRIM_H + BLEED) * pt])
+    for p in w.pages:
+        p.trimbox = trim
+        p.bleedbox = bleed
+    with open(pdf, "wb") as fh:
+        w.write(fh)
+
+
 def document(title, pages, css):
     return (f'<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>{E(title)}</title>'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -591,7 +646,11 @@ def main():
         pages = [general_cover(IM, logo),
                  ed_page(0, 0, 3, 3 + len(vi.pages), vi.amb(C.INTERIOR["coperta"], half=True),
                          ve.amb(C.EXTERIOR["coperta"], half=True))] + vi.pages + ve.pages
-        (out / "complet.html").write_text(document("Deco&Flair Hub · Catalog de produse 2027", pages, css))
+        if q == "print":
+            (out / "complet.html").write_text(document("Deco&Flair Hub · Catalog de produse 2027",
+                                                       [sheet(p) for p in pages], css + PRINT_CSS))
+        else:
+            (out / "complet.html").write_text(document("Deco&Flair Hub · Catalog de produse 2027", pages, css))
         # Ghiduri: câte un capitol, cu copertă și pagină finală proprii.
         gp, guides = [], []
         for vol, off in ((vi, 2), (ve, 2 + len(vi.pages))):
@@ -610,6 +669,8 @@ def main():
         if q == "digital":
             jobs.append({"html": str(out / "ghiduri.html"), "pdf": str(gpdf)})
         render_pdf(jobs)
+        if q == "print":
+            set_print_boxes(cpdf)
         print(f"  {cpdf.relative_to(HERE)}: {cpdf.stat().st_size / 1e6:.1f} MB")
         split_pdfs(cpdf, len(vi.pages), gpdf, guides, suf, only_volumes=(q != "digital"))
 

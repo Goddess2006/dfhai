@@ -13,7 +13,7 @@ Paleta imaginilor este pală: crem, gri cald, salvie și albastru deschis, făr�
 | `livrare/DecoFlairHub-Catalog-Exterior-2027.pdf` | 34 (p. 71–104) | clienți de fațade |
 | `livrare/ghiduri/Ghid-NN-*.pdf` | 5–17 | un capitol, cu copertă proprie și pagină finală cu QR |
 | `livrare/reels/Reel-0N-*.mp4` | 17 s | 1080 × 1920, 30 fps, fără sunet, cu copertă JPG |
-| `livrare/*-print.pdf` | aceleași | tipografie: imagini la rezoluție mare (nu se comit, se generează) |
+| `livrare/*-print.pdf` | aceleași | tipografie: imagini la rezoluție mare, bleed 3 mm, semne de tăiere, TrimBox/BleedBox setate; coala 236 × 323 mm (nu se comit, se generează) |
 
 Format A4 portret, fonturi încorporate (TrueType), fără prețuri și fără date de contact în afară de site. Ultima pagină are un cod QR spre decoflairhub.ro.
 
