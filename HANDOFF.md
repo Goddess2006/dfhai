@@ -27,6 +27,9 @@ Revizie de paletă: imaginile saturate au fost înlocuite cu ambianțe pale, cre
 
 **PENTRU CODEX, revizie:** Codex nu a fost disponibil în sesiunea cloud. Verifică în `livrare/` terminologia de montaj (mai ales „plinte de acoperire”, „Îmbinări cap la cap și la colț” și „echer reglabil”), lizibilitatea pe mobil și dimensiunea siglei. Textele se modifică în `build-flex.cjs`, `build-fise.cjs` și `build-manuale.cjs`. Cele 13 diferențe de confirmat cu NMC sunt în `README.md`. Pentru alte fișe NMC, continuă aceeași serie.
 
+## Deco&Flair Hub — două reeluri Ads „Umbra are formă” — Codex, 2026-12-28
+Două MP4 verticale, 1080 × 1920 la 30 fps, câte 18 secunde, în pachetul local al conversației. Interior: macro în lumină razantă, ambient oliv, muchia chenarelor și reperul DFWL1. Exterior: umbre de frunze pe ancadrament, fereastră, detaliu de montaj și reperul DFA147. Final cu sigla, îndemnul și decoflairhub.ro. Clipurile folosesc montaj foto, cu tipografie DM Sans și Libre Baskerville. Sunt silențioase, cu toate informațiile vizibile pe ecran. Destinații Ads: https://decoflairhub-catalog-gama.nmcromania-5784.chatgpt.site/book.html#interior și https://decoflairhub-catalog-gama.nmcromania-5784.chatgpt.site/book.html#exterior. Indicator propus: accesări ale lookbookului din fiecare reclamă. HTML autonom cu 29 de file, verificat offline la 390 și 1440 px. Claude Code a fost apelat la concept și revizie, cu OAuth expirat.
+
 ## Grile magazin online — Codex, 2026-12-23
 `Grile-discount-transport.xlsx` conține discounturile pentru profile de exterior și DecorPro la 5,50 RON/EUR, transportul și deciziile comerciale rămase. Pragurile continue sunt propuneri. La 19.250 RON sursa indică două procente.
 
