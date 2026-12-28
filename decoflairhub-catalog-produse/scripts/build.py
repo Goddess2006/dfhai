@@ -305,7 +305,7 @@ class Vol:
         figs = []
         for i, k in enumerate(keys[:3]):
             figs.append(f'<figure class="g{i}"><img src="{self.amb(k, half=i > 0)}" alt=""><figcaption>{self.cap(k)}</figcaption></figure>')
-        self.add(f'<div class="gallery">{"".join(figs)}</div>', "plain")
+        self.add(f'<div class="gallery{" two" if len(figs) == 2 else ""}">{"".join(figs)}</div>', "plain")
 
     # fișe produs
     def card(self, p, big=False):
@@ -461,7 +461,7 @@ def build_volume(cfg, P, IM, logo, qr, start=1, complet=False, ch0=1):
 
 
 def general_cover(IM, logo):
-    a = IM.ambient(amb_src("3053297-1"), "3053297-1", half=True)
+    a = IM.ambient(amb_src("3038575-2"), "3038575-2", half=True)
     b = IM.ambient(amb_src("bib:11-vila-clasica"), "bib-11-vila-clasica", half=True)
     return (f'<section class="page gcover"><div class="gc-a"><img src="{a}" alt=""></div><div class="gc-b"><img src="{b}" alt=""></div>'
             f'<div class="gc-band"><div class="gc-logo">{brand()}</div>'

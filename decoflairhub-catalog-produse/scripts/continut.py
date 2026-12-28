@@ -39,7 +39,7 @@ INTERIOR = {
             "categorii": ["Cornișe decorative"],
             "grupare": ("dim0", [(60, "Discrete", "până la 60 mm"), (110, "Medii", "61–110 mm"),
                                  (9999, "Ample", "peste 110 mm")]),
-            "deschidere": "3000624-2", "intro_img": "3000638-7",
+            "deschidere": "3000624-2", "intro_img": "3003719-1",
             "intro": [
                 "Cornișa închide compoziția unei camere. Ascunde îmbinarea dintre perete și tavan, "
                 "adaugă umbră și dă încăperii o proporție mai înaltă sau mai largă, după profil.",
@@ -51,7 +51,7 @@ INTERIOR = {
                 ("Tavan 2,60–3,00 m", "profile de 80–120 mm"),
                 ("Tavan peste 3,00 m", "profile de la 120 mm"),
             ]),
-            "galerii": [["3000634-2", "3000638-9", "3038579-3"], ["3000633-3", "3000609-1", "3000638-5"],
+            "galerii": [["3000634-2", "3000638-9", "3038579-3"], ["3000633-3", "3000633-2", "3000638-5"],
                         ["3041264-4", "3000307-2", "3003163-1"]],
         },
         {
@@ -69,14 +69,14 @@ INTERIOR = {
                 ("Banda LED", "se așază în canalul profilului, fixată cu clipsuri"),
                 ("Temperatura de culoare", "2700–3000 K pentru spațiile de locuit"),
             ]),
-            "galerii": [["3042071-3", "3038574-4", "3041264-5"]],
+            "galerii": [["3042071-3", "3038574-4", "3038574-7"]],
         },
         {
             "id": "chenare", "titlu": "Chenare de perete", "scurt": "Ritm, proporție și umbră",
             "categorii": ["Chenare de perete"],
             "grupare": ("dim0", [(30, "Fine", "până la 30 mm"), (60, "Medii", "31–60 mm"),
                                  (9999, "Ample", "peste 60 mm")]),
-            "deschidere": "3004385-37", "intro_img": "3004386-16",
+            "deschidere": "3004385-18", "intro_img": "3004386-16",
             "intro": [
                 "Chenarele împart peretele în câmpuri și îi dau proporție. Un singur profil, repetat cu "
                 "spații egale, transformă un perete plat într-o boiserie.",
@@ -91,13 +91,13 @@ INTERIOR = {
             ]),
             "nota": "Compoziția potrivită pentru peretele tău o calculezi în configuratorul de chenare "
                     "de pe decoflairhub.ro.",
-            "galerii": [["3004385-12", "3004385-22", "3038496-3"], ["3004385-28", "3002454-4", "3000301-9"]],
+            "galerii": [["3004385-12", "3004385-22", "3004385-40"], ["3004385-28", "3004386-13", "3000615-22"]],
         },
         {
             "id": "panouri", "titlu": "Panouri de perete", "scurt": "Textură pe toată suprafața",
             "categorii": ["Panouri de perete", "Plăci decorative", "Lambriuri"],
             "grupare": ("cat", None),
-            "deschidere": "3055877-2", "intro_img": "3057479-4",
+            "deschidere": "3025673-6", "intro_img": "3012866-8",
             "intro": [
                 "Panourile de perete aduc relief pe suprafețe mari: caneluri verticale, geometrii "
                 "tridimensionale sau lambriu clasic. Lumina laterală le pune în valoare umbrele.",
@@ -109,7 +109,7 @@ INTERIOR = {
                 ("Geometrii 3D", "pereți de accent, holuri, recepții"),
                 ("Lambriu", "jumătatea de jos a peretelui, cu brâu"),
             ]),
-            "galerii": [["3057669-3", "3044537-5", "3055876-6"], ["3050655-2", "3057684-2", "3050634-2"]],
+            "galerii": [["3025673-11", "3055876-1", "3055876-6"], ["3050655-2", "3057684-2", "3050634-2"]],
         },
         {
             "id": "plinte", "titlu": "Plinte și profile de finisare", "scurt": "Baza unui interior bine făcut",
@@ -129,7 +129,7 @@ INTERIOR = {
                 ("Tavan 2,60–3,00 m", "plinte de 100–150 mm"),
                 ("Tavan peste 3,00 m", "plinte de la 150 mm"),
             ]),
-            "galerii": [["3027235-3", "3012613-8", "3015801-3"]],
+            "galerii": [["3027236-1", "3012613-8", "3000441-3"]],
         },
         {
             "id": "rozete", "titlu": "Rozete de tavan", "scurt": "Centrul camerei",
@@ -152,7 +152,7 @@ INTERIOR = {
             "id": "pilastri", "titlu": "Pilaștri și ancadramente", "scurt": "Verticalitate și cadru",
             "categorii": ["Pilaștri de interior", "Ancadramente de uși"],
             "grupare": ("cat", None),
-            "deschidere": "3000725-2", "intro_img": "3038551-2",
+            "deschidere": "3038551-1", "intro_img": "3038552-3",
             "intro": [
                 "Pilaștrii și ancadramentele dau ușilor și golurilor greutate arhitecturală. "
                 "Încadrează o trecere, marchează o nișă sau ritmează un perete lung.",
@@ -242,7 +242,7 @@ EXTERIOR = {
                 ("Fereastră mare sau fațadă înaltă", "de la 130 mm"),
                 ("Combinare", "solbanc dedesubt, cheie de boltă la mijloc"),
             ]),
-            "galerii": [["fat:01-casa-terracota-ancadramente-brau", "fat:05-casa-albastra-ancadramente-cornisa",
+            "galerii": [["fat:03-casa-bej-coltare-bosaje-ancadramente", "fat:05-casa-albastra-ancadramente-cornisa",
                          "fat:07-casa-alba-ancadramente-portic"]],
         },
         {
@@ -267,8 +267,7 @@ EXTERIOR = {
                 "Pe case cu un singur nivel, o cornișă amplă dă prestanță. Pe clădiri cu etaj, brâul "
                 "dintre niveluri împarte înălțimea și reduce senzația de masivitate.",
             ],
-            "galerii": [["fat:02-casa-crem-ancadramente-gri-portic", "fat:09-casa-verde-salvie-ancadramente-brau",
-                         "fat:10-casa-piersica-ancadramente-cornisa-pilastri"]],
+            "galerii": [["fat:02-casa-crem-ancadramente-gri-portic", "fat:09-casa-verde-salvie-ancadramente-brau"]],
         },
         {
             "id": "pilastri-ext", "titlu": "Pilaștri, coloane și colțare", "scurt": "Structură și volum",

@@ -318,13 +318,13 @@ def reel1():
                            zoom=(1.08, 1.0), y=1200))
     items = [("3000624-2", "01", "Cornișe decorative", "Linia dintre perete și tavan"),
              ("3050633-5", "02", "Lumină indirectă", "Profile pentru bandă LED"),
-             ("3004385-37", "03", "Chenare de perete", "Ritm, proporție și umbră"),
-             ("3055877-2", "04", "Panouri de perete", "Textură pe toată suprafața"),
+             ("3004385-18", "03", "Chenare de perete", "Ritm, proporție și umbră"),
+             ("3025673-6", "04", "Panouri de perete", "Textură pe toată suprafața"),
              ("3000556-2", "05", "Rozete de tavan", "Centrul camerei")]
     for i, (k, n, t_, s) in enumerate(items):
         pan = (0.3, 0.5, 0.7, 0.5) if i % 2 == 0 else (0.6, 0.4, 0.4, 0.6)
         r.add(2.6, photo_scene(k, [(t_, font("Light", 86), None, 18, 0.06), (s, font("Light", 40), (235, 228, 214), 0, 0.14)],
-                               pan=pan, y=1360, num=n))
+                               pan=pan, y=1360))
     r.add(4.0, end_card("Toate profilele, într-un singur catalog", "Interior · Exterior · 14 ghiduri de alegere și montaj"))
     return r
 
@@ -358,7 +358,7 @@ def reel3():
     for i, (k, t_, s) in enumerate(items):
         pan = (0.35, 0.5, 0.65, 0.5) if i % 2 == 0 else (0.6, 0.5, 0.4, 0.5)
         r.add(2.6, photo_scene(k, [(t_, font("Light", 86), None, 18, 0.06), (s, font("Light", 40), (235, 228, 214), 0, 0.14)],
-                               pan=pan, y=1360, num=f"{i + 9:02d}"))
+                               pan=pan, y=1360))
     r.add(2.6, photo_scene("bib:12-casa-contemporana", [kicker("Sistemul ADRo"), ("Ușoare, rezistente, gata de finisat", font("Light", 80), None, 0, 0.08)],
                            zoom=(1.08, 1.0), y=1300))
     r.add(4.0, end_card("Volumul Exterior", "Ancadramente, solbancuri, cornișe, pilaștri și montaj."))
@@ -418,9 +418,6 @@ def reel4():
         fnt = font("Light", 46)
         lab = labels[i]
         d.text(((W - fnt.getlength(lab)) / 2, y0 + ph + 70 + int((1 - la) * 20)), lab, font=fnt, fill=INK + (int(255 * la),))
-        pn = f"{i + 1:02d} / {n:02d}"
-        fs = font("Medium", 24)
-        d.text(((W - fs.getlength(pn)) / 2, y0 + ph + 150), pn, font=fs, fill=MUTE)
         return img
     r.add(per * n, flip)
     r.add(4.2, end_card("Descarcă gratuit catalogul", "Ediția completă, volumele Interior și Exterior și 14 ghiduri."))

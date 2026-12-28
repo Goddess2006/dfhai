@@ -2,7 +2,7 @@
 
 Catalogul digital și tipăribil pentru decoflairhub.ro. **Ediția completă** este sursa. Din ea se extrag volumele **Interior** și **Exterior**, 14 **ghiduri scurte** (câte unul pentru fiecare capitol) și 4 **reels** pentru social media. Gamele nu se amestecă: fiecare volum are copertă, cuprins, legendă, capitole și ghid de montaj proprii.
 
-Identitatea vizuală urmează site-ul: sigla nouă (simbolul bronz și „Deco&Flair HUB”), fontul Roboto și paleta caldă. Capitolele sunt numerotate continuu, 01–08 la interior și 09–14 la exterior. Paginile poartă numerotarea ediției complete și în volumele extrase, astfel că trimiterile din cuprins rămân valabile. Catalogul nu afișează numărul de produse.
+Paleta imaginilor este pală: crem, gri cald, salvie și albastru deschis, fără pereți roz, mov sau culori saturate. Identitatea vizuală urmează site-ul: sigla nouă (simbolul bronz și „Deco&Flair HUB”), fontul Roboto și paleta caldă. Capitolele sunt numerotate continuu, 01–08 la interior și 09–14 la exterior. Paginile poartă numerotarea ediției complete și în volumele extrase, astfel că trimiterile din cuprins rămân valabile. Catalogul nu afișează numărul de produse.
 
 ## Livrare
 
@@ -24,7 +24,7 @@ Reels:
 3. **Reel-03: Fațada începe cu ferestrele.** Ancadramente, solbancuri, cornișe și pilaștri.
 4. **Reel-04: Noul catalog 2027.** Răsfoirea paginilor reale și îndemnul de descărcare.
 
-Muzica se alege în aplicație, la publicare.
+Reels-urile nu au numerotare pe ecran. Muzica se alege în aplicație, la publicare.
 
 ## Structură
 
