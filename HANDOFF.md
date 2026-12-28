@@ -1,7 +1,16 @@
 # Handoff
 
-Ultima actualizare: 2026-12-24
+Ultima actualizare: 2026-12-28
 Agent: Claude Code
+
+## Catalog de produse 2027, Interior și Exterior — Claude Code, 2026-12-28
+`decoflairhub-catalog-produse/` generează catalogul A4 premium pentru decoflairhub.ro. Gamele sunt separate, fiecare cu copertă, cuprins, legendă, capitole, ghid de alegere și montaj. Volumele sunt Interior (68 de pagini, 297 de produse), Exterior (34 de pagini, 57 de produse) și ediția completă (104 pagini). Nu conține prețuri, citări de surse sau date de contact, doar site-ul și un cod QR.
+- PDF-urile digitale sunt în `livrare/` (8,7 / 6,7 / 15,6 MB). Variantele `*-print.pdf`, pentru tipografie, se generează local și nu se comit.
+- Datele sunt în `scripts/date.py`, care citește lista de pe decoflairhub.ro și imaginile gamei de interior, salvate în `cache/`, ignorat de git.
+- Textele și alegerea fotografiilor sunt în `scripts/continut.py`, iar machetarea în `src/catalog.css`.
+- Regenerarea se face cu `python3 decoflairhub-catalog-produse/scripts/build.py`. Fonturile sunt Cormorant și Inter, static TrueType.
+
+**PENTRU CODEX, revizie:** DFST108 (capac de gard) și fierăstrăul de 60 cm nu au imagine și apar cu un câmp neutru. Ambianțele de exterior sunt ilustrative, din biblioteca comună. Verifică regulile de alegere: înălțimea cornișei și a plintei după tavan, diametrul rozetei după suprafață.
 
 ## Fișe tehnice și manuale NOËL & MARQUET în română — Claude Code, 2026-12-24
 `decoflairhub-fise-tehnice/livrare/` conține zece documente refăcute în română în formatul original, cu Deco&Flair Hub ca distribuitor: manualele de montaj 5, 6 și 7 și fișele ARSTYL®, WALLSTYL®, WALLSTYL® finished black, NOMASTYL®, ARSTYL®/WALLSTYL® FLEX, ADEFIX® și ADEFIX® PLUS. Fiecare are PDF și previzualizare JPG. Valorile și codurile de produs au fost comparate automat cu originalele. Neîncărcate încă în magazin.
