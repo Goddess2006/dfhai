@@ -88,6 +88,13 @@ ICONS = {
 }
 
 
+def brand(dark=False):
+    """Sigla Deco&Flair Hub, ca pe decoflairhub.ro: simbolul și numele în Roboto."""
+    sym = "img/simbol-deschis.svg" if dark else "img/simbol.svg"
+    return (f'<span class="brand{" dark" if dark else ""}"><img src="{sym}" alt="">'
+            f'<span class="bt">Deco<span>&amp;</span>Flair<small>HUB</small></span></span>')
+
+
 def icon(k, cls="i"):
     return (f'<svg class="{cls}" viewBox="0 0 20 20" aria-hidden="true">{ICONS[k]}</svg>')
 
@@ -198,7 +205,7 @@ class Vol:
         img = self.amb(c["coperta"])
         body = (f'<img class="bleed" src="{img}" alt="">'
                 f'<div class="cover-shade"></div>'
-                f'<div class="cover-top"><img class="logo" src="{self.logo}" alt="Deco&amp;Flair"><span class="hub">Hub</span></div>'
+                f'<div class="cover-top">{brand(True)}</div>'
                 f'<div class="cover-txt"><p class="kicker">Catalog de produse · {C.EDITIE}</p>'
                 f'<h1>{E(c["titlu"])}</h1><p class="sub">{E(c["subtitlu"])}</p></div>'
                 f'<div class="cover-foot">{C.SITE}</div>')
@@ -282,7 +289,7 @@ class Vol:
                 f'<li><span class="p-n">{i:02d}</span><strong>{E(a)}</strong><span>{E(b)}</span></li>'
                 for i, (a, b) in enumerate(ch["pasi"], 1)) + "</ol>"
         nota = f'<p class="nota">{E(ch["nota"])}</p>' if ch.get("nota") else ""
-        stat = f'<p class="count"><strong>{len(items)}</strong> {"produse" if len(items) != 1 else "produs"} în acest capitol</p>'
+        stat = ""
         if side:
             body = (f'<div class="intro"><div class="in-txt"><span class="in-num">{num}</span>'
                     f'<h2>{E(ch["titlu"])}</h2><p class="lead">{E(ch["scurt"])}</p>{txt}{stat}{nota}{g}</div>{side}</div>')
@@ -360,7 +367,7 @@ class Vol:
             out = []
             for b in pg:
                 if b[0] == "h":
-                    out.append(f'<div class="ghead"><h3>{E(b[1])}</h3><span>{E(b[2] or "")}</span><em>{b[3]} {"produs" if b[3] == 1 else "produse"}</em></div>')
+                    out.append(f'<div class="ghead"><h3>{E(b[1])}</h3><span>{E(b[2] or "")}</span></div>')
                 else:
                     cards = "".join(self.ext_card(p) if ext else self.card(p) for p in b[1])
                     out.append(f'<div class="row c{cols}">{cards}</div>')
@@ -376,7 +383,7 @@ class Vol:
     def back(self):
         img = self.amb(self.cfg["spate"])
         body = (f'<img class="bleed" src="{img}" alt=""><div class="back-shade"></div>'
-                f'<div class="back-box"><img class="logo" src="{self.logo}" alt="Deco&amp;Flair"><span class="hub">Hub</span>'
+                f'<div class="back-box">{brand()}'
                 f'<p class="b-line">Profile decorative pentru interioare și fațade.</p>'
                 f'<div class="b-qr"><img src="{self.qr}" alt=""><span>Catalogul complet, prețuri și stoc<br><strong>{C.SITE}</strong></span></div>'
                 f'<p class="b-small">{C.EDITIE}. Imaginile de ambianță au rol de prezentare. Dimensiunile sunt nominale, în milimetri. '
@@ -419,7 +426,7 @@ def sort_items(ch, items):
     return sorted(items, key=lambda p: (ch["categorii"].index(p["category"]), p["dims"][0] if p["dims"] else 0, p["name"]))
 
 
-def build_volume(cfg, P, IM, logo, qr, start=1, complet=False):
+def build_volume(cfg, P, IM, logo, qr, start=1, complet=False, ch0=1):
     v = Vol(cfg, IM, P, start, complet)
     v.logo, v.qr = logo, qr
     ext = cfg["id"] == "exterior"
@@ -433,8 +440,10 @@ def build_volume(cfg, P, IM, logo, qr, start=1, complet=False):
     sample = next(p for p in pool if p["code"] == ("DFA131" if ext else "3000624"))
     v.legend(sample, ext=ext)
     used = set()
-    for i, ch in enumerate(cfg["capitole"], 1):
+    v.ranges = []
+    for i, ch in enumerate(cfg["capitole"], ch0):
         num = f"{i:02d}"
+        first = len(v.pages)
         items = [p for p in pool if p["category"] in ch["categorii"] and p["code"] not in used]
         used |= {p["code"] for p in items}
         items = sort_items(ch, items)
@@ -442,12 +451,11 @@ def build_volume(cfg, P, IM, logo, qr, start=1, complet=False):
         v.toc.append((num, ch["titlu"], ch["scurt"], page, v.amb(ch["deschidere"], half=True)))
         v.intro(num, ch, items)
         v.grid_pages(num, ch, groups_for(ch, items), ext=ext)
+        v.ranges.append((num, ch, first, len(v.pages)))
     left = [p["code"] for p in pool if p["code"] not in used]
     if left:
         print("  ! produse neplasate:", left)
     v.fill_toc()
-    if len(v.pages) % 2 == 0:
-        pass
     v.back()
     return v, len(used)
 
@@ -456,7 +464,7 @@ def general_cover(IM, logo):
     a = IM.ambient(amb_src("3053297-1"), "3053297-1", half=True)
     b = IM.ambient(amb_src("bib:11-vila-clasica"), "bib-11-vila-clasica", half=True)
     return (f'<section class="page gcover"><div class="gc-a"><img src="{a}" alt=""></div><div class="gc-b"><img src="{b}" alt=""></div>'
-            f'<div class="gc-band"><div class="gc-logo"><img class="logo" src="{logo}" alt="Deco&amp;Flair"><span class="hub">Hub</span></div>'
+            f'<div class="gc-band"><div class="gc-logo">{brand()}</div>'
             f'<div class="gc-t"><p class="kicker">Catalog de produse · {C.EDITIE}</p><h1>Interior <em>&amp;</em> Exterior</h1>'
             f'<p class="sub">Două volume, o singură idee: detaliul care face diferența.</p></div><div class="gc-site">{C.SITE}</div></div></section>')
 
@@ -465,8 +473,8 @@ def ed_page(n_int, n_ext, n_int_p, n_ext_p, img_i, img_e):
     return (f'<section class="page plain"><div class="toc two"><p class="kicker">Ediția completă</p><h2>Două volume</h2>'
             f'<p class="lead2">Gamele de interior și de exterior sunt prezentate separat, fiecare cu propria copertă, '
             f'cuprins și ghid de montaj.</p><ol>'
-            f'<li><span class="t-num">I</span><span class="t-title">Interior<em>{n_int} produse · cornișe, lumină indirectă, chenare, panouri, plinte, rozete, montaj</em></span><span class="t-dots"></span><span class="t-page">{n_int_p:02d}</span></li>'
-            f'<li><span class="t-num">II</span><span class="t-title">Exterior<em>{n_ext} produse · ancadramente, solbancuri, cornișe, brâuri, pilaștri, montaj</em></span><span class="t-dots"></span><span class="t-page">{n_ext_p:02d}</span></li>'
+            f'<li><span class="t-num">I</span><span class="t-title">Interior<em>cornișe, lumină indirectă, chenare, panouri, plinte, rozete, montaj</em></span><span class="t-dots"></span><span class="t-page">{n_int_p:02d}</span></li>'
+            f'<li><span class="t-num">II</span><span class="t-title">Exterior<em>ancadramente, solbancuri, cornișe, brâuri, pilaștri, montaj</em></span><span class="t-dots"></span><span class="t-page">{n_ext_p:02d}</span></li>'
             f'</ol><div class="vols"><figure><img src="{img_i}" alt=""><figcaption>Volumul I · Interior</figcaption></figure>'
             f'<figure><img src="{img_e}" alt=""><figcaption>Volumul II · Exterior</figcaption></figure></div></div>'
             f'<footer class="folio"><span>Deco&amp;Flair Hub</span><span class="pn">02</span></footer></section>')
@@ -481,26 +489,24 @@ def document(title, pages, css):
 
 
 def fonts_css(rel):
-    """Fonturi statice TrueType (se încorporează curat în PDF, fără Type 3)."""
-    f = [("Cormorant", f"CormorantGaramond-{n}{'Italic' if it else ''}.ttf", w, "italic" if it else "normal")
-         for n, w in (("Light", 300), ("Regular", 400), ("Medium", 500)) for it in (False, True)]
-    f += [("Inter", f"Inter-{n}.ttf", w, "normal") for n, w in (("Light", 300), ("Regular", 400), ("Medium", 500), ("SemiBold", 600))]
-    return "".join(f'@font-face{{font-family:"{a}";src:url("{rel}/{b}");font-weight:{c};font-style:{d}}}' for a, b, c, d in f)
+    """Roboto, fontul site-ului decoflairhub.ro, în instanțe statice TrueType (încorporare curată în PDF)."""
+    f = [("Light", 300), ("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700)]
+    return "".join(f'@font-face{{font-family:"Roboto";src:url("{rel}/Roboto-{n}.ttf");font-weight:{w};font-style:normal}}'
+                   for n, w in f)
 
 
 def assets(out):
     """Logo, simbol și cod QR copiate în build."""
     a = out / "img"
     a.mkdir(parents=True, exist_ok=True)
-    shutil.copy(ASSETS / "logo-auriu.png", a / "logo.png")
+    for f in ("simbol.svg", "simbol-deschis.svg"):
+        shutil.copy(ASSETS / f, a / f)
     shutil.copy(ASSETS / "qr-decoflairhub.svg", a / "qr.svg")
-    return "img/logo.png", "img/qr.svg"
+    return "img/simbol.svg", "img/qr.svg"
 
 
 def ensure_assets():
     ASSETS.mkdir(exist_ok=True)
-    if not (ASSETS / "logo-auriu.png").exists():
-        shutil.copy(REPO / "decoflair-film-brand/assets/logo-wide.png", ASSETS / "logo-auriu.png")
     if not (ASSETS / "qr-decoflairhub.svg").exists():
         import segno
         segno.make("https://decoflairhub.ro", error="m").save(
@@ -512,6 +518,57 @@ def render_pdf(jobs):
     subprocess.run(["node", str(js), json.dumps(jobs)], check=True)
 
 
+def slug(t):
+    t = t.lower()
+    for a, b_ in (("ă", "a"), ("â", "a"), ("î", "i"), ("ș", "s"), ("ț", "t")):
+        t = t.replace(a, b_)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def guide_pages(vol, num, ch, p_from, p_to, qr):
+    """Coperta și ultima pagină ale unui ghid (extras dintr-un capitol)."""
+    key = ch.get("intro_img") or ch["deschidere"]
+    img = vol.amb(key)
+    cover = (f'<section class="page cover guide"><img class="bleed" src="{img}" alt=""><div class="cover-shade"></div>'
+             f'<div class="cover-top">{brand(True)}</div>'
+             f'<div class="cover-txt"><p class="kicker">Ghid {num} · {E(vol.cfg["titlu"])} · {C.EDITIE}</p>'
+             f'<h1 class="g-h1">{E(ch["titlu"])}</h1><p class="sub">{E(ch["scurt"])}. Repere de alegere, montaj și produse.</p></div>'
+             f'<div class="cover-foot">{C.SITE}</div></section>')
+    back = (f'<section class="page plain gback"><div class="gb">{brand()}'
+            f'<h2>Găsiți toate produsele pe {C.SITE}</h2>'
+            f'<p>Acest ghid este un extras din Catalogul de produse Deco&amp;Flair Hub 2027 '
+            f'(paginile {p_from:02d}–{p_to:02d}). Catalogul complet, prețurile și stocul se află pe site.</p>'
+            f'<div class="b-qr"><img src="{qr}" alt=""><span>Scanați pentru catalogul complet<br><strong>{C.SITE}</strong></span></div>'
+            f'</div></section>')
+    return cover, back
+
+
+def split_pdfs(complet_pdf, n_int, guides_pdf, guides, suf, only_volumes=False):
+    from pypdf import PdfReader, PdfWriter
+
+    def write(parts, dst, title):
+        w = PdfWriter()
+        for rd, a, z in parts:
+            w.append(rd, pages=(a, z))
+        w.add_metadata({"/Title": title, "/Author": "Deco&Flair Hub", "/Subject": f"decoflairhub.ro · {C.EDITIE}"})
+        w.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with open(dst, "wb") as fh:
+            w.write(fh)
+        print(f"  {dst.relative_to(HERE)}: {dst.stat().st_size / 1e6:.1f} MB")
+
+    R = PdfReader(str(complet_pdf))
+    n = len(R.pages)
+    write([(R, 2, 2 + n_int)], LIVRARE / f"DecoFlairHub-Catalog-Interior-2027{suf}.pdf", "Deco&Flair Hub · Catalog Interior 2027")
+    write([(R, 2 + n_int, n)], LIVRARE / f"DecoFlairHub-Catalog-Exterior-2027{suf}.pdf", "Deco&Flair Hub · Catalog Exterior 2027")
+    if only_volumes:
+        return
+    G = PdfReader(str(guides_pdf))
+    for k, (name, title, a, z) in enumerate(guides):
+        write([(G, 2 * k, 2 * k + 1), (R, a, z), (G, 2 * k + 1, 2 * k + 2)], LIVRARE / "ghiduri" / name,
+              f"Deco&Flair Hub · Ghid {title} · {C.EDITIE}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--calitate", default="toate", choices=["print", "digital", "toate"])
@@ -521,33 +578,40 @@ def main():
     P = load()
     css_src = (HERE / "src" / "catalog.css").read_text()
     LIVRARE.mkdir(exist_ok=True)
-    jobs = []
     for q in (["digital", "print"] if a.calitate == "toate" else [a.calitate]):
         out = HERE / "build" / q
         out.mkdir(parents=True, exist_ok=True)
         IM = Imagini(out / "img", q)
         logo, qr = assets(out)
         css = fonts_css("../../fonturi") + css_src
-        vi, ni = build_volume(C.INTERIOR, P, IM, logo, qr)
-        ve, ne = build_volume(C.EXTERIOR, P, IM, logo, qr)
-        (out / "interior.html").write_text(document("Deco&Flair Hub · Catalog Interior 2027", vi.pages, css))
-        (out / "exterior.html").write_text(document("Deco&Flair Hub · Catalog Exterior 2027", ve.pages, css))
-        # ediția completă: numerotare continuă
-        vi2, _ = build_volume(C.INTERIOR, P, IM, logo, qr, start=3, complet=True)
-        ve2, _ = build_volume(C.EXTERIOR, P, IM, logo, qr, start=3 + len(vi2.pages), complet=True)
-        pages = [general_cover(IM, logo), ed_page(ni, ne, 3, 3 + len(vi2.pages), vi2.amb(C.INTERIOR["coperta"], half=True), ve2.amb(C.EXTERIOR["coperta"], half=True))] + vi2.pages + ve2.pages
+        # Catalogul complet este sursa: numerotare continuă a paginilor și a capitolelor.
+        nci = len(C.INTERIOR["capitole"])
+        vi, _ = build_volume(C.INTERIOR, P, IM, logo, qr, start=3, complet=True, ch0=1)
+        ve, _ = build_volume(C.EXTERIOR, P, IM, logo, qr, start=3 + len(vi.pages), complet=True, ch0=1 + nci)
+        pages = [general_cover(IM, logo),
+                 ed_page(0, 0, 3, 3 + len(vi.pages), vi.amb(C.INTERIOR["coperta"], half=True),
+                         ve.amb(C.EXTERIOR["coperta"], half=True))] + vi.pages + ve.pages
         (out / "complet.html").write_text(document("Deco&Flair Hub · Catalog de produse 2027", pages, css))
-        print(f"{q}: interior {len(vi.pages)} pagini / {ni} produse · exterior {len(ve.pages)} pagini / {ne} produse · "
-              f"complet {len(pages)} pagini")
+        # Ghiduri: câte un capitol, cu copertă și pagină finală proprii.
+        gp, guides = [], []
+        for vol, off in ((vi, 2), (ve, 2 + len(vi.pages))):
+            for num, ch, f0, f1 in vol.ranges:
+                cov, bk = guide_pages(vol, num, ch, vol.n0 + f0, vol.n0 + f1 - 1, qr)
+                gp += [cov, bk]
+                guides.append((f"Ghid-{num}-{slug(ch['titlu'])}.pdf", ch["titlu"], off + f0, off + f1))
+        (out / "ghiduri.html").write_text(document("Deco&Flair Hub · Ghiduri 2027", gp, css))
+        print(f"{q}: complet {len(pages)} pagini · interior {len(vi.pages)} · exterior {len(ve.pages)} · {len(guides)} ghiduri")
+        if a.fara_pdf:
+            continue
         suf = "" if q == "digital" else "-print"
-        for name, pdf in (("interior", f"DecoFlairHub-Catalog-Interior-2027{suf}.pdf"),
-                          ("exterior", f"DecoFlairHub-Catalog-Exterior-2027{suf}.pdf"),
-                          ("complet", f"DecoFlairHub-Catalog-Complet-2027{suf}.pdf")):
-            jobs.append({"html": str(out / f"{name}.html"), "pdf": str(LIVRARE / pdf)})
-    if not a.fara_pdf:
+        cpdf = LIVRARE / f"DecoFlairHub-Catalog-Complet-2027{suf}.pdf"
+        gpdf = out / "ghiduri.pdf"
+        jobs = [{"html": str(out / "complet.html"), "pdf": str(cpdf)}]
+        if q == "digital":
+            jobs.append({"html": str(out / "ghiduri.html"), "pdf": str(gpdf)})
         render_pdf(jobs)
-        for j in jobs:
-            print(f"  {Path(j['pdf']).name}: {Path(j['pdf']).stat().st_size / 1e6:.1f} MB")
+        print(f"  {cpdf.relative_to(HERE)}: {cpdf.stat().st_size / 1e6:.1f} MB")
+        split_pdfs(cpdf, len(vi.pages), gpdf, guides, suf, only_volumes=(q != "digital"))
 
 
 if __name__ == "__main__":

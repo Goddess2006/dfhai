@@ -3,6 +3,14 @@
 Ultima actualizare: 2026-12-28
 Agent: Claude Code
 
+## Catalog 2027: identitate nouă, volume, ghiduri și reels — Claude Code, 2026-12-28
+Catalogul din `decoflairhub-catalog-produse/` folosește acum sigla nouă de pe decoflairhub.ro (simbol vectorizat în `assets/simbol.svg`) și fontul Roboto.
+- Capitolele sunt numerotate continuu: 01–08 interior, 09–14 exterior. Numărul de produse nu mai apare nicăieri.
+- Ediția completă este sursa. `build.py` extrage din ea volumele Interior și Exterior, care păstrează paginile 03–70 și 71–104, și 14 ghiduri în `livrare/ghiduri/`, fiecare cu copertă și pagină finală cu QR.
+- `scripts/reels.py` generează 4 reels de 17 s, 1080 × 1920, în `livrare/reels/`: detalii de interior, compoziția chenarelor, fațada și răsfoirea catalogului. Sunt fără sunet.
+
+**PENTRU CODEX:** verifică textele reels-urilor pe telefon (zona sigură din Instagram/TikTok) și alege muzica la publicare.
+
 ## Catalog de produse 2027, Interior și Exterior — Claude Code, 2026-12-28
 `decoflairhub-catalog-produse/` generează catalogul A4 premium pentru decoflairhub.ro. Gamele sunt separate, fiecare cu copertă, cuprins, legendă, capitole, ghid de alegere și montaj. Volumele sunt Interior (68 de pagini, 297 de produse), Exterior (34 de pagini, 57 de produse) și ediția completă (104 pagini). Nu conține prețuri, citări de surse sau date de contact, doar site-ul și un cod QR.
 - PDF-urile digitale sunt în `livrare/` (8,7 / 6,7 / 15,6 MB). Variantele `*-print.pdf`, pentru tipografie, se generează local și nu se comit.
