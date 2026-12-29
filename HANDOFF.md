@@ -1,7 +1,12 @@
 # Handoff
 
-Ultima actualizare: 2026-12-28
+Ultima actualizare: 2026-12-29
 Agent: Claude Code
+
+## Carusel mobil decoflair.ro refăcut la 9:16 — Claude Code, 2026-12-29
+`decoflair-carusel-mobil/incarcare/` conține cele 6 slide-uri pentru modulul „Slider Mobile - Home” (1167), la 1882 × 3344 px, cu numele existente pe site. Modulul cere 941 × 1672, iar sursele de 900 × 1200 erau mărite și tăiate, inclusiv din titluri. Titlul stă acum sus, ca să fie vizibil fără derulare, și folosește fontul Jost al site-ului. Verificate în pagina live, în Chromium, cu imaginile înlocuite local. Neîncărcate în magazin; branch `claude/nice-thompson-sjrtrh`.
+
+**PENTRU CODEX:** pentru slide-uri mobile noi, lucrează direct la 1882 × 3344. Originalul NMC `NMC_02_003118_original.jpg` din EXTRANET ar da un slide LED mai clar. Slide-ul de vacanță se scoate după 10.01.2027.
 
 ## Catalog 2027: identitate nouă, volume, ghiduri și reels — Claude Code, 2026-12-28
 Catalogul din `decoflairhub-catalog-produse/` folosește acum sigla nouă de pe decoflairhub.ro (simbol vectorizat în `assets/simbol.svg`) și fontul Roboto.
