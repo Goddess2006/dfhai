@@ -3,6 +3,9 @@
 Ultima actualizare: 2027-01-02
 Agent: Claude Code
 
+## Configurator de texte și plan de promovare Hub — Claude Code, 2027-01-02
+`decoflairhub-configurator-texte/` conține aplicația (`index.html`, artifact privat https://claude.ai/artifact/9vFncyo6BUfCNzSh7Ggi7e) și documentul Word cu texte, cuvinte cheie și planul de promovare prin nmcromania.ro și decoflair.ro. Aplicația cere texte de la Claude în contul celui care o folosește, păstrează istoric privat, datele firmei și bifele planului. Semrush RO, 2.01.2027: nmcromania.ro 5.324 vizite estimate/lună, decoflair.ro 42. Testată la 1280 și 390 px cu răspunsuri simulate. Site-urile live nu au fost modificate.
+
 ## Facebook Deco&Flair Hub: profil, copertă, slogan — Claude Code, 2027-01-02
 `decoflairhub-facebook/` conține poza de profil (1080 × 1080, simbolul pe maro) și coperta (3404 × 1260, interior + fațadă), cu sloganul propus „Casa ta, în relief.”. Textul stă în zona vizibilă și pe telefon. Sloganul se schimbă în `build.cjs`. Ambianțele sunt ilustrative, din biblioteca existentă. Sloganul așteaptă alegerea clientului.
 
