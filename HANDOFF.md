@@ -1,7 +1,12 @@
 # Handoff
 
-Ultima actualizare: 2026-12-28
-Agent: Claude Code
+Ultima actualizare: 2027-01-02
+Agent: Codex
+
+## Deco&Flair — Amenajări interioare 2027, ghid pe camere — Codex, 2027-01-02
+Pachet OpenCart 3 / Journal 3 în `decoflair-blog-amenajari-2027/`: articol HTML cu H2 și H3, CSS, câmpuri de publicare, previzualizare, cercetare SEO și CSV cu 61 de expresii. 47 sunt confirmate în sugestiile Google RO, restul sunt specificate ca repere Semrush arhivate sau formulări editoriale. Nu sunt disponibile volume pentru 2027. Destinație propusă: `https://decoflair.ro/blog/amenajari-interioare-2027-apartament`. Unghi: ordinea deciziilor (plan, culori, iluminat, depozitare și finisaje), cu exemplu pentru 50 mp, cinci camere, listă bifabilă și trei produse cu preț verificat (IL18, FL13, RAY).
+
+Șase ambianțe ImageGen în fildeș, nisip și argilă pală, o copertă derivată și trei fotografii publice din fișele produselor. CTA către formularul și e-mailul Deco&Flair. Indicator principal: cereri de consultanță trimise în primele 45 de zile din sesiuni cu articolul. Claude Code a fost apelat la concept și revizie, cu OAuth expirat la ambele consultări. Verificat în Chromium la 320, 390, 768 și 1440 px, fără JavaScript, cu navigare din tastatură și cu șablonul public Journal reprodus local pentru data ascunsă. Șase destinații Deco&Flair verificate direct. Previzualizare regenerabilă cu `python3 decoflair-blog-amenajari-2027/previzualizare.py`. Pachet pregătit pentru încărcare în magazin.
 
 ## Catalog 2027: identitate nouă, volume, ghiduri și reels — Claude Code, 2026-12-28
 Catalogul din `decoflairhub-catalog-produse/` folosește acum sigla nouă de pe decoflairhub.ro (simbol vectorizat în `assets/simbol.svg`) și fontul Roboto.
