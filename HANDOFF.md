@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — culorile fațadei în 2027, cu și fără profile — Codex, 2027-01-02
+`decoflairhub-blog-culori-fatada-2027/` conține ghidul și generatorul pentru ruta propusă `/blog/culori-fatada-2027/`. Cinci palete, diferența dintre lavabilă și tencuială decorativă, pregătirea și tehnicile de vopsire, izolație și finisaj la soclu, capac și racorduri la atic. Clarifică utilizarea condiționată a placării decorative DFFUGA-PANEL1 și rolul opțional al profilului DFSC177. Toate linkurile din articol sunt către fișe, ghiduri sau serviciul Hub.
+
+Nouă imagini editoriale generate, inclusiv două tripticuri separate în șase fișiere pentru mobil. Primul compară o fereastră simplă, un contur vopsit și un profil. Al doilea arată trei laturi cu solbanc, rama cu patru laturi și laterale cu solbanc și cornișă cu capete întoarse. Layout, navigare, panouri și listă bifabilă testate la 320/390/1440 px, fără JavaScript dedicat. Indexul de test păstrează cele 25 de articole existente. Livrare cu HTML pentru copiere, JSON și previzualizare.
+
+31 formulări de pornire în Autocomplete RO, 23 sugestii și 9 formulări editoriale în CSV. Volumele, dificultatea și pozițiile rămân neconfirmate. Indicator la 45 de zile: clicuri organice din căutări despre culoarea și finisarea fațadei. Raport intern: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/5ceb2671-9c99-4349-9ef4-26fb8e85b679. Claude Code a fost apelat la concept și revizie, cu OAuth expirat.
+
 ## Deco&Flair Hub — rolul elementelor fațadei, termosistem și profile la comandă — Codex, 2027-01-02
 `decoflairhub-blog-rolul-profilelor/` conține ghidul și generatorul pentru jurnal, la ruta propusă `/blog/rolul-elementelor-fatada/`. Ghidul explică anvelopa, racordurile, rolul vizual al ancadramentelor, solbancurilor, coloanelor, brâurilor și cornișelor, plus tencuieli și trei palete interpretate pentru 2027. Colțarele egale DFCL113 (250/250 × 30 mm) și DFCL114 (300/300 × 30 mm) au câte un concept de casă și secțiunea tehnică originală. Cinci imagini sunt generate, iar cele șase fotografii de produs provin din catalog. Toate destinațiile articolului sunt Hub, inclusiv patru ghiduri publicate și serviciul de produse personalizate.
 
