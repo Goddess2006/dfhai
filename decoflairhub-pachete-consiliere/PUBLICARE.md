@@ -6,9 +6,9 @@ Ruta propusă este `/servicii/pachete-consiliere/`. Pagina autonomă folosește 
 
 | Serviciu | Interior | Exterior |
 |---|---:|---:|
-| Consiliere online | 299 | 349 |
-| Măsurători la adresă | 549 | 699 |
-| Randare cu profile din portofoliul Hub | 890 | 1.190 |
+| Consiliere online | 343,85 | 401,35 |
+| Măsurători la adresă | 631,35 | 803,85 |
+| Randare cu profile din portofoliul Hub | 1.023,50 | 1.368,50 |
 
 Tarifele sunt propuneri pentru pachetele descrise, cu limite în camere, suprafață ori număr de fațade. Înainte de activare, confirmă intern totalul plătibil și tratamentul TVA, livrabilele, termenele, politica aplicabilă serviciilor și punctul exact de plecare al echipei. Regula din pagină folosește București și Ilfov și maximum 40 km rutieri de la punctul de plecare al echipei, cu verificare înainte de plată. Pentru adrese în afara zonei standard se poate solicita o verificare.
 
@@ -17,14 +17,14 @@ Tarifele sunt propuneri pentru pachetele descrise, cu limite în camere, suprafa
 Checkoutul public Hub verificat rulează în mod de simulare și oferă transfer bancar și ramburs. Pachetul se conectează la pagini de plată găzduite de procesator. Fișierul `checkout-config.json` este gol ca să nu existe plăți active în previzualizare.
 
 1. Creează în contul de comerciant câte un link de plată găzduit pentru pachetele online, cu suma și moneda RON stabilite în procesator. Setează colectarea datelor de facturare și a adresei de e-mail necesare programării. Folosește linkuri de test pentru prima verificare.
-2. Adaugă originea comercială exactă a fiecărei gazde în `checkoutOrigins`. Adaugă fiecare link public în `packages`, sub codul de mai jos, cu `priceLei` numeric și `url` complet HTTPS. JavaScript-ul activează butonul numai când originea figurează în listă și suma configurată coincide cu tariful afișat. Suma achitată este cea stabilită în procesator. Confirmă că pachetul și suma de la procesator sunt corecte înainte de lansare.
+2. Adaugă originea comercială exactă a fiecărei gazde în `checkoutOrigins`. Adaugă fiecare link public în `packages`, sub codul de mai jos, cu `priceLei` numeric, folosind punct pentru zecimale, și `url` complet HTTPS. JavaScript-ul activează butonul numai când originea figurează în listă și suma configurată coincide cu tariful afișat. Suma achitată este cea stabilită în procesator. Confirmă că pachetul și suma de la procesator sunt corecte înainte de lansare.
 
-| Cod | Preț în lei |
+| Cod | Preț în lei, format JSON |
 |---|---:|
-| `interior-consiliere` | 299 |
-| `interior-randare` | 890 |
-| `exterior-consiliere` | 349 |
-| `exterior-randare` | 1190 |
+| `interior-consiliere` | `343.85` |
+| `interior-randare` | `1023.50` |
+| `exterior-consiliere` | `401.35` |
+| `exterior-randare` | `1368.50` |
 
 Exemplu de structură pentru un link. Domeniul și URL-ul din exemplu sunt substituenți.
 
@@ -33,7 +33,7 @@ Exemplu de structură pentru un link. Domeniul și URL-ul din exemplu sunt subst
   "checkoutOrigins": ["https://procesator.example"],
   "packages": {
     "interior-consiliere": {
-      "priceLei": 299,
+      "priceLei": 343.85,
       "url": "https://procesator.example/link-public-pachet"
     }
   }

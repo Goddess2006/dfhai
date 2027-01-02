@@ -41,7 +41,7 @@ function packageFor(card) {
     code: card.dataset.package,
     name: card.querySelector('h4').textContent.trim(),
     price,
-    priceLei: Number(price.replace(/[^0-9]/g, '')),
+    priceLei: Number(price.replace(' lei', '').replaceAll('.', '').replace(',', '.')),
     visit: card.hasAttribute('data-visit'),
   };
 }
