@@ -6,9 +6,9 @@ Ruta propusă este `/servicii/pachete-consiliere/`. Pagina autonomă folosește 
 
 | Serviciu | Interior | Exterior |
 |---|---:|---:|
-| Consiliere online | 343,85 | 401,35 |
-| Măsurători la adresă | 631,35 | 803,85 |
-| Randare cu profile din portofoliul Hub | 1.023,50 | 1.368,50 |
+| Consiliere online | 340 | 400 |
+| Măsurători la adresă | 630 | 800 |
+| Randare cu profile din portofoliul Hub | 1.020 | 1.370 |
 
 Tarifele sunt propuneri pentru pachetele descrise, cu limite în camere, suprafață ori număr de fațade. Înainte de activare, confirmă intern totalul plătibil și tratamentul TVA, livrabilele, termenele, politica aplicabilă serviciilor și punctul exact de plecare al echipei. Regula din pagină folosește București și Ilfov și maximum 40 km rutieri de la punctul de plecare al echipei, cu verificare înainte de plată. Pentru adrese în afara zonei standard se poate solicita o verificare.
 
@@ -21,10 +21,10 @@ Checkoutul public Hub verificat rulează în mod de simulare și oferă transfer
 
 | Cod | Preț în lei, format JSON |
 |---|---:|
-| `interior-consiliere` | `343.85` |
-| `interior-randare` | `1023.50` |
-| `exterior-consiliere` | `401.35` |
-| `exterior-randare` | `1368.50` |
+| `interior-consiliere` | `340` |
+| `interior-randare` | `1020` |
+| `exterior-consiliere` | `400` |
+| `exterior-randare` | `1370` |
 
 Exemplu de structură pentru un link. Domeniul și URL-ul din exemplu sunt substituenți.
 
@@ -33,7 +33,7 @@ Exemplu de structură pentru un link. Domeniul și URL-ul din exemplu sunt subst
   "checkoutOrigins": ["https://procesator.example"],
   "packages": {
     "interior-consiliere": {
-      "priceLei": 343.85,
+      "priceLei": 340,
       "url": "https://procesator.example/link-public-pachet"
     }
   }
