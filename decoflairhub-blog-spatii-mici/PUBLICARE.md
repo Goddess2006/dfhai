@@ -15,7 +15,7 @@
 1. Copiază `blog-data/amenajare-spatii-mici.json` și directorul cu același slug în directorul public `blog-data`. Articolul păstrează imaginea și cuprinsul compatibile cu rendererul Hub. Câmpul `date` este gol.
 2. Inserează obiectul din `intrare-index.json` în lista `posts` din indexul Hub curent. Generatorul din repo poate face îmbinarea fără să modifice indexul de intrare: `python3 decoflairhub-blog-spatii-mici/build.py <director-ieșire> --index <index-curent.json>`.
 3. Include permalinkul în sitemap și configurează canonicalul, metadatele și imaginea Open Graph pe ruta finală. Rendererul actual completează la încărcare titlul din articol și descrierea din câmpul `intro`. Pentru crawlere și partajări, servește metadatele articolului și în HTML-ul inițial dacă pipeline-ul permite. Verifică indexabilitatea, sitemapul, imaginea socială și URL-ul în Search Console după publicare. [Documentația Google pentru căutare generativă](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
-4. Verifică un singur H1, data ascunsă, cuprinsul, imaginile, întrebările expandabile, lista bifabilă și destinațiile. Corpul HTML și CSS-ul sunt incluse separat pentru editare. H1 vine din câmpul `title` al jurnalului.
+4. Verifică un singur H1, data ascunsă, cuprinsul, imaginile, întrebările expandabile, lista bifabilă și legăturile către fișele de produs. Corpul HTML și CSS-ul sunt incluse separat pentru editare. H1 vine din câmpul `title` al jurnalului.
 
 ## Produse verificate în fișele Hub
 
@@ -29,4 +29,4 @@ Prețuri citite în browser pe 2 ianuarie 2027. Verifică prețul și disponibil
 
 Ghidul include șapte ambianțe generate special pentru articol. Scenele ilustrează alegeri de mobilare și lumină. Dimensiunile exemplelor sunt prezentate în text și nu se citesc din imagini.
 
-Indicator principal în primele 45 de zile: ponderea sesiunilor cu ghidul care continuă către o fișă de produs, configurator sau contact. Urmărește separat consultanțele efectiv trimise și căutările organice ale URL-ului. [Cercetarea termenilor și intențiilor](CERCETARE-SEO.md)
+În text apar și fișele FD2 și WAVE, verificate în magazinul Hub. Plintele MDF sunt menționate fără link. Indicator principal în primele 45 de zile: ponderea sesiunilor cu ghidul care continuă către o fișă de produs. Urmărește separat căutările organice ale URL-ului. [Cercetarea termenilor și intențiilor](CERCETARE-SEO.md)

@@ -11,7 +11,11 @@ Expresia principală este **„amenajare spații mici”**, cu „idei amenajare
 | Arhitectură rezidențială | case înguste și lungi, proiect casă pe teren îngust | Traseu, plafon de lățime utilă și lumină la capăt |
 | Camping și ateliere | amenajare interior rulotă, renovare rulotă | Stări de utilizare, depozitare, masă și acces la revizii |
 | Conversii și construcție modulară | container de locuit, casă din containere maritime, container de locuit cu baie și bucătărie | Verificare de proiect, lățime utilă după finisare și conversie într-o cameră |
-| Finisaje Hub | plintă decorativă, profil bandă LED, chenare decorative pentru perete | Finisaje alese după rol în spații uscate |
+| Finisaje Hub | plinte decorative, plintă polimer dur, plintă pentru parchet, profil bandă LED, panouri decorative perete, baghete decorative perete | Legături din text către FL13, FD2, IL12, WAVE și WL7, în contexte potrivite pentru spații uscate |
+
+## Ancore în text
+
+La revizie, sugestiile Google RO au returnat „plinte decorative”, „plintă polimer dur”, „plintă pentru parchet”, „profil bandă led”, „panouri decorative perete”, „baghete decorative perete” și „plinte mdf”. Articolul folosește variante gramaticale firești. „Plinte decorative din polimer dur” combină două formulări observate. „Plinte din MDF” apare ca alternativă editorială fără link. Sursele de cercetare sunt păstrate aici. În corpul ghidului, toate linkurile către alte pagini duc la fișe Deco&Flair Hub.
 
 ## Metodă și dovezi
 

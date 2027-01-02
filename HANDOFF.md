@@ -3,6 +3,9 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — legături interne pentru ghidul spațiilor mici — Codex, 2027-01-02
+Revizia elimină legăturile către site-uri externe din corpul articolului și păstrează sursele în `CERCETARE-SEO.md`. Adaugă cinci legături editoriale către fișele Hub FL13, FD2, IL12, WAVE și WL7, pe formulări de căutare verificate în Google RO și integrate în context. Cele trei carduri de produs rămân la final. Plintele din MDF sunt menționate fără link. Articolul și JSON-ul au opt linkuri către produse și șapte ancore de cuprins. Toate cele cinci fișe au fost verificate în browser. Pachetul și previzualizarea au fost regenerate, iar destinația rămâne `/blog/amenajare-spatii-mici/`. Indicator: treceri către fișele de produs din sesiuni cu articolul, în primele 45 de zile. Consultarea Claude Code a fost încercată la concept și revizie cu OAuth expirat.
+
 ## Deco&Flair Hub — ghid amenajare spații mici — Codex, 2027-01-02
 `decoflairhub-blog-spatii-mici/` conține ghidul montat pentru jurnalul nativ Hub, la ruta propusă `/blog/amenajare-spatii-mici/`, cu SEO, HTML/CSS, generator JSON, șapte ambianțe ImageGen (garsonieră, hol, baie, mansardă, casă îngustă, rulotă, container) și trei fotografii publice de catalog. Ghidul explică mobilier, sanitare, depozitare, circulație și lumină, cu câte un exemplu pentru fiecare tip de spațiu. Produsele de finisaj pentru zone uscate duc la DFFL13 (73,23 lei), DFIL12 (105,81 lei) și DFWL7 (32,59 lei), prețuri cu TVA verificate în browser pe Hub.
 
