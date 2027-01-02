@@ -6,7 +6,6 @@
   --paper: #f5f4ed;
   --surface: #fffefa;
   --wash: #e8eee1;
-  --lime: #e1efb2;
   --line: #d7dfd1;
   --focus: #916027;
   font: 16px/1.53 Roboto, Arial, sans-serif;
@@ -39,28 +38,26 @@ button { cursor: pointer; }
 .header-inner nav a:hover { text-decoration: underline; }
 
 .hero {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
-  margin-top: clamp(16px, 3vw, 36px);
-  border-radius: 26px;
-  overflow: hidden;
-  color: white;
-  background: var(--dark);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: clamp(24px, 5vw, 65px);
 }
-.hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: start; padding: clamp(26px, 4vw, 56px); }
 h1 { max-width: 13ch; font-size: clamp(2.42rem, 4.7vw, 4.48rem); line-height: .98; letter-spacing: -.062em; font-weight: 750; text-wrap: balance; }
-.hero p { margin-block: 18px 22px; font-size: clamp(1rem, 1.2vw, 1.14rem); color: #e0e9e2; max-width: 42ch; }
-.hero figure { position: relative; min-height: 100%; margin: 0; }
-.hero figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
-.hero :focus-visible { outline-color: var(--lime); }
+.hero p { margin-top: 17px; font-size: clamp(1rem, 1.25vw, 1.16rem); color: var(--muted); max-width: 45ch; }
+.hero-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 1.5vw, 19px); }
+.hero-option { min-width: 0; display: block; border: 1px solid var(--line); border-radius: 17px; overflow: clip; background: var(--surface); text-decoration: none; }
+.hero-option img { aspect-ratio: 1.42; object-fit: cover; }
+.hero-option-text { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 11px 15px; }
+.hero-option-text strong { font-size: clamp(1.13rem, 2.2vw, 1.65rem); line-height: 1.18; letter-spacing: -.035em; }
+.hero-option-text > span { color: var(--green); font-size: .88rem; font-weight: 700; }
+.hero-option:hover .hero-option-text > span { text-decoration: underline; }
 
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 46px; padding: 10px 16px; border: 1px solid var(--dark); border-radius: 100px; color: var(--dark); background: transparent; text-align: center; text-decoration: none; font-weight: 720; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
 .button:hover { background: var(--wash); }
 .button-main { color: #fff; background: var(--dark); border-color: var(--dark); }
 .button-main:hover { background: var(--green); border-color: var(--green); }
-.hero .button-main { background: var(--lime); border-color: var(--lime); color: var(--dark); }
-.hero .button-main:hover { background: #f1f8d7; border-color: #f1f8d7; }
 
 .plans { margin-top: clamp(30px, 5vw, 57px); scroll-margin-top: 20px; }
 .plans-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 19px; }
@@ -69,9 +66,8 @@ h2 { font-size: clamp(1.82rem, 3.45vw, 3.1rem); font-weight: 740; line-height: 1
 .switch { display: inline-flex; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 100px; padding: 4px; gap: 4px; background: var(--wash); }
 .switch button { border: 0; border-radius: 100px; background: transparent; color: var(--ink); min-width: clamp(104px, 10vw, 145px); min-height: 44px; padding: 5px 13px; font-weight: 700; }
 .switch button[aria-pressed="true"] { background: var(--dark); color: white; }
-.plan-group { margin-top: 13px; }
-.group-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
-.enhanced .group-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plan-group { margin-top: 13px; scroll-margin-top: 135px; }
+.group-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 11px; color: var(--green); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 22px); }
 .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 19px; overflow: clip; min-width: 0; }
 .card > img { aspect-ratio: 2.45 / 1; object-fit: cover; object-position: center 48%; }
@@ -121,8 +117,10 @@ dialog textarea { resize: vertical; }
   .header-inner { min-height: 61px; flex-wrap: wrap; gap: 4px 12px; padding-block: 6px; }
   .brand { font-size: 1.32rem; }
   .brand img { width: 30px; height: 30px; }
-  .hero { grid-template-columns: 1fr; border-radius: 18px; }
-  .hero figure img { position: static; height: auto; aspect-ratio: 2.05 / 1; }
+  .hero { grid-template-columns: 1fr; gap: 16px; }
+  .hero p { margin-top: 12px; }
+  .hero-option-text { padding: 8px 10px 10px; }
+  .hero-option img { aspect-ratio: 1.75; }
   .plans-heading { align-items: start; flex-direction: column; gap: 12px; }
   .switch { display: flex; width: 100%; }
   .switch button { flex: 1; min-width: 0; }

@@ -32,20 +32,26 @@
     <div class="wrap">
       <section class="hero" aria-labelledby="titlu">
         <div class="hero-copy">
-          <h1 id="titlu">Consiliere, măsurători și randări 3D</h1>
-          <p>Pentru o cameră sau pentru întreaga fațadă. Alege sfaturi de design, măsurători la adresă sau o vizualizare cu profile din portofoliul Hub.</p>
-          <a class="button button-main" href="#pachete">Vezi pachetele <span aria-hidden="true">↓</span></a>
+          <h1 id="titlu">Tarife pentru interior și exterior</h1>
+          <p>Consiliere, măsurători la adresă și randări 3D cu profile Deco&amp;Flair. Alege ce vrei să amenajezi și vezi pachetele și tarifele pentru proiectul tău.</p>
         </div>
-        <figure>
-          <img src="imagini/randare-exterior.webp" width="1440" height="960" alt="Casă din România cu tencuială în nuanță caldă și ancadramente discrete în jurul ferestrelor, concept ilustrativ" fetchpriority="high">
-        </figure>
+        <div class="hero-options">
+          <a class="hero-option" href="#interior" data-plan-link="interior">
+            <img src="imagini/randare-interior.webp" width="900" height="600" alt="">
+            <span class="hero-option-text"><strong>Interior</strong><span>Vezi tarifele <span aria-hidden="true">↓</span></span></span>
+          </a>
+          <a class="hero-option" href="#exterior" data-plan-link="exterior">
+            <img src="imagini/randare-exterior.webp" width="1440" height="960" alt="">
+            <span class="hero-option-text"><strong>Exterior</strong><span>Vezi tarifele <span aria-hidden="true">↓</span></span></span>
+          </a>
+        </div>
       </section>
 
       <section class="plans" id="pachete" aria-labelledby="pachete-titlu">
         <div class="plans-heading">
           <div>
             <h2 id="pachete-titlu">Alege pachetul potrivit</h2>
-            <p>Alegi un singur serviciu, cu prețul și livrabilele afișate.</p>
+            <p>Fiecare categorie are trei servicii, cu tarife proprii.</p>
           </div>
           <div class="switch" hidden aria-label="Tipul proiectului">
             <button type="button" aria-controls="interior" aria-pressed="true" data-view="interior">Interior</button>
@@ -54,7 +60,7 @@
         </div>
 
         <section class="plan-group" id="interior" aria-labelledby="interior-titlu">
-          <h3 id="interior-titlu" class="group-title">Interior</h3>
+          <h3 id="interior-titlu" class="group-title">Tarife pentru interior</h3>
           <div class="cards">
             <article class="card" data-package="interior-consiliere">
               <img src="imagini/consiliere-interior.webp" width="900" height="600" alt="Living de apartament cu mobilier scandinav, plinte și accente din lemn" loading="lazy">
@@ -93,7 +99,7 @@
         </section>
 
         <section class="plan-group" id="exterior" aria-labelledby="exterior-titlu">
-          <h3 id="exterior-titlu" class="group-title">Exterior</h3>
+          <h3 id="exterior-titlu" class="group-title">Tarife pentru exterior</h3>
           <div class="cards">
             <article class="card" data-package="exterior-consiliere">
               <img src="imagini/consiliere-exterior.webp" width="900" height="600" alt="Casă românească parter cu fațadă crem și profile discrete la intrare" loading="lazy">

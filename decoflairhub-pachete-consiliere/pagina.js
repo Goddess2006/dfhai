@@ -1,4 +1,4 @@
-const main = document.querySelector('main');
+const planLinks = document.querySelectorAll('[data-plan-link]');
 const switcher = document.querySelector('.switch');
 const groups = [...document.querySelectorAll('.plan-group')];
 const selectors = [...switcher.querySelectorAll('button')];
@@ -10,15 +10,22 @@ function chooseGroup(group) {
 }
 
 chooseGroup(location.hash === '#exterior' ? 'exterior' : 'interior');
-main.classList.add('enhanced');
 switcher.hidden = false;
 switcher.addEventListener('click', event => {
   const button = event.target.closest('button[data-view]');
-  if (button) chooseGroup(button.dataset.view);
+  if (!button) return;
+  chooseGroup(button.dataset.view);
+  history.replaceState(null, '', '#' + button.dataset.view);
 });
+for (const link of planLinks) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    chooseGroup(link.dataset.planLink);
+  });
+}
 window.addEventListener('hashchange', () => {
   const group = location.hash.slice(1);
-  if (groups.some(section => section.id === group)) chooseGroup(group);
+  if (!group || groups.some(section => section.id === group)) chooseGroup(group || 'interior');
 });
 
 const dialog = document.querySelector('#comanda');
