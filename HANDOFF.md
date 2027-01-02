@@ -3,6 +3,11 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — adaptare ghid amenajare apartament 2027 — Codex, 2027-01-02
+`decoflairhub-blog-amenajari-2027/` adaptează ghidul separat pentru jurnalul nativ Hub, la ruta propusă `/blog/amenajari-interioare-2027-apartament/`. Include corp și CSS izolate, documentație de publicare și generator pentru JSON, intrarea de index și previzualizare. Imaginile de ambient provin din articolul inițial. Cele trei carduri duc la fișele Hub DFIL18 (217,56 lei), DFFL13 (73,23 lei) și WAVE NM-3012866 (433,85 lei), verificate în browser. WAVE înlocuiește RAY și folosește cadrul Hub de detaliu al panourilor din jurul nișei.
+
+Rendererul existent a fost testat la 320/390/1440 px prin injectarea locală a articolului, inclusiv indexul cu cele 25 de intrări păstrate, cuprinsul, lista bifabilă și data goală. CTA duce la configurator și contactul Hub. Indicator propus: cereri de consultanță atribuite sesiunilor cu ghidul în 45 de zile. Consultările Claude Code la concept și revizie au fost încercate cu OAuth expirat. Pachet pregătit pentru deploy; documentația notează că HTML-ul inițial al jurnalului folosește metadate generice și descrie configurarea SEO pentru ruta nouă.
+
 ## Deco&Flair — Amenajări interioare 2027, ghid pe camere — Codex, 2027-01-02
 Pachet OpenCart 3 / Journal 3 în `decoflair-blog-amenajari-2027/`: articol HTML cu H2 și H3, CSS, câmpuri de publicare, previzualizare, cercetare SEO și CSV cu 61 de expresii. 47 sunt confirmate în sugestiile Google RO, restul sunt specificate ca repere Semrush arhivate sau formulări editoriale. Nu sunt disponibile volume pentru 2027. Destinație propusă: `https://decoflair.ro/blog/amenajari-interioare-2027-apartament`. Unghi: ordinea deciziilor (plan, culori, iluminat, depozitare și finisaje), cu exemplu pentru 50 mp, cinci camere, listă bifabilă și trei produse cu preț verificat (IL18, FL13, RAY).
 
