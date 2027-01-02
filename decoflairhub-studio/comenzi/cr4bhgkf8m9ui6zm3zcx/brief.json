@@ -1,0 +1,45 @@
+{
+ "id": "cr4bhgkf8m9ui6zm3zcx",
+ "tip": "ambele",
+ "scene": [
+  {
+   "imagine": "Plan apropiat, vertical 9:16, pe un stâlp de gard simplu din beton tencuit în gri deschis, fără capac, în fața unei case modeste cu fațadă ivoire. Lumină naturală de după-amiază, ușor laterală. Partea de sus a stâlpului este plată și goală. Zonă liniștită, cu gazon neclar, în mijloc-jos pentru text. Fără text, sigle sau persoane.",
+   "text": "Gardul tău, fără final"
+  },
+  {
+   "imagine": "Plan apropiat, vertical 9:16, pe același stâlp de gard gri deschis, pe care se așază un capac de gard decorativ din polistiren tratat pentru exterior, alb-ivoire, cu formă de piramidă joasă și muchii reliefate. Lumină laterală de după-amiază care scoate relieful în umbră. Fundal neclar liniștit, în mijloc-jos. Fără text, sigle sau persoane.",
+   "text": "Capace gard, alese pentru tine"
+  },
+  {
+   "imagine": "Detaliu apropiat, vertical 9:16, cu doi stâlpi ai aceluiași gard, acum cu capace decorative ivoire cu relief în trepte, care depășesc ușor stâlpul și fac umbră fină pe tencuială. Unghi ușor din lateral, lumină caldă de după-amiază, gard gri deschis. Zonă liniștită, cu fundal estompat, în mijloc-jos. Fără text, sigle sau persoane.",
+   "text": "Stâlpul prinde contur"
+  },
+  {
+   "imagine": "Plan mediu, vertical 9:16, pe aceeași casă simplă cu fațadă ivoire și gardul ei, văzute din stradă. Stâlpii au capace decorative ivoire, repetate într-un ritm regulat de-a lungul gardului. Lumină naturală blândă, cer senin, gazon verde. Partea de jos a cadrului rămâne liniștită, pentru text. Fără text, sigle sau persoane. Ilustrație.",
+   "text": "Aceeași casă, alt ritm"
+  },
+  {
+   "imagine": "Plan larg, vertical 9:16, cu aceeași casă și același gard, văzute din același unghi ca înainte. Capacele de gard ivoire, cu relief în trepte, încheie fiecare stâlp și continuă linia zidului. Lumină de seară caldă, umbre lungi, fațadă ivoire. Mijloc-jos liniștit, cu drumul și iarba. Fără text, sigle sau persoane. Ilustrație.",
+   "text": "Un detaliu schimbă priveliștea"
+  },
+  {
+   "imagine": "Fundal simplu, vertical 9:16, într-un ivoire cald, cu textură fină de tencuială. În colțul de sus apare, discret, un capac de gard decorativ în relief, în ton cu fundalul, văzut de aproape, cu umbră moale din lateral. Mijloc-jos gol și liniștit, pentru text și logo. Fără text, sigle sau persoane.",
+   "text": "Casa ta, în relief"
+  }
+ ],
+ "final": {
+  "contact": "0765 740 280",
+  "cta": "Trimite un mesaj",
+  "marca": "Deco&Flair Hub",
+  "titlu": "Casa ta, în relief"
+ },
+ "principala": 0,
+ "de_facut": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ]
+}
