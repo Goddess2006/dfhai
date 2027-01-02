@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Program de afiliere Deco&amp;Flair Hub | Comision la comenzi finalizate</title>
+  <meta name="description" content="Programul de afiliere Deco&amp;Flair Hub pentru creatori, designeri și publicații. Recomandă produse prin linkuri unice și câștigă comision la comenzi finalizate.">
+  <link rel="canonical" href="https://decoflairhub.ro/afiliere/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Program de afiliere Deco&amp;Flair Hub">
+  <meta property="og:image" content="https://decoflairhub.ro/afiliere/imagini/afiliere-interior.webp">
+  <link rel="stylesheet" href="pagina.css">
+  <script src="pagina.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#continut">Sari la conținut</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://decoflairhub.ro/" aria-label="Deco &amp; Flair Hub, acasă"><img src="imagini/simbol-decoflair.svg" width="38" height="38" alt=""><span>Deco<span class="brand-accent">&amp;</span>Flair <small>HUB</small></span></a>
+      <nav aria-label="Programul de afiliere"><a href="#comisioane">Comisioane</a><a href="regulament.html">Regulament</a><a href="#aplica">Înscriere</a></nav>
+    </div>
+  </header>
+
+  <main id="continut" class="wrap">
+    <section class="hero" aria-labelledby="titlu">
+      <div>
+        <h1 id="titlu">Program de afiliere Deco&amp;Flair Hub</h1>
+        <p>Recomanzi produse de amenajare prin linkul tău unic. Primești comision pentru comenzile atribuite care sunt plătite, livrate și validate.</p>
+        <div class="actions"><a class="button primary" href="#aplica">Trimite candidatura</a><a class="text-link" href="#comisioane">Vezi comisioanele</a></div>
+        <p class="status">Candidaturi pentru lansare. Grila propusă se confirmă în acordul de afiliere.</p>
+      </div>
+      <div class="hero-images">
+        <figure><img src="imagini/afiliere-interior.webp" width="720" height="900" alt="Bibliotecă verde măsliniu cu chenare decorative și fotoliu din piele" fetchpriority="high"><figcaption>Interior</figcaption></figure>
+        <figure><img src="imagini/afiliere-exterior.webp" width="720" height="900" alt="Vilă în tonuri de calcar cu ancadramente și brâuri de fațadă"><figcaption>Exterior</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="rates" id="comisioane" aria-labelledby="titlu-comisioane">
+      <h2 id="titlu-comisioane">Cât câștigi dintr-o comandă</h2>
+      <p class="lead">Interiorul și exteriorul au procente diferite. Comisionul se aplică produselor eligibile păstrate de client, după reduceri, fără TVA și transport.</p>
+      <div class="tiers">
+        <article class="tier"><h3>Standard</h3><dl class="rate-pair"><div><dt>Interior</dt><dd>4%</dd></div><div><dt>Exterior</dt><dd>3%</dd></div></dl><p>Pentru parteneri aprobați care recomandă produsele pe canale relevante.</p></article>
+        <article class="tier"><h3>Creator activ</h3><dl class="rate-pair"><div><dt>Interior</dt><dd>6%</dd></div><div><dt>Exterior</dt><dd>5%</dd></div></dl><p>De la 5 comenzi validate în 90 de zile sau pe baza audienței și a unui plan editorial verificat.</p></article>
+        <article class="tier feature-tier"><h3>Partener strategic</h3><dl class="rate-pair"><div><dt>Interior</dt><dd>8%</dd></div><div><dt>Exterior</dt><dd>6%</dd></div></dl><p>De la 15 comenzi validate în 90 de zile sau pentru o campanie aprobată cu rezultate documentate.</p></article>
+      </div>
+      <aside class="project-note"><strong>7% pentru proiecte de exterior</strong><p>Rezervat partenerilor strategici, pentru proiecte aprobate în scris cu valoare eligibilă validată <strong>strict peste 20.000 lei</strong>, fără TVA și transport.</p></aside>
+      <p class="below-tiers">Evaluăm audiența relevantă, vizibilitatea reală, calitatea promovării și vânzările validate. <a href="regulament.html#niveluri">Vezi criteriile fiecărui nivel</a>.</p>
+    </section>
+
+    <section class="tools" aria-label="Estimare comision și exemplu de link">
+      <div class="tool">
+        <h2>Estimează comisionul</h2>
+        <form id="calculator" hidden>
+          <div class="fields">
+            <label for="valoare">Valoare eligibilă fără TVA, în lei<input id="valoare" name="valoare" type="number" min="0" max="1000000" step="0.01" value="1500" inputmode="decimal" required></label>
+            <label for="categorie">Categorie<select id="categorie" name="categorie"><option value="interior">Interior</option><option value="exterior">Exterior</option></select></label>
+            <label for="nivel">Nivel<select id="nivel" name="nivel"><option value="standard">Standard</option><option value="activ">Creator activ</option><option value="strategic">Partener strategic</option></select></label>
+          </div>
+          <label class="checkbox" id="confirmare-proiect" hidden><input id="proiect-aprobat" type="checkbox"> Proiect de exterior aprobat în scris</label>
+          <p class="result"><span>Comision estimat <span id="procent">(4%)</span></span><output id="estimat" for="valoare categorie nivel proiect-aprobat" aria-live="polite">60,00 lei</output></p>
+        </form>
+        <noscript><p>La 1.500 lei eligibili, comisionul standard este 60 lei la interior și 45 lei la exterior.</p></noscript>
+      </div>
+
+      <div class="tool">
+        <h2>Vezi cum arată un link</h2>
+        <p>După aprobare primești un cod personal. Poți trimite urmăritorii direct la produsul pe care îl prezinți.</p>
+        <div id="demonstratie" hidden>
+          <label for="destinatie">Alege destinația demonstrativă<select id="destinatie"><option value="/produse/dfwl7/">Brâu decorativ de interior DFWL7</option><option value="/produse/dfa211/">Ancadrament de exterior DFA211</option><option value="/produse/dfs116/">Solbanc de exterior DFS116</option><option value="/produse/dffc105/">Coloană decorativă DFFC105</option></select></label>
+          <div class="demo-link"><label class="sr-only" for="link-demo">Link demonstrativ de afiliere</label><input id="link-demo" readonly><button type="button" class="button" id="copiaza">Copiază</button></div>
+          <p class="form-note" id="copiere-status" role="status">Codul DEMO este ilustrativ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" aria-labelledby="titlu-pasi">
+      <h2 id="titlu-pasi">Cum se validează vânzările</h2>
+      <div class="step-grid">
+        <article><h3>Primești linkul tău</h3><p>După aprobarea canalelor și acceptarea acordului, primești codul și instrucțiunile de promovare.</p></article>
+        <article><h3>Comanda se atribuie</h3><p>Fereastra propusă este de 30 de zile de la ultimul clic afiliat eligibil, cu măsurare conformă cu preferințele de confidențialitate.</p></article>
+        <article><h3>Primești plata după validare</h3><p>Verificăm plata, livrarea și eventualele retururi. Decontarea este lunară, de la un sold validat de 100 lei.</p></article>
+      </div>
+    </section>
+
+    <section class="apply" id="aplica" aria-labelledby="titlu-aplica">
+      <div>
+        <h2 id="titlu-aplica">Hai să vedem dacă ne potrivim</h2>
+        <p>Programul se adresează creatorilor, designerilor, arhitecților și publicațiilor cu public interesat de casă și amenajări. Trimite un canal relevant și o idee de promovare.</p>
+        <p class="form-note">Cererea se pregătește în aplicația ta de e-mail. Echipa confirmă separat aprobarea și condițiile aplicabile.</p>
+      </div>
+      <div>
+        <form id="candidatura" hidden>
+          <label for="nume">Nume sau brand<input id="nume" name="nume" maxlength="100" autocomplete="organization" required></label>
+          <label for="email">E-mail<input id="email" name="email" type="email" maxlength="160" autocomplete="email" required></label>
+          <label for="canal">Link către canalul principal<input id="canal" name="canal" type="url" maxlength="500" placeholder="https://" required></label>
+          <label for="promovare">Cum ai promova produsele? <span class="optional">(opțional)</span><textarea id="promovare" name="promovare" rows="2" maxlength="500"></textarea></label>
+          <button class="button primary" type="submit">Pregătește candidatura</button>
+          <p class="form-note">Consultă <a href="regulament.html">regulamentul</a> și <a href="https://decoflairhub.ro/#confidentialitate">informarea de confidențialitate</a>.</p>
+        </form>
+        <noscript><p><a class="button primary" href="mailto:office@decoflair.ro?subject=Candidatur%C4%83%20afiliere%20Deco%20%26%20Flair%20Hub">Scrie echipei</a></p></noscript>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="titlu-faq">
+      <h2 id="titlu-faq">Întrebări frecvente</h2>
+      <div>
+        <details><summary>Ce se întâmplă dacă produsele sunt returnate?</summary><p>La retur parțial, comisionul se recalculează pentru produsele eligibile păstrate. La retur integral, anulare, refuz sau plată reversată, comisionul aferent se anulează.</p></details>
+        <details><summary>Pot folosi linkuri pe Instagram, TikTok sau YouTube?</summary><p>Da, pe canalele aprobate. Marchează relația de afiliere vizibil lângă recomandare și folosește etichetele de publicitate ale platformei unde sunt disponibile.</p></details>
+        <details><summary>Sunt eligibile serviciile și comenzile la comandă?</summary><p>Programul standard acoperă produse eligibile de catalog, cumpărate online prin Hub. Serviciile și comenzile personalizate se pot discuta separat în scris.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a href="https://decoflairhub.ro/">Deco &amp; Flair Hub</a><a href="regulament.html">Regulamentul de afiliere</a><a href="https://decoflairhub.ro/#confidentialitate">Confidențialitate</a><a href="mailto:office@decoflair.ro">Contact</a></div></footer>
+</body>
+</html>
