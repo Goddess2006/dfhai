@@ -1,0 +1,45 @@
+{
+ "id": "r5igttmp2wcceq4q6nv6",
+ "tip": "ambele",
+ "scene": [
+  {
+   "imagine": "Plan apropiat pe un stâlp de gard din beton tencuit, gri deschis, fără capac, vârful plat și deschis, în fața unei case simple cu tencuială ivoire. Lumină naturală de după-amiază, cadru vertical 9:16, fundal estompat, zonă liniștită la mijloc-jos pentru text. Fără text, sigle sau persoane.",
+   "text": "Gardul tău, fără capace"
+  },
+  {
+   "imagine": "Plan mediu pe aceeași linie de gard, cu mai mulți stâlpi simpli fără capace, tencuială gri deschis, iarbă verde în față. Unghi ușor lateral, lumină naturală moale, aceeași casă ivoire în fundal. Cadru vertical 9:16, mijloc-jos liber pentru text. Fără text, sigle sau persoane.",
+   "text": "Aici lipsește un final"
+  },
+  {
+   "imagine": "Plan apropiat pe același stâlp, acum cu un capac de gard decorativ alb-ivoire, din profil exterior, cu formă de pupitru ușor bombat și margine profilată care depășește stâlpul. Lumină laterală care accentuează relieful. Cadru vertical 9:16, zonă liniștită jos. Fără text, sigle sau persoane.",
+   "text": "Capacul așază stâlpul"
+  },
+  {
+   "imagine": "Detaliu de aproape, din alt unghi, cu două capace de gard decorative alb-ivoire pe stâlpi de gard tencuiți în gri deschis. Se văd marginea profilată și umbra clară sub ea. Lumină de după-amiază, fundal estompat cu casa. Cadru vertical 9:16, mijloc-jos liniștit. Fără text, sigle sau persoane.",
+   "text": "Relief vizibil pe fiecare stâlp"
+  },
+  {
+   "imagine": "Plan larg pe gardul întreg, aceeași casă, cu capace decorative alb-ivoire pe toți stâlpii, într-un ritm regulat. Tencuială ivoire la casă, gard gri deschis, iarbă verde, cer senin. Unghi frontal, lumină naturală. Cadru vertical 9:16, zonă liniștită jos. Fără text, sigle sau persoane.",
+   "text": "Toată linia gardului se leagă"
+  },
+  {
+   "imagine": "Plan larg de ansamblu cu aceeași casă simplă, tencuită ivoire, și gardul cu capace decorative alb-ivoire, văzute de peste drum. Lumină caldă de seară, umbre blânde pe profile. Ilustrație cu rol de exemplu. Cadru vertical 9:16, zonă liniștită la mijloc-jos pentru text. Fără text, sigle sau persoane.",
+   "text": "Casa ta, în relief"
+  }
+ ],
+ "final": {
+  "contact": "0765 740 280",
+  "cta": "Trimite un mesaj",
+  "marca": "Deco&Flair Hub",
+  "titlu": "Capace de gard pentru casa ta"
+ },
+ "principala": 0,
+ "de_facut": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ]
+}

@@ -2,6 +2,10 @@
 
 Aplicația „Configurator de texte” (https://claude.ai/artifact/9vFncyo6BUfCNzSh7Ggi7e, slug 4838a441-d80d-4c42-a686-5108adb9458d) salvează comanda aprobată în baza ei de date, colecția `comenzi`, și pornește sesiunea Claude Code.
 
+La fiecare schimbare de stare adaugă un rând în `jurnal[{t,s}]` (timp în milisecunde, text scurt în română). Din el se face „Istoric de generare”.
+
+Pornirea din aplicație deschide o sesiune nouă, fără proiect. Aceea doar trimite un mesaj sesiunii de lucru; comenzile se fac într-un singur loc.
+
 Stări: `trimis` → `codex` → `aprobare` (opțional) → `montaj` → `gata`; `aprobat` și `refacere` vin de la utilizator; `eroare` are `mesaj`.
 
 ## Claude, la fiecare pornire
