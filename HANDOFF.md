@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — amenajări exterioare, fațade și garduri — Codex, 2027-01-02
+`decoflairhub-blog-amenajari-exterioare/` conține ghidul și generatorul pentru ruta propusă `/blog/amenajari-exterioare-fatade-garduri/`. Nouă imagini editoriale: copertă cu cinci reliefuri rotunde, aceeași casă cu și fără profile, arcade, coloane, gard modern, capace de gard și stâlp, tablou din profile și fereastră falsă. Textul explică selecția unui accent, măsurătorile și traseul de la schiță la verificarea pieselor. Trei fișe, patru articole și consultanța au fost verificate pe Hub.
+
+În `FLUX-CREATIV.md` am consemnat formularea pentru blogurile viitoare: Deco&Flair colaborează direct cu producători români. Piesele descrise se fabrică la partenerul din Ilfov. Echipa este zilnic în fabrică, transmite nevoile clientului și explică soluțiile fabricii, urmărind și verificarea pieselor. Ghidurile compară și opțiunea simplă, fără profile.
+
+Verificat în Chromium la 320/390/1440 px, 9 imagini, cuprins și panouri accesibile de la tastatură. Pachet pregătit pentru publicare, inclusiv fragment promoțional și HTML de copiat. Cercetare cu 31 de formulări Autocomplete RO, 18 sugestii și 8 expresii editoriale. Metricile de volum și poziționare rămân neconfirmate. Indicator la 45 de zile: ponderea sesiunilor cu ghidul care avansează la proiecte personalizate. Raport intern: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/17121c64-9c58-4ba0-b9c5-4f461a7c2e7c. Claude Code a fost apelat la concept și revizie, cu OAuth expirat.
+
 ## Deco&Flair Hub — culorile fațadei în 2027, cu și fără profile — Codex, 2027-01-02
 `decoflairhub-blog-culori-fatada-2027/` conține ghidul și generatorul pentru ruta propusă `/blog/culori-fatada-2027/`. Cinci palete, diferența dintre lavabilă și tencuială decorativă, pregătirea și tehnicile de vopsire, izolație și finisaj la soclu, capac și racorduri la atic. Clarifică utilizarea condiționată a placării decorative DFFUGA-PANEL1 și rolul opțional al profilului DFSC177. Toate linkurile din articol sunt către fișe, ghiduri sau serviciul Hub.
 
