@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — renovare fațade case vechi, înainte și după — Codex, 2027-01-02
+`decoflairhub-blog-renovare-fatade/` conține ghidul și generatorul pentru jurnalul nativ Hub, la ruta propusă `/blog/renovare-fatade-case-vechi/`. Șapte imagini ilustrative ImageGen: coperta și trei perechi din același unghi pentru o casă bătrânească, o fațadă urbană cu ornamente și o casă cu etaj. Ghidul include diagnostic înainte de finisare, trei palete, recomandări de conservare, checklist și întrebări despre tencuială, profile și deviz. Toate linkurile comerciale merg direct către produse Hub.
+
+Patru carduri cu fotografii de catalog și prețuri verificate în fișele publice: DFA211, DFS116, DFA191 și ADRO-FIX 4 kg. Coșul nativ a fost verificat pentru toate codurile, într-o sesiune izolată, fără comenzi. Articolul a trecut verificarea în Chromium la 320/390/1440 px. Îmbinarea indexului păstrează cele 25 de articole existente. Pachetul este pregătit pentru publicare.
+
+Cercetare cu 23 de formulări inițiale în Autocomplete RO și 22 de expresii în CSV. Volumele Semrush, pozițiile și Search Console au fost indisponibile. Raport intern: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/f9cdfce0-a640-438d-99c3-382cbc07e148. Consultările Claude Code la concept și revizie au întâmpinat autentificare OAuth expirată.
+
 ## Deco&Flair Hub — fațade pentru case înguste, lungi sau înalte și cabane — Codex, 2027-01-02
 `decoflairhub-blog-case-inguste/` conține ghidul montat pentru jurnalul nativ Hub, la ruta propusă `/blog/fatade-case-inguste-lungi-inalte/`. Include șapte imagini noi și trei palete, cu exemple pentru casă tip vagon, casă înaltă, cabană, acces lateral, pantă, poartă și detaliu de fereastră. Ghidul discută traseul de servitute, lumina și curtea laterală, proporția profilelor, drenajul, soclul și iluminatul; verificările juridice rămân dependente de documentația parcelei. Sursele de urbanism, arhitectură și SEO sunt separate de articol. În corp, legăturile comerciale sunt exclusiv către fișe Hub.
 

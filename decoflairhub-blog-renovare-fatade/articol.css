@@ -1,0 +1,85 @@
+#dfh-renovare-fatade {
+  --dfsm-cerneala: #2e2822;
+  --dfsm-pamant: #58403c;
+  --dfsm-text-secundar: #5d5148;
+  --dfsm-fundal: #faf7f2;
+  --dfsm-suprafata: #fffaf3;
+  --dfsm-chenar: #d3c3b4;
+  box-sizing: border-box;
+  max-width: 930px;
+  margin-inline: auto;
+  padding: clamp(14px, 3.8vw, 40px);
+  color: var(--dfsm-cerneala);
+  background: var(--dfsm-fundal);
+  font: 400 1rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#dfh-renovare-fatade *, #dfh-renovare-fatade *::before, #dfh-renovare-fatade *::after { box-sizing: inherit; }
+#dfh-renovare-fatade section { margin-block: clamp(34px, 6vw, 70px) 0; scroll-margin-top: 145px; }
+#dfh-renovare-fatade h2, #dfh-renovare-fatade h3 {
+  color: var(--dfsm-cerneala);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+#dfh-renovare-fatade h2 { font-size: clamp(1.7rem, 3.8vw, 2.65rem); margin: 0 0 .58em; }
+#dfh-renovare-fatade h3 { font-size: clamp(1.22rem, 2.2vw, 1.53rem); margin: 1em 0 .4em; }
+#dfh-renovare-fatade p { max-width: 74ch; margin: 0 0 1em; }
+#dfh-renovare-fatade .dfsm-intro { font-size: clamp(1.05rem, 2vw, 1.24rem); max-width: 68ch; }
+#dfh-renovare-fatade figure { margin: 22px 0 0; }
+#dfh-renovare-fatade img { display: block; width: 100%; max-width: 100%; height: auto; }
+#dfh-renovare-fatade figcaption, #dfh-renovare-fatade .dfsm-nota {
+  color: var(--dfsm-text-secundar); font-size: .9rem; margin-top: .6em;
+}
+#dfh-renovare-fatade a { color: var(--dfsm-pamant); text-decoration: underline; text-underline-offset: .2em; }
+#dfh-renovare-fatade :is(a, summary, input):focus-visible { outline: 3px solid #874369; outline-offset: 3px; }
+#dfh-renovare-fatade .dfsm-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+#dfh-renovare-fatade .dfsm-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
+  border: 1px solid var(--dfsm-chenar); background: var(--dfsm-suprafata);
+}
+#dfh-renovare-fatade details { margin-top: 10px; padding-inline: 16px; border: 1px solid var(--dfsm-chenar); background: var(--dfsm-suprafata); }
+#dfh-renovare-fatade details[open] { padding-bottom: 16px; }
+#dfh-renovare-fatade summary { display: list-item; padding: 12px 0; min-height: 44px; font-weight: 650; cursor: pointer; }
+#dfh-renovare-fatade summary::marker { color: var(--dfsm-pamant); }
+#dfh-renovare-fatade details > :last-child, #dfh-renovare-fatade .dfsm-panel > :last-child { margin-bottom: 0; }
+#dfh-renovare-fatade .dfsm-produse {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px;
+}
+#dfh-renovare-fatade .dfsm-check { padding: 0; list-style: none; }
+#dfh-renovare-fatade .dfsm-panel { padding: clamp(16px, 4vw, 32px); background: #eee3e0; border: 1px solid var(--dfsm-chenar); }
+#dfh-renovare-fatade .dfsm-check label {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding-block: 4px; cursor: pointer;
+}
+#dfh-renovare-fatade .dfsm-check input { flex: 0 0 auto; appearance: auto; width: 20px; height: 20px; margin: 0; accent-color: var(--dfsm-pamant); }
+#dfh-renovare-fatade .dfsm-produs { display: flex; flex-direction: column; padding: 14px; background: var(--dfsm-suprafata); border: 1px solid var(--dfsm-chenar); }
+#dfh-renovare-fatade .dfsm-produs img { aspect-ratio: 1; object-fit: contain; background: white; }
+#dfh-renovare-fatade .dfsm-produs .dfsm-pret { margin: auto 0 0; }
+#dfh-renovare-fatade .dfsm-produs a { display: flex; align-items: center; min-height: 44px; }
+#dfh-renovare-fatade li + li { margin-top: .55em; }
+#dfh-renovare-fatade ol { padding-inline-start: 1.5em; }
+#dfh-renovare-fatade p.dfsm-panel { max-width: none; margin-block: 1.5em 0; }
+#dfh-renovare-fatade .dfren-comparatie {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 18px); margin-block: 18px 22px;
+}
+#dfh-renovare-fatade .dfren-comparatie figure { margin: 0; min-width: 0; }
+#dfh-renovare-fatade .dfren-comparatie img { background: #e8dfd3; }
+#dfh-renovare-fatade .dfren-comparatie figcaption { margin-top: 7px; line-height: 1.4; }
+#dfh-renovare-fatade .dfren-etape li + li { margin-top: .75em; }
+#dfh-renovare-fatade .dfren-palete {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px;
+  padding: 0; list-style: none;
+}
+#dfh-renovare-fatade .dfren-palete li { margin: 0; padding: 12px; border: 1px solid var(--dfsm-chenar); }
+#dfh-renovare-fatade .dfren-culoare { display: block; height: 36px; margin-bottom: .6em; }
+#dfh-renovare-fatade .dfren-sat { background: linear-gradient(90deg, #eee4d4 0 42%, #89937c 42% 73%, #96816b 73%); }
+#dfh-renovare-fatade .dfren-urban { background: linear-gradient(90deg, #b6a393 0 42%, #eadcc5 42% 73%, #754640 73%); }
+#dfh-renovare-fatade .dfren-etaj { background: linear-gradient(90deg, #d6cec2 0 42%, #3b3d3c 42% 73%, #a77751 73%); }
+#dfh-renovare-fatade .dfren-cos {
+  align-self: stretch; min-height: 44px; margin-top: 6px; padding: 8px 12px; color: white;
+  font: inherit; font-weight: 650; background: var(--dfsm-pamant); border: 0; cursor: pointer;
+}
+#dfh-renovare-fatade .dfren-cos:focus-visible { outline: 3px solid #874369; outline-offset: 3px; }
+#dfh-renovare-fatade .dfren-cos[hidden], #dfh-renovare-fatade .dfren-status:empty { display: none !important; }
