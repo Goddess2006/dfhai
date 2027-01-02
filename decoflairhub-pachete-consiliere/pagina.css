@@ -79,7 +79,6 @@ h2 { font-size: clamp(1.82rem, 3.45vw, 3.1rem); font-weight: 740; line-height: 1
 .card li::marker { color: var(--green); }
 .card li + li { margin-top: 5px; }
 .card-action { width: 100%; margin-top: auto; }
-.card-action::after { content: '→'; font-weight: 400; }
 .card[data-package$="-randare"] { border-color: #93aa97; background: #eef4e8; }
 .card[data-package$="-randare"] .card-action { background: var(--dark); color: white; }
 .card[data-package$="-randare"] .card-action:hover { background: var(--green); border-color: var(--green); }
@@ -91,7 +90,21 @@ h2 { font-size: clamp(1.82rem, 3.45vw, 3.1rem); font-weight: 740; line-height: 1
 .questions { display: grid; grid-template-columns: .76fr 1.24fr; gap: 18px 34px; margin: clamp(36px, 6vw, 73px) 0 26px; }
 .questions details { border-bottom: 1px solid var(--line); }
 .questions details:first-child { border-top: 1px solid var(--line); }
-summary { padding: 13px 3px; cursor: pointer; font-weight: 650; }
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 44px;
+  padding: 13px 3px;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+.question-action { color: var(--green); font-size: .86rem; font-weight: 700; }
+details:not([open]) .question-action span:last-child,
+details[open] .question-action span:first-child { display: none; }
 .questions details p { padding: 0 0 14px 3px; color: var(--muted); }
 .image-note { color: var(--muted); font-size: .87rem; margin-bottom: 32px; }
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
