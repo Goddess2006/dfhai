@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — ghid amenajare spații mici — Codex, 2027-01-02
+`decoflairhub-blog-spatii-mici/` conține ghidul montat pentru jurnalul nativ Hub, la ruta propusă `/blog/amenajare-spatii-mici/`, cu SEO, HTML/CSS, generator JSON, șapte ambianțe ImageGen (garsonieră, hol, baie, mansardă, casă îngustă, rulotă, container) și trei fotografii publice de catalog. Ghidul explică mobilier, sanitare, depozitare, circulație și lumină, cu câte un exemplu pentru fiecare tip de spațiu. Produsele de finisaj pentru zone uscate duc la DFFL13 (73,23 lei), DFIL12 (105,81 lei) și DFWL7 (32,59 lei), prețuri cu TVA verificate în browser pe Hub.
+
+Cercetarea a folosit 14 interogări de pornire în sugestiile Google RO, 8 interogări SERP în OpenSEO (5 cu rezultat) și surse de industrie. Harta de 52 de expresii separă cuvintele observate de formulările editoriale. Volumele nu au fost disponibile. Raport OpenSEO: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/39fbedb4-3a60-4aaf-9a31-7a78e55dab6d. Două consultări Claude Code, concept și revizie, încercate cu OAuth expirat.
+
+Verificat în rendererul Hub la 320/390/1440 px, cu o copertă, fără dată, navigare din tastatură, cuprins și checklist. Testul de index păstrează cele 25 de articole existente. CTA către fișe, configurator și contactul Hub. Indicator propus: ponderea sesiunilor cu ghidul care avansează către una dintre destinații în primele 45 de zile. Pachetul este pregătit pentru publicare.
+
 ## Deco&Flair Hub — adaptare ghid amenajare apartament 2027 — Codex, 2027-01-02
 `decoflairhub-blog-amenajari-2027/` adaptează ghidul separat pentru jurnalul nativ Hub, la ruta propusă `/blog/amenajari-interioare-2027-apartament/`. Include corp și CSS izolate, documentație de publicare și generator pentru JSON, intrarea de index și previzualizare. Imaginile de ambient provin din articolul inițial. Cele trei carduri duc la fișele Hub DFIL18 (217,56 lei), DFFL13 (73,23 lei) și WAVE NM-3012866 (433,85 lei), verificate în browser. WAVE înlocuiește RAY și folosește cadrul Hub de detaliu al panourilor din jurul nișei.
 
