@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — fațade pentru case înguste, lungi sau înalte și cabane — Codex, 2027-01-02
+`decoflairhub-blog-case-inguste/` conține ghidul montat pentru jurnalul nativ Hub, la ruta propusă `/blog/fatade-case-inguste-lungi-inalte/`. Include șapte imagini noi și trei palete, cu exemple pentru casă tip vagon, casă înaltă, cabană, acces lateral, pantă, poartă și detaliu de fereastră. Ghidul discută traseul de servitute, lumina și curtea laterală, proporția profilelor, drenajul, soclul și iluminatul; verificările juridice rămân dependente de documentația parcelei. Sursele de urbanism, arhitectură și SEO sunt separate de articol. În corp, legăturile comerciale sunt exclusiv către fișe Hub.
+
+Carduri cu imagini și prețuri verificate pentru DFA147, DFS116, DFA191 și DFC113. Scriptul folosește coșul nativ și hash CSP. Toate cele patru adăugări au fost testate în Chromium într-o sesiune izolată, fără comenzi. Articolul a fost verificat la 320/390/1440 px, inclusiv lista bifabilă și indexul existent. Indicator principal: trecerea din articol la fișă sau coș, în 45 de zile.
+
+Cercetarea folosește 29 de expresii de pornire în Autocomplete RO, o verificare de acoperire a jurnalului și exemple de arhitectură românească. Volumele curente și datele Search Console nu au fost disponibile. Raport: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/839fe578-66a3-440e-80e1-9b59f90ecf39. Consultarea Claude Code a fost încercată la concept și revizie cu OAuth expirat. Pachet pregătit pentru publicare, cu previzualizare, date JSON, documentație și script de coș.
+
 ## Deco&Flair Hub — montaj baghete decorative și proiecte DIY — Codex, 2027-01-02
 `decoflairhub-blog-baghete-diy/` conține ghidul montat pentru jurnalul nativ Hub, la ruta propusă `/blog/baghete-decorative-interior-montaj-diy/`. Titlu, corp, CSS, generator JSON, index de listare, documentație și șapte imagini noi. Comparație XPS, HDPS, poliuretan rigid/FLEX, lemn și MDF, montaj pe suporturi diferite și șase proiecte: cornișă, mască pentru șină, chenare și tablou, ramă pentru oglindă, fronturi de mobilier și brâu între culori. Sursele tehnice și exemplele externe sunt în documentația SEO, cu linkuri editoriale doar către produse Hub.
 
