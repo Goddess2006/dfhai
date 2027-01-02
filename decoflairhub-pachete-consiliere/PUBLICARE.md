@@ -1,6 +1,13 @@
 # Pachete de consiliere Deco&Flair Hub
 
-Ruta propusă este `/servicii/pachete-consiliere/`. Pagina autonomă folosește culorile și sigla din identitatea Hub, cu șase ambianțe WebP și fără dependențe externe. Încarcă fișierele în același director, cu `index.html` ca răspuns pentru ruta cu slash final. Adaugă un link „Pachete de consiliere” în meniul Servicii și lângă invitația de pe pagina Randări 3D. Dacă pagina este integrată direct în șablonul site-ului, reutilizează antetul și subsolul native și păstrează resursele CSS și JavaScript ale paginii la aceeași adresă relativă.
+Ruta propusă este `/servicii/pachete-consiliere/`. Pagina folosește un antet de marcă, un hero compact și carduri comparative pentru interior și exterior. Are șase ambianțe WebP și nu cere instalare de pachete JavaScript.
+
+## Instalare pentru developer
+
+1. În arhiva de livrare, directorul `public/servicii/pachete-consiliere/` conține fișierele care se publică. Copiază directorul în webroot sau configurează ruta să servească acel `index.html`. Păstrează slash-ul final și structura relativă pentru CSS, JS, imagini și JSON.
+2. Servește ruta exactă înaintea regulilor de fallback ale magazinului, cu HTTP 200 și HTTPS. Adaugă linkul „Pachete de consiliere” în meniul Servicii și lângă invitația de pe pagina Randări 3D. Actualizează sitemapul dacă ruta propusă este cea finală. Dacă se schimbă ruta, actualizează și metadatele canonical și Open Graph din `index.html`.
+3. Pentru șabloanele native, folosește pagina autonomă drept referință. Separă stilurile globale ale paginii de stilurile magazinului și păstrează elementele și atributele pe care le folosește `pagina.js`. Resursele publicate în acest pachet sunt pentru varianta autonomă.
+4. După publicare verifică imaginile și CSS, comutatorul pe mobil, cele două formulare de deplasare și configurația de plată. `PREVIZUALIZARE-LOCALA.html` se deschide separat în browser, cu stiluri și imagini incluse, pentru verificarea vizuală.
 
 ## Tarife propuse în lei per pachet
 
