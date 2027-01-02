@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — pachete de consiliere, măsurători și randări 3D — Codex, 2027-01-02
+`decoflairhub-pachete-consiliere/` conține pagina autonomă pentru ruta propusă `/servicii/pachete-consiliere/`, în paleta Hub și cu șase ambianțe generate. Interior: consiliere 299 lei, măsurători 549 lei, randare 890 lei. Exterior: consiliere 349 lei, măsurători 699 lei, randare 1.190 lei. Tarife propuse pe baza unor oferte publice și limite explicite de livrare. Randările includ coduri din portofoliul Hub.
+
+Vizitele folosesc o cerere pregătită în aplicația de e-mail și confirmarea echipei pentru București și Ilfov, maximum 40 km rutieri de la punctul de plecare al echipei. Checkoutul Hub disponibil la verificare simulează transferul sau rambursul. Pentru cele patru pachete online, pagina poate deschide direct linkurile găzduite ale comerciantului din `checkout-config.json`, cu origine aprobată și tarif asociat. Configurația livrată este goală. Pentru vizite, echipa trimite linkul oficial după aprobarea deplasării. Au fost testate patru redirecționări simulate și respingerea unei origini sau sume neconforme, fără tranzacții.
+
+Verificat în Chromium la 320/390/768/1440 px, cu categorii, fotografii, tastatură și dialoguri. Pachet pregătit pentru integrare, cu repere de piață și pași de activare. Indicator după lansare: ponderea sesiunilor care finalizează plata unui pachet online. Claude Code a fost apelat la concept și revizie cu OAuth expirat.
+
 ## Deco&Flair Hub — profile la comandă și distribuție NMC România — Codex, 2027-01-02
 `decoflairhub-blog-profile-la-comanda/` conține ghidul și generatorul pentru ruta propusă `/blog/profile-exterior-la-comanda/`. Exemple ilustrative cotate: arcadă pe șablon, coloană decorativă în jurul unui stâlp și capace de gard și stâlp după cotele finisate. Șapte imagini generate, cinci linkuri la consultanță și două repere din catalog. Ghidul descrie schița, fezabilitatea, aprobarea, producția în fabrica parteneră din Ilfov, verificarea de către echipa Deco&Flair și recepția.
 
