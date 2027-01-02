@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — montaj baghete decorative și proiecte DIY — Codex, 2027-01-02
+`decoflairhub-blog-baghete-diy/` conține ghidul montat pentru jurnalul nativ Hub, la ruta propusă `/blog/baghete-decorative-interior-montaj-diy/`. Titlu, corp, CSS, generator JSON, index de listare, documentație și șapte imagini noi. Comparație XPS, HDPS, poliuretan rigid/FLEX, lemn și MDF, montaj pe suporturi diferite și șase proiecte: cornișă, mască pentru șină, chenare și tablou, ramă pentru oglindă, fronturi de mobilier și brâu între culori. Sursele tehnice și exemplele externe sunt în documentația SEO, cu linkuri editoriale doar către produse Hub.
+
+Carduri cu fotografii și prețuri verificate pentru DFSL, DFWL7, DFZ1 și Adefix. Scriptul livrat se încarcă în șablonul site-ului cu hash CSP și integritate. Folosește catalogul curent și funcția nativă DFH.add; fișele rămân accesibile independent. Testat în Chromium la 320/390/1440 px, inclusiv coșul într-o sesiune izolată, fără comenzi. Indicator principal: adăugări în coș din sesiunile care au vizitat articolul, în 45 de zile.
+
+Cercetare: 25 interogări inițiale Autocomplete RO, o pagină de rezultate OpenSEO pentru masca de perdea, 40 de expresii în CSV (34 sugerate sau verificate) și repere istorice Semrush RO. Diferențiere față de articolele de montaj polistiren și chenare. Temele propuse pentru extindere sunt masca de galerie, rama pentru oglindă și finisajele pe mobilă. Semrush Keyword Gap actual și Search Console indisponibile. Raport: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/cc8ea8fd-b15b-43f4-96c0-424b8bb63a9e. Claude Code a fost apelat la concept și revizie cu OAuth expirat. Pachet pregătit pentru publicare.
+
 ## Deco&Flair Hub — legături interne pentru ghidul spațiilor mici — Codex, 2027-01-02
 Revizia elimină legăturile către site-uri externe din corpul articolului și păstrează sursele în `CERCETARE-SEO.md`. Adaugă cinci legături editoriale către fișele Hub FL13, FD2, IL12, WAVE și WL7, pe formulări de căutare verificate în Google RO și integrate în context. Cele trei carduri de produs rămân la final. Plintele din MDF sunt menționate fără link. Articolul și JSON-ul au opt linkuri către produse și șapte ancore de cuprins. Toate cele cinci fișe au fost verificate în browser. Pachetul și previzualizarea au fost regenerate, iar destinația rămâne `/blog/amenajare-spatii-mici/`. Indicator: treceri către fișele de produs din sesiuni cu articolul, în primele 45 de zile. Consultarea Claude Code a fost încercată la concept și revizie cu OAuth expirat.
 
