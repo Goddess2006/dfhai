@@ -3,6 +3,9 @@
 Ultima actualizare: 2027-01-02
 Agent: Claude Code
 
+## Facebook Deco&Flair Hub: profil, copertă, slogan — Claude Code, 2027-01-02
+`decoflairhub-facebook/` conține poza de profil (1080 × 1080, simbolul pe maro) și coperta (3404 × 1260, interior + fațadă), cu sloganul propus „Casa ta, în relief.”. Textul stă în zona vizibilă și pe telefon. Sloganul se schimbă în `build.cjs`. Ambianțele sunt ilustrative, din biblioteca existentă. Sloganul așteaptă alegerea clientului.
+
 ## Cuvinte cheie pentru decoflairhub.ro — Claude Code, 2027-01-02
 `decoflairhub-cuvinte-cheie/cuvinte-cheie-decoflairhub.xlsx` conține 55 de cuvinte cheie pe pagini, cu volum și KD Semrush RO, pozițiile decoflair.ro și ale competitorilor, 11 titluri și descrieri propuse și lista termenilor de evitat. Se regenerează cu `genereaza.py`.
 
