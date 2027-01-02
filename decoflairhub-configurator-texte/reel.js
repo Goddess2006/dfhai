@@ -1,0 +1,22 @@
+// Motor comun: previzualizarea din aplicatie si montajul final folosesc acelasi desen.
+// spec = {mod:"reel"|"imagine", scene:[{text}], final:{titlu,cta,contact}}; zone libere Story/Reels: 14% sus, 35% jos, 6% lateral
+(function(g){
+const S=3,T=.55,F=3.2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),es=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const durata=s=>s.mod=="imagine"?8:s.scene.length*S+F;
+function linii(c,t,w){const o=[];for(const p of String(t||"").split("\n")){let l="";for(const x of p.split(/\s+/)){const y=l?l+" "+x:x;if(c.measureText(y).width>w&&l){o.push(l);l=x}else l=y}o.push(l)}return o}
+function potriveste(c,t,w,max,nr){let f=max;for(;f>34;f-=4){c.font=`500 ${f}px Roboto, Arial, sans-serif`;const l=linii(c,t,w);if(l.length<=nr&&l.every(x=>c.measureText(x).width<=w))return[f,l]}return[f,linii(c,t,w)]}
+function poza(c,im,W,H,k,i){if(!im){c.fillStyle=["#6d4f3a","#88643a","#54423a","#7a5a42","#4a3730"][i%5];c.fillRect(0,0,W,H);return}
+const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,z=i%2?1.14-.1*k:1.04+.1*k,s=Math.max(W/iw,H/ih)*z,w=iw*s,h=ih*s,dx=(w-W)*(i%2?.5-.25*(k-.5):.5+.25*(k-.5)),dy=(h-H)*.5;c.drawImage(im,-dx,-dy,w,h)}
+function text(c,t,W,H,a,y0,max){const m=W*.08,w=W*.8,[f,l]=potriveste(c,t,w,max,4),lh=f*1.1;let y=y0-(l.length-1)*lh;
+c.save();c.globalAlpha=es(a*1.6);c.fillStyle="#e3cfa6";c.fillRect(m,y-f*1.25,W*.16*es(a*1.3),6);c.restore();
+l.forEach((x,i)=>{const p=es(a*1.5-i*.16);c.save();c.beginPath();c.rect(0,y-f,W,lh*1.12);c.clip();c.globalAlpha=p;c.fillStyle="#fff";c.textBaseline="alphabetic";c.textAlign="left";c.fillText(x,m,y+(1-p)*f);c.restore();y+=lh})}
+function umbra(c,W,H,sus){const u=c.createLinearGradient(0,H*.3,0,H);u.addColorStop(0,"rgba(30,20,16,0)");u.addColorStop(.42,"rgba(30,20,16,.62)");u.addColorStop(1,"rgba(30,20,16,.5)");c.fillStyle=u;c.fillRect(0,0,W,H);if(sus){const v=c.createLinearGradient(0,0,0,H*.2);v.addColorStop(0,"rgba(30,20,16,.7)");v.addColorStop(1,"rgba(30,20,16,0)");c.fillStyle=v;c.fillRect(0,0,W,H*.2)}}
+function buton(c,t,W,x,y,p,cul){if(!t)return;let f=50;do{c.font=`500 ${f}px Roboto, Arial, sans-serif`;f-=2}while(c.measureText(t).width>W*.7&&f>28);const w=c.measureText(t).width+88,h=112;c.save();c.globalAlpha=p;c.translate(0,(1-p)*40);c.fillStyle=cul[0];c.beginPath();c.roundRect(x=="c"?(W-w)/2:x,y,w,h,14);c.fill();c.fillStyle=cul[1];c.textAlign="center";c.textBaseline="middle";c.fillText(t,(x=="c"?W/2:x+w/2),y+h/2+2);c.restore()}
+function final(c,W,H,a,s,logo){c.fillStyle="#3a2c28";c.fillRect(0,0,W,H);const f=s.final||{},y=H*.2,p=es(a*1.5);if(logo){const w=W*.26,h=w*(logo.height/logo.width||1);c.globalAlpha=p;c.drawImage(logo,(W-w)/2,y,w,h);c.globalAlpha=1}
+c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle="#fff";const[z,l]=potriveste(c,f.titlu||"Casa ta, în relief.",W*.82,112,3);l.forEach((x,i)=>{const q=es(a*1.5-.2-i*.12);c.globalAlpha=q;c.fillText(x,W/2,H*.44+i*z*1.1+(1-q)*40)});c.globalAlpha=1;
+buton(c,f.cta,W,"c",H*.44+l.length*z*1.1,es(a*1.5-.5),["#e3cfa6","#3a2c28"]);c.globalAlpha=es(a*1.5-.7);c.fillStyle="#e9dfd6";c.font="400 42px Roboto, Arial, sans-serif";String(f.contact||"").split("\n").forEach((x,i)=>c.fillText(x,W/2,H*.44+l.length*z*1.1+190+i*58));c.globalAlpha=1}
+function deseneaza(c,W,H,t,s,im,logo){c.save();c.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);c.clearRect(0,0,W,H);
+if(s.mod=="imagine"){const D=8,k=.5-.5*Math.cos(t/D*2*Math.PI),x=s.scene[s.principala||0]||{};poza(c,im[s.principala||0]||im[0],W,H,k,0);umbra(c,W,H,1);const out=cl((D-t)/.5),a=cl(t/1.1);c.globalAlpha=1;if(out>0){text(c,x.text,W,H,Math.min(a,out),H*.72,104);buton(c,(s.final||{}).cta,W,W*.08,H*.78,Math.min(es(t*1.4-1),es(out)),["#e3cfa6","#3a2c28"])}c.fillStyle="#fff";c.textAlign="left";c.textBaseline="top";c.font="400 46px Roboto, Arial, sans-serif";c.fillText((s.final||{}).marca||"Deco&Flair Hub",W*.08,H*.06);c.restore();return}
+const n=s.scene.length,i=Math.min(n,Math.floor(t/S)),u=t-i*S,sc=(j,v,o)=>{if(j>=n)return final(c,W,H,cl(v/1.6),s,logo);poza(c,im[j],W,H,cl((v+T)/(S+T)),j);umbra(c,W,H);c.globalAlpha=1;if(!o||v<S)text(c,s.scene[j].text,W,H,cl(v/1),H*.63,j?100:118)};
+if(i&&u<T){sc(i-1,S+u,1);const p=io(u/T),y=H*(1-p);c.save();c.beginPath();c.rect(0,y,W,H-y);c.clip();sc(i,u);c.restore();c.fillStyle="#e3cfa6";c.fillRect(0,y-5,W,10*(1-p)+.01)}else sc(i,u);c.restore()}
+g.Reel={deseneaza,durata}})(typeof window!="undefined"?window:globalThis);

@@ -17,3 +17,5 @@ Documentație și date sursă: `/home/dfh/workspace/BAZE` (baze DistribNet, imag
 Pentru orice reel, postare, reclamă, banner sau alt material creativ, consultă Claude Code la concept și la revizia execuției, conform [fluxului creativ comun](FLUX-CREATIV.md).
 
 Biblioteca comună de imagini cu Claude: [biblioteca-comuna/README.md](biblioteca-comuna/README.md). Include cele 50 de imagini de inspirație Deco&Flair, galeria și prompturile; consult-o înainte de a crea materiale noi.
+
+Imaginile cerute din aplicația „Configurator de texte” se fac după [decoflairhub-studio/FLUX.md](decoflairhub-studio/FLUX.md), secțiunea „Codex”.

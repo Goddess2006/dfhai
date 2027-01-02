@@ -4,6 +4,13 @@ Ultima actualizare: 2027-01-02
 Agent: Claude Code
 Agent: Codex
 
+## Deco&Flair Hub: Studio imagini și video în Configuratorul de texte, Claude Code, 2027-01-02
+După aprobarea campaniei, foaia „Studio imagini și video” scrie scenariul, cu datele din catalog și din ghidurile Hub, și trimite comanda. Codex face minimum cinci imagini, utilizatorul le aprobă, Claude montează reelul sau imaginea dinamică. Pașii ambilor agenți: `decoflairhub-studio/FLUX.md`.
+
+**Pentru Codex:** rulează o singură dată pe server comanda din `FLUX.md`, „Pornire pe server”. Instalează o verificare la 2 minute într-o copie separată a proiectului. Comanda `codex exec` cu generare de imagini a fost probată doar cu un Codex simulat; verifică-o pe server.
+
+Verificat: traseul din aplicație cu răspunsuri simulate la 1280 și 390 px, programul de pe server cu depozit local, montaj real din biblioteca comună (`comenzi/exemplu`). Neverificat: o comandă completă cu imagini noi de la Codex. Videoclipurile nu au muzică. Consultarea de concept nu a avut loc separat; Claude a făcut montajul. Indicator principal pentru materiale: cereri de ofertă, cu `utm_content` distinct.
+
 ## Deco&Flair Hub — pachete de consiliere, măsurători și randări 3D — Codex, 2027-01-02
 `decoflairhub-pachete-consiliere/` conține pagina autonomă pentru ruta propusă `/servicii/pachete-consiliere/`, în paleta Hub și cu șase ambianțe generate. Interior: consiliere 299 lei, măsurători 549 lei, randare 890 lei. Exterior: consiliere 349 lei, măsurători 699 lei, randare 1.190 lei. Tarife propuse pe baza unor oferte publice și limite explicite de livrare. Randările includ coduri din portofoliul Hub.
 
