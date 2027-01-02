@@ -1,7 +1,12 @@
 # Handoff
 
-Ultima actualizare: 2026-12-29
+Ultima actualizare: 2027-01-02
 Agent: Claude Code
+
+## Cuvinte cheie pentru decoflairhub.ro — Claude Code, 2027-01-02
+`decoflairhub-cuvinte-cheie/cuvinte-cheie-decoflairhub.xlsx` conține 55 de cuvinte cheie pe pagini, cu volum și KD Semrush RO, pozițiile decoflair.ro și ale competitorilor, 11 titluri și descrieri propuse și lista termenilor de evitat. Se regenerează cu `genereaza.py`.
+
+**PENTRU CODEX, blocaje de indexare pe Hub:** toate cele 442 de URL-uri din sitemap trimit același HTML și același titlu, iar conținutul apare doar după JavaScript. Meniul folosește linkuri `#categorie/…` în loc de `/categorii/…/`. Lipsesc canonical și datele structurate. Apare textul „Previzualizare privată · Comenzi simulate”. Articolele preluate dublează decoflair.ro (64–93% la trei verificate).
 
 ## Carusel mobil decoflair.ro refăcut la 9:16 — Claude Code, 2026-12-29
 `decoflair-carusel-mobil/incarcare/` conține cele 6 slide-uri pentru modulul „Slider Mobile - Home” (1167), la 1882 × 3344 px, cu numele existente pe site. Modulul cere 941 × 1672, iar sursele de 900 × 1200 erau mărite și tăiate, inclusiv din titluri. Titlul stă acum sus, ca să fie vizibil fără derulare, și folosește fontul Jost al site-ului. Verificate în pagina live, în Chromium, cu imaginile înlocuite local. Neîncărcate în magazin; branch `claude/nice-thompson-sjrtrh`.
