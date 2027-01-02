@@ -3,6 +3,10 @@
 Ultima actualizare: 2027-01-02
 Agent: Claude Code
 
+## Banner Hub pentru nmcromania.ro și configurator cu Semrush — Claude Code, 2027-01-02
+`nmc-banner-hub/`: banner pentru sliderul nmcromania.ro, variante „în curând” și „lansare”, desktop 3840×1940 și mobil 1800×2400, cu README (alt, link UTM, mesaj antet). Nu a fost încărcat pe site.
+`decoflairhub-configurator-texte/`: cuvintele cheie relevante sunt folosite mereu și verificate după scriere; volume citite din Semrush prin conectorul utilizatorului (reverificare la 30 de zile); import prin lipire din OpenSEO, Google Keyword Planner, Ahrefs; campanie Meta completă (public rece și remarketing); previzualizare de anunț; instalare ca aplicație din Claude pentru desktop; scurtătură `.url`. Interzis: număr de produse, liste numerotate. Testat cu răspunsuri simulate pentru Claude și Semrush.
+
 ## Configurator de texte: cuvinte cheie, campanii, contact — Claude Code, 2027-01-02
 Aplicația din `decoflairhub-configurator-texte/index.html` are trei foi noi. „Cuvinte cheie”: 198 de cuvinte în 14 grupe (Semrush RO, 2.01.2027), pe grupe sau la un loc, cu filtre, selecție, copiere în formate Google Ads/Excel și cuvinte proprii. „Campanii”: Meta (5 obiective, 5 formate) și Google Ads (Search, Performance Max, Demand Gen, Display, Video), cu limite și reguli din paginile oficiale și verificare automată. „Date de contact”: câmpuri libere, folosite în texte și linkuri. Numărul de produse a fost eliminat și este interzis în texte. Testată cu răspunsuri simulate la 1280 și 390 px.
 
