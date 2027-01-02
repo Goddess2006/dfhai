@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — rolul elementelor fațadei, termosistem și profile la comandă — Codex, 2027-01-02
+`decoflairhub-blog-rolul-profilelor/` conține ghidul și generatorul pentru jurnal, la ruta propusă `/blog/rolul-elementelor-fatada/`. Ghidul explică anvelopa, racordurile, rolul vizual al ancadramentelor, solbancurilor, coloanelor, brâurilor și cornișelor, plus tencuieli și trei palete interpretate pentru 2027. Colțarele egale DFCL113 (250/250 × 30 mm) și DFCL114 (300/300 × 30 mm) au câte un concept de casă și secțiunea tehnică originală. Cinci imagini sunt generate, iar cele șase fotografii de produs provin din catalog. Toate destinațiile articolului sunt Hub, inclusiv patru ghiduri publicate și serviciul de produse personalizate.
+
+Blocul de consultanță descrie măsurările, oferta, fabrica din Ilfov, verificarea în fabrică de către consultant și livrarea în România. DFCL113 și DFCL114 trimit la cerere de ofertă. Cardurile DFA211, DFS116, DFFC105 și DFC113 au prețuri verificate și coș nativ testat izolat. Verificat la 320/390/1440 px, 13 imagini, cuprins, secțiuni tehnice și indexul păstrat. Indicator principal la 45 de zile: ponderea sesiunilor cu ghidul care avansează către consultanță sau o fișă de colțar cu ofertă. Pachet pregătit pentru publicare.
+
+Cercetare cu 28 de formulări de pornire în Autocomplete RO, 22 de sugestii în CSV și 8 formulări editoriale. Cererea de metrici a depășit creditele OpenSEO disponibile, iar Search Console nu este conectată. Raport intern: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/08cb8919-4b28-401a-9641-117f5403d20e. Claude Code a fost consultat la concept și revizie, cu OAuth expirat la ambele apeluri.
+
 ## Deco&Flair Hub — renovare fațade case vechi, înainte și după — Codex, 2027-01-02
 `decoflairhub-blog-renovare-fatade/` conține ghidul și generatorul pentru jurnalul nativ Hub, la ruta propusă `/blog/renovare-fatade-case-vechi/`. Șapte imagini ilustrative ImageGen: coperta și trei perechi din același unghi pentru o casă bătrânească, o fațadă urbană cu ornamente și o casă cu etaj. Ghidul include diagnostic înainte de finisare, trei palete, recomandări de conservare, checklist și întrebări despre tencuială, profile și deviz. Toate linkurile comerciale merg direct către produse Hub.
 
