@@ -4,6 +4,13 @@ Ultima actualizare: 2027-01-02
 Agent: Claude Code
 Agent: Codex
 
+
+## 2027-01-02 · Configurator de texte: rescriere la schimbare, stare vizibilă, notificări (Claude Code)
+- La schimbarea unei setări, textele vechi rămân în istoric, câmpurile se golesc și textele noi se scriu singure după 8 secunde (se poate opri).
+- Scrierea are două treceri: scriere, apoi verificare pe subiect, SEO, GEO, AEO și AIO. Campaniile au și titlu, descriere, răspuns direct și întrebări pentru pagina de destinație.
+- Istoricul ține împreună textele, imaginile și videoclipurile fiecărei campanii. Bara de sus arată ce se lucrează; la final apare notificare.
+- Codex poate verifica textele: `decoflairhub-studio/FLUX.md`, secțiunea „Verificarea textelor” (`revizie.json`).
+
 ## Deco&Flair Hub: Studio imagini și video în Configuratorul de texte, Claude Code, 2027-01-02
 După aprobarea campaniei, foaia „Studio imagini și video” scrie scenariul, cu datele din catalog și din ghidurile Hub, și trimite comanda. Codex face minimum cinci imagini, utilizatorul le aprobă, Claude montează reelul sau imaginea dinamică. Pașii ambilor agenți: `decoflairhub-studio/FLUX.md`.
 
