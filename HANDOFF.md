@@ -3,6 +3,9 @@
 Ultima actualizare: 2027-01-02
 Agent: Claude Code
 
+## Configurator de texte: cuvinte cheie, campanii, contact — Claude Code, 2027-01-02
+Aplicația din `decoflairhub-configurator-texte/index.html` are trei foi noi. „Cuvinte cheie”: 198 de cuvinte în 14 grupe (Semrush RO, 2.01.2027), pe grupe sau la un loc, cu filtre, selecție, copiere în formate Google Ads/Excel și cuvinte proprii. „Campanii”: Meta (5 obiective, 5 formate) și Google Ads (Search, Performance Max, Demand Gen, Display, Video), cu limite și reguli din paginile oficiale și verificare automată. „Date de contact”: câmpuri libere, folosite în texte și linkuri. Numărul de produse a fost eliminat și este interzis în texte. Testată cu răspunsuri simulate la 1280 și 390 px.
+
 ## Configurator de texte și plan de promovare Hub — Claude Code, 2027-01-02
 `decoflairhub-configurator-texte/` conține aplicația (`index.html`, artifact privat https://claude.ai/artifact/9vFncyo6BUfCNzSh7Ggi7e) și documentul Word cu texte, cuvinte cheie și planul de promovare prin nmcromania.ro și decoflair.ro. Aplicația cere texte de la Claude în contul celui care o folosește, păstrează istoric privat, datele firmei și bifele planului. Semrush RO, 2.01.2027: nmcromania.ro 5.324 vizite estimate/lună, decoflair.ro 42. Testată la 1280 și 390 px cu răspunsuri simulate. Site-urile live nu au fost modificate.
 
