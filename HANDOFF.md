@@ -3,6 +3,13 @@
 Ultima actualizare: 2027-01-02
 Agent: Codex
 
+## Deco&Flair Hub — profile la comandă și distribuție NMC România — Codex, 2027-01-02
+`decoflairhub-blog-profile-la-comanda/` conține ghidul și generatorul pentru ruta propusă `/blog/profile-exterior-la-comanda/`. Exemple ilustrative cotate: arcadă pe șablon, coloană decorativă în jurul unui stâlp și capace de gard și stâlp după cotele finisate. Șapte imagini generate, cinci linkuri la consultanță și două repere din catalog. Ghidul descrie schița, fezabilitatea, aprobarea, producția în fabrica parteneră din Ilfov, verificarea de către echipa Deco&Flair și recepția.
+
+`PLAN-NMCROMANIA-DECOFLAIRHUB.md` și `BLOCURI-NMC-COPY-PASTE.html` propun trei amplasări pe paginile NMC verificate: produse personalizate, randare și articolul despre case mici. Destinația publică Hub pentru consultanță cu UTM a fost verificată în browser. Linkurile NMC către ghid se activează după publicarea articolului. Indicatorul pilotului la 45 de zile este numărul de cereri calificate din NMC. Recomandările și blocurile sunt pregătite pentru implementare, fără intervenții live pe cele două site-uri.
+
+Articol verificat în Chromium la 320/390/1440 px, inclusiv click către consultanță, cuprins, imagini și panouri. Îmbinarea indexului păstrează cele 25 de articole existente. Cercetare cu 28 de formulări Autocomplete RO, 11 sugestii și 9 expresii editoriale. Volumele și pozițiile nu sunt confirmate. Raport intern: https://app.openseo.so/p/5efd067c-4c91-4261-b676-39c904a5e8f4/reports/6a648d81-ec76-4ffc-89b6-b6b7f03f514f. Claude Code a fost apelat la concept și revizie, cu OAuth expirat.
+
 ## Deco&Flair Hub — amenajări exterioare, fațade și garduri — Codex, 2027-01-02
 `decoflairhub-blog-amenajari-exterioare/` conține ghidul și generatorul pentru ruta propusă `/blog/amenajari-exterioare-fatade-garduri/`. Nouă imagini editoriale: copertă cu cinci reliefuri rotunde, aceeași casă cu și fără profile, arcade, coloane, gard modern, capace de gard și stâlp, tablou din profile și fereastră falsă. Textul explică selecția unui accent, măsurătorile și traseul de la schiță la verificarea pieselor. Trei fișe, patru articole și consultanța au fost verificate pe Hub.
 
