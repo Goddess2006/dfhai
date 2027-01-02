@@ -1,0 +1,77 @@
+#dfh-amenajari-exterioare {
+  --dfsm-cerneala: #2e2822;
+  --dfsm-pamant: #58403c;
+  --dfsm-text-secundar: #5d5148;
+  --dfsm-fundal: #faf7f2;
+  --dfsm-suprafata: #fffaf3;
+  --dfsm-chenar: #d3c3b4;
+  box-sizing: border-box;
+  max-width: 930px;
+  margin-inline: auto;
+  padding: clamp(14px, 3.8vw, 40px);
+  color: var(--dfsm-cerneala);
+  background: var(--dfsm-fundal);
+  font: 400 1rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#dfh-amenajari-exterioare *, #dfh-amenajari-exterioare *::before, #dfh-amenajari-exterioare *::after { box-sizing: inherit; }
+#dfh-amenajari-exterioare section { margin-block: clamp(34px, 6vw, 70px) 0; scroll-margin-top: 145px; }
+#dfh-amenajari-exterioare h2, #dfh-amenajari-exterioare h3 {
+  color: var(--dfsm-cerneala);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+#dfh-amenajari-exterioare h2 { font-size: clamp(1.7rem, 3.8vw, 2.65rem); margin: 0 0 .58em; }
+#dfh-amenajari-exterioare h3 { font-size: clamp(1.22rem, 2.2vw, 1.53rem); margin: 1em 0 .4em; }
+#dfh-amenajari-exterioare p { max-width: 74ch; margin: 0 0 1em; }
+#dfh-amenajari-exterioare .dfsm-intro { font-size: clamp(1.05rem, 2vw, 1.24rem); max-width: 68ch; }
+#dfh-amenajari-exterioare figure { margin: 22px 0 0; }
+#dfh-amenajari-exterioare img { display: block; width: 100%; max-width: 100%; height: auto; }
+#dfh-amenajari-exterioare figcaption, #dfh-amenajari-exterioare .dfsm-nota {
+  color: var(--dfsm-text-secundar); font-size: .9rem; margin-top: .6em;
+}
+#dfh-amenajari-exterioare a { color: var(--dfsm-pamant); text-decoration: underline; text-underline-offset: .2em; }
+#dfh-amenajari-exterioare :is(a, summary, input):focus-visible { outline: 3px solid #874369; outline-offset: 3px; }
+#dfh-amenajari-exterioare .dfsm-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+#dfh-amenajari-exterioare .dfsm-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
+  border: 1px solid var(--dfsm-chenar); background: var(--dfsm-suprafata);
+}
+#dfh-amenajari-exterioare details { margin-top: 10px; padding-inline: 16px; border: 1px solid var(--dfsm-chenar); background: var(--dfsm-suprafata); }
+#dfh-amenajari-exterioare details[open] { padding-bottom: 16px; }
+#dfh-amenajari-exterioare summary { display: list-item; padding: 12px 0; min-height: 44px; font-weight: 650; cursor: pointer; }
+#dfh-amenajari-exterioare summary::marker { color: var(--dfsm-pamant); }
+#dfh-amenajari-exterioare details > :last-child, #dfh-amenajari-exterioare .dfsm-panel > :last-child { margin-bottom: 0; }
+#dfh-amenajari-exterioare .dfsm-panel { padding: clamp(16px, 4vw, 32px); background: #eee9df; border: 1px solid var(--dfsm-chenar); }
+#dfh-amenajari-exterioare li + li { margin-top: .55em; }
+#dfh-amenajari-exterioare ol { padding-inline-start: 1.5em; }
+#dfh-amenajari-exterioare p.dfsm-panel { max-width: none; margin-block: 1.5em 0; }
+#dfh-amenajari-exterioare .dfart-pereche, #dfh-amenajari-exterioare .dfart-optiuni {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(12px, 2.2vw, 22px);
+  margin-block: 20px 24px;
+}
+#dfh-amenajari-exterioare .dfart-pereche figure { margin: 0; min-width: 0; }
+#dfh-amenajari-exterioare .dfart-pereche figcaption { line-height: 1.4; }
+#dfh-amenajari-exterioare .dfart-optiuni > div {
+  padding: 14px;
+  background: var(--dfsm-suprafata);
+  border: 1px solid var(--dfsm-chenar);
+}
+#dfh-amenajari-exterioare .dfart-optiuni h3 { margin-top: 0; }
+#dfh-amenajari-exterioare .dfart-optiuni p { margin-bottom: 0; }
+#dfh-amenajari-exterioare .dfart-pasi li + li { margin-top: .9em; }
+#dfh-amenajari-exterioare .dfsm-panel > details { margin-bottom: 12px; }
+#dfh-amenajari-exterioare .dfart-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  color: white;
+  background: var(--dfsm-pamant);
+  font-weight: 650;
+}

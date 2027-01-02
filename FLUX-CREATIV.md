@@ -9,6 +9,12 @@ Aplică acest flux fiecărui reel, postări, reclame, banner sau alt material cr
 3. **Înainte de livrare, consultă din nou Claude Code pe versiunea de lucru.** Dă-i textul, ordinea cadrelor și momentele-cheie din montaj sau o previzualizare pe care o poate inspecta. Cere o modificare precisă, cu locul și motivul ei. Verifică sugestiile pe material, aplică ce ajută și controlează formatul final, lizibilitatea pe mobil și traseul până la pagina de destinație. La o serie, revizia poate acoperi mai multe piese dacă fiecare primește feedback identificabil.
 4. **La livrare, consemnează în `HANDOFF.md`** obiectivul, modificarea aplicată în urma consultării, destinația și indicatorul principal. Dacă Claude Code nu este disponibil, continuă verificarea, menționează la livrare că etapa de consultare a rămas neconfirmată și păstrează brief-ul concis pentru următoarea revizie.
 
+## Comunicare pentru amenajări exterioare
+
+Echipa Deco&Flair colaborează direct cu producători români. Pentru proiectele de profile la comandă documentate în jurnal, producția se face în fabrica parteneră din Ilfov. Echipa este zilnic în fabrică pentru a urmări modelele, producția și proiectele, a discuta soluțiile și a verifica piesele clientului. În comunicare, echipa transmite cerințele clientului către fabrică și explică soluțiile fabricii către client. Folosește «fabrica parteneră», «colaborăm direct cu producători români» sau «direct din fabrica parteneră». Descrie posibilitățile pieselor noi în funcție de verificarea tehnică, oferta și termenul confirmat.
+
+Pornește ghidurile de exterior de la alegerile proprietarului. Arată când funcționează fațada simplă, culoarea sau textura și când merită un profil de serie sau o piesă la comandă. Marchează imaginile generate ca ilustrații. Compară un detaliu la scară și așază consultanța lângă decizia pentru care clientul ar avea nevoie de ea.
+
 ## Măsurare
 
 Alege **un indicator principal** în funcție de scopul piesei și notează înainte de publicare ipoteza și intervalul de măsurare. Când există rezultate comparabile, notează valoarea de referință și ținta. Urmărește restul ca semnale secundare, când datele sunt disponibile.

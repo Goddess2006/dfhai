@@ -1,0 +1,76 @@
+#dfh-baghete-diy {
+  --dfsm-cerneala: #2e2822;
+  --dfsm-pamant: #58403c;
+  --dfsm-text-secundar: #5d5148;
+  --dfsm-fundal: #faf7f2;
+  --dfsm-suprafata: #fffaf3;
+  --dfsm-chenar: #d3c3b4;
+  box-sizing: border-box;
+  max-width: 930px;
+  margin-inline: auto;
+  padding: clamp(14px, 3.8vw, 40px);
+  color: var(--dfsm-cerneala);
+  background: var(--dfsm-fundal);
+  font: 400 1rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#dfh-baghete-diy *, #dfh-baghete-diy *::before, #dfh-baghete-diy *::after { box-sizing: inherit; }
+#dfh-baghete-diy section { margin-block: clamp(34px, 6vw, 70px) 0; scroll-margin-top: 145px; }
+#dfh-baghete-diy h2, #dfh-baghete-diy h3 {
+  color: var(--dfsm-cerneala);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+#dfh-baghete-diy h2 { font-size: clamp(1.7rem, 3.8vw, 2.65rem); margin: 0 0 .58em; }
+#dfh-baghete-diy h3 { font-size: clamp(1.22rem, 2.2vw, 1.53rem); margin: 1em 0 .4em; }
+#dfh-baghete-diy p { max-width: 74ch; margin: 0 0 1em; }
+#dfh-baghete-diy .dfsm-intro { font-size: clamp(1.05rem, 2vw, 1.24rem); max-width: 68ch; }
+#dfh-baghete-diy figure { margin: 22px 0 0; }
+#dfh-baghete-diy img { display: block; width: 100%; max-width: 100%; height: auto; }
+#dfh-baghete-diy figcaption, #dfh-baghete-diy .dfsm-nota {
+  color: var(--dfsm-text-secundar); font-size: .9rem; margin-top: .6em;
+}
+#dfh-baghete-diy a { color: var(--dfsm-pamant); text-decoration: underline; text-underline-offset: .2em; }
+#dfh-baghete-diy :is(a, summary, input):focus-visible { outline: 3px solid #874369; outline-offset: 3px; }
+#dfh-baghete-diy .dfsm-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+#dfh-baghete-diy .dfsm-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px;
+  border: 1px solid var(--dfsm-chenar); background: var(--dfsm-suprafata);
+}
+#dfh-baghete-diy details { margin-top: 10px; padding-inline: 16px; border: 1px solid var(--dfsm-chenar); background: var(--dfsm-suprafata); }
+#dfh-baghete-diy details[open] { padding-bottom: 16px; }
+#dfh-baghete-diy summary { display: list-item; padding: 12px 0; min-height: 44px; font-weight: 650; cursor: pointer; }
+#dfh-baghete-diy summary::marker { color: var(--dfsm-pamant); }
+#dfh-baghete-diy details > :last-child, #dfh-baghete-diy .dfsm-panel > :last-child { margin-bottom: 0; }
+#dfh-baghete-diy .dfsm-produse {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px;
+}
+#dfh-baghete-diy .dfsm-check { padding: 0; list-style: none; }
+#dfh-baghete-diy .dfsm-panel { padding: clamp(16px, 4vw, 32px); background: #eee3e0; border: 1px solid var(--dfsm-chenar); }
+#dfh-baghete-diy .dfsm-check label {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding-block: 4px; cursor: pointer;
+}
+#dfh-baghete-diy .dfsm-check input { flex: 0 0 auto; appearance: auto; width: 20px; height: 20px; margin: 0; accent-color: var(--dfsm-pamant); }
+#dfh-baghete-diy .dfsm-produs { display: flex; flex-direction: column; padding: 14px; background: var(--dfsm-suprafata); border: 1px solid var(--dfsm-chenar); }
+#dfh-baghete-diy .dfsm-produs img { aspect-ratio: 1; object-fit: contain; background: white; }
+#dfh-baghete-diy .dfsm-produs .dfsm-pret { margin: auto 0 0; }
+#dfh-baghete-diy .dfsm-produs a { display: flex; align-items: center; min-height: 44px; }
+#dfh-baghete-diy li + li { margin-top: .55em; }
+#dfh-baghete-diy ol { padding-inline-start: 1.5em; }
+#dfh-baghete-diy p.dfsm-panel { max-width: none; margin-block: 1.5em 0; }
+#dfh-baghete-diy .dfdiy-materiale {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px;
+}
+#dfh-baghete-diy .dfdiy-materiale div { padding: 14px; background: var(--dfsm-suprafata); border: 1px solid var(--dfsm-chenar); }
+#dfh-baghete-diy .dfdiy-materiale dt { font-weight: 700; }
+#dfh-baghete-diy .dfdiy-materiale dd { margin: .35em 0 0; }
+#dfh-baghete-diy .dfdiy-pasi li { padding-bottom: .35em; }
+#dfh-baghete-diy .dfdiy-cos {
+  align-self: stretch; min-height: 44px; margin-top: 6px; padding: 8px 12px; color: white;
+  font: inherit; font-weight: 650; background: var(--dfsm-pamant); border: 0; cursor: pointer;
+}
+#dfh-baghete-diy .dfdiy-cos:focus-visible { outline: 3px solid #874369; outline-offset: 3px; }
+#dfh-baghete-diy .dfdiy-cos[hidden], #dfh-baghete-diy .dfdiy-status:empty { display: none !important; }
