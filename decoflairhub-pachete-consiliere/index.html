@@ -30,23 +30,28 @@
 
   <main id="continut">
     <div class="wrap">
-      <nav class="crumb" aria-label="Traseu"><a href="https://decoflairhub.ro/">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">Servicii de amenajare</span></nav>
       <section class="hero" aria-labelledby="titlu">
         <div class="hero-copy">
-          <h1 id="titlu">Consiliere, măsurători și randări 3D</h1>
-          <p>Începe cu decizia de care ai nevoie acum. Alege profilele cu un consultant, măsoară spațiul cu echipa noastră sau vezi cum arată proiectul într-o randare.</p>
-          <a class="button button-main" href="#pachete">Compară pachetele <span aria-hidden="true">↓</span></a>
+          <h1 id="titlu">Tarife pentru interior și exterior</h1>
+          <p>Consiliere, măsurători la adresă și randări 3D cu profile Deco&amp;Flair. Alege ce vrei să amenajezi și vezi pachetele și tarifele pentru proiectul tău.</p>
         </div>
-        <figure>
-          <img src="imagini/randare-exterior.webp" width="1440" height="960" alt="Casă din România cu tencuială în nuanță caldă și ancadramente discrete în jurul ferestrelor, concept ilustrativ" fetchpriority="high">
-        </figure>
+        <div class="hero-options">
+          <a class="hero-option" href="#interior" data-plan-link="interior">
+            <img src="imagini/randare-interior.webp" width="900" height="600" alt="">
+            <span class="hero-option-text"><strong>Interior</strong><span>Vezi tarifele</span></span>
+          </a>
+          <a class="hero-option" href="#exterior" data-plan-link="exterior">
+            <img src="imagini/randare-exterior.webp" width="1440" height="960" alt="">
+            <span class="hero-option-text"><strong>Exterior</strong><span>Vezi tarifele</span></span>
+          </a>
+        </div>
       </section>
 
       <section class="plans" id="pachete" aria-labelledby="pachete-titlu">
         <div class="plans-heading">
           <div>
             <h2 id="pachete-titlu">Alege pachetul potrivit</h2>
-            <p>Servicii separate, cu tarif fix pentru livrabilele afișate.</p>
+            <p>Fiecare categorie are trei servicii, cu tarife proprii.</p>
           </div>
           <div class="switch" hidden aria-label="Tipul proiectului">
             <button type="button" aria-controls="interior" aria-pressed="true" data-view="interior">Interior</button>
@@ -55,16 +60,16 @@
         </div>
 
         <section class="plan-group" id="interior" aria-labelledby="interior-titlu">
-          <h3 id="interior-titlu" class="group-title">Interior</h3>
+          <h3 id="interior-titlu" class="group-title">Tarife pentru interior</h3>
           <div class="cards">
             <article class="card" data-package="interior-consiliere">
               <img src="imagini/consiliere-interior.webp" width="900" height="600" alt="Living de apartament cu mobilier scandinav, plinte și accente din lemn" loading="lazy">
               <div class="card-body">
                 <h4>Direcție pentru o cameră</h4>
                 <p class="scope">Consiliere online · 50 min</p>
-                <p class="price">299 lei</p>
+                <p class="price">340 lei</p>
                 <ul><li>Discutăm o cameră pe baza fotografiilor tale.</li><li>Comparăm culori, proporții și tipuri de profile.</li><li>Primești un rezumat cu recomandări și repere de catalog.</li></ul>
-                <button class="button card-action" type="button" hidden>Vezi opțiunile de plată</button>
+                <button class="button card-action" type="button" hidden>Alege pachetul</button>
                 <noscript><a href="mailto:office@decoflair.ro?subject=Consiliere%20interior">Întreabă despre pachet</a></noscript>
               </div>
             </article>
@@ -73,7 +78,7 @@
               <div class="card-body">
                 <h4>Vizită și măsurători interior</h4>
                 <p class="scope">La adresă · până la 90 min</p>
-                <p class="price">549 lei</p>
+                <p class="price">630 lei</p>
                 <ul><li>Măsurăm una sau două camere, maximum 40 m² în total.</li><li>Notăm cotele utile pentru plinte, chenare și cornișe.</li><li>Primești o fișă de măsurători pentru zonele accesibile.</li></ul>
                 <button class="button card-action" type="button" hidden>Solicită verificare deplasare</button>
                 <noscript><a href="mailto:office@decoflair.ro?subject=Masuratori%20interior">Solicită verificare prin e-mail</a></noscript>
@@ -84,9 +89,9 @@
               <div class="card-body">
                 <h4>Randare 3D pentru o cameră</h4>
                 <p class="scope">De la distanță · maximum 24 m²</p>
-                <p class="price">890 lei</p>
+                <p class="price">1.020 lei</p>
                 <ul><li>Două perspective ale aceleiași propuneri.</li><li>Profile din portofoliul Hub, cu listă de coduri.</li><li>O rundă de ajustări pentru culoare și dispunere.</li></ul>
-                <button class="button card-action" type="button" hidden>Vezi opțiunile de plată</button>
+                <button class="button card-action" type="button" hidden>Alege pachetul</button>
                 <noscript><a href="mailto:office@decoflair.ro?subject=Randare%20interior">Întreabă despre pachet</a></noscript>
               </div>
             </article>
@@ -94,16 +99,16 @@
         </section>
 
         <section class="plan-group" id="exterior" aria-labelledby="exterior-titlu">
-          <h3 id="exterior-titlu" class="group-title">Exterior</h3>
+          <h3 id="exterior-titlu" class="group-title">Tarife pentru exterior</h3>
           <div class="cards">
             <article class="card" data-package="exterior-consiliere">
               <img src="imagini/consiliere-exterior.webp" width="900" height="600" alt="Casă românească parter cu fațadă crem și profile discrete la intrare" loading="lazy">
               <div class="card-body">
                 <h4>Direcție pentru fațadă</h4>
                 <p class="scope">Consiliere online · 60 min</p>
-                <p class="price">349 lei</p>
+                <p class="price">400 lei</p>
                 <ul><li>Analizăm fațada principală a unei case.</li><li>Comparăm proporțiile și opțiunile cu sau fără profile.</li><li>Primești un rezumat cu paletă și repere de catalog.</li></ul>
-                <button class="button card-action" type="button" hidden>Vezi opțiunile de plată</button>
+                <button class="button card-action" type="button" hidden>Alege pachetul</button>
                 <noscript><a href="mailto:office@decoflair.ro?subject=Consiliere%20exterior">Întreabă despre pachet</a></noscript>
               </div>
             </article>
@@ -112,7 +117,7 @@
               <div class="card-body">
                 <h4>Vizită și măsurători fațadă</h4>
                 <p class="scope">La adresă · până la 120 min</p>
-                <p class="price">699 lei</p>
+                <p class="price">800 lei</p>
                 <ul><li>Măsurăm maximum două fațade accesibile ale unei case.</li><li>Notăm cotele golurilor și ale zonelor unde vrei profile.</li><li>Primești o fișă cu cote și fotografii de referință.</li></ul>
                 <button class="button card-action" type="button" hidden>Solicită verificare deplasare</button>
                 <noscript><a href="mailto:office@decoflair.ro?subject=Masuratori%20exterior">Solicită verificare prin e-mail</a></noscript>
@@ -123,9 +128,9 @@
               <div class="card-body">
                 <h4>Randare 3D pentru fațadă</h4>
                 <p class="scope">De la distanță · maximum două fațade</p>
-                <p class="price">1.190 lei</p>
+                <p class="price">1.370 lei</p>
                 <ul><li>Două perspective ale aceleiași propuneri pentru o casă.</li><li>Profile din portofoliul Hub, cu listă de coduri.</li><li>O rundă de ajustări pentru culoare și poziționare.</li></ul>
-                <button class="button card-action" type="button" hidden>Vezi opțiunile de plată</button>
+                <button class="button card-action" type="button" hidden>Alege pachetul</button>
                 <noscript><a href="mailto:office@decoflair.ro?subject=Randare%20exterior">Întreabă despre pachet</a></noscript>
               </div>
             </article>
@@ -137,16 +142,16 @@
             <h3>Unde venim pentru măsurători?</h3>
             <p>București și Ilfov, în limita a 40 km rutieri de la punctul de plecare al echipei. Confirmăm deplasarea și tariful înainte de plată. Poți solicita o verificare și pentru o adresă din afara zonei standard.</p>
           </div>
-          <a href="mailto:office@decoflair.ro?subject=Verificare%20deplasare%20Deco%20%26%20Flair%20Hub">Întreabă despre adresă <span aria-hidden="true">↗</span></a>
+          <a href="mailto:office@decoflair.ro?subject=Verificare%20deplasare%20Deco%20%26%20Flair%20Hub">Întreabă despre adresă</a>
         </div>
       </section>
 
       <section class="questions" aria-labelledby="intrebari">
         <h2 id="intrebari">Întrebări frecvente</h2>
         <div>
-          <details><summary>Ce trimit pentru consiliere sau randare?</summary><p>Fotografii clare, un plan sau o schiță cotată și câteva exemple de stil. Pentru randare, termenul se confirmă după primirea materialelor de lucru.</p></details>
-          <details><summary>Ce include tariful?</summary><p>Tariful afișat acoperă livrabilele din pachet. Profilele, mobilierul, montajul și documentația tehnică de execuție se ofertează separat, unde este cazul. Randările sunt vizualizări de amenajare.</p></details>
-          <details><summary>Cum se face plata cu cardul?</summary><p>Pentru pachetele online, linkul de plată disponibil deschide pagina procesatorului. Pentru măsurători, echipa confirmă mai întâi deplasarea și îți trimite instrucțiunile de plată.</p></details>
+          <details><summary>Ce trimit pentru consiliere sau randare?<span class="question-action" aria-hidden="true"><span>Deschide</span><span>Închide</span></span></summary><p>Fotografii clare, un plan sau o schiță cotată și câteva exemple de stil. Pentru randare, termenul se confirmă după primirea materialelor de lucru.</p></details>
+          <details><summary>Ce include tariful?<span class="question-action" aria-hidden="true"><span>Deschide</span><span>Închide</span></span></summary><p>Tariful afișat acoperă livrabilele din pachet. Profilele, mobilierul, montajul și documentația tehnică de execuție se ofertează separat, unde este cazul. Randările sunt vizualizări de amenajare.</p></details>
+          <details><summary>Cum se face plata cu cardul?<span class="question-action" aria-hidden="true"><span>Deschide</span><span>Închide</span></span></summary><p>Pentru pachetele online, linkul de plată disponibil deschide pagina procesatorului. Pentru măsurători, echipa confirmă mai întâi deplasarea și îți trimite instrucțiunile de plată.</p></details>
         </div>
       </section>
       <p class="image-note">Imaginile sunt exemple ilustrative de amenajări. Profilele din fiecare randare se aleg pentru proiectul tău.</p>
